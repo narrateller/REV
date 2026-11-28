@@ -1,0 +1,83 @@
+﻿task: T-2.2k
+references:
+  card: {path: TASK.md, where: "methods, acceptance, stop_and_ask_if"}
+  decisions: {path: DECISIONS.md, where: "D-GK-08, D-GK-25–29, D-OP-25–27"}
+  criteria: {path: ops/criteria/design_criteria.yaml, where: "v5, C-STR-01, C-FAT-01, C-HYD-01, C-PERF-01"}
+  cover: {path: design/main_cylinder_rear.t22.yaml, where: "cover, ZSF, integration"}
+  cap_geometry: {path: calc/T-2.2/cap_fea/r2_s16_ma8_recessed_taps_t144_r1.2_3.geo, where: "Cylinder(101), r/z-профиль ZSF R4 и отверстия крепежа"}
+  prior_geometry: {path: ops/reports/T-2.2j/main_cylinder_rear.t22j.r2.yaml, where: "cover.MA, cover.dry_pockets, cover.strength"}
+  prior_calculation: {path: calc/T-2.2j/sources.yaml, where: "screen_inputs, сталь 7,85 кг/л; geometry.py, cap_fea"}
+  joint: {path: ops/reports/T-2.2/GK_review.md, where: "H1–H2, M1–M5; MJT Ø60, ТУ поковки"}
+  joint_loading: {path: calc/T-2.2j/cap_fea/joint.py, where: "joint(), solve(); R33 у M36; реакция MA на кольце, без крепежа блока"}
+  legacy_M36_preload: {path: calc/T-1.7b/cap_pressure.py, where: "CYLINDER_PRELOAD_N, 4 704 314,92 Н на 16 стяжек в исходной FEA"}
+  circuit: {path: design/hydraulics/T-2.9c_circuit.yaml, where: "elements MP, MHOLD, MRC, MD, OR8, ME1/2, OE1/2, MEB1/2, RVM, PTA/PTB и ZSF; lines MH, MRA, TRF, TEA, TEB, TEM, DR"}
+  interlocks: {path: design/hydraulics/T-2.9c_interlocks.yaml, where: "закрытие MP, декомпрессия MD, два независимых аварийных сброса, контроль PTA/PTB"}
+  ma_interface: {path: calc/T-2.9c/results.json, where: "ma_interface; 731 л/мин, скорости и соединения из ma_interface.py"}
+  velocity: {path: design/hydraulics/T-2.9c_circuit.yaml, where: "lines.MH, DN40 и 265 л/мин; v = Q/A = 3,51467 м/с"}
+  station: {path: design/hydraulics/station.t29c.yaml, where: "T16-07, T16-08, T16-14, T16-19, T25-TF_oil и резерв T29C-Торцевой блок MA"}
+  cycle: {path: calc/T-2.9c/params/params.t29c.yaml, where: "цикл и входы cycle_model; меняются только cap_dead_L и при необходимости tank.oil_L"}
+  cycle_model: {path: ops/gates/cycle_model/inputs.py, where: "fill_routes(), configure(); физический шток из mechanics, buffer_min_L"}
+  zsf_pilot_replay: {path: calc/T-2.9c/cycle_checks.py, where: "pilot_power_replay(); входы открытия и утечки из T-2.9c/results.json и sources.yaml"}
+  tf_gas: {path: calc/T-2.6/run.py, where: "gas_initial_L, net_withdrawal_L; высший уровень в исходном положении, регулируемый N₂"}
+  deaeration: {path: ops/reports/T-2.5/GK_review.md, where: "T0: отдельные возвраты, всас и деаэрация до КД. TF 80 л с разделителем по station.t29c.yaml, TF"}
+  stress_hand_check: {path: calc/T-2.2j/run.py, where: "Ламе для толстостенной трубы и Kt Кирша 3, оценка порядка"}
+catalogues:
+  wrce:
+    url: https://store.livhaven.com/uploads/rexroth_pdfs/RE_29406_2021-06.pdf
+    where: "Bosch Rexroth RE 29406, июнь 2021, с. 7–8, 26, 31–32. Массы, давление, клапанные габариты, посадка, глубина H2."
+  lc:
+    url: https://store.livhaven.com/uploads/rexroth_pdfs/re21010_2017-05.pdf
+    where: "Bosch Rexroth RE 21010, май 2017, с. 4–6, 10–11. Посадка NG40, массы LC и LFA, кривые потерь."
+  dffa:
+    url: https://www.sunhydraulics.com/sites/default/files/media_library/tech_resources/Intl_SCComplCatalog_2009.pdf
+    where: "Sun Hydraulics, с. 127. DFFA-8DN, T-18A, 480 л/мин, 350 бар, порог 3,5 бар."
+  dffa_mass:
+    url: https://www.cmafh.com/WebsiteCatalog/Data%20Sheets/SUN%20DFFA/DFFA%20-%202-way%2C%20poppet%20directional%20valve%20with%20integral%20T-8A%20control%20cavity%20-%20control%201-2%20.PDF.pdf
+    where: "Паспорт Sun Hydraulics DFFA-8DN, Technical Data, Model Weight 0,95 кг."
+  sun_cavity:
+    url: https://www.sunhydraulics.com/sites/default/files/media_library/tech_resources/uk_bm_geninfo.pdf
+    where: "Sun Hydraulics, с. 261. T-18A, R34,9 до наружной грани, глубина 91,2 до начала порта 1."
+  dtaf:
+    url: https://www.sunhydraulics.com/sites/default/files/media_library/pdf/DTAF_Data_Sheet_PUB%23999-901-711.pdf
+    where: "Sun Hydraulics 999-901-711, с. 3–7. DTAF-H НО, T-8A, 6,1 л/мин номинально, 350 бар, 0,159 кг без катушки."
+  sun_coil:
+    url: https://www.sunhydraulics.com/sites/default/files/media_library/pdf/999-901-721_740_EN.pdf
+    where: "Sun Hydraulics 999-901-721, с. 3–4. Катушка 740-224 24 V DC, 25 Вт, 0,272 кг."
+  db:
+    url: "https://www.kraemer24.shop/media/f8/f1/6a/1754486509/RE%2025802_2024-12.pdf"
+    where: "Bosch Rexroth RE 25802, декабрь 2024, с. 3–5, 7, 10, 12. DB 30 NG32, код XY, габарит, масса 4,4 кг (стыковой)."
+  pressure_sensor:
+    url: https://media.ifm.com/dam/299ae137-00e2-4afc-a36b-270445a60958/Original/PN2020-01_EN-GB.pdf
+    where: "ifm PN2020, EN-GB от 13.04.2023, с. 2–3. 400 бар, Ø34 × 91,5, 0,2645 кг, G1/4."
+screen_inputs:
+  steel_density_kg_L: 7.85
+  ligament_required_mm: 10
+  pressure_bore_entry_R_mm: 4
+  chamber_inner_R_mm: 140
+  conservative_ZSF_body_R_mm: 106
+  nominal_MJT_nut_R_mm: 30
+  nominal_M36_bearing_R_mm: 33
+  M36_PCD_mm: 450
+  fillet_mm: 1.2
+  drill_drift_mm_per_100_mm: 0.5
+  cover_mass_limit_kg: 184.28
+  machine_delta_limit_kg: 5
+  cycle_limit_s: 5.95
+  rms_limit_kW: 30.0
+  dry_pockets: {n: 16, center_r_mm: 264.0, cutter_r_mm: 27.0, floor_z_mm: 61.0, floor_R_mm: 6.0}
+  ma_channels: {n: 8, d_mm: 36, front_r_mm: 104, rear_r_mm: 165}
+catalogue_parts:
+  MP: {source: wrce, mass_kg: 21.2, pad_mm: 125, body_plane_mm: [163, 132], bore_mm: 75, depth_mm: 105, catalog_Q_L_min: 1800, station_row: T16-07}
+  MHOLD: {source: lc, mass_kg: 9.3, pad_mm: 125, bore_mm: 75, depth_mm: 105, station_row: T16-08}
+  MRC: {source: lc, mass_kg: 9.3, pad_mm: 125, bore_mm: 75, depth_mm: 105, station_row: T16-14}
+  MD: {source: wrce, mass_kg: 15.6, pad_mm: 105, body_plane_mm: [153, 132], bore_mm: 60, depth_mm: 85, catalog_Q_L_min: 1100, station_row: T16-07}
+  OR8: {source: circuit, mass_kg: null, station_row: T16-08}
+  ME1: {source: dffa, mass_kg: 1.381, cavity: T-18A, bore_edge_mm: 34.9, depth_to_port_1_mm: 91.2, station_row: T16-19}
+  OE1: {source: circuit, mass_kg: null, station_row: T16-19}
+  ME2: {source: dffa, mass_kg: 1.381, cavity: T-18A, bore_edge_mm: 34.9, depth_to_port_1_mm: 91.2, station_row: T16-19}
+  OE2: {source: circuit, mass_kg: null, station_row: T16-19}
+  MEB1: {source: dtaf, mass_kg: 0.431, cavity: T-8A, station_row: T16-19}
+  MEB2: {source: dtaf, mass_kg: 0.431, cavity: T-8A, station_row: T16-19}
+  RVM: {source: db, mass_kg: 4.4, body_plane_mm: [147.5, 115], station_row: T16-08}
+  PTA: {source: pressure_sensor, mass_kg: 0.2645, station_row: T16-08}
+  PTB: {source: pressure_sensor, mass_kg: 0.2645, station_row: T16-08}
