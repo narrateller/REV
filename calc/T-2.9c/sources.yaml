@@ -1,0 +1,40 @@
+catalogs:
+  zsf_2020:
+    url: https://hyquip.co.uk/modules/teapotknowledgehub/uploads/re_20478_202012-6641cdaf5cd78.pdf
+    where: "Bosch Rexroth RE 20478, ред. 2020-12. С. 3–4: дроссель пилота и открытие B→A через X. С. 6: пределы A и X. С. 7, кривая 6: NG100 A→B. С. 8, нижний график, кривые 10–12: B→A только NG125/160/200. С. 15: строка NG100 без преддекомпрессии. С. 16: случай 2, расход A→B."
+    case_2_intake_flow_L_min: 1600
+    case_2_intake_dp_bar: 0.3
+    port_A_max_bar: 16
+    port_X_max_bar: 150
+    main_poppet_area_cm2: 73.13
+    pilot_spool_area_cm2: 15.90
+    unchecking_ratio_pX_to_pB: 4.6
+    pilot_volume_cm3: 25.5
+    pilot_nozzle_mm: 1.0
+  zsf_2017:
+    url: https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/check_valves/re20478.pdf
+    where: "Bosch Rexroth RE 20478, ред. 2017-12. С. 4: пилотное открытие. С. 7, кривая 6: NG100 A→B. С. 14–15: пилот и расход A→B для случая 2."
+  zsf_2011:
+    url: https://airlinemedia.airlinehyd.com/Literature/Manufacturer_Catalogs/Bosch%20Rexroth/Filling_Valve-Sandwich_Plate_ZSF_RE20478_2011-08.pdf
+    where: "Bosch Rexroth RE 20478/08.11, с. 6, кривая 6: NG100 A→B."
+  mf:
+    url: https://store.livhaven.com/uploads/rexroth_pdfs/RE_29406_2021-06.pdf
+    where: "Bosch Rexroth RE 29406, ред. 2021-06. С. 7, Technical data, NG50: версии WK/WL и датчик E. С. 8, примечание 5, и с. 32: два противоположных отверстия B в монтажном блоке."
+    ng50_wk_kg: 33.9
+    position_switch_E_kg: 1.1
+  tellus:
+    url: https://www.epc.shell.com/DocumentManagement/BlobDocumentDownload?DocId=127811157
+    where: "Shell Tellus S2 MX 46, разд. 9.1: кинематическая вязкость при 0, 40 и 100 °C. Те же опорные точки в calc/T-2.9b/sources.yaml."
+  walther:
+    url: https://store.astm.org/standards/d341
+    where: "ASTM D341, область применения температурной аппроксимации вязкости по двум опорным точкам. Реализация Walther в calc/T-2.9b/pc_branch.py."
+repository:
+  qualification: ops/gates/cycle_model/qualification.py
+  return_pressure: ops/gates/cycle_model/inputs.py
+  baseline_params: calc/T-2.9b/params/params.t29b.yaml
+  baseline_results: calc/T-2.9b/results.json
+  baseline_circuit: design/hydraulics/T-2.9b_circuit.yaml
+  baseline_interlocks: design/hydraulics/T-2.9b_interlocks.yaml
+  baseline_station: design/hydraulics/station.t29b.yaml
+  baseline_review: ops/reports/T-2.9b/GK_review.md
+  ma_flows: ops/reports/T-2.2j/report.md
