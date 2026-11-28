@@ -1,0 +1,58 @@
+id: T-2.9c
+stage: S2-hyd
+role: HYD
+backend: bos            # alm/voh — по наличию лимита; запуск строго по одному
+effort: high
+web_search: true        # RE 20478 (ZSF NG100: характеристика Δp(Q) в обоих направлениях, пилот открытия, отношение площадей), вязкостные поправки; RE 29406 (масса MF для снятия)
+objective: >
+  Ревизия T-2.9b → T-2.9c по D-GK-26 и D-OP-26. Слив поршневой полости главного цилиндра при возврате переносится
+  с MF (2WRCE NG50 Double-B, MA → MF → PF, 1589 л/мин) на наполнительный клапан ZSF NG100 с открытием пилотом.
+  MF Double-B снимается. По каналу MA остаются только потоки насоса, регенерации, декомпрессии и сбросов. Отсюда —
+  требования к малым каналам MA и компактному блоку на заднем торце крышки (следующая задача по крышке).
+  Функция T-2.9b, охлаждение, PC, блокировки прочих фаз сохраняются. G-CYCLE ≤ 5,95 с, RMS ≤ 30,0 кВт.
+inputs:
+  - DECISIONS.md                           # D-GK-19, D-GK-23…D-GK-26, D-OP-16, D-OP-22…D-OP-26 (только читать)
+  - ops/criteria/design_criteria.yaml      # v5: C-PERF-01, C-PWR-01, C-HYD-01, C-MASS-01 — только читать
+  - design/hydraulics/T-2.9b_circuit.yaml, design/hydraulics/T-2.9b_interlocks.yaml, design/hydraulics/station.t29b.yaml   # база ревизии (только читать)
+  - calc/T-2.9b/ (все скрипты: check_circuit.py, test_interlocks.py, transient.py, cavitation.py, safety_checks.py, mass.py, power_balance.py, draw_circuit.py, sources.yaml, params/params.t29b.yaml)   # только читать, копия в calc/T-2.9c/
+  - "ops/gates/cycle_model/ (inputs.py — return_a_bar = tank + head + fill_pipe + mf_rated_drop_bar·(Q/mf_rated_L_min)², fill_routes_admissible; qualification.py — zsf_max_L_min ≤ 1600)"   # только читать
+  - ops/reports/T-2.2j/GK_review.md, ops/reports/T-2.2j/report.md, calc/T-2.2j/results.json   # таблица фаз и расходов MA, блокер MF
+  - ops/reports/T-2.9b/GK_review.md, ops/reports/T-2.9/GK_review.md   # ZSF: гидроудар порта A (M5 18,4 > 16 бар, D-GK-23), кавитация, трасса TF → A ≤ 0,5 м
+methods:
+  - "Ревизия. Скопировать calc/T-2.9b/ в calc/T-2.9c/, T-2.9b_circuit/interlocks в design/hydraulics/T-2.9c_*.yaml, station.t29b → station.t29c.yaml (T-2.9b не трогать). Каждое изменение — строкой report.md: элемент | было | стало | Δм, кг | источник | причина."
+  - "ZSF в роли слива. По паспорту RE 20478 (url, страница, рисунок): характеристика Δp(Q) в направлении слива из цилиндра (обратном всасыванию) при полностью открытом пилотом клапане; давление и расход пилота открытия, отношение площадей, условие открытия против давления в полости A (после декомпрессии). Δp ZSF при 1589 л/мин (и при фактическом расходе возврата модели) на горячем (50–55 °C) и холодном масле (30 °C — порог прогрева D-GK-23; вязкость по Вальтеру с источником). Если паспорт даёт кривую при другой вязкости — поправка с обоснованием, консервативная. Расход возврата 1589 л/мин при zsf_max 1600 — запас 0,7 %: показать оба числа и источник предела."
+  - "Модель цикла. В params.t29c сопротивление пути возврата A → TF задать через ZSF: mf_rated_L_min / mf_rated_drop_bar — квадратичная аппроксимация паспортной кривой ZSF в направлении слива, не ниже паспорта во всём диапазоне расходов возврата (график или таблица сравнения в report.md), с комментарием «ZSF как слив, MF снят»; fill_pipe — по фактической трассе ZSF → TF. Прочие входы cycle_model — как params.t29b; любое отличие — с причиной и строкой report.md. Если модель не может представить слив через ZSF без изменения кода гейта — STOP (вопрос ГК: задача инструмента)."
+  - "Время возврата. Таблица фаз возврата (return, gate_close, pre_up) params.t29b против params.t29c: длительность, давление в A на возврате (cap_exhaust_bar против mf_exhaust_budget_bar 3,0), скорость. Удлинение возврата > 0 — указать, на сколько, и влияние на цикл."
+  - "Пилот открытия ZSF и блокировки. Пилот открытия ZSF на возврате: источник давления, клапан, датчик положения (zsf_open / zsf_closed), уставка давления в A, ниже которой открытие разрешено (после декомпрессии; согласовать с gate_release_cap и guard_policy T-2.9b). Закрытие ZSF до начала прессования (pA растёт только при закрытом ZSF). Блокировки в T-2.9c_interlocks.yaml; мутационный тест: открытие ZSF при pA выше уставки, ZSF открыт при прессовании, ZSF закрыт при возврате (рост pA), отказ датчика положения — каждая мутация отвергается. check_circuit 0 дефектов, мутационный набор T-2.9b не ослаблен (мутации снятого MF — списком с причиной)."
+  - "Гидроудар и кавитация ZSF в новой роли (D-GK-23). (а) Закрытие ZSF в конце возврата и в начале прессования: пик давления на порте A и в полости при остановке потока 1589 л/мин (время закрытия по паспорту, трасса TF → A ≤ 0,5 м, сталь), сравнение с 16 бар каталога для порта A. (б) Кавитация и подсос: минимальное абсолютное давление на входе при подводе — как T-2.9b; на возврате — давление в TF и PF при сливе 1589 л/мин, газ TF, gauge 0,6 бар. Метод — как calc/T-2.9b/transient.py и cavitation.py с новыми входами."
+  - "MA после снятия MF. Таблица фаз: расход через MA (насос, регенерация MB → MR/MRC → MA, декомпрессия MD, аварийный ME1/ME2, остаточный MEB, RVM), пиковый и расчётный. Требование к каналам MA крышки и блоку на заднем торце (следующая задача): суммарная площадь и число портов по скорости ≤ значений T-2.9b для линий давления (с источником), какие клапаны в блоке. В metrics — ma_design_flow_L_min."
+  - "Ведомость station.t29c.yaml: снятие MF NG50 Double-B (каталожная масса с url), пилот ZSF, прочее — построчно; Δ против station.t29b 1680,80 кг; машина A по трём вариантам T-2.2i. Установленная мощность — без изменения или с балансом (база ≤ 34,2, опция ≤ 35,1 кВт, D-OP-22)."
+  - "SVG: calc/T-2.9c/draw_circuit.py → design/hydraulics/T-2.9c_circuit.svg. self_check: двойной прогон даёт побайтно одинаковые results.json, T-2.9c_circuit.svg, params.t29c.yaml, station.t29c.yaml. report.md пишется из Python в UTF-8; проект строки D-GK — в конце (ГК вносит сам)."
+deliverables:
+  - design/hydraulics/T-2.9c_circuit.yaml
+  - design/hydraulics/T-2.9c_circuit.svg
+  - design/hydraulics/T-2.9c_interlocks.yaml
+  - design/hydraulics/station.t29c.yaml
+  - calc/T-2.9c/                              # копия T-2.9b + zsf_return.py; params/params.t29c.yaml; sources.yaml; results.json; ≤ 5 МБ
+  - report.md
+  - metrics.json                              # zsf_return_flow_L_min, zsf_max_L_min, zsf_margin_pct, zsf_dp_hot_bar, zsf_dp_cold_bar, mf_fit_L_min_bar, cap_exhaust_bar, return_phase_s_t29b, return_phase_s_t29c, cycle_gate_s, rms_kW, zsf_pilot, surge_portA_bar, cavitation_min_abs_bar, circuit_defects, mutations_total, mutations_rejected, ma_design_flow_L_min, ma_flows_by_phase, station_kg, station_delta_vs_t29b_kg, machine_A_kg_range, installed_kW
+  - self_check.json
+  - gates.t29c.json
+acceptance:
+  - "ZSF: паспортная Δp(Q) в направлении слива (url, страница), Δp при 1589 л/мин горячее и холодное; расход возврата ≤ zsf_max 1600 л/мин; аппроксимация в params не ниже паспорта"
+  - "G-PFACE, G-DOSE, G-CYCLE PASS на calc/T-2.9c/params/params.t29c.yaml (REV_PYTHON ops/gates/calc_gates.py --params calc/T-2.9c/params/params.t29c.yaml --criteria ops/criteria/design_criteria.yaml --out <worktree>/gates.t29c.json), method reference_model, цикл ≤ 5,95 с, RMS ≤ 30,0 кВт; cap_exhaust_bar ≤ mf_exhaust_budget_bar; каждое отличие params.t29c от params.t29b с причиной"
+  - "пилот ZSF и блокировки: check_circuit 0 дефектов, все мутации отвергнуты (включая новые ZSF), test_interlocks PASS"
+  - "гидроудар порта A ≤ 16 бар или обоснованное снятие; кавитация — минимальное абсолютное давление ≥ minimum_abs_bar модели"
+  - "таблица расходов MA по фазам и требования к каналам и блоку MA; ведомость station.t29c построчно, Δ к T-2.9b"
+  - "источники в sources.yaml с местом чтения; report.md без «?» (проверено чтением); временные каталоги удалить"
+allowed_paths: [calc/T-2.9c/**, design/hydraulics/T-2.9c_circuit.yaml, design/hydraulics/T-2.9c_circuit.svg, design/hydraulics/T-2.9c_interlocks.yaml, design/hydraulics/station.t29c.yaml, report.md, metrics.json, self_check.json, gates.t29c.json]
+forbidden: [git commit, git push, изменение ops/** (гейты, критерии, границы квалификации), изменение существующих design/** и calc/** кроме перечисленных новых путей, сеть из shell, выдуманные паспортные данные, оптимистичный сдвиг входов cycle_model против params.t29b (кроме пути возврата через ZSF с паспортной кривой), oil.bulk_modulus_Pa > 1,4e9, смена ZSF NG100 / A4VSO180 DFE1Z / мотора ABB / Bowman GL180 / PC, изменение сечения 150 × 60, хода ГЦ 396, крыши X 90 мм, силовой части (D-OP-19), бака 190 л, уставок C-HYD-01]
+gates: [G-PFACE, G-DOSE, G-CYCLE]
+gate_inputs: {params: calc/T-2.9c/params/params.t29c.yaml}
+timebox_min: 200
+stop_and_ask_if:
+  - "расход возврата через ZSF > 1600 л/мин (паспорт) или паспортной характеристики слива ZSF нет — дать что найдено и расход"
+  - "Δp ZSF на сливе удлиняет возврат (длительность return / цикла больше T-2.9b) или G-CYCLE > 5,95 с / RMS > 30 кВт — дать таблицу фаз и цифры"
+  - "cap_exhaust_bar > mf_exhaust_budget_bar 3,0 бар или кавитация / гидроудар порта A > 16 бар без обоснованного снятия — дать расчёт"
+  - "модель цикла не представляет слив через ZSF без изменения кода гейта — дать, чего не хватает"
+  - "масса станции растёт больше чем на 5 кг против station.t29b — дать Δ построчно"
