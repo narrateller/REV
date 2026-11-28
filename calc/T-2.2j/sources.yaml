@@ -1,0 +1,30 @@
+task: T-2.2j
+references:
+  decision: {path: DECISIONS.md, where: "D-GK-08, D-GK-24, D-GK-25, D-OP-25"}
+  criteria: {path: ops/criteria/design_criteria.yaml, where: "C-STR-01, C-FAT-01, C-HYD-01, C-PERF-01"}
+  cover: {path: design/main_cylinder_rear.t22.yaml, where: "cover, ZSF, integration"}
+  cap_geometry: {path: calc/T-2.2/cap_fea/r2_s16_ma8_recessed_taps_t144_r1.2_3.geo, where: "Full cap OCC solid before sector clipping"}
+  cap_mass: {path: calc/T-2.2/results.json, where: "mass.B.cover_selected_kg / selected cover FEA mass_kg"}
+  steel_density: {path: calc/T-1.7b/frame_analytic.py, where: "RHO_kg_mm3 = 7.85e-6, imported by T-2.2 cap_fea/joint.py"}
+  interfaces: {path: calc/T-2.2/cap_fea/joint.py, where: "joint(): barrel bearing R141–175 and M36 bearing radius 33 mm"}
+  bolts: {path: design/frame.t17d.yaml, where: "interfaces.cylinder_studs, PCD 450, bore Ø39"}
+  mjt: {path: ops/reports/T-2.2/GK_review.md, where: "H1, concept MJT OD ≈ 55–60 mm. Tool envelope above nut has no confirmed model."}
+  base_volume: {path: calc/T-2.3/results.json, where: "oil_diagnostics.fixed_cover_by_element_L, fixed_cover_by_element_cad_L; MA and ZSF sharp cylindrical survey"}
+  cycle_inputs: {path: calc/T-2.9b/params/params.t29b.yaml, where: "cycle_model {oil, pump, valves, tank}, main_cylinder; line_loss_bar is aggregate; fill_pipe is common DN125 budget, no separate pressure-loss coefficients for MA"}
+  circuit: {path: design/hydraulics/T-2.9b_circuit.yaml, where: "elements {MP, MHOLD, MR, MRC, MF, MD, ME1, ME2, MEB1, MEB2, RVM, ZSF, PTA, PTB}; lines.MA"}
+  interlocks: {path: design/hydraulics/T-2.9b_interlocks.yaml, where: "phases {prefill, closed_ports, regen, press, unload, eject, return}, stop"}
+  flow_math: {path: calc/T-2.9b/cavitation.py, where: "screen(): Darcy-Weisbach and max(Darcy input, 64/Re); nominal 50 °C viscosity from calc/T-2.9b/pc_branch.py viscosity_mm2_s, ASTM D341"}
+  cycle_math: {path: ops/gates/cycle_model/inputs.py, where: "fill_routes(): MF/MC, ZSF, cap_dead_L and minimum TF oil"}
+  station_mass: {path: design/hydraulics/station.t29b.yaml, where: "T26-MF_housing is already included; mass_reconciliation_t29b is the active ledger"}
+screen_inputs:
+  steel_density_kg_L: 7.85
+  ligament_required_mm: 10
+  pressure_bore_entry_R_mm: 4
+  chamber_inner_R_mm: 140
+  conservative_ZSF_body_R_mm: 106
+  nominal_MJT_nut_R_mm: 30
+  nominal_M36_bearing_R_mm: 33
+  fillet_mm: 1.2
+  candidates:
+    axial: {n: 8, d_mm: 10, front_r_mm: 123, rear_r_mm: 123}
+    oblique: {n: 8, d_mm: 36, front_r_mm: 104, rear_r_mm: 165}
