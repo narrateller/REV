@@ -1,0 +1,58 @@
+id: T-2.2k
+stage: S2-tech
+role: TECH             # TECH/FEA + HYD: задняя крышка ГЦ с малыми каналами MA и компактным блоком на заднем торце
+backend: bos           # alm/voh — по наличию лимита; запуск строго по одному
+effort: high
+web_search: true       # паспорта картриджей и клапанов блока MA (MP/MHOLD, MRC, MD, ME, MEB, RVM), массы
+objective: >
+  Задняя крышка главного цилиндра под гидросхему T-2.9c (D-GK-26…D-GK-29, D-OP-25…D-OP-27). Слив поршневой полости при
+  возврате идёт через ZSF NG100 (проход ZSF.B прямо в полость), поэтому по MA остаются только насос, регенерация,
+  декомпрессия и сбросы: расчётный расход 731 л/мин, требуемая площадь ≥ 3466 мм².
+  Нужно: одна трассировка каналов MA внутри PCD 450 с перемычкой ≥ 10 мм (с уводом) и компактный блок MA на заднем
+  торце крышки с клапанами T-2.9c. Масло под давлением в крышке и блоке — минимальное. Огибающая Ø520 × 144, масса
+  готовой крышки ≤ 184,28 кг (выборки в сухих зонах — только при FEA, D-OP-26). FEA: статика ≥ 1,5, FKM ≥ 1,0.
+inputs:
+  - DECISIONS.md                           # D-GK-08, D-GK-22…D-GK-29, D-OP-19, D-OP-23…D-OP-27 (только читать)
+  - ops/criteria/design_criteria.yaml      # v5: C-STR-01, C-FAT-01, C-HYD-01, C-PERF-01 — только читать
+  - design/main_cylinder_rear.t22.yaml     # исходная крышка (только читать)
+  - ops/reports/T-2.2j/GK_review.md, ops/reports/T-2.2j/report.md, ops/reports/T-2.2j/main_cylinder_rear.t22j.r2.yaml, calc/T-2.2j/   # круг 2 T-2.2j: наклонные Ø36 R104 → R165, 16 выборок Ø54, 183,88 кг, FEA статика 1,500 / FKM 1,10 — основа; копировать в calc/T-2.2k/
+  - design/hydraulics/T-2.9c_circuit.yaml, design/hydraulics/T-2.9c_interlocks.yaml, design/hydraulics/station.t29c.yaml   # действующая схема и ведомость (только читать)
+  - calc/T-2.9c/ (ma_interface.py, results.json → ma_interface, params/params.t29c.yaml, sources.yaml)   # расходы MA по фазам, состав блока, присоединения (только читать)
+  - ops/reports/T-2.2/GK_review.md         # H1 (гайки MJT), H2, M1–M5, методика FEA крышки
+  - ops/gates/cycle_model/inputs.py        # правило запаса ТF (fill_routes_admissible), только читать
+tools:
+  python: E:/Tools/Python313/python.exe
+  freecadcmd_sandbox: E:/Tools/FreeCAD-1.1/bin/freecadcmd.exe
+methods:
+  - "Каналы MA. По таблице ma_interface T-2.9c (731 л/мин, ≥ 3466 мм², скорость линии MH 3,515 м/с с источником). Одна трассировка — сначала проверить сохранение геометрии круга 2 T-2.2j (наклонные Ø36: площадь 8143 мм² — избыточна, но крышка уже прошла FEA и массу). Уменьшение каналов (например 8 × Ø28) уменьшает объём, но добавляет сталь 7,85 кг/л. Выбор — по сумме: объём масла под давлением (цикл), масса крышки и блока, перемычки; таблица ≤ 3 вариантов, FEA — только выбранного. Перемычки ≥ 10 мм с уводом 0,5 мм на 100 мм ко всем отверстиям, посадкам, гайкам MJT Ø60, выборкам и привалочной плоскости блока."
+  - "Блок MA на заднем торце: MP/MHOLD, MRC, MD/OR8, ME1/OE1, ME2/OE2, MEB1/MEB2, RVM, два датчика pA ГЦ и присоединения MH, MRA, TRF, TEA/TEB, TEM, пилот с DR (ma_interface T-2.9c). Компоновка картриджей (типоразмеры по расходам, паспорта с url), каналы блока минимальной длины, без проходов через ZSF и зону гаек MJT, обслуживание ZSF и гаек без снятия блока или с обоснованием. Масса блока — строкой ведомости (сталь, вырезы, картриджи — паспорт); перенос клапанов, уже учтённых в station.t29c (в т. ч. резерв «торцевой блок MA» 12 кг), без двойного счёта."
+  - "Объём. V_cover = проход ZSF + каналы MA + каналы блока до сёдел клапанов (под давлением прессования). Цель: каналы MA + блок ≤ 1,5 л (D-GK-25, ma_interface). Два метода (аналитически и по телам BRep/Gmsh), расхождение ≤ 2 %."
+  - "Масса крышки ≤ 184,28 кг; выборки в сухих зонах — как круг 2 T-2.2j или иначе, только с FEA (D-OP-26). Δм машины A против station.t29c — построчно; рост > +5 кг — стоп."
+  - "FEA — методика T-2.2 / круга 2 T-2.2j (Gmsh C3D10, CalculiX, сектор, преднатяг M36 и M27 172,5 кН, 315 бар статика, 0–300 бар FKM, Rp 650 / Rm 850), с каналами, выборками и нагрузкой от блока (затяжка его крепежа и давление в портах на торце). Три сетки, сходимость пика ≤ 5 %. Статика ≥ 1,5 при Rp 650 (и значение при 600), FKM ≥ 1,0. Ручная проверка порядка (Ламе, Kt Кирша)."
+  - "G-CYCLE. calc/T-2.2k/params/params.t22k.yaml — копия calc/T-2.9c/params/params.t29c.yaml. oil.cap_dead_L = 0,8 + V_cover. Если правило запаса ТF гейта (oil_L ≥ 1,5 · (A·ход + cap_dead_L) + шток) не выполняется при oil_L 55 — разрешено поднять tank.oil_L до требуемого (D-GK-25 п. 2), только вверх, с проверкой: gross_L 80, газовый объём ТF при наибольшем уровне, деаэрация (по T-2.6 / T-2.5 с источником); масса масла — строкой ведомости. Других отличий от params.t29c нет."
+  - "Результат: design/main_cylinder_rear.t22k.yaml (крышка, каналы, выборки, блок MA с присоединениями, FEA, масса, объём). t22 и материалы T-2.2j не трогать. report.md пишется из Python в UTF-8; проект строки D-GK — в конце. self_check: двойной прогон даёт побайтно одинаковые results.json и params.t22k.yaml (FEA — сравнение до 1e-6). Сетки > 5 МБ удалить."
+deliverables:
+  - design/main_cylinder_rear.t22k.yaml
+  - calc/T-2.2k/                              # геометрия, объём, FEA (.geo/.py, json), блок, масса, params/params.t22k.yaml, sources.yaml, results.json; ≤ 10 МБ
+  - report.md
+  - metrics.json                              # ma_channels, ma_area_mm2, ligament_min_mm, block_valves, block_mass_kg, V_MA_L, V_block_L, V_cover_L, V_cover_L_method2, cover_mass_kg, static_factor_Rp650, static_factor_Rp600, fkm_factor, mesh_convergence, machine_A_delta_kg, tank_oil_L, cap_dead_L, cycle_gate_s, rms_kW
+  - self_check.json
+  - gates.t22k.json
+acceptance:
+  - "площадь каналов MA ≥ 3466 мм²; перемычки ≥ 10 мм с уводом (таблица минимумов с координатами); нет проходов через PCD 450"
+  - "блок MA: состав по T-2.9c, паспорта картриджей, масса строкой, без двойного счёта"
+  - "каналы MA + блок ≤ 1,5 л (цель; больше — с обоснованием и влиянием на цикл); два метода объёма ≤ 2 %"
+  - "масса крышки ≤ 184,28 кг, огибающая Ø520 × 144; Δм машины A ≤ +5 кг против station.t29c"
+  - "FEA: статика ≥ 1,5 (Rp 650), FKM ≥ 1,0, сходимость ≤ 5 %, ручная проверка порядка"
+  - "G-PFACE, G-DOSE, G-CYCLE PASS на calc/T-2.2k/params/params.t22k.yaml (REV_PYTHON ops/gates/calc_gates.py --params calc/T-2.2k/params/params.t22k.yaml --criteria ops/criteria/design_criteria.yaml --out <worktree>/gates.t22k.json), цикл ≤ 5,95 с, RMS ≤ 30,0 кВт; отличия от params.t29c — только cap_dead_L и (при необходимости) tank.oil_L вверх"
+  - "источники в sources.yaml с местом чтения; report.md без «?»"
+allowed_paths: [design/main_cylinder_rear.t22k.yaml, calc/T-2.2k/**, report.md, metrics.json, self_check.json, gates.t22k.json]
+forbidden: [git commit, git push, изменение ops/**, изменение существующих design/** и calc/** кроме перечисленных путей, сеть из shell, выдуманные свойства и паспортные данные, изменение огибающей крышки Ø520 × 144, материала и ТУ поковки, M36 (число, PCD, диаметр), ZSF NG100 и его крепления, гильзы и хода ГЦ, функции гидросхемы T-2.9c, входов cycle_model кроме oil.cap_dead_L и tank.oil_L (только вверх), cap_dead_L < 0,8 + V_cover, параллельные варианты в FEA]
+gates: [G-PFACE, G-DOSE, G-CYCLE]
+gate_inputs: {params: calc/T-2.2k/params/params.t22k.yaml}
+timebox_min: 240
+stop_and_ask_if:
+  - "блок MA с составом T-2.9c не помещается на заднем торце (зона между корпусом ZSF и опорами M36 с гайками MJT) — дать габарит и что не помещается"
+  - "FEA: статика < 1,5 или FKM < 1,0 — дать пики, место, сходимость"
+  - "масса крышки > 184,28 кг без допустимых выборок или Δм машины A > +5 кг — дать цифры"
+  - "G-CYCLE > 5,95 с или RMS > 30 кВт, или подъём tank.oil_L не помещается в ТF (gross 80, газ, деаэрация) — дать цифры"
