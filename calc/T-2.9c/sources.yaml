@@ -11,6 +11,9 @@ catalogs:
     unchecking_ratio_pX_to_pB: 4.6
     pilot_volume_cm3: 25.5
     pilot_nozzle_mm: 1.0
+    poppet_spring_N: [81, 193]
+    pilot_spring_N: [476, 952]
+    opening_damping_where: "С. 2, 3, 4: D00 требует внешний демпфер, D10 — встроенный Ø1,0 мм. Демпфирование необходимо для ограничения динамической нагрузки при пилотном открытии. Время полного хода не нормировано."
   zsf_ng125_reverse:
     url: https://boschrexroth-russia.ru/image/catalog/docs/RE20478_2020-12.pdf#page=8
     cross_read_url: https://hyquip.co.uk/modules/teapotknowledgehub/uploads/RE_20478_2020-12.pdf#page=8
@@ -27,6 +30,10 @@ catalogs:
   zsf_2017:
     url: https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/check_valves/re20478.pdf
     where: "Bosch Rexroth RE 20478, ред. 2017-12. С. 4: пилотное открытие. С. 7, кривая 6: NG100 A→B. С. 14–15: пилот и расход A→B для случая 2."
+    opening_damping_where: "С. 3–4, NG100: внешний Ø1,0 мм в канале P управляющего распределителя обязателен. Описание заводского дросселя для других размеров прямо указывает демпфирование скорости открытия."
+  z2fs6:
+    url: https://store.livhaven.com/uploads/rexroth_pdfs/RE_27506_2020-10.pdf
+    where: "Bosch Rexroth RE 27506, ред. 2020-10. С. 2–4, 6: дроссель с обратным клапаном для пилотной линии, монтаж на дросселирование выхода. Только справочный пример направления, развязки и диапазона. Время и эквивалентный диаметр для ZSF не нормированы."
   zsf_2011:
     url: https://airlinemedia.airlinehyd.com/Literature/Manufacturer_Catalogs/Bosch%20Rexroth/Filling_Valve-Sandwich_Plate_ZSF_RE20478_2011-08.pdf
     where: "Bosch Rexroth RE 20478/08.11, с. 6, кривая 6: NG100 A→B."
@@ -56,3 +63,18 @@ repository:
   transient_method: "calc/T-2.9b/transient.py, stop и wave_speed. Знак расхода обращён. Время отсечки — параметр чувствительности, RE 20478 его не нормирует."
   pipe_and_oil: "design/hydraulics/T-2.9b_circuit.yaml, lines.PF. calc/T-2.9b/params/params.t29b.yaml, cycle_model.oil, tank и valves.fill_pipe."
   approach_cavitation: "calc/T-2.9b/cavitation.py, screen при 30, 50 и 55 °C, длина 0,5 м, нижний подпор TF."
+  opening_budget: "ops/gates/cycle_model/pilot.py и hydraulics.py, pilot.valve_response_s и process.valve_switch_s. Временные метки команд и движений из gates.t29c.json."
+engineering_screen:
+  physical_PF_length_m: 0.5
+  return_flow_L_min: 1589
+  return_hot_drop_bar: 0.571
+  return_cold_drop_bar: 1.166
+  r2_cold_cap_exhaust_bar: 2.003
+  r2_min_cutoff_s: 0.0369
+  B_instantaneous_reference_bar: 42.4
+  B_throat_mm: 96
+  B_path_estimate_m: 0.540
+  trial_closing_orifice_mm: 1.35
+  trial_cd_min: 0.60
+  normal_discharge_backpressure_bar: 0.20
+  where: "D-GK-23 и D-GK-28; ops/reports/T-2.9c/r2/report.md для перепадов, 36,9 мс и 42,4 бар. Диаметр B Ø96 из RE 20478, с. 9; расчётная длина 0,540 м как ход 0,396 м плюс толщина крышки 0,144 м по D-OP-26. На B заданное давление в дальнем сечении, иллюстративная однолинейная модель. Диаметр, Cd=0,60 и противодавление 0,20 бар являются сценарными, с проверкой Q(Δp) на стенде."
