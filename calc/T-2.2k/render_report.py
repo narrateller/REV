@@ -28,17 +28,24 @@ def render_report(result):
     window, k = result["mounting_window"], result["mass_ledger"]
     cases, fea = result["cycle_cases"], result["fea_reference"]
     base, target = cases["cover_only"], cases["MA_plus_block_target"]
+    unload = base["unload"]
+    replay = unload["T29c_replay"]
+    ideal = unload["OR8_only_released_start"]
+    optimistic = unload["OR8_only_minimum_force_zero_backpressure"]
+    prior = result["reference_unload_T29c"]["T29c_replay"]
+    budget = result["unload_vs_cover_geometry"]
     n = number
     pilot = base["T29c_ZSF_pilot_replay_rms_kW"]
     pilot_note = "выше 30,0 кВт" if pilot > 30 else "в пределах 30,0 кВт"
     lines = [
-        "# T-2.2k · STOP",
+        "# T-2.2k · круг 2 · STOP",
         "",
-        "**Посадка MD NG32 105 × 105 мм не входит в зону прямой установки "
-        "между ZSF и опорами M36.** В этой зоне диаметр наибольшего вписанного "
-        f"круга не превышает {n(window['max_inscribed_disk_OD_upper_bound_mm'])} мм. "
-        "Площадки MP, MHOLD и MRC требуют 125 × 125 мм. Вынесенный MP с фланцем MH "
-        "предусмотрен T-2.9c. Для MD и седел нужна другая компоновка.",
+        "**Штатная декомпрессия T-2.9c с объёмом одной крышки не достигает "
+        f"3 бар за {n(1000 * unload['available_unload_flow_s'], 1)} мс.** "
+        f"Расчётное давление в конце unload {n(replay['pressure_at_unload_end_bar'])} бар. "
+        "В модели с одним OR8 Ø8,5 и нулевыми потерями вне дросселя остаётся "
+        f"{n(ideal['pressure_at_unload_end_bar'])} бар. Компоновку блока и FEA крышки "
+        "с нагрузками от блока остановили на этой предпроверке.",
         "",
         "## Крышка и допуски",
         "",
@@ -75,29 +82,24 @@ def render_report(result):
         f"не менее {n(ma['ligaments']['min_port_pad_radius_for_10mm_land_mm'])} мм. "
         "Фактическая привалка, отверстия крепежа и доступ монтажного инструмента MJT открыты.",
         "",
-        "## Блок MA и масса машины",
+        "## Клапаны и бюджет массы блока",
         "",
-        "Верхняя оценка диаметра получена без проекций гаек MJT и без сервисного запаса. "
-        f"Центр предельного круга x/y/z = {xyz(window['best_disk_center_xyz_mm'])} мм. "
-        "На любом R лучший азимут лежит посередине между соседними M36. Круг ограничивают "
-        "касания к R106 ZSF и R33 ближайшей опоры. Любой поворот квадратной площадки "
-        "сохраняет диаметр её вписанного круга. У MD дефицит диаметра "
-        f"{n(window['valves']['MD']['minimum_diameter_shortfall_mm'])} мм, у NG40 "
-        f"{n(window['valves']['MRC']['minimum_diameter_shortfall_mm'])} мм. "
-        "Паспортная глубина посадки MD 85 мм, у MP и LC/LFA NG40 105 мм. "
-        "Оценка относится к проекции прямой установки на торец. Осевой мост или боковые "
-        "посадки требуют отдельной 3D-компоновки с проверкой обслуживания. "
-        "[RE 29406, с. 26 и 32](https://store.livhaven.com/uploads/rexroth_pdfs/RE_29406_2021-06.pdf#page=32), "
-        "[RE 21010, с. 4–6](https://store.livhaven.com/uploads/rexroth_pdfs/re21010_2017-05.pdf#page=5)",
+        f"Ограничение прямой установки Ø{n(window['max_inscribed_disk_OD_upper_bound_mm'])} мм "
+        "относится к плоскости торца. Круг 2 разрешает осевой мост и боковые посадки. "
+        "Parker TFP025 даёт 560 л/мин на ISO-посадке и 650 л/мин с увеличенными портами Ø30 "
+        "при 5 бар. На 600 л/мин его перепад выше базового MD NG32 с 1 100 л/мин при 5 бар. "
+        "Даже идеальный MD с нулевым перепадом не закрывает декомпрессию. "
+        "[Parker MSG11-3378UK, с. 7, 9](https://www.parker.com/content/dam/parker/msg/hydraulic-valve-systems-division/solutions/solutions/MSG11-3378UK-TFP.pdf), "
+        "[RE 29406, с. 8, 14, 32](https://store.livhaven.com/uploads/rexroth_pdfs/RE_29406_2021-06.pdf#page=32)",
         "",
         "Ведомость содержит MP/MHOLD, MRC, MD/OR8, два DFFA/DTAF с OE, два остаточных "
         "DTAF, RVM и два PN2020 с паспортами. Входы MH и MRA, слив MD в TRF, "
         "два раздельных пути TEA/TEB, слив RVM в TEM и пилотный дренаж DR сохранены "
-        "как требования к компоновке. Для DB 30 исполнения XY паспорт требует питания "
-        "пилота через X, а запись RVM T-2.9c задаёт P, T и Y. Перед выпуском нужно "
-        "согласовать исполнение и подключение X, сохранив независимую защиту MA. "
+        "как требования к компоновке. Кандидат RVM DB30-2-5X/350Y питается от MA через P, "
+        "сбрасывает через T в TEM и отводит пилот через Y в DR. Масса 4,4 кг, номинальный "
+        "предел 650 л/мин. Давление при 265 л/мин и переходный пик проверяются на сборке. "
         "[состав и источники](calc/T-2.2k/sources.yaml), "
-        "[RE 25802, с. 3–5](https://www.kraemer24.shop/media/f8/f1/6a/1754486509/RE%2025802_2024-12.pdf#page=3)",
+        "[RE 25802, с. 2–5, 7](https://store.livhaven.com/uploads/rexroth_pdfs/RE_25802_2021-10.pdf#page=3)",
         "",
         "| Строка относительно station.t29c | Δ массы, кг |",
         "|---|---:|",
@@ -121,27 +123,48 @@ def render_report(result):
         f"MA и блока остаётся {n(target['V_block_sensitivity_L'], 6)} л. "
         "Объём до сёдел блока открыт.",
         "",
-        "| Вход штатного гейта | cap_dead, л | TF масло, л | Газ на верхнем уровне, л | Цикл, с | RMS, кВт |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Сценарий объёма | Блок, л | cap_dead, л | TF масло / газ, л | G-CYCLE, с | RMS, кВт | pA в конце unload, бар |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for name, case in (
         ("Крышка без блока", base),
         ("Целевая сумма MA 1,5 л", target),
         ("Условный блок 0,50 л", cases["block_0p5L"]),
     ):
-        lines.append(f"| {name} | {n(case['cap_dead_L'], 6)} | {n(case['tank_oil_L'], 3)} "
-                     f"| {n(case['TF_gas_at_max_oil_level_L'], 3)} | {n(case['cycle_s'], 5)} "
-                     f"| {n(case['rms_kW'], 4)} |")
+        lines.append(f"| {name} | {n(case['V_block_sensitivity_L'], 3)} | {n(case['cap_dead_L'], 6)} "
+                     f"| {n(case['tank_oil_L'], 3)} / {n(case['TF_gas_at_max_oil_level_L'], 3)} "
+                     f"| {n(case['cycle_s'], 5)} | {n(case['rms_kW'], 4)} "
+                     f"| {n(case['unload']['T29c_replay']['pressure_at_unload_end_bar'])} |")
     lines += [
         "",
         f"G-PFACE, G-DOSE и G-CYCLE для крышки без блока PASS. Запас TF "
         f"{n(base['TF_oil_margin_L'], 3)} л. В точке 1,5 л нужно не менее "
         f"{n(target['TF_required_oil_L'], 6)} л масла из 80 л, в диагностике округлено вверх. "
         "Условные 0,50 л в блоке дают цикл выше предела карточки 5,95 с. "
-        "Газ отделён мембраной. Деаэрация основного T0 и фактический диапазон мембраны "
-        "остаются условиями КД из T-2.5/T-2.6. Отдельное воспроизведение пилотной нагрузки "
+        "Газ отделён мембраной. Диапазон мембраны TF и деаэрация T0 остаются условиями КД "
+        "из T-2.6/T-2.5. Отдельное воспроизведение пилотной нагрузки "
         f"XZV по T-2.9c даёт {n(pilot, 4)} кВт на крышке без блока, {pilot_note}. "
         "[штатные гейты](gates.t22k.json), [два прогона](self_check.json)",
+        "",
+        f"Модель T-2.9c с Cd {n(unload['OR8_Cd'])} и множителем податливости 2 воспроизвела "
+        f"{n(1000 * prior['flow_time_to_eject_proof_s'], 2)} мс для исходных 0,8 л. "
+        f"При {n(base['cap_dead_L'], 6)} л до 3 бар нужно {n(1000 * replay['flow_time_to_guard_s'], 2)} мс, "
+        f"до разрешения eject при {n(replay['proof_target_bar'], 3)} бар — "
+        f"{n(1000 * replay['flow_time_to_eject_proof_s'], 2)} мс. "
+        f"Предел cap_dead для 3 бар за 130 мс даже с одним OR8 составляет {n(ideal['cap_dead_upper_bound_L'], 3)} л "
+        f"при начальных {n(ideal['start_bar'])} бар по T-2.9c. При {n(optimistic['start_bar'])} бар "
+        "из номинальных 1,5 МН без учёта потерь и при нулевом противодавлении конец unload "
+        f"даёт {n(optimistic['pressure_at_unload_end_bar'])} бар. "
+        "Рассчитанные времена зависят от модели податливости и характеристики OR8. "
+        "[модель T-2.9c](calc/T-2.9c/cycle_checks.py), [блокировки](design/hydraulics/T-2.9c_interlocks.yaml)",
+        "",
+        f"Из предельных {n(ideal['cap_dead_upper_bound_L'], 3)} л после базовых 0,8 л и прохода ZSF "
+        f"остаётся {n(budget['max_MA_and_block_L_with_released_start_OR8_only'], 3)} л на MA и блок. "
+        "При проходном сечении не менее 3 466 мм² по всей толщине 144 мм только каналы "
+        f"займут как минимум {n(budget['min_MA_L_at_required_area_in_all_axial_sections'], 3)} л. "
+        f"Даже с одним OR8 ожидание 3 бар добавляет {n(budget['earliest_guard_wait_past_unload_s']*1000)} мс "
+        f"после unload при запасе {n(budget['nominal_gate_margin_s']*1000, 1)} мс до 5,95 с. "
+        "Расчёт использует штатное расписание фаз.",
         "",
         "Архив T-2.2j с идеализированной реакцией MA и преднатягом M36/M27 "
         f"{n(fea['archived_M36_preload_each_N']/1000, 1)} / {n(fea['archived_M27_preload_each_N']/1000, 1)} кН "
@@ -154,13 +177,15 @@ def render_report(result):
         f"Модель Ламе для Ø36 и минимальной перемычки при 315 бар даёт "
         f"{n(fea['lame_bore_VM_MPa'], 1)} МПа по Мизесу. Умножение на Kt Кирша 3 "
         f"даёт оценку порядка {n(fea['kirsch_Kt3_screen_VM_MPa'], 1)} МПа. "
-        "FEA T-2.2k с преднатягом 172,5 кН для M36 и M27 и нагрузками фактического блока "
-        "открыта после решения компоновки.",
+        "FEA и проверка крепежа по VDI 2230 для крышки со смонтированным блоком остаются открыты. "
+        "Нужны реальные посадки, затяжка и реакции портов, преднатяги M36 как в T-2.2 и M27 172,5 кН.",
         "",
-        "**Проект строки D-GK** — T-2.2k STOP по компоновке MA. Крышка 8 × Ø36 с выборками "
-        "подтверждена по массе и перемычкам. При прямой установке MD NG32 требует 105 × 105 мм "
-        "при доступном вписанном Ø94,72 мм. Для продолжения требуется решение о допустимом "
-        "осевом выносе или о применении компактных эквивалентных клапанов с сохранением функций T-2.9c.",
+        "**Проект строки D-GK** — T-2.2k круг 2 STOP по декомпрессии. Крышка 8 × Ø36, "
+        f"{n(ma['cover_mass_kg'], 3)} кг, минимум {n(ma['ligaments']['minimum_mm'])} мм. "
+        f"При cap_dead {n(base['cap_dead_L'], 6)} л и окне 130 мс остаток "
+        f"{n(replay['pressure_at_unload_end_bar'])} бар при допустимых 3 бар. "
+        "Для продолжения ГК требуется пересчитать и согласовать штатную декомпрессию "
+        "с фактическим объёмом при сохранении блокировок и цикла, затем подтвердить монтаж и FEA.",
         "",
     ]
     return "\n".join(lines)

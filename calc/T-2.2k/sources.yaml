@@ -17,6 +17,9 @@ references:
   station: {path: design/hydraulics/station.t29c.yaml, where: "T16-07, T16-08, T16-14, T16-19, T25-TF_oil и резерв T29C-Торцевой блок MA"}
   cycle: {path: calc/T-2.9c/params/params.t29c.yaml, where: "цикл и входы cycle_model; меняются только cap_dead_L и при необходимости tank.oil_L"}
   cycle_model: {path: ops/gates/cycle_model/inputs.py, where: "fill_routes(), configure(); физический шток из mechanics, buffer_min_L"}
+  unload_sources: {path: calc/T-2.9c/sources.yaml, where: "engineering_screen: Cd 0,62, множитель податливости 2, противодавление 0,20 бар, запас к подпору TF 0,05 бар"}
+  unload_replay: {path: calc/T-2.9c/cycle_checks.py, where: "check_early_opening(): MD, OR8, TRF последовательно; время до разрешения eject. Проверка по results.json#ejection_check"}
+  unload_interlock: {path: design/hydraulics/T-2.9c_interlocks.yaml, where: "sequence.hold_to_unload, unload_to_gate_open, gate_cap_pressure, gate_open и eject; два канала ≤ 3 бар, eject требует cap_at_or_below_tf"}
   zsf_pilot_replay: {path: calc/T-2.9c/cycle_checks.py, where: "pilot_power_replay(); входы открытия и утечки из T-2.9c/results.json и sources.yaml"}
   tf_gas: {path: calc/T-2.6/run.py, where: "gas_initial_L, net_withdrawal_L; высший уровень в исходном положении, регулируемый N₂"}
   deaeration: {path: ops/reports/T-2.5/GK_review.md, where: "T0: отдельные возвраты, всас и деаэрация до КД. TF 80 л с разделителем по station.t29c.yaml, TF"}
@@ -26,8 +29,8 @@ catalogues:
     url: https://store.livhaven.com/uploads/rexroth_pdfs/RE_29406_2021-06.pdf
     where: "Bosch Rexroth RE 29406, июнь 2021, с. 7–8, 26, 31–32. Массы, давление, клапанные габариты, посадка, глубина H2."
   lc:
-    url: https://store.livhaven.com/uploads/rexroth_pdfs/re21010_2017-05.pdf
-    where: "Bosch Rexroth RE 21010, май 2017, с. 4–6, 10–11. Посадка NG40, массы LC и LFA, кривые потерь."
+    url: https://airlinemedia.airlinehyd.com/Literature/Manufacturer_Catalogs/Bosch%20Rexroth/2-way%20cartridge%20valves%20re21010.pdf
+    where: "Bosch Rexroth RE 21010, сентябрь 2014, с. 4–6, 9–11. Массы LC и LFA, кривые потерь без демпфирующей цапфы."
   dffa:
     url: https://www.sunhydraulics.com/sites/default/files/media_library/tech_resources/Intl_SCComplCatalog_2009.pdf
     where: "Sun Hydraulics, с. 127. DFFA-8DN, T-18A, 480 л/мин, 350 бар, порог 3,5 бар."
@@ -38,14 +41,23 @@ catalogues:
     url: https://www.sunhydraulics.com/sites/default/files/media_library/tech_resources/uk_bm_geninfo.pdf
     where: "Sun Hydraulics, с. 261. T-18A, R34,9 до наружной грани, глубина 91,2 до начала порта 1."
   dtaf:
-    url: https://www.sunhydraulics.com/sites/default/files/media_library/pdf/DTAF_Data_Sheet_PUB%23999-901-711.pdf
+    url: https://cmsimages.sunhydraulics.com/DataSheets/999-901-711_DTAF_EN.pdf
     where: "Sun Hydraulics 999-901-711, с. 3–7. DTAF-H НО, T-8A, 6,1 л/мин номинально, 350 бар, 0,159 кг без катушки."
   sun_coil:
     url: https://www.sunhydraulics.com/sites/default/files/media_library/pdf/999-901-721_740_EN.pdf
     where: "Sun Hydraulics 999-901-721, с. 3–4. Катушка 740-224 24 V DC, 25 Вт, 0,272 кг."
   db:
-    url: "https://www.kraemer24.shop/media/f8/f1/6a/1754486509/RE%2025802_2024-12.pdf"
-    where: "Bosch Rexroth RE 25802, декабрь 2024, с. 3–5, 7, 10, 12. DB 30 NG32, код XY, габарит, масса 4,4 кг (стыковой)."
+    url: https://store.livhaven.com/uploads/rexroth_pdfs/RE_25802_2021-10.pdf
+    where: "Bosch Rexroth RE 25802, октябрь 2021, с. 2–5, 7, 9–10, 12. Исполнение Y, давления и номинальные характеристики, масса 4,4 кг (стыковой NG32)."
+  parker_tfp:
+    url: https://www.parker.com/content/dam/parker/msg/hydraulic-valve-systems-division/solutions/solutions/MSG11-3378UK-TFP.pdf
+    where: "Parker MSG11-3378UK, с. 3, 7 и 9. TFP025, 420 бар, внешние X/Y, характеристика ISO и оптимизированных портов."
+  parker_tfp_manual:
+    url: https://www.parker.com/content/dam/Parker-com/Literature/Industrial-Systems-Division-Europe/Manuals-UK/PDF/TFP-5715-734UK.pdf
+    where: "Parker MSG11-5715-734/UK, с. 6: масса TFP025 9 кг, минимум 140 бар пилота, максимальный расход пилота 21 л/мин при 140 бар."
+  hydraforce_hpc42:
+    url: https://www.hydraforce.com/globalassets/2.-products/product-pdf-files/hpc42-j49_25sep2024_16-42.pdf
+    where: "HydraForce HPC42-J49, 25.09.2024, с. 1–2. 350 бар, 380 л/мин, 1,50 кг, пилот на закрытие, график потерь."
   pressure_sensor:
     url: https://media.ifm.com/dam/299ae137-00e2-4afc-a36b-270445a60958/Original/PN2020-01_EN-GB.pdf
     where: "ifm PN2020, EN-GB от 13.04.2023, с. 2–3. 400 бар, Ø34 × 91,5, 0,2645 кг, G1/4."
@@ -81,3 +93,31 @@ catalogue_parts:
   RVM: {source: db, mass_kg: 4.4, body_plane_mm: [147.5, 115], station_row: T16-08}
   PTA: {source: pressure_sensor, mass_kg: 0.2645, station_row: T16-08}
   PTB: {source: pressure_sensor, mass_kg: 0.2645, station_row: T16-08}
+rvm_candidate:
+  ordering_code: DB30-2-5X/350Y
+  source: db
+  pressure_rating_bar: 350
+  catalogue_max_flow_L_min: 650
+  mass_kg: 4.4
+  status: candidate
+  note: "Внутреннее питание пилота от P (MA), Y в DR, T в TEM. Уставка 298 бар и пик ≤ 315 бар при 265 л/мин подлежат проверке на реальной привалке и с противодавлением."
+compact_valve_screen:
+  MD:
+    model: Parker TFP025, внешний X/Y
+    sources: [parker_tfp, parker_tfp_manual]
+    body_mass_kg: 9
+    p_A_B_max_bar: 420
+    ISO_flow_at_5bar_L_min: 560
+    optimized_flow_at_5bar_L_min: 650
+    optimized_port_d_mm: 30
+    pilot_min_bar: 140
+    status: screened_only
+    note: "Оптимизированная посадка пропускает 600 л/мин при 5 бар, но даёт больший перепад относительно базового MD 1100 л/мин при 5 бар. Улучшение MD не устраняет ограничение OR8."
+  ME1_ME2:
+    model: HydraForce HPC42-J49
+    sources: [hydraforce_hpc42]
+    cartridge_mass_each_kg: 1.50
+    p_working_bar: 350
+    catalogue_flow_L_min: 380
+    status: screened_only
+    note: "Пилот на закрытие требует подтверждения исполнения электрического положения по умолчанию и независимости каждой ветви в сборе."

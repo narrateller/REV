@@ -27,6 +27,7 @@ GATE_IDS = ("G-PFACE", "G-DOSE", "G-CYCLE")
 
 sys.path.insert(0, str(ROOT / "calc/T-2.9c"))
 from cycle_checks import pilot_power_replay
+from decompression import screen_unload
 
 
 def source(name):
@@ -210,6 +211,8 @@ def inventory(circuit, interface, prior, ma, density_kg_L):
             "ports": element["ports"],
             **part,
         }
+    assert valves["RVM"]["ports"] == {"P": "MA", "T": "TEM", "Y": "DR"}
+    valves["RVM"]["catalogue_candidate"] = SETUP["rvm_candidate"]
     known_catalogue_kg = sum(part["mass_kg"] for part in valves.values() if part["mass_kg"] is not None)
     reserve_row = "T29C-Торцевой блок MA"
     reserve_kg = station_rows[reserve_row]["mass_kg"]
@@ -274,7 +277,7 @@ def run_gate(params, output):
     return summary, detail
 
 
-def cycle_cases(ma, interface, scratch):
+def cycle_cases(ma, interface, circuit, scratch):
     original = source("cycle").read_text(encoding="utf-8")
     baseline = read_yaml(source("cycle"))
     cfg = baseline["cycle_model"]
@@ -286,6 +289,15 @@ def cycle_cases(ma, interface, scratch):
     pilot_basis = read_json(source("ma_interface"))["pilot_replay"]
     pilot_shift_cm3 = pilot_basis["additional_shift_L"] * 1000
     pilot_leak_L_min = pilot_basis["extra_leak_L_min_at_100_bar"]
+    unload_basis = read_yaml(source("unload_sources"))["engineering_screen"]
+    guard_bar = read_yaml(source("interlocks"))["gate_cap_pressure"]["true_pressure_max_bar"]
+    force_N = float(read_yaml(source("criteria"))["criteria"]["C-PFACE-01"]["nominal_force_min_N"])
+    _, baseline_gate = run_gate(source("cycle"), scratch / "gate_baseline.json")
+    reference_unload = screen_unload(baseline, baseline_gate, circuit, unload_basis, guard_bar, force_N)
+    published = read_json(source("ma_interface"))["ejection_check"]
+    replay = reference_unload["T29c_replay"]
+    assert abs(replay["flow_time_to_eject_proof_s"] - published["time_to_proof_s"]) <= 1e-6
+    assert abs(replay["pressure_at_unload_end_bar"] - published["p_cap_at_unload_end_bar"]) <= 1e-6
     cases = {}
     for name, block_oil_L in (
         ("cover_only", 0.0),
@@ -304,9 +316,11 @@ def cycle_cases(ma, interface, scratch):
             scope = f"T-2.2k, объём блока {block_oil_L:.6f} л для анализа чувствительности"
         write_params(params_path, original, baseline, cap_dead_L, oil_L, scope)
         summary, details = run_gate(params_path, output_path)
+        params = read_yaml(params_path)
+        unload = screen_unload(params, details, circuit, unload_basis, guard_bar, force_N)
         assert abs(required_L - summary["TF_required_oil_L"]) < 1e-9
         if name == "cover_only":
-            pilot = pilot_power_replay(read_yaml(params_path), details, pilot_shift_cm3, pilot_leak_L_min)
+            pilot = pilot_power_replay(params, details, pilot_shift_cm3, pilot_leak_L_min)
         else:
             pilot = None
         cases[name] = {
@@ -317,8 +331,9 @@ def cycle_cases(ma, interface, scratch):
             "task_cycle_time_ok": summary["cycle_s"] <= INPUT["cycle_limit_s"],
             "task_gate_rms_ok": summary["rms_kW"] <= INPUT["rms_limit_kW"],
             "T29c_ZSF_pilot_replay_rms_kW": pilot["rms_kW"] if pilot else None,
+            "unload": unload,
         }
-    return cases
+    return cases, reference_unload
 
 
 def fea_reference(prior_design, ma):
@@ -373,26 +388,40 @@ def evaluate():
         ma28 = geometry(cover, {**INPUT["ma_channels"], "d_mm": 28}, scratch / "diameter_28.geo")
         valves, mass = inventory(circuit, interface, prior, ma, density_kg_L)
         window = mounting_window(cover, valves)
-        assert not window["valves"]["MD"]["fits_rear_plane"]
-        assert "X" not in valves["RVM"]["ports"] and valves["RVM"]["series"].endswith("XY")
-        cycles = cycle_cases(ma, interface, scratch)
+        cycles, reference_unload = cycle_cases(ma, interface, circuit, scratch)
     assert ma["ligaments"]["minimum_mm"] >= INPUT["ligament_required_mm"]
     assert ma["ligaments"]["max_radius_mm"] < INPUT["M36_PCD_mm"] / 2
     assert ma["cover_mass_kg"] <= INPUT["cover_mass_limit_kg"] < ma28["cover_mass_kg"]
     assert abs(ma["cover_mass_kg"] - prior["mass"]["finished_cover_kg"]) < 1e-6
     assert ma["area_mm2"] >= 3466 and ma["cover_only_difference_pct"] <= 2
+    assert reference_unload["T29c_replay"]["eject_proof_pass"]
+    assert all(not case["unload"]["OR8_only_released_start"]["guard_pass"] for case in cycles.values())
+    cover_case = cycles["cover_only"]
+    unload_bound = cover_case["unload"]["OR8_only_released_start"]
+    axial_min_MA_L = interface["minimum_total_area_mm2"] * cover["thickness_mm"] / 1e6
+    MA_and_block_budget_L = (unload_bound["cap_dead_upper_bound_L"]
+                             - cover_case["cap_dead_L"] + ma["V_MA_L"])
+    assert MA_and_block_budget_L < axial_min_MA_L
     return {
         "status": "STOP",
-        "stop_condition": "Каталожная посадка MD NG32 не входит в зону прямой установки.",
+        "stop_condition": "Штатная ветвь MD/OR8 не достигает порога pA ≤ 3 бар в окне unload даже без объёма и потерь блока.",
         "geometry_scope": "Крышка T-2.2j круг 2. Окончательная привалка и крепление блока не определены.",
         "ma_channels": ma,
         "alternative_d28": ma28,
         "reference_ma_interface": interface,
         "mounting_window": window,
         "block_valves": valves,
+        "compact_valve_screen": SETUP["compact_valve_screen"],
         "block_mass_kg": None, "V_block_L": None, "V_cover_L": None, "V_cover_L_method2": None,
         "mass_ledger": mass,
         "cycle_cases": cycles,
+        "reference_unload_T29c": reference_unload,
+        "unload_vs_cover_geometry": {
+            "max_MA_and_block_L_with_released_start_OR8_only": MA_and_block_budget_L,
+            "min_MA_L_at_required_area_in_all_axial_sections": axial_min_MA_L,
+            "nominal_gate_margin_s": INPUT["cycle_limit_s"] - cover_case["cycle_s"],
+            "earliest_guard_wait_past_unload_s": unload_bound["wait_past_unload_s"],
+        },
         "fea_reference": fea_reference(prior_design, ma),
     }
 
@@ -402,9 +431,10 @@ def write_deliverables(results):
     put_json(HERE / "results.json", results)
     put_json(ROOT / "metrics.json", {
         "status": results["status"],
+        "stop_condition": results["stop_condition"],
         "ma_channels": ma["n"], "ma_channel_diameter_mm": ma["d_mm"], "ma_area_mm2": ma["area_mm2"],
         "ligament_min_mm": ma["ligaments"]["minimum_mm"], "block_valves": list(results["block_valves"]),
-        "block_mass_kg": None, "V_MA_L": ma["V_MA_L"], "V_block_L": None, "V_cover_L": None,
+        "block_mass_kg": None, "block_envelope_mm": None, "V_MA_L": ma["V_MA_L"], "V_block_L": None, "V_cover_L": None,
         "V_cover_L_method2": None, "V_cover_only_analytical_L": ma["cover_only_analytical_L"],
         "V_cover_only_BRep_L": ma["cover_only_BRep_L"], "cover_mass_kg": ma["cover_mass_kg"],
         "static_factor_Rp650": None, "static_factor_Rp600": None, "fkm_factor": None, "mesh_convergence": None,
@@ -412,12 +442,15 @@ def write_deliverables(results):
         "cycle_scope": "Крышка без блока MA, диагностическая нижняя граница cap_dead_L",
         "tank_oil_L": case["tank_oil_L"], "cap_dead_L": case["cap_dead_L"],
         "cycle_gate_s": case["cycle_s"], "rms_kW": case["rms_kW"],
+        "unload_diagnostic_cover_only": case["unload"],
+        "unload_vs_cover_geometry": results["unload_vs_cover_geometry"],
         "T29c_ZSF_pilot_replay_rms_kW": case["T29c_ZSF_pilot_replay_rms_kW"],
     })
     baseline = read_yaml(source("cover"))
     cover = baseline["cover"]
     cover_file = {
         "task": "T-2.2k", "status": "STOP", "accepted_for_CAD": False,
+        "stop_condition": results["stop_condition"],
         "design_basis": ["D-GK-08", "D-GK-25", "D-GK-26", "D-GK-29", "D-OP-25", "D-OP-26", "D-OP-27"],
         "cover": {
             **{key: cover[key] for key in ("OD_mm", "thickness_mm", "material", "material_requirements",
@@ -432,10 +465,10 @@ def write_deliverables(results):
         "ZSF": {"baseline": "design/main_cylinder_rear.t22.yaml#ZSF",
                 "service_fasteners": "D-GK-08, 8 × M27 с гайками MJT Ø60", "return": "T-2.9c, CYM.A → ZSF → TF"},
         "MA_block": {
-            "status": "STOP_LAYOUT", "mounting_window": results["mounting_window"],
+            "status": "STOP_UNLOAD", "mounting_window_round_1": results["mounting_window"],
             "valves": results["block_valves"], "connections": results["reference_ma_interface"]["block_connections"],
-            "RVM_X": "Порт X требуется для каталожного XY, запись T-2.9c содержит P, T, Y.",
-            "block_oil_L": None, "block_mass_kg": None,
+            "compact_valve_screen": results["compact_valve_screen"],
+            "block_oil_L": None, "block_mass_kg": None, "block_envelope_mm": None,
         },
         "cycle_diagnostic": case,
     }
@@ -466,8 +499,12 @@ def main():
         "diagnostic_params_diff_verified": True,
         "Gmsh_OCC_rebuilt_twice": True, "sharp_channel_volume_check": "PASS",
         "FEA_reference_files_equal_to_T22j": True, "FEA_reference_global_values_tol_1e_6": "PASS",
-        "FEA_T22k_with_block": "NOT_RUN_STOP_LAYOUT",
-        "installed_block_validation": "NOT_RUN_STOP_LAYOUT",
+        "T29c_decompression_reference_reproduced_tol_1e_6": "PASS",
+        "T22k_cover_only_unload_interlock": "FAIL",
+        "T22k_cover_only_OR8_only_bound": "FAIL",
+        "T22k_unload_volume_vs_minimum_axial_MA": "FAIL",
+        "FEA_T22k_with_block": "NOT_RUN_STOP_UNLOAD",
+        "installed_block_validation": "NOT_RUN_STOP_UNLOAD",
     })
 
 
