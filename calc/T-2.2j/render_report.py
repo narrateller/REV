@@ -1,146 +1,194 @@
-"""Write the Russian STOP report from computed results."""
+﻿"""Write the round-two decision record in UTF-8."""
+
+PHASE_LABELS = {
+    "prefill_eject": "Подвод и выталкивание через ZSF",
+    "closed_ports": "Поджатие перед регенерацией",
+    "regen": "Регенерация MB → MR/MRC → MA",
+    "press": "Прессование от P1",
+    "hold_pressure_taps": "Выдержка, датчики",
+    "unload": "Декомпрессия MD",
+    "return": "Возврат через MF",
+    "emergency_dump": "Аварийный сброс ME1/ME2",
+    "residual_dump": "Остаточный сброс MEB1/MEB2",
+    "pressure_relief": "Сброс RVM",
+}
+LIGAMENT_LABELS = {
+    "M36": "Отверстие M36 Ø39",
+    "M36_bearing_patch": "Опорная площадка M36 R33",
+    "ZSF_studs": "Глухое отверстие M27",
+    "MJT_nut_OD60": "Гайка MJT Ø60",
+    "ZSF_bore": "Проход ZSF Ø124 с R4",
+    "barrel_seat_and_seal_envelope": "Посадка и уплотнение гильзы, от R140",
+    "ZSF_body_OD212_projection": "Проекция корпуса ZSF Ø212",
+}
+SCAN_LABELS = {
+    "t29b_original": "T-2.9b",
+    "scan_3p3": "Справочная точка",
+    "oblique_cover_without_block": "Ø36 без блока",
+    "oblique_with_0p17_L_block": "Ø36 с условными 0,17 л",
+    "last_tf_feasible_1uL": "Предел TF с округлением вниз",
+    "rounded_card_limit": "Округлённый предел карточки",
+    "T22_cover_without_block": "Крышка T-2.2",
+    "t22j_modeled_to_MF_B_faces": "Ø36 и блок до плоскостей B",
+    "scan_7p6": "Справочная точка",
+}
 
 
-def fmt(x, n=3):
-    return f"{x:.{n}f}".replace(".", ",")
+def xyz(values):
+    return "/".join(f"{v:.1f}" for v in values)
 
 
-def xyz(coords):
-    return "(" + " / ".join(fmt(value, 1) for value in coords) + ")"
-
-
-def render(results):
-    mass = results["mass"]
-    volume = results["volume_BRep_L"]
-    tf = results["tf_limit"]
-    ref = results["reference_gate"]
-    oblique = results["candidates"]["oblique"]
-    axial = results["candidates"]["axial"]
-    flow = results["hydraulics"]["phases"]
-    ret = flow["return"]
-    subtotal = mass["known_delta_subtotal_kg"]
-    lines = [
-        "# T-2.2j — STOP по массе крышки",
+def render(r):
+    flow = r["hydraulics"]
+    ret = flow["phases"]["return"]
+    ma = r["ma_channels"]
+    ligaments = r["ligaments"]
+    block = r["block"]
+    mass = r["mass"]
+    gate = r["selected_gate"]
+    fea = r["FEA"]
+    f = fea["new_global"]
+    rows = fea["zones_convergence"]
+    rear = fea["new_regions"]["MA_rear_blend"]
+    pocket = fea["new_regions"]["rim_pocket_roots"]
+    zsf_ref = fea["reference_fixed_probes"]["ZSF_recess"]["peak_VM_MPa"]
+    zsf_new = fea["new_fixed_probes"]["ZSF_recess"]["peak_VM_MPa"]
+    text = [
+        "# T-2.2j · Круг 2 · STOP",
         "",
-        f"При замене только каналов MA сухая крышка будет весить не менее **{fmt(mass['cover_mass_lower_bound_kg'])} кг** "
-        f"при пределе **184,28 кг**. Для соблюдения D-OP-25 нужно дополнительно снять не менее "
-        f"**{fmt(mass['minimum_additional_dry_cut_kg'])} кг** стали. Нижняя граница рассчитана при нулевом объёме блока. "
-        "Изменение сухой геометрии силовой детали требует решения ГК и оператора.",
+        f"Расчётная масса крышки с сухими выборками **{mass['finished_cover_kg']:.3f} кг** "
+        f"при пределе 184,28 кг. Блок MA уже до плоскостей B корпуса MF занимает "
+        f"**{block['oil_BRep_L']:.3f} л** при лимите 0,17 л. На возврате расчётный перепад "
+        f"**{ret['new_bar']:.3f} бар** против **{ret['old_bar']:.3f} бар**. "
+        f"G-CYCLE FAIL по запасу TF. Расчётный прирост массы машины A **{mass['delta_modeled_kg']:+.3f} кг** "
+        "при лимите +5 кг. Проектная трассировка имеет статус STOP.",
         "",
-        "## Масса и объём",
+        "## Геометрия крышки",
         "",
-        f"Исходные 184,28 кг воспроизводятся по полному телу T-2.2 с вырезами ZSF, M36, M27 и MA "
-        f"({fmt(mass['reference_replayed_kg'], 6)} кг по Gmsh/OpenCASCADE). Цилиндрическая заготовка Ø520 × 144 "
-        f"при 7,85 кг/л весит {fmt(mass['blank_kg'], 2)} кг. Тело с сохранёнными ZSF, M36 и M27 до "
-        f"сверления MA весит {fmt(mass['cover_without_MA_kg'])} кг. Источники приведены в calc/T-2.2j/sources.yaml.",
+        f"Восемь сверлений Ø{ma['d_mm']:.0f}, R104 → R165 через 45°, от z=0 со стороны A до z=144 мм. "
+        f"Длина {ma['L_mm']:.3f} мм, L/D {ma['L_over_D']:.2f}. Галтели обоих устьев R1,2. "
+        f"Увод по допуску карточки 0,5 мм на 100 мм даёт {ligaments['drift_mm']:.3f} мм "
+        f"({ligaments['projected_drift_mm']:.3f} мм в плоскости торца). "
+        f"Припуск на галтель {ligaments['blend_footprint_mm']:.3f} мм, "
+        f"наибольший радиус канала {ligaments['max_MA_cover_r_mm']:.2f} мм при R225 стяжек. "
+        "Для наклонного входа нужна направляющая втулка в оснастке.",
         "",
-        f"Из 55 л масла TF при вытеснении поршня {fmt(tf['swept_L'])} л и штока {fmt(tf['rod_displacement_L'])} л "
-        f"следует cap_dead_L ≤ {fmt(tf['max_cap_dead_L'], 6)} л. После резерва 0,8 л и прохода ZSF "
-        f"{fmt(volume['ZSF_L'], 6)} л с R4 на MA и блок остаётся {fmt(mass['max_MA_plus_block_L_with_exact_ZSF'], 6)} л. "
-        f"Старые каналы MA вырезают {fmt(volume['legacy_MA_L'], 6)} л. Каждый литр уменьшения полости прибавляет "
-        f"7,85 кг стали к крышке. Интеграл T-2.3 для острых кромок независимо даёт нижнюю оценку прироста "
-        f"{fmt(mass['independent_sharp_survey_mass_increase_lower_bound_kg'])} кг.",
-        "",
-        "## Геометрический отбор",
-        "",
-        "| Трасса | MA в крышке, л | Мин. перемычка, мм | Δp прямых каналов на возврате, бар | L/D |",
-        "|---|---:|---:|---:|---:|",
-        f"| T-2.2, 8 × Ø44 поперёк PCD 450 | {fmt(volume['legacy_MA_L'])} | 2,395 | "
-        f"{fmt(ret['old_straight_drillings']['darcy_dp_bar'], 4)} | 4,50 |",
-        f"| 8 × Ø10 осевых, R123 | {fmt(axial['sharp_volume_L'])} | "
-        f"{fmt(axial['minimum_nominal_sharp_bore_lower_bound_mm'])} | {fmt(ret['axial']['darcy_dp_bar'], 4)} | "
-        f"{fmt(axial['L_over_D'], 2)} |",
-        f"| 8 × Ø36 наклонных, R104 → R165 | {fmt(volume['oblique_MA_rounded_L'])} | "
-        f"{fmt(oblique['minimum_nominal_sharp_bore_lower_bound_mm'])} | "
-        f"{fmt(ret['oblique']['darcy_dp_bar'], 4)} | {fmt(oblique['L_over_D'], 2)} |",
-        "",
-        f"Для наклонных сверлений длина {fmt(oblique['L_mm'])} мм. Оси идут от z=0 на стороне A до "
-        "z=144 на заднем торце по углам 0°, 45°, …, 315°. Окружность M36 они обходят внутри. "
-        "Таблица даёт консервативные номинальные расстояния для острых каналов до учёта галтелей, увода и допусков. "
-        "Координаты относятся к ветви 0° и ближайшему симметричному элементу. "
-        "Огибающая MJT Ø60 взята из H1 как оценка гайки. Огибающая инструмента и увод по данным изготовителя открыты.",
-        "",
-        "| Ограничение | Перемычка, мм | Точка на оси канала x/y/z, мм | Привязка элемента x/y/z, мм |",
+        "| Ограничение | Нижняя оценка перемычки, мм | Ось MA x/y/z, мм | Привязка x/y/z, мм |",
         "|---|---:|---|---|",
     ]
-    labels = {
-        "M36": "M36 Ø39", "M36_bearing_patch": "Опора M36 R33", "ZSF_studs": "Глухие отверстия M27",
-        "MJT_nut_OD60": "Номинальная гайка MJT Ø60", "ZSF_bore": "Проход ZSF с R4",
-        "barrel_seat_and_seal_envelope": "Посадка и огибающая уплотнения от R140",
-        "ZSF_body_OD212_projection": "Проекция корпуса ZSF Ø212",
-    }
-    for key, row in oblique["ligament_screen"].items():
-        lines.append(f"| {labels[key]} | {fmt(row['nominal_sharp_bore_lower_bound_mm'])} | "
-                     f"{xyz(row['axis_xyz_mm'])} | {xyz(row['reference_xyz_mm'])} |")
-    lines.extend([
+    for key, label in LIGAMENT_LABELS.items():
+        row = ligaments["all"][key]
+        text.append(f"| {label} | {row['min_with_fillet_and_drift_mm']:.3f} | "
+                    f"{xyz(row['axis_xyz_mm'])} | {xyz(row['reference_xyz_mm'])} |")
+    text += [
         "",
-        f"Объём наклонных каналов вместе с ZSF без блока составляет {fmt(results['oblique_bare_cover_analytical_L'], 6)} л "
-        f"аналитически для острых кромок и {fmt(results['oblique_bare_cover_BRep_L'], 6)} л по телам с галтелями R1,2 "
-        f"на двух торцах MA и R4 в ZSF. Расхождение {fmt(results['bare_cover_volume_error_pct'], 3)} %. "
-        f"Для блока до седла MF и отводов остаётся {fmt(results['remaining_block_volume_L'], 6)} л. "
-        f"Сухая крышка весит {fmt(mass['oblique_cover_kg'])} кг. Изменения ведомости A по известным строкам "
-        f"составляют +{fmt(mass['ledger_delta_kg']['cover'])} кг для крышки и "
-        f"{fmt(mass['ledger_delta_kg']['oil_in_cover'])} кг для масла, вместе +{fmt(subtotal)} кг. "
-        f"Чтобы выдержать +5 кг, остальные строки должны дать чистое снижение ≥ {fmt(subtotal - 5)} кг. "
-        "Для учтённого корпуса MF Double-B, нового интерфейса, крепежа и масла нужна геометрия блока.",
+        "Огибающая крышки Ø520 × 144 мм. Шестнадцать открытых выборок между опорами M36 "
+        "фрезой Ø54 на R264, z ≥61 мм, дно R6. До опоры M36 "
+        f"{ligaments['pocket_to_M36_bearing_pad_mm']:.3f} мм, до отверстия "
+        f"{ligaments['pocket_to_M36_hole_mm']:.3f} мм. Съём {mass['pocket_removal_kg']:.3f} кг. "
+        f"До номинальной MJT Ø60 от втулки блока {ligaments['block_collar_to_MJT_OD60_mm']:.3f} мм. "
+        f"Для зазора 10 мм у установленной втулки допускается инструмент Ø≤"
+        f"{ligaments['max_tool_OD_for_10mm_from_block_collar_mm']:.1f} мм в её осевом интервале. "
+        "Габарит фактического инструмента MJT и порядок обслуживания остаются открытыми.",
         "",
-        "## Расходы и потери",
+        "## Блок, объём и потери",
         "",
-        "| Фаза | Q через сверления MA, л/мин | Δp прямых сверлений T-2.2, бар | Δp прямых сверлений Ø36, бар |",
-        "|---|---:|---:|---:|",
-    ])
-    phase_labels = {
-        "prefill_eject": f"Быстрый подвод и выталкивание (ZSF {fmt(flow['prefill_eject']['Q_ZSF_L_min'], 0)} л/мин)",
-        "closed_ports": "Поджатие перед регенерацией", "regen": "Насос + MB → MR/MRC",
-        "press": "Прессование через MP/MHOLD", "hold_pressure_taps": "Выдержка, PTA/PTB",
-        "unload": "Штатная декомпрессия MD", "return": "Возврат через MF",
-        "emergency_dump": "Аварийный сброс ME1/ME2", "residual_dump": "Остаточный сброс MEB1/MEB2",
-        "pressure_relief": "Сброс RVM",
-    }
-    for name, row in flow.items():
-        lines.append(f"| {phase_labels[name]} | {fmt(row['Q_MA_L_min'], 1)} | "
-                     f"{fmt(row['old_straight_drillings']['darcy_dp_bar'], 5)} | "
-                     f"{fmt(row['oblique']['darcy_dp_bar'], 5)} |")
-    lines.extend([
+        "Диагностический блок объединяет по четыре устья в два секторных канала R143–187, "
+        "высотой 40 мм, через восемь втулок. Два противоположных выхода Ø70 идут радиально "
+        "к корпусу MF Double-B по монтажному конверту RE 29406 из T-2.6. "
+        f"Низ радиальных соединений z={block['radial_connector_bottom_z_mm']:.1f} мм, "
+        f"зазор над торцами шпилек ZSF {block['axial_clearance_to_ZSF_stud_tip_mm']:.1f} мм. "
+        "Массовая модель использует стенку 8 мм. Крепление, "
+        "огибающая корпуса MF, полость B до седла и отводы требуют геометрии производителя.",
         "",
-        f"Расходы ограничены схемой, подачей и площадями поршня и штока. Для прямых участков использован Дарси–Вейсбах "
-        f"с правилом T-2.9b max(0,035, 64/Re) и вязкостью {fmt(results['hydraulics']['viscosity_mm2_s'], 1)} мм²/с "
-        f"при 50 °C. В params.t29b бюджеты 4/3/4 бар относятся к трактам целиком. "
-        f"Для возврата общий участок DN125 даёт {fmt(ret['return_gate_steady_DN125_bar'], 4)} бар без инерции. "
-        f"Даже при выделении всего этого бюджета на Ø36 после трения осталось бы "
-        f"K ≤ {fmt(ret['remaining_K_at_oblique_branch_velocity_if_entire_line_budget_used'], 3)} по скорости в сверлениях. "
-        "Коэффициенты для распределения и слияния восьми ветвей в T-2.9b отсутствуют. "
-        "Полный перепад MA остаётся открытым.",
+        f"МА крышки {r['volume_BRep_L']['oblique_MA_rounded_L']:.3f} л, ZSF "
+        f"{r['volume_BRep_L']['ZSF_L']:.3f} л, MA с блоком {r['MA_plus_block_BRep_L']:.3f} л. "
+        f"Сумма крышки и блока по интегралу {r['V_cover_L']:.6f} л и по Gmsh/OCC "
+        f"{r['V_cover_L_method2']:.6f} л, расхождение {r['volume_error_pct']:.3f} %. "
+        f"Для блока и отводов доступно {r['max_block_L_under_TF']:.3f} л по точному порогу TF. "
+        f"Прежняя оценка одной полости MF со стороны MA составляет {block['legacy_MF_MA_pocket_proxy_L']:.3f} л "
+        "(Ø50 × 100 мм, T-2.9b). В скане ниже использована только смоделированная геометрия.",
         "",
-        "## Штатные гейты",
+        "| Фаза | Q MA, л/мин | T-2.9b экв., бар | Крышка + блок, бар | Δ, бар |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for key, label in PHASE_LABELS.items():
+        row = flow["phases"][key]
+        text.append(f"| {label} | {row['Q_MA_L_min']:.1f} | {row['old_bar']:.4f} | "
+                    f"{row['new_bar']:.4f} | {row['increase_bar']:+.4f} |")
+    text += [
         "",
-        f"params.t22j.yaml воспроизводит существующую крышку по BRep (cap_dead_L = {fmt(ref['cap_dead_L'], 6)} л). "
-        "Меняется только cycle_model.oil.cap_dead_L. G-PFACE и G-DOSE — PASS во всём скане. "
-        "Строка Ø36 относится к крышке до подключения блока.",
+        f"Дарси–Вейсбах, масло {flow['oil_temperature_C']:.0f} °C и "
+        f"ν={flow['viscosity_mm2_s']:.1f} мм²/с. Местные K=1,5 по карточке, при расчёте старого "
+        "тракта учтён поворот. DN125 старого тракта взят по эквиваленту fill_pipe. "
+        "Потери рассчитаны для симметричной подачи на обе половины блока. "
+        f"Если все 0,17 л отдать четырём конечным ветвям постоянного сечения, сократив их до хорд, "
+        f"один конечный узел на возврате даст ≥{ret['block_budget_one_junction_lower_bound_bar']:.3f} бар "
+        f"и рост ≥{ret['block_budget_lower_bound_increase_bar']:.3f} бар относительно базы. "
+        f"Приращение потерь модельного блока добавляет {flow['return_extra_drag_N']:.0f} Н "
+        f"и даёт оценку давления возврата {flow['return_cap_exhaust_with_pressure_delta_bar']:.3f} бар "
+        f"при бюджете {flow['return_cap_exhaust_limit_bar']:.1f} бар. В штатном цикле учтено влияние объёма. "
+        "Фактический цикл при новом перепаде остаётся открытым. "
+        "Источники и места чтения приведены в sources.yaml.",
         "",
-        "| Случай | cap_dead_L, л | Цикл, с | RMS, кВт | Остаток масла TF сверх минимума, л | G-CYCLE |",
+        "## FEA и масса",
+        "",
+        "Gmsh, C3D10, CalculiX, сектор 22,5°, упругие опоры гильзы и стяжек. Преднатяг M36 "
+        f"унаследован. Преднатяг M27 {fea['ZSF_preload_per_M27_N']/1000:.1f} кН/шпильку по D-GK-08, "
+        f"в исходной модели {fea['reference_ZSF_preload_per_M27_N']/1000:.0f} кН. Давление 315 бар, "
+        "для FKM 0–300 бар и Rm 850 МПа. Галтели моделируются явно. "
+        "На устьях MA приложена реакция по проекции прохода, контакт и крепёж реального блока открыты.",
+        "",
+        "| h лок., мм | Элементы | Общий пик, МПа | Пик MA сзади, МПа | Пик у выборок, МПа | Мин. FKM |",
+        "|---:|---:|---:|---:|---:|---:|",
+    ]
+    for i, h in enumerate(fea["levels"]):
+        text.append(f"| {h:.2f} | {fea['elements'][i]} | {rows['global']['static_VM_MPa'][i]:.2f} | "
+                    f"{rows['MA_rear_blend']['static_VM_MPa'][i]:.2f} | "
+                    f"{rows['rim_pocket_roots']['static_VM_MPa'][i]:.2f} | "
+                    f"{rows['global']['fkm_factor'][i]:.3f} |")
+    text += [
+        "",
+        f"Статика **{f['static_yield_factor']:.6f}** при Rp 650 "
+        f"({f['static_yield_factor_Rp600']:.3f} при Rp 600), пик x/y/z "
+        f"{xyz(f['static_xyz_mm'])} мм. FKM **{f['fkm_factor']:.3f}**, минимум x/y/z "
+        f"{xyz(f['fkm_xyz_mm'])} мм. В T-2.2 статика 1,526 и FKM 1,41–1,46. "
+        f"В фиксированной точке выемки ZSF пик {zsf_ref:.1f} → {zsf_new:.1f} МПа. "
+        f"Между двумя мелкими сетками общий пик изменился на {fea['peak_last_change_pct']:.2f} %, "
+        f"максимум по расчётным зонам на {fea['max_new_zone_peak_change_pct']:.2f} %. "
+        f"До предельного напряжения по C-STR-01 осталось {fea['static_margin_to_Rp650_div_1p5_MPa']:.3f} МПа, "
+        "меньше изменения при сгущении сетки. "
+        f"Ламе даёт {fea['hand_check']['lame_VM_MPa']:.1f} МПа, с Kt Кирша 3 для оценки порядка "
+        f"{fea['hand_check']['lame_times_kirsch_screen_VM_MPa']:.1f} МПа. "
+        f"Размах у заднего устья в FEA {rear['stress_range_VM_MPa']:.1f} МПа, "
+        f"у корня выборки статика {pocket['static_VM_MPa']:.1f} МПа. "
+        "Сопоставление в фиксированных точках и узловые пики записаны в results.json.",
+        "",
+        f"Ведомость к машине A по station.t29b / D-GK-24, кг. Крышка "
+        f"{mass['ledger_delta_kg']['cover']:+.3f}, масло крышки "
+        f"{mass['ledger_delta_kg']['oil_in_cover']:+.3f}, корпус MF без изменения, "
+        f"корпус добавленного блока {mass['block_kg']:+.3f}, масло в нём "
+        f"{mass['ledger_delta_kg']['added_block_oil_to_MF_B_faces']:+.3f}. "
+        f"Прирост учтённых строк {mass['delta_modeled_kg']:+.3f} кг. "
+        "Крепёж и уплотнения блока открыты.",
+        "",
+        "## Штатный скан G-CYCLE",
+        "",
+        f"G-PFACE и G-DOSE PASS во всех строках. В params.t22j изменено только cap_dead_L, "
+        f"до **{gate['cap_dead_L']:.6f} л** по геометрии до плоскостей B. "
+        f"Точный порог TF {r['tf_limit']['max_cap_dead_L']:.6f} л.",
+        "",
+        "| Случай | cap_dead_L, л | Цикл, с | RMS, кВт | Запас масла TF, л | G-CYCLE |",
         "|---|---:|---:|---:|---:|---|",
-    ])
-    case_labels = {
-        "t29b_original": "T-2.9b", "scan_3p3": "Скан", "oblique_bare_cover_lower_bound": "Ø36 без блока",
-        "last_tf_feasible_1uL": "Предел TF, округлён вниз", "rounded_card_limit": "3,99 по карточке",
-        "t22_replay_without_external_block": "T-2.2, BRep", "scan_7p6": "Скан",
-    }
-    for row in results["cap_dead_scan"]:
-        lines.append(f"| {case_labels[row['case']]} | {fmt(row['cap_dead_L'], 6)} | "
-                     f"{fmt(row['cycle_s'])} | {fmt(row['rms_kW'])} | {fmt(row['tf_oil_margin_L'], 4)} | "
-                     f"{row['gate_status']['G-CYCLE']} |")
-    lines.extend([
+    ]
+    for row in r["cap_dead_scan"]:
+        text.append(f"| {SCAN_LABELS[row['case']]} | {row['cap_dead_L']:.6f} | {row['cycle_s']:.3f} | "
+                    f"{row['rms_kW']:.3f} | {row['tf_oil_margin_L']:+.4f} | {row['gate_status']['G-CYCLE']} |")
+    text += [
         "",
-        "FEA новой крышки отложена на этапе отбора по массе. Значения T-2.2 (1,526 по статике, "
-        "1,41–1,46 по FKM) относятся к старой геометрии. Для продолжения нужно решение о допустимой "
-        "обработке сухих участков крышки при сохранённых посадках и Ø520 × 144 либо об изменении ограничения по массе. "
-        "После решения нужны геометрия и ведомость блока, данные по инструменту и уводам, "
-        "местные сопротивления полного тракта и FEA одной принятой трассировки.",
+        "**Проект строки D-GK** — T-2.2j круг 2 STOP по объёму, перепаду и массе блока MA. "
+        "Для продолжения требуется решение о схеме подключения двух входов MF и подтверждённая геометрия "
+        "полостей B до седла. Действующие пороги расчёта сохранены.",
         "",
-        "**Проект строки D-GK** — T-2.2j STOP. При одной перетрассировке MA и штатном запасе TF масса крышки "
-        f"≥ {fmt(mass['cover_mass_lower_bound_kg'])} кг при пределе 184,28 кг. Согласовать с оператором допустимость "
-        "удаления металла вне гидравлических полостей с проверкой силового пути либо изменить требование по массе.",
-        "",
-    ])
-    return "\n".join(lines)
+    ]
+    return "\n".join(text)

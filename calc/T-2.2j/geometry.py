@@ -137,7 +137,9 @@ def measure(exe, path):
         cwd=path.parent, capture_output=True, timeout=180,
     )
     output = (process.stdout + process.stderr).decode(errors="replace").replace("\r", "\n")
-    names = ("VOL", "BLANK", "ZSF", "FIXED", "SHARP", "ROUNDED", "MA_EDGE_COUNT", "FINISHED_COUNT")
+    names = ("VOL", "BLANK", "ZSF", "FIXED", "SHARP", "ROUNDED",
+             "MA_EDGE_COUNT", "FINISHED_COUNT", "FLUTE_EDGE_COUNT", "BLOCK",
+             "GALLERY_COUNT", "BLOCK_SHELL_COUNT", "STEEL")
     if process.returncode or "Error" in output:
         raise RuntimeError(output)
     return {
@@ -146,17 +148,47 @@ def measure(exe, path):
     }
 
 
+def with_dry_flutes(geo, pocket, cover):
+    """Cut identical, bull-nose-milled open pockets between M36 pads."""
+    c_mm, r_mm, z_mm, floor_R_mm = (
+        pocket[key] for key in ("center_r_mm", "cutter_r_mm", "floor_z_mm", "floor_R_mm")
+    )
+    t_mm = cover["thickness_mm"]
+    text = [geo]
+    holes, floor_edges = [], []
+    for i in range(pocket["n"]):
+        x, y, _ = polar(c_mm, i * 360 / pocket["n"], 0)
+        holes.append(f"mill[{i}]")
+        text.append(f"mill[{i}] = newv; Cylinder(mill[{i}]) = "
+                    f"{{{x:.14g},{y:.14g},{z_mm},0,0,{t_mm-z_mm+10},{r_mm}}};")
+        b = r_mm + .1
+        floor_edges.append(f"floor{i}[]")
+        text.append(f"floor{i}[] = Curve In BoundingBox "
+                    f"{{{x-b:.14g},{y-b:.14g},{z_mm-.01},{x+b:.14g},{y+b:.14g},{z_mm+.01}}};")
+    text.extend((
+        f"floor_edges[] = {{{','.join(floor_edges)}}};",
+        'Printf("FLUTE_EDGE_COUNT %g", #floor_edges[]);',
+        f"Fillet {{{','.join(holes)}}} {{floor_edges[]}} {{{floor_R_mm}}}",
+        "tools_and_cap[] = Volume{:};",
+        "tools_and_cap[] -= {finished_cap[0]};",
+        "dry_cap[] = BooleanDifference{Volume{finished_cap[0]}; Delete;}"
+        "{Volume{tools_and_cap[]}; Delete;};",
+        'Printf("VOL %.15g", Mass Volume{dry_cap[0]});',
+    ))
+    return "\n".join(text) + "\n"
+
+
 def run_brep(exe, source, study, cover, inputs, scratch):
     geo = Path(__file__).with_name("oblique_volume.geo")
-    geo.write_text(
-        candidate_geo(source, study, cover["thickness_mm"], inputs["fillet_mm"]), encoding="utf-8"
-    )
+    blank = candidate_geo(source, study, cover["thickness_mm"], inputs["fillet_mm"])
+    geo.write_text(with_dry_flutes(blank, inputs["dry_pockets"], cover), encoding="utf-8", newline="\n")
     replay = scratch / "reference.geo"
     replay.write_text(source, encoding="utf-8")
     old_volume = measure(exe, replay)["VOL"]
     measured = measure(exe, geo)
     assert measured["MA_EDGE_COUNT"] == 2 * study["n"], measured
     assert measured["FINISHED_COUNT"] == 1, measured
+    assert measured["FLUTE_EDGE_COUNT"] == inputs["dry_pockets"]["n"], measured
     assert measured["FIXED"] > measured["SHARP"] > measured["ROUNDED"] > old_volume, measured
     return {
         "blank_L": measured["BLANK"] / 1e6,
@@ -167,5 +199,7 @@ def run_brep(exe, source, study, cover, inputs, scratch):
         "steel_excluding_MA_L": measured["FIXED"] / 1e6,
         "legacy_cover_steel_L": old_volume / 1e6,
         "oblique_cover_steel_L": measured["ROUNDED"] / 1e6,
+        "finished_cover_steel_L": measured["VOL"] / 1e6,
+        "dry_pockets_L": (measured["ROUNDED"] - measured["VOL"]) / 1e6,
         "oblique_face_fillet_edge_count": int(measured["MA_EDGE_COUNT"]),
     }
