@@ -34,6 +34,18 @@ catalogs:
   z2fs6:
     url: https://store.livhaven.com/uploads/rexroth_pdfs/RE_27506_2020-10.pdf
     where: "Bosch Rexroth RE 27506, ред. 2020-10. С. 2–4, 6: дроссель с обратным клапаном для пилотной линии, монтаж на дросселирование выхода. Только справочный пример направления, развязки и диапазона. Время и эквивалентный диаметр для ZSF не нормированы."
+  msr8:
+    url: https://apps.boschrexroth.com/products/compact-hydraulics/ch-catalog/pdf/RE20380.pdf
+    where: "RE 20380, 2020-02-17, с. 2, 4–6, NG8 KE05, пружина 0,5 бар, масса 0,03 кг, 420 бар, кривая 05."
+    mass_kg: 0.03
+  we6:
+    url: https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/directional_valves/re23178.pdf
+    where: "RE 23178, ред. 2019-01, с. 9 символ D, с. 11–12 давления, масса 1,45 кг, катушка 30 Вт, ON 25–45 мс, OFF 10–20 мс для G24. С. 14–15 потери и ограничение при заглушенном B."
+    mass_kg: 1.45
+    coil_W: 30
+  orifice:
+    url: https://standards.nasa.gov/sites/default/files/standards/KSC/A/0/Historical/KSC-STD-Z-0017.pdf#page=32
+    where: "NASA KSC-STD-Z-0017, §7.6.3, печ. с. 24, Cd≈0,60 и зависимость от Re. Проектный нижний допуск Cd эффективного прохода, нужна проверка HLP46 30–55 °C."
   zsf_2011:
     url: https://airlinemedia.airlinehyd.com/Literature/Manufacturer_Catalogs/Bosch%20Rexroth/Filling_Valve-Sandwich_Plate_ZSF_RE20478_2011-08.pdf
     where: "Bosch Rexroth RE 20478/08.11, с. 6, кривая 6: NG100 A→B."
@@ -57,7 +69,10 @@ repository:
   baseline_interlocks: design/hydraulics/T-2.9b_interlocks.yaml
   baseline_station: design/hydraulics/station.t29b.yaml
   baseline_review: ops/reports/T-2.9b/GK_review.md
-  ma_flows: ops/reports/T-2.2j/report.md
+  ma_flows: "calc/T-2.2j/results.json hydraulics.phases; ops/reports/T-2.2j/GK_review.md."
+  ma_velocity: "design/hydraulics/T-2.9b_circuit.yaml, lines.MH: DN40 при 265 л/мин, линии P0/HP DN50 при 265 л/мин. Для коротких коллекторов принят расчётный ID по DN; предел для MA от MH."
+  pilot_leakage_screen: "Проектная граница 0,17 л/мин при 100 бар для ветви XZV по аналогии с XG/XR. В расчёте постоянная, включая feed. Утечки базы не вычитались."
+  decompression: "calc/T-1.6/reference/drive.py decompression и calc/T-1.6/reference/sources.yaml engineering_inputs: OR8 Ø8,5; Cd 0,62; податливость ×2. В T-2.9b_circuit.yaml MD 1100 л/мин при 5 бар, TRF DN100, OR8."
   reverse_loss_decision: "DECISIONS.md, D-OP-27, два пути, запас 1,3, порог 2,05 бар."
   surge_decision: "DECISIONS.md, D-GK-23, стальная трасса TF→ZSF.A ≤ 0,5 м и прогрев. ops/reports/T-2.9/GK_review.md, выводы по останову на наполнении."
   transient_method: "calc/T-2.9b/transient.py, stop и wave_speed. Знак расхода обращён. Время отсечки — параметр чувствительности, RE 20478 его не нормирует."
@@ -75,6 +90,27 @@ engineering_screen:
   B_throat_mm: 96
   B_path_estimate_m: 0.540
   trial_closing_orifice_mm: 1.35
+  closing_diameter_tolerance_mm: 0.02
   trial_cd_min: 0.60
   normal_discharge_backpressure_bar: 0.20
+  cap_release_bar: 3
+  opening_other_losses_bar: 5
+  opening_extra_volume_cm3: 0.25
+  decompression_discharge_backpressure_bar: 0.20
+  decompression_proof_margin_bar: 0.05
+  decompression_compliance_multiplier: 2.0
+  decompression_orifice_cd: 0.62
+  pilot_close_command_response_s: 0.050
+  return_stop_response_s: 0.050
+  extra_pilot_leak_L_min_at_100_bar: 0.17
   where: "D-GK-23 и D-GK-28; ops/reports/T-2.9c/r2/report.md для перепадов, 36,9 мс и 42,4 бар. Диаметр B Ø96 из RE 20478, с. 9; расчётная длина 0,540 м как ход 0,396 м плюс толщина крышки 0,144 м по D-OP-26. На B заданное давление в дальнем сечении, иллюстративная однолинейная модель. Диаметр, Cd=0,60 и противодавление 0,20 бар являются сценарными, с проверкой Q(Δp) на стенде."
+station_mass_estimates:
+  OXO: 0.025
+  OXC: 0.025
+  XZR: 0.50
+  pilot_blocks: 4.0
+  pilot_plumbing: 2.50
+  pilot_sensors: 1.0
+  ma_block_reserve: 12.0
+  additional_control_W: 10.0
+  where: "Оценки проектные. Блок X и плита NG6 вместе до 4 кг по двум сплошным габаритам 85×60×36 и 100×75×40 мм, сталь 7850 кг/м³. Резерв компактного блока MA 12 кг соответствует 1,53 л сплошной стали сверх переноса клапанов. Массу портовых плит, редуктора, датчиков и труб уточнить по КД."

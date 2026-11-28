@@ -1,0 +1,97 @@
+{
+  "task": "T-2.9d",
+  "status": "PASS",
+  "gate_command": "ops/gates/calc_gates.py --params calc/T-2.9c/params/params.t29c.yaml --criteria ops/criteria/design_criteria.yaml --gates G-PFACE,G-DOSE,G-CYCLE --out gates.t29c.json",
+  "gates": {
+    "G-PFACE": {
+      "status": "PASS",
+      "value": 168.88888888888889,
+      "unit": "MPa"
+    },
+    "G-DOSE": {
+      "status": "PASS",
+      "value": 396,
+      "unit": "mm"
+    },
+    "G-CYCLE": {
+      "status": "PASS",
+      "value": 5.910000000000726,
+      "unit": "s"
+    }
+  },
+  "gate_method": "reference_model",
+  "params_diff_verified": {
+    "mf_rated_L_min": {
+      "before": 3900,
+      "after": 1600
+    },
+    "mf_rated_drop_bar": {
+      "before": 5,
+      "after": 0.578983
+    }
+  },
+  "cycle_with_pilot": {
+    "status": "PASS",
+    "cycle_s": 5.910000000000726,
+    "rms_kW": 29.9413141917011
+  },
+  "zsf_open_delay": "PASS",
+  "zsf_close_margin_and_pressure": "PASS",
+  "eject_function": "PASS",
+  "station_delta": "PASS",
+  "ma_velocity": "PASS",
+  "inherited_moc_replay_delta_bar": 7.638334409421077e-14,
+  "check_circuit": {
+    "status": "PASS",
+    "defects": 0,
+    "mutations_total": 227,
+    "mutations_rejected": 227
+  },
+  "test_interlocks": {
+    "status": "PASS",
+    "passed": 229
+  },
+  "svg": {
+    "status": "PASS",
+    "internal_references": 367
+  },
+  "baseline_t29b": {
+    "gates": {
+      "G-PFACE": {
+        "status": "PASS",
+        "value": 168.88888888888889,
+        "unit": "MPa"
+      },
+      "G-DOSE": {
+        "status": "PASS",
+        "value": 396,
+        "unit": "mm"
+      },
+      "G-CYCLE": {
+        "status": "PASS",
+        "value": 5.930625000000736,
+        "unit": "s"
+      }
+    },
+    "cycle_gate_s": 5.930625000000736,
+    "rms_kW": 29.786076644594278,
+    "circuit_defects": 0,
+    "mutations_total": 203,
+    "mutations_rejected": 203,
+    "test_interlocks_passed": 172
+  },
+  "non_MF_baseline_mutations_preserved": true,
+  "double_run_byte_identical": {
+    "calc/T-2.9c/results.json": true,
+    "metrics.json": true,
+    "report.md": true,
+    "calc/T-2.9c/params/params.t29c.yaml": true,
+    "gates.t29c.json": true,
+    "design/hydraulics/T-2.9c_circuit.yaml": true,
+    "design/hydraulics/T-2.9c_circuit.svg": true,
+    "design/hydraulics/T-2.9c_interlocks.yaml": true,
+    "design/hydraulics/station.t29c.yaml": true
+  },
+  "report_utf8_no_question_marks": true,
+  "calc_size_bytes": 355993
+}

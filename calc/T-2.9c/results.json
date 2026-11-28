@@ -16,9 +16,10 @@
   "t_min_required_s": 0.0369,
   "surge_portA_bar": 1.4219499108669744,
   "min_abs_portA_bar": 1.3711839957208012,
+  "chamber_B_peak_bar": 2.469340852462536,
   "task": "T-2.9d",
-  "status": "STOP",
-  "blocker": "DAMPED_ZSF_OPENING_EXCEEDS_CYCLE_LIMIT",
+  "status": "PASS",
+  "release": "PROJECT_CALCULATION",
   "params_changes": {
     "mf_rated_L_min": {
       "before": 3900,
@@ -47,14 +48,30 @@
       "unit": "s"
     }
   },
-  "t_open_s": 0.17484342207767378,
-  "t_open_s_context": "Идеальная нижняя оценка для D00 с паспортным отверстием Ø1,0 мм.",
   "cycle_gate_s": 5.910000000000726,
-  "cycle_with_pilot_delay_s_lower": 6.004843422078359,
-  "cycle_with_pilot_delay_status": "FAIL",
   "rms_kW": 29.79027552527177,
+  "rms_with_pilot_kW": 29.9413141917011,
+  "t_open_s": 0.42172323589675303,
+  "cycle_with_pilot_delay_s": 5.910000000000726,
   "cap_exhaust_bar": 1.5193647183066048,
   "cap_exhaust_bar_t29b": 1.7782182776510131,
+  "zsf_reverse_fit_checks": [
+    {
+      "flow_L_min": 1589,
+      "r2_drop_bar": 0.5710484703710673,
+      "gate_fit_bar": 0.5710493497433594
+    },
+    {
+      "flow_L_min": 1588.6405730672866,
+      "r2_drop_bar": 0.5707901607591694,
+      "gate_fit_bar": 0.5707910397336838
+    },
+    {
+      "flow_L_min": 1600,
+      "r2_drop_bar": 0.5789821084104937,
+      "gate_fit_bar": 0.578983
+    }
+  ],
   "return_phase_s_t29b": 0.9487500000004854,
   "return_phase_s_t29c": 0.9487500000004854,
   "phase_comparison": {
@@ -89,49 +106,23 @@
       }
     }
   },
-  "zsf_pilot": {
-    "main_poppet_area_cm2": 73.13,
-    "pilot_spool_area_cm2": 15.9,
-    "unchecking_ratio_pX_to_pB": 4.6,
-    "pilot_volume_cm3": 25.5,
-    "pilot_nozzle_mm": 1.0,
-    "port_X_max_bar": 150,
-    "pilot_flow_L_min": null,
-    "closing_time_ms": null
-  },
-  "cavitation_min_abs_bar": 1.0400577672618536,
-  "surge_sideB_bar": 2.4190463363803314,
-  "surge_sideB_bar_context": "Оценка в проходе Ø96 мм при заданном давлении в дальнем сечении.",
-  "chamber_B_peak_bar": null,
-  "circuit_defects": null,
-  "mutations_total": null,
-  "mutations_rejected": null,
-  "ma_design_flow_L_min": null,
-  "ma_flows_by_phase": null,
-  "station_kg": null,
-  "station_delta_vs_t29b_kg": null,
-  "machine_A_kg_range": null,
-  "installed_kW": null,
   "opening_screen": {
-    "upstream_supply_bar": 150,
-    "ideal_flow_L_min": 8.750686653343475,
+    "unload_end_s": 3.39312499999988,
+    "return_motion_start_s": 4.246249999999885,
+    "opening_window_s": 0.8531250000000052,
+    "opening_budget_s": 0.4265625000000026,
+    "pilot_valve_and_feedback_response_s": 0.05,
+    "pilot_supply_floor_bar": 120,
+    "pilot_chamber_ceiling_bar": 21.001257861635217,
+    "d00_min_drop_bar": 93.99874213836478,
+    "d00_min_flow_L_min": 4.156318063552872,
+    "d00_min_cd_for_window": 0.592289305329262,
+    "pilot_fill_volume_cm3": 25.75,
     "t_open_s_lower": 0.17484342207767378,
-    "added_cycle_s_lower": 0.0948434220776333,
-    "adjusted_cycle_s_lower": 6.004843422078359,
-    "pilot_valve_response_s": 0.05,
-    "phase_switch_budget_s": 0.07,
-    "return_command_to_motion_s": 0.07500000000003837,
-    "return_group_slack_s": 0.005000000000002558,
-    "max_open_s_for_cycle_limit": 0.11999999999931532,
-    "needed_L_min_for_valve_response": 30.599999999999998,
-    "needed_L_min_for_phase_switch": 21.857142857142854,
-    "upstream_relief_sensitivity": {
-      "upstream_supply_bar": 160,
-      "ideal_flow_L_min": 9.037670313674344,
-      "t_open_s_lower": 0.16929141547518622,
-      "added_cycle_s_lower": 0.08929141547514519,
-      "adjusted_cycle_s_lower": 5.999291415475871
-    }
+    "t_open_s_upper": 0.42172323589675303,
+    "latest_full_open_s": 3.814848235896633,
+    "half_window_margin_s": 0.004839264103249585,
+    "added_cycle_s": 0.0
   },
   "closure_screen": {
     "pilot_throttle_d_mm": 1.35,
@@ -141,7 +132,10 @@
     "t_min_cavitation_for_profile_s": 0.023624981689453123,
     "t_min_surge_for_profile_s": 0.001017510986328125,
     "t_close_s_required_with_margin": 0.0738,
+    "t_close_s_min_at_diameter_tolerance": 0.08060220205524084,
+    "t_close_s_max_at_diameter_tolerance": 0.9897241285265516,
     "piston_linear_decel_s": 0.086,
+    "normal_from_stop_to_seat_upper_s": 1.0106161925654964,
     "normal_braking_before_pilot_release": {
       "min_abs_portA_bar": 1.3800854957058781,
       "surge_portA_bar": 1.0044666596772975,
@@ -152,6 +146,27 @@
     "surge_portA_bar": 1.4219499108669744,
     "min_abs_portA_bar": 1.3711839957208012,
     "surge_sideB_bar_fixed_chamber_screen": 2.4190463363803314,
+    "chamber_B_peak_bar": 2.469340852462536,
+    "coupled_return_stop": {
+      "hot": {
+        "brake_complete_s": 0.1360194573377625,
+        "t_close_s": 0.49765000000000004,
+        "peak_pilot_force_equivalent_bar": 10.209467498650794,
+        "chamber_B_peak_bar": 1.7105341978804454,
+        "min_abs_portA_bar": 1.4473293236504763,
+        "surge_portA_bar": 1.1506971979458473,
+        "surge_TF_bar": 0.9100026345491019
+      },
+      "cold": {
+        "brake_complete_s": 0.1360194573377625,
+        "t_close_s": 0.47935,
+        "peak_pilot_force_equivalent_bar": 14.136216696425842,
+        "chamber_B_peak_bar": 2.469340852462536,
+        "min_abs_portA_bar": 1.4475899190754966,
+        "surge_portA_bar": 1.1527704192657788,
+        "surge_TF_bar": 0.9100062031913569
+      }
+    },
     "surge_sideB_bar_instantaneous_reference": 42.4,
     "mesh_delta_bar": 1.6541811387771332e-05,
     "cases": {
@@ -274,8 +289,392 @@
       }
     }
   },
-  "closure_screen_status": "ILLUSTRATIVE",
+  "ejection_check": {
+    "eject_cylinder": "CYR1+CYR2",
+    "eject_rapid_cap_area_mm2": 12723.450247038661,
+    "eject_rapid_peak_flow_L_min": 320.6309462253743,
+    "eject_ZSF_fill_peak_L_min": 1551.695443461071,
+    "eject_rapid_supply_peak_bar": 109.25132709834809,
+    "eject_main_cap_charge_required": false,
+    "gate_open_main_cap_displacement_mm": 0.0,
+    "gate_open_start_s": 3.463124999999866,
+    "eject_start_s": 3.6887499999998212,
+    "eject_end_s": 4.171249999999847,
+    "decompression_compliance_mL_bar": 2.105082912609284,
+    "time_to_proof_s": 0.12514345794626436,
+    "available_unload_flow_s": 0.13,
+    "p_cap_at_unload_end_bar": 0.2,
+    "tf_port_A_static_min_bar": 0.5841388,
+    "eject_entry_cap_target_bar": 0.5341387999999999,
+    "entry_proof_nominal_passed": true,
+    "where": "OR8, MD, TRF по T-2.9b. Модель держит пуансон неподвижным в gate_open. На eject объём A ГЦ растёт, MP/MR/MD закрыты, штоковая полость сливает через MBT."
+  },
+  "zsf_pilot": {
+    "main_poppet_area_cm2": 73.13,
+    "pilot_spool_area_cm2": 15.9,
+    "unchecking_ratio_pX_to_pB": 4.6,
+    "pilot_volume_cm3": 25.5,
+    "pilot_nozzle_mm": 1.0,
+    "port_X_max_bar": 150,
+    "pilot_flow_L_min": null,
+    "closing_time_ms": null,
+    "pilot_supply_design_flow_L_min": 4.156318063552872,
+    "estimated_close_s_min": 0.08300810591905708,
+    "estimated_close_s_max": 0.9606161925654964
+  },
+  "pilot_replay": {
+    "rms_kW": 29.9413141917011,
+    "min_X150_bar": 131.06512898896764,
+    "max_cycle_s": 5.910000000000726,
+    "additional_shift_L": 0.02575,
+    "extra_leak_L_min_at_100_bar": 0.17,
+    "meshes": [
+      {
+        "dt_s": 0.000625,
+        "cycle_s": 5.910000000000726,
+        "shaft_energy_kJ": 165.51995476725415,
+        "average_kW": 28.006760535910967,
+        "rms_kW": 29.928245095680904,
+        "peak_kW": 38.310810810810814,
+        "integral_P2_kW2_s": 5293.586140137894,
+        "minimum_pilot_bar": 131.06512898896764
+      },
+      {
+        "dt_s": 0.0003125,
+        "cycle_s": 5.908437499999021,
+        "shaft_energy_kJ": 165.59010417688626,
+        "average_kW": 28.02603974010281,
+        "rms_kW": 29.9413141917011,
+        "peak_kW": 38.310810810810814,
+        "integral_P2_kW2_s": 5296.809612971978,
+        "minimum_pilot_bar": 131.06770805043055
+      }
+    ]
+  },
+  "approach_pressure_by_temperature": [
+    {
+      "temperature_C": 30,
+      "viscosity_mm2_s": 74.9959639356007,
+      "port_A_abs_bar": 1.4469137904031497,
+      "chamber_A_abs_bar": 1.0510279512689242
+    },
+    {
+      "temperature_C": 50,
+      "viscosity_mm2_s": 30.09668395472232,
+      "port_A_abs_bar": 1.4469137904031497,
+      "chamber_A_abs_bar": 1.1518951977962268
+    },
+    {
+      "temperature_C": 55,
+      "viscosity_mm2_s": 24.852997523077082,
+      "port_A_abs_bar": 1.4469137904031497,
+      "chamber_A_abs_bar": 1.1518951977962268
+    }
+  ],
+  "cavitation_min_abs_bar": 1.0400577672618536,
+  "surge_sideB_bar": 2.469340852462536,
+  "circuit_defects": 0,
+  "mutations_total": 227,
+  "mutations_rejected": 227,
+  "ma_interface": {
+    "flows_by_phase": {
+      "pre_down": {
+        "flow_L_min": 0.0,
+        "path": "Нет потока MA"
+      },
+      "prefill": {
+        "flow_L_min": 0,
+        "path": "TF → ZSF → полость A ГЦ"
+      },
+      "closed_ports": {
+        "flow_L_min": 265,
+        "path": "P1 → MP → MHOLD → MA → CYM.A"
+      },
+      "regen": {
+        "flow_L_min": 519.4,
+        "path": "P1 + MB → MR/MRC → MA → CYM.A"
+      },
+      "press": {
+        "flow_L_min": 265,
+        "path": "P1 → MP → MHOLD → MA → CYM.A"
+      },
+      "hold": {
+        "flow_L_min": 0,
+        "path": "Контроль давления PTA/PTB"
+      },
+      "unload": {
+        "flow_L_min": 600,
+        "path": "CYM.A → MA → MD/OR8 → T0"
+      },
+      "gate_open": {
+        "flow_L_min": 0.0,
+        "path": "Шибер от P1 через VG. ZSF.X открывается после unload"
+      },
+      "eject": {
+        "flow_L_min": 0.0,
+        "path": "TF → ZSF → полость A ГЦ. Подача P1/LP в CYR1/CYR2"
+      },
+      "return": {
+        "flow_L_min": 0.0,
+        "path": "Полость A ГЦ → ZSF → TF через прямое присоединение"
+      },
+      "pre_up": {
+        "flow_L_min": 0.0,
+        "path": "Нет потока MA"
+      },
+      "gate_close": {
+        "flow_L_min": 0.0,
+        "path": "Нет потока MA"
+      },
+      "feed": {
+        "flow_L_min": 0.0,
+        "path": "Нет потока MA"
+      },
+      "pilot_reserve": {
+        "flow_L_min": 0.0,
+        "path": "Нет потока MA"
+      },
+      "emergency_dump": {
+        "flow_L_min": 720,
+        "path": "CYM.A → MA → ME1/ME2 → TEA/TEB"
+      },
+      "residual_dump": {
+        "flow_L_min": 11.0,
+        "path": "CYM.A → MA → MEB1/MEB2 → TEA/TEB"
+      },
+      "rod_dump": {
+        "flow_L_min": 0.0,
+        "path": "CYM.B → MEB → TER, отдельный тракт MB"
+      },
+      "pressure_relief": {
+        "flow_L_min": 265,
+        "path": "CYM.A → MA → RVM → TEM"
+      },
+      "stop_with_residual": {
+        "flow_L_min": 731.0,
+        "path": "ME1/ME2 и MEB1/MEB2 открыты параллельно"
+      }
+    },
+    "design_flow_L_min": 731.0,
+    "simultaneous_emergency_and_315_bar_relief_upper_L_min": 996.0,
+    "pressure_velocity_m_s": 3.514671659946022,
+    "velocity_basis": "design/hydraulics/T-2.9b_circuit.yaml lines.MH: DN40, 265 л/мин",
+    "minimum_total_area_mm2": 3466.4214789043604,
+    "design_equivalent_ID_mm": 66.4348169686677,
+    "candidate_rear_axial_ports_count": 8,
+    "candidate_rear_port_ID_mm": 28,
+    "candidate_total_area_mm2": 4926.017280828795,
+    "candidate_average_design_velocity_m_s": 2.4732624022146155,
+    "candidate_average_coincidence_velocity_m_s": 3.369862315466152,
+    "block_pressure_bar": 315,
+    "block_integrated": [
+      "MP",
+      "MHOLD",
+      "MRC",
+      "MD",
+      "OR8",
+      "ME1",
+      "OE1",
+      "ME2",
+      "OE2",
+      "MEB1",
+      "MEB2",
+      "RVM",
+      "PTA",
+      "PTB"
+    ],
+    "block_connections": {
+      "MH": "Подача P1 к MHOLD после MP, фланец линии MH если MP вынесен",
+      "MRA": "Выход MR из MB на MRC, независимое присоединение к регенерации",
+      "D1_return": "MD/OR8 → TRF → T0.RF",
+      "TEA_TEB": "Два независимых слива ME1+MEB1 и ME2+MEB2 до отдельных вводов T0",
+      "TEM": "RVM → отдельный диффузор T0.EM",
+      "DR_pilot": "Внешние X/Y клапанов, отдельный DR, уставки сохранены",
+      "ZSF_B": "Отдельная посадка и прямой выход ZSF.B в A ГЦ, через MA-блок расход ZSF не проходит"
+    },
+    "cover_and_block_target_L": 1.5,
+    "minimum_ligament_mm": 10,
+    "note": "Вход следующей задачи. Подтвердить распределение потока, герметизацию и FEA крышки Ø520 × 144. Проверить фактический cap_dead_L в T-2.3, при проектировании блока сохранить независимость сливов."
+  },
+  "ma_design_flow_L_min": 731.0,
+  "ma_flows_by_phase": {
+    "pre_down": 0.0,
+    "prefill": 0,
+    "closed_ports": 265,
+    "regen": 519.4,
+    "press": 265,
+    "hold": 0,
+    "unload": 600,
+    "gate_open": 0.0,
+    "eject": 0.0,
+    "return": 0.0,
+    "pre_up": 0.0,
+    "gate_close": 0.0,
+    "feed": 0.0,
+    "pilot_reserve": 0.0,
+    "emergency_dump": 720,
+    "residual_dump": 11.0,
+    "rod_dump": 0.0,
+    "pressure_relief": 265,
+    "stop_with_residual": 731.0
+  },
+  "station_kg": 1651.0017123970388,
+  "station_delta_vs_t29b_kg": -29.794599999999996,
+  "station_mass_changes": [
+    {
+      "element": "MF WK E",
+      "before": "NG50 Double-B WK E",
+      "after": "Снят",
+      "base_kg": 35.0,
+      "revision_kg": 0.0,
+      "delta_kg": -35.0,
+      "source": "https://store.livhaven.com/uploads/rexroth_pdfs/RE_29406_2021-06.pdf",
+      "basis": "Слив A ГЦ через ZSF. Масса 33,9 + 1,1 кг, списывается из T16-07."
+    },
+    {
+      "element": "Блок MF",
+      "before": "Корпус Double-B",
+      "after": "Снят",
+      "base_kg": 16.324599999999997,
+      "revision_kg": 0.0,
+      "delta_kg": -16.324599999999997,
+      "source": "design/hydraulics/station.t29b.yaml",
+      "basis": "Только учтённый корпус T26-MF_housing."
+    },
+    {
+      "element": "ZSF",
+      "before": "NG100 пассивный",
+      "after": "NG100 D00 с пилотом",
+      "base_kg": 15.0,
+      "revision_kg": 15.0,
+      "delta_kg": 0.0,
+      "source": "https://hyquip.co.uk/modules/teapotknowledgehub/uploads/re_20478_202012-6641cdaf5cd78.pdf",
+      "basis": "Тот же типоразмер. Пилотные детали учтены отдельными строками."
+    },
+    {
+      "element": "XZV",
+      "before": "—",
+      "after": "4WE 6 D6X",
+      "base_kg": 0.0,
+      "revision_kg": 1.45,
+      "delta_kg": 1.45,
+      "source": "https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/directional_valves/re23178.pdf",
+      "basis": "Пружинный сброс, соленоид 24 В DC."
+    },
+    {
+      "element": "OXO",
+      "before": "—",
+      "after": "Демпфер Ø1,0",
+      "base_kg": 0.0,
+      "revision_kg": 0.025,
+      "delta_kg": 0.025,
+      "source": "calc/T-2.9c/sources.yaml#station_mass_estimates",
+      "basis": "Шайба в P распределителя, проектная оценка."
+    },
+    {
+      "element": "OXC",
+      "before": "—",
+      "after": "Дроссель Ø1,35",
+      "base_kg": 0.0,
+      "revision_kg": 0.025,
+      "delta_kg": 0.025,
+      "source": "calc/T-2.9c/sources.yaml#station_mass_estimates",
+      "basis": "Вставка в блок X, проектная оценка."
+    },
+    {
+      "element": "CZX",
+      "before": "—",
+      "after": "M-SR 8 KE05",
+      "base_kg": 0.0,
+      "revision_kg": 0.03,
+      "delta_kg": 0.03,
+      "source": "https://apps.boschrexroth.com/products/compact-hydraulics/ch-catalog/pdf/RE20380.pdf",
+      "basis": "Обход OXC в сторону X при подаче."
+    },
+    {
+      "element": "XZR",
+      "before": "—",
+      "after": "Редукционный клапан",
+      "base_kg": 0.0,
+      "revision_kg": 0.5,
+      "delta_kg": 0.5,
+      "source": "calc/T-2.9c/sources.yaml#station_mass_estimates",
+      "basis": "Ограничить питание X ≤150 бар, заложен бюджет на клапан."
+    },
+    {
+      "element": "Блок X и плита XZV",
+      "before": "—",
+      "after": "Блок на X и плита NG6",
+      "base_kg": 0.0,
+      "revision_kg": 4.0,
+      "delta_kg": 4.0,
+      "source": "calc/T-2.9c/sources.yaml#station_mass_estimates",
+      "basis": "Верхняя оценка по сплошным стальным габаритам."
+    },
+    {
+      "element": "Линии и крепёж X",
+      "before": "Пилот MF",
+      "after": "Питание, индивидуальный слив, крепёж",
+      "base_kg": 0.0,
+      "revision_kg": 2.5,
+      "delta_kg": 2.5,
+      "source": "calc/T-2.9c/sources.yaml#station_mass_estimates",
+      "basis": "Прирост по верхней оценке без кредита за старые линии."
+    },
+    {
+      "element": "Контроль пилота ZSF",
+      "before": "ZSC",
+      "after": "PTZX, PTZF, ZSO, контроль малых Δp",
+      "base_kg": 0.0,
+      "revision_kg": 1.0,
+      "delta_kg": 1.0,
+      "source": "calc/T-2.9c/sources.yaml#station_mass_estimates",
+      "basis": "Дополнительные сигналы и крепления, бюджет."
+    },
+    {
+      "element": "Торцевой блок MA",
+      "before": "Разнесённые элементы",
+      "after": "Компактный блок MA",
+      "base_kg": 0.0,
+      "revision_kg": 12.0,
+      "delta_kg": 12.0,
+      "source": "calc/T-2.9c/sources.yaml#station_mass_estimates",
+      "basis": "Проектный резерв сверх переноса существующих клапанов."
+    }
+  ],
+  "machine_A_kg_range": [
+    5123.714190078639,
+    5167.069107843668
+  ],
+  "machine_A_variants": {
+    "with_collar_and_gross_old_front_removal": {
+      "t29b_kg": 5153.508790078639,
+      "t29c_kg": 5123.714190078639,
+      "over_5000_kg": 123.71419007863915,
+      "upper_with_project_allowances_kg": 5159.132190078639
+    },
+    "with_end_collar": {
+      "t29b_kg": 5196.863707843668,
+      "t29c_kg": 5167.069107843668,
+      "over_5000_kg": 167.06910784366755,
+      "upper_with_project_allowances_kg": 5202.487107843667
+    },
+    "without_end_collar": {
+      "t29b_kg": 5162.407336658422,
+      "t29c_kg": 5132.612736658421,
+      "over_5000_kg": 132.61273665842145,
+      "upper_with_project_allowances_kg": 5168.030736658421
+    }
+  },
+  "installed_kW": 33.592999999999996,
+  "installed_power": {
+    "gate_base_kW": 34.068000000000005,
+    "gate_with_new_electrical_load_kW": 34.108000000000004,
+    "station_base_kW": 33.592999999999996,
+    "station_air_option_kW": 35.092999999999996
+  },
   "inherited_MOC_replay_delta_bar": 7.638334409421077e-14,
+  "svg_cross_references": 367,
   "baseline_t29b": {
     "gates": {
       "G-PFACE": {
@@ -300,5 +699,4888 @@
     "mutations_total": 203,
     "mutations_rejected": 203,
     "test_interlocks_passed": 172
-  }
+  },
+  "circuit": {
+    "passed": true,
+    "safety_errors": [],
+    "rod_intensification": {
+      "cap_to_annulus_ratio": 2.0416666666666665,
+      "trapped_rod_at_300_bar_bar": 612.5,
+      "trapped_rod_at_120_bar_bar": 244.99999999999997
+    },
+    "elements": 182,
+    "sensors": 59,
+    "lines": 90,
+    "reference_rows": 125,
+    "physical_phases": 14,
+    "phases_without_flow_path": 0,
+    "unknown_sensor_interlocks": 0,
+    "elements_without_size_or_underrated": 0,
+    "unmapped_reference_steps": [],
+    "reference_mapping": {
+      "pre_down": [
+        "pre_down 1",
+        "pre_down 2",
+        "pre_down 3",
+        "pre_down 4",
+        "pre_down 5"
+      ],
+      "prefill": [
+        "prefill 1",
+        "prefill 2",
+        "prefill 3",
+        "prefill 4",
+        "prefill 5",
+        "prefill 6",
+        "prefill 7",
+        "prefill 8",
+        "prefill 9",
+        "prefill 10",
+        "prefill 11",
+        "prefill 12",
+        "prefill 13",
+        "prefill 14",
+        "prefill 15",
+        "prefill 16",
+        "prefill 17",
+        "prefill 18"
+      ],
+      "closed_ports": [
+        "regen port compression"
+      ],
+      "regen": [
+        "regen 2",
+        "regen 3",
+        "regen 4",
+        "regen 5",
+        "regen 6",
+        "regen 7",
+        "regen 8",
+        "regen 9",
+        "regen 10",
+        "regen 11",
+        "regen 12",
+        "regen 13",
+        "regen 14",
+        "regen 15",
+        "regen 16",
+        "regen 17",
+        "regen 18"
+      ],
+      "press": [
+        "press 1",
+        "press 2",
+        "press 3",
+        "press 4",
+        "press 5",
+        "press 6",
+        "press 7",
+        "press 8",
+        "press 9",
+        "press 10",
+        "press 11",
+        "press 12",
+        "press 13",
+        "press 14",
+        "press 15",
+        "press 16",
+        "press 17",
+        "press 18",
+        "press 19",
+        "press 20",
+        "press 21",
+        "press 22",
+        "press 23",
+        "press 24",
+        "press 25",
+        "press 26",
+        "press 27",
+        "press 28",
+        "press 29",
+        "press 30"
+      ],
+      "hold": [
+        "hold"
+      ],
+      "unload": [
+        "unload"
+      ],
+      "gate_open": [
+        "gate_open 1",
+        "gate_open 2",
+        "gate_open 3",
+        "gate_open 4",
+        "gate_open 5",
+        "gate_open 6",
+        "gate_open 7",
+        "gate_open 8",
+        "gate_open 9",
+        "gate_open 10",
+        "gate_open 11",
+        "gate_open 12",
+        "gate_open 13"
+      ],
+      "eject": [
+        "eject 1",
+        "eject 2",
+        "eject 3",
+        "eject 4",
+        "eject 5",
+        "eject 6",
+        "eject 7",
+        "eject 8",
+        "eject 9",
+        "eject 10",
+        "eject 11",
+        "eject 12",
+        "eject 13",
+        "eject 14",
+        "eject 15",
+        "eject 16",
+        "eject 17"
+      ],
+      "return": [
+        "return 1",
+        "return 2",
+        "return 3",
+        "return 4",
+        "return 5",
+        "return 6",
+        "return 7",
+        "return 8",
+        "return 9"
+      ],
+      "gate_close": [
+        "gate_close 1",
+        "gate_close 2",
+        "gate_close 3",
+        "gate_close 4",
+        "gate_close 5",
+        "gate_close 6",
+        "gate_close 7",
+        "gate_close 8",
+        "gate_close 9"
+      ],
+      "pre_up": [
+        "pre_up 1",
+        "pre_up 2"
+      ],
+      "feed": [
+        "feed"
+      ],
+      "pilot_reserve": [
+        "pilot_reserve"
+      ]
+    },
+    "route_errors": [],
+    "rating_errors": [],
+    "unknown_sensor_references": [],
+    "errors": [],
+    "verified_paths": {
+      "pre_down": [
+        {
+          "from": "P1.P",
+          "to": "PCY.A",
+          "via": [
+            "F1",
+            "PPA"
+          ]
+        },
+        {
+          "from": "PCY.B",
+          "to": "T0.T",
+          "via": [
+            "PL1",
+            "PBT",
+            "F2"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "pre_down/lp": [
+        {
+          "from": "ALP.A",
+          "to": "PCY.A",
+          "via": [
+            "SAL",
+            "PBA",
+            "PAA"
+          ]
+        }
+      ],
+      "prefill": [
+        {
+          "from": "P1.P",
+          "to": "CYR1.A",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYR2.A",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "CYR1.A",
+          "via": [
+            "RG",
+            "RGC"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "CYR2.A",
+          "via": [
+            "RG",
+            "RGC"
+          ]
+        },
+        {
+          "from": "TF.A",
+          "to": "CYM.A",
+          "via": [
+            "ZSF"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "TF.A",
+          "via": [
+            "MBT"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "closed_ports": [
+        {
+          "from": "P1.P",
+          "to": "CYM.A",
+          "via": [
+            "F1",
+            "MP",
+            "MHOLD",
+            "MAI"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "regen": [
+        {
+          "from": "P1.P",
+          "to": "CYM.A",
+          "via": [
+            "F1",
+            "MP",
+            "MHOLD",
+            "MAI"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "CYM.A",
+          "via": [
+            "MR",
+            "MRC",
+            "MAI"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "press": [
+        {
+          "from": "P1.P",
+          "to": "CYM.A",
+          "via": [
+            "F1",
+            "MP",
+            "MHOLD",
+            "MAI"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "T0.T",
+          "via": [
+            "MT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "hold": [
+        {
+          "from": "P1.P",
+          "to": "ALP.A",
+          "via": [
+            "F1",
+            "LCH",
+            "LCC",
+            "SAL"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "unload": [
+        {
+          "from": "CYM.A",
+          "to": "T0.E",
+          "via": [
+            "MAI",
+            "MD",
+            "OR8"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "T0.T",
+          "via": [
+            "MT",
+            "F2"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "ALP.A",
+          "via": [
+            "F1",
+            "LCH",
+            "LCC",
+            "SAL"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "gate_open": [
+        {
+          "from": "P1.P",
+          "to": "CYG.B",
+          "via": [
+            "F1",
+            "VG"
+          ]
+        },
+        {
+          "from": "CYG.A",
+          "to": "T0.T",
+          "via": [
+            "VG",
+            "F2"
+          ]
+        },
+        {
+          "from": "XZR.P",
+          "to": "ZSF.X",
+          "via": [
+            "XZR",
+            "OXO",
+            "XZV",
+            "CZX"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "eject": [
+        {
+          "from": "P1.P",
+          "to": "CYR1.A",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYR2.A",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "TF.A",
+          "to": "CYM.A",
+          "via": [
+            "ZSF"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "TF.A",
+          "via": [
+            "MBT"
+          ]
+        },
+        {
+          "from": "XZR.P",
+          "to": "ZSF.X",
+          "via": [
+            "XZR",
+            "OXO",
+            "XZV",
+            "CZX"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "eject/lp": [
+        {
+          "from": "ALP.A",
+          "to": "CYR1.A",
+          "via": [
+            "SAL",
+            "LR",
+            "LRC"
+          ]
+        },
+        {
+          "from": "ALP.A",
+          "to": "CYR2.A",
+          "via": [
+            "SAL",
+            "LR",
+            "LRC"
+          ]
+        }
+      ],
+      "return": [
+        {
+          "from": "P1.P",
+          "to": "CYR1.B",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYR2.B",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "TF.A",
+          "via": [
+            "ZSF"
+          ]
+        },
+        {
+          "from": "TF.A",
+          "to": "CYM.B",
+          "via": [
+            "MC"
+          ]
+        },
+        {
+          "from": "XZR.P",
+          "to": "ZSF.X",
+          "via": [
+            "XZR",
+            "OXO",
+            "XZV",
+            "CZX"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "gate_close": [
+        {
+          "from": "P1.P",
+          "to": "CYG.A",
+          "via": [
+            "F1",
+            "VG"
+          ]
+        },
+        {
+          "from": "CYG.B",
+          "to": "T0.T",
+          "via": [
+            "VG",
+            "F2"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "pre_up": [
+        {
+          "from": "P1.P",
+          "to": "PCY.B",
+          "via": [
+            "F1",
+            "PPB"
+          ]
+        },
+        {
+          "from": "PCY.A",
+          "to": "T0.T",
+          "via": [
+            "PAT",
+            "F2"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "pre_up/lp": [
+        {
+          "from": "ALP.A",
+          "to": "PCY.B",
+          "via": [
+            "SAL",
+            "PBB",
+            "PAB"
+          ]
+        }
+      ],
+      "feed": [
+        {
+          "from": "P1.P",
+          "to": "ALP.A",
+          "via": [
+            "F1",
+            "LCH",
+            "LCC",
+            "SAL"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "pilot_reserve": [
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "T0.S",
+          "to": "P1.S",
+          "via": []
+        },
+        {
+          "from": "P1.S",
+          "to": "P1.P",
+          "via": [
+            "P1"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "F1.A",
+          "via": [
+            "F1"
+          ]
+        },
+        {
+          "from": "ZU.P",
+          "to": "ZU.X",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "T0.C",
+          "to": "PC.S",
+          "via": []
+        },
+        {
+          "from": "T0.S",
+          "to": "PX.S",
+          "via": []
+        },
+        {
+          "from": "PX.S",
+          "to": "SAX.A",
+          "via": [
+            "PX",
+            "XC",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PXA.S",
+          "to": "SAX.A",
+          "via": [
+            "PXA",
+            "XCA",
+            "FX",
+            "SAX"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "WCP",
+            "GL",
+            "WCF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "P1.Z",
+          "via": [
+            "SAX",
+            "XZD"
+          ]
+        }
+      ],
+      "eject+pre_up": [
+        {
+          "from": "P1.P",
+          "to": "CYR1.A",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYR2.A",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "TF.A",
+          "to": "CYM.A",
+          "via": [
+            "ZSF"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "TF.A",
+          "via": [
+            "MBT"
+          ]
+        },
+        {
+          "from": "XZR.P",
+          "to": "ZSF.X",
+          "via": [
+            "XZR",
+            "OXO",
+            "XZV",
+            "CZX"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "PCY.B",
+          "via": [
+            "F1",
+            "PPB"
+          ]
+        },
+        {
+          "from": "PCY.A",
+          "to": "T0.T",
+          "via": [
+            "PAT",
+            "F2"
+          ]
+        }
+      ],
+      "return+pre_up": [
+        {
+          "from": "P1.P",
+          "to": "CYR1.B",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYR2.B",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "TF.A",
+          "via": [
+            "ZSF"
+          ]
+        },
+        {
+          "from": "TF.A",
+          "to": "CYM.B",
+          "via": [
+            "MC"
+          ]
+        },
+        {
+          "from": "XZR.P",
+          "to": "ZSF.X",
+          "via": [
+            "XZR",
+            "OXO",
+            "XZV",
+            "CZX"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "PCY.B",
+          "via": [
+            "F1",
+            "PPB"
+          ]
+        },
+        {
+          "from": "PCY.A",
+          "to": "T0.T",
+          "via": [
+            "PAT",
+            "F2"
+          ]
+        }
+      ],
+      "return+gate_close": [
+        {
+          "from": "P1.P",
+          "to": "CYR1.B",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYR2.B",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "TF.A",
+          "via": [
+            "ZSF"
+          ]
+        },
+        {
+          "from": "TF.A",
+          "to": "CYM.B",
+          "via": [
+            "MC"
+          ]
+        },
+        {
+          "from": "XZR.P",
+          "to": "ZSF.X",
+          "via": [
+            "XZR",
+            "OXO",
+            "XZV",
+            "CZX"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYG.A",
+          "via": [
+            "F1",
+            "VG"
+          ]
+        },
+        {
+          "from": "CYG.B",
+          "to": "T0.T",
+          "via": [
+            "VG",
+            "F2"
+          ]
+        }
+      ],
+      "return+gate_close+pre_up": [
+        {
+          "from": "P1.P",
+          "to": "CYR1.B",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYR2.B",
+          "via": [
+            "F1",
+            "RC",
+            "VR"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.T",
+          "via": [
+            "VR",
+            "RT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "TF.A",
+          "via": [
+            "ZSF"
+          ]
+        },
+        {
+          "from": "TF.A",
+          "to": "CYM.B",
+          "via": [
+            "MC"
+          ]
+        },
+        {
+          "from": "XZR.P",
+          "to": "ZSF.X",
+          "via": [
+            "XZR",
+            "OXO",
+            "XZV",
+            "CZX"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "CYG.A",
+          "via": [
+            "F1",
+            "VG"
+          ]
+        },
+        {
+          "from": "CYG.B",
+          "to": "T0.T",
+          "via": [
+            "VG",
+            "F2"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "PCY.B",
+          "via": [
+            "F1",
+            "PPB"
+          ]
+        },
+        {
+          "from": "PCY.A",
+          "to": "T0.T",
+          "via": [
+            "PAT",
+            "F2"
+          ]
+        }
+      ],
+      "gate_close+pre_up": [
+        {
+          "from": "P1.P",
+          "to": "CYG.A",
+          "via": [
+            "F1",
+            "VG"
+          ]
+        },
+        {
+          "from": "CYG.B",
+          "to": "T0.T",
+          "via": [
+            "VG",
+            "F2"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "PCY.B",
+          "via": [
+            "F1",
+            "PPB"
+          ]
+        },
+        {
+          "from": "PCY.A",
+          "to": "T0.T",
+          "via": [
+            "PAT",
+            "F2"
+          ]
+        }
+      ],
+      "pilot_idle": [
+        {
+          "from": "PX.P",
+          "to": "T0.T",
+          "via": [
+            "XV",
+            "F2"
+          ]
+        },
+        {
+          "from": "PXA.P",
+          "to": "T0.T",
+          "via": [
+            "XVA",
+            "F2"
+          ]
+        }
+      ],
+      "pilot_main_priority": [
+        {
+          "from": "PX.P",
+          "to": "T0.T",
+          "via": [
+            "XV",
+            "F2"
+          ]
+        }
+      ],
+      "pilot_booster_priority": [
+        {
+          "from": "PXA.P",
+          "to": "T0.T",
+          "via": [
+            "XVA",
+            "F2"
+          ]
+        }
+      ],
+      "relief_pre_A": [
+        {
+          "from": "PCY.A",
+          "to": "T0.EP",
+          "via": [
+            "RVA"
+          ]
+        }
+      ],
+      "relief_pre_B": [
+        {
+          "from": "PCY.B",
+          "to": "T0.EQ",
+          "via": [
+            "RVP"
+          ]
+        }
+      ],
+      "transition_unload": [
+        {
+          "from": "P1.P",
+          "to": "T0.T",
+          "via": [
+            "ZN",
+            "F2"
+          ]
+        }
+      ],
+      "fill_balance_in": [
+        {
+          "from": "PC.P",
+          "to": "TF.A",
+          "via": [
+            "BAL"
+          ]
+        }
+      ],
+      "fill_balance_out": [
+        {
+          "from": "TF.A",
+          "to": "T0.T",
+          "via": [
+            "BAL",
+            "F2"
+          ]
+        }
+      ],
+      "relief_tank_oil": [
+        {
+          "from": "TF.A",
+          "to": "T0.ET",
+          "via": [
+            "RTF"
+          ]
+        }
+      ],
+      "cool_water": [
+        {
+          "from": "WBR.IN",
+          "to": "WBR.OUT",
+          "via": [
+            "WF",
+            "WV",
+            "WFT",
+            "GL"
+          ]
+        }
+      ],
+      "cool_air": [
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "ACP",
+            "CAPA",
+            "E1",
+            "FT1",
+            "CAPB",
+            "ACF",
+            "FT",
+            "CD"
+          ]
+        },
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "ACP",
+            "CAPA",
+            "E2",
+            "FT2",
+            "CAPB",
+            "ACF",
+            "FT",
+            "CD"
+          ]
+        }
+      ],
+      "cool_bypass": [
+        {
+          "from": "PC.S",
+          "to": "T0.R",
+          "via": [
+            "PC",
+            "CB",
+            "CD"
+          ]
+        }
+      ],
+      "relief_dfe_Z": [
+        {
+          "from": "P1.Z",
+          "to": "T0.EZ",
+          "via": [
+            "RVZ"
+          ]
+        }
+      ],
+      "handover_regen_press": [
+        {
+          "from": "CYM.B",
+          "to": "T0.T",
+          "via": [
+            "MT",
+            "F2"
+          ]
+        },
+        {
+          "from": "CYR1.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR2.A",
+          "to": "T0.RF",
+          "via": [
+            "RFA"
+          ]
+        },
+        {
+          "from": "CYR1.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "CYR2.B",
+          "to": "T0.RF",
+          "via": [
+            "RFB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.A",
+          "via": [
+            "RCA"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR1.B",
+          "via": [
+            "RCB"
+          ]
+        },
+        {
+          "from": "T0.RF",
+          "to": "CYR2.B",
+          "via": [
+            "RCB"
+          ]
+        }
+      ],
+      "zsf_after_unload": [
+        {
+          "from": "XZR.P",
+          "to": "ZSF.X",
+          "via": [
+            "XZR",
+            "OXO",
+            "XZV",
+            "CZX"
+          ]
+        }
+      ],
+      "zsf_after_return": [
+        {
+          "from": "ZSF.X",
+          "to": "T0.DZX",
+          "via": [
+            "OXC",
+            "XZV"
+          ]
+        }
+      ],
+      "stop": [
+        {
+          "from": "CYM.A",
+          "to": "T0.EA",
+          "via": [
+            "MAI",
+            "ME1",
+            "OE1"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EA",
+          "via": [
+            "MAI",
+            "MEB1"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EB",
+          "via": [
+            "MAI",
+            "ME2",
+            "OE2"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EB",
+          "via": [
+            "MAI",
+            "MEB2"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "T0.ER",
+          "via": [
+            "MEB"
+          ]
+        },
+        {
+          "from": "ALP.A",
+          "to": "T0.T",
+          "via": [
+            "SAL",
+            "F2"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "T0.T",
+          "via": [
+            "SAX",
+            "F2"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "T0.U",
+          "via": [
+            "ZU"
+          ]
+        },
+        {
+          "from": "ZU.X",
+          "to": "T0.DZ",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "PX.P",
+          "to": "T0.T",
+          "via": [
+            "XV",
+            "F2"
+          ]
+        },
+        {
+          "from": "PXA.P",
+          "to": "T0.T",
+          "via": [
+            "XVA",
+            "F2"
+          ]
+        }
+      ],
+      "nose_loss": [
+        {
+          "from": "CYM.A",
+          "to": "T0.EA",
+          "via": [
+            "MAI",
+            "ME1",
+            "OE1"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EA",
+          "via": [
+            "MAI",
+            "MEB1"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EB",
+          "via": [
+            "MAI",
+            "ME2",
+            "OE2"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EB",
+          "via": [
+            "MAI",
+            "MEB2"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "T0.ER",
+          "via": [
+            "MEB"
+          ]
+        },
+        {
+          "from": "ALP.A",
+          "to": "T0.T",
+          "via": [
+            "SAL",
+            "F2"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "T0.T",
+          "via": [
+            "SAX",
+            "F2"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "T0.U",
+          "via": [
+            "ZU"
+          ]
+        },
+        {
+          "from": "ZU.X",
+          "to": "T0.DZ",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "PX.P",
+          "to": "T0.T",
+          "via": [
+            "XV",
+            "F2"
+          ]
+        },
+        {
+          "from": "PXA.P",
+          "to": "T0.T",
+          "via": [
+            "XVA",
+            "F2"
+          ]
+        }
+      ],
+      "zsf_pilot_loss": [
+        {
+          "from": "CYM.A",
+          "to": "T0.EA",
+          "via": [
+            "MAI",
+            "ME1",
+            "OE1"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EA",
+          "via": [
+            "MAI",
+            "MEB1"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EB",
+          "via": [
+            "MAI",
+            "ME2",
+            "OE2"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EB",
+          "via": [
+            "MAI",
+            "MEB2"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "T0.ER",
+          "via": [
+            "MEB"
+          ]
+        },
+        {
+          "from": "ALP.A",
+          "to": "T0.T",
+          "via": [
+            "SAL",
+            "F2"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "T0.T",
+          "via": [
+            "SAX",
+            "F2"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "T0.U",
+          "via": [
+            "ZU"
+          ]
+        },
+        {
+          "from": "ZU.X",
+          "to": "T0.DZ",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "PX.P",
+          "to": "T0.T",
+          "via": [
+            "XV",
+            "F2"
+          ]
+        },
+        {
+          "from": "PXA.P",
+          "to": "T0.T",
+          "via": [
+            "XVA",
+            "F2"
+          ]
+        },
+        {
+          "from": "ZSF.X",
+          "to": "T0.DZX",
+          "via": [
+            "OXC",
+            "XZV"
+          ]
+        }
+      ],
+      "zsf_position_fault": [
+        {
+          "from": "CYM.A",
+          "to": "T0.EA",
+          "via": [
+            "MAI",
+            "ME1",
+            "OE1"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EA",
+          "via": [
+            "MAI",
+            "MEB1"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EB",
+          "via": [
+            "MAI",
+            "ME2",
+            "OE2"
+          ]
+        },
+        {
+          "from": "CYM.A",
+          "to": "T0.EB",
+          "via": [
+            "MAI",
+            "MEB2"
+          ]
+        },
+        {
+          "from": "CYM.B",
+          "to": "T0.ER",
+          "via": [
+            "MEB"
+          ]
+        },
+        {
+          "from": "ALP.A",
+          "to": "T0.T",
+          "via": [
+            "SAL",
+            "F2"
+          ]
+        },
+        {
+          "from": "AX.A",
+          "to": "T0.T",
+          "via": [
+            "SAX",
+            "F2"
+          ]
+        },
+        {
+          "from": "P1.P",
+          "to": "T0.U",
+          "via": [
+            "ZU"
+          ]
+        },
+        {
+          "from": "ZU.X",
+          "to": "T0.DZ",
+          "via": [
+            "ZUP"
+          ]
+        },
+        {
+          "from": "PX.P",
+          "to": "T0.T",
+          "via": [
+            "XV",
+            "F2"
+          ]
+        },
+        {
+          "from": "PXA.P",
+          "to": "T0.T",
+          "via": [
+            "XVA",
+            "F2"
+          ]
+        },
+        {
+          "from": "ZSF.X",
+          "to": "T0.DZX",
+          "via": [
+            "OXC",
+            "XZV"
+          ]
+        }
+      ]
+    },
+    "mutations": {
+      "total": 227,
+      "rejected": 227,
+      "cases": [
+        {
+          "name": "remove_float_valve",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "unknown command RFA=float",
+            "unknown command RFA=float",
+            "unknown command RFA=float",
+            "closed_ports: CYR1.A must float and refill from tank without pump/LP feed",
+            "closed_ports: CYR2.A must float and refill from tank without pump/LP feed"
+          ]
+        },
+        {
+          "name": "reverse_makeup_check",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "closed_ports: CYR1.B must float and refill from tank without pump/LP feed",
+            "closed_ports: CYR2.B must float and refill from tank without pump/LP feed",
+            "regen: CYR1.B must float and refill from tank without pump/LP feed",
+            "regen: CYR2.B must float and refill from tank without pump/LP feed",
+            "press: CYR1.B must float and refill from tank without pump/LP feed"
+          ]
+        },
+        {
+          "name": "reverse_regen_seat",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "MR: port A exposed to high cap pressure or loss of seat separation",
+            "regen: rod pressure can intensify with cap feed and blocked rod port",
+            "regen: CYM.B → CYM.A, [['MR', 'MRC']]"
+          ]
+        },
+        {
+          "name": "connect_cap_to_MR_A",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "MR: port A exposed to high cap pressure or loss of seat separation",
+            "MR.A: trapped volume without independent pressure relief via RMR",
+            "regen: rod pressure can intensify with cap feed and blocked rod port",
+            "regen: CYM.B → CYM.A, [['MR', 'MRC']]"
+          ]
+        },
+        {
+          "name": "close_unpowered_unloader",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "deenergized ZU: expected open",
+            "deenergized: missing safe route P1.P → T0.U via ('ZU',)"
+          ]
+        },
+        {
+          "name": "close_unpowered_cap_dump",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "deenergized ME2: expected open",
+            "deenergized: missing safe route CYM.A → T0.EB via ('ME2', 'OE2')"
+          ]
+        },
+        {
+          "name": "trap_unpowered_low_pressure_acc",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "deenergized SAL: expected bleed",
+            "deenergized: missing safe route ALP.A → T0.T via ('SAL', 'F2')"
+          ]
+        },
+        {
+          "name": "trap_unpowered_pilot_acc",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "deenergized SAX: expected bleed",
+            "deenergized: missing safe route AX.A → T0.T via ('SAX', 'F2')"
+          ]
+        },
+        {
+          "name": "remove_rod_fault_dump",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "deenergized MEB: expected open",
+            "deenergized: missing safe route CYM.B → T0.ER via ('MEB',)",
+            "unknown command MEB=open",
+            "stop: missing safe route CYM.B → T0.ER via ('MEB',)",
+            "unknown command MEB=open"
+          ]
+        },
+        {
+          "name": "remove_rod_relief",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "CYM.B: trapped volume without independent pressure relief via RVB",
+            "hold_decompression: missing function components",
+            "independent_fault_dump: missing function components"
+          ]
+        },
+        {
+          "name": "remove_oil_relief",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "unknown command RTF=relief",
+            "TF: missing independent oil side relief to tank",
+            "TF.A: trapped volume without independent pressure relief via RTF",
+            "relief_tank_oil: TF.A → T0.ET, [['RTF']]",
+            "TET: line connects fewer than two ports"
+          ]
+        },
+        {
+          "name": "remove_press_nose_and_gate",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "press: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/press/additional_conditions: missing ['gate_closed', 'nose1_seated', 'nose2_seated']"
+          ]
+        },
+        {
+          "name": "remove_gate_cap_safe",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "gate_open: missing safety conditions ['cap1_bar <= 3', 'cap2_bar <= 3']"
+          ]
+        },
+        {
+          "name": "remove_return_cap_safe",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "return: safe cap channels and rod pressure required before opening"
+          ]
+        },
+        {
+          "name": "remove_MBT_pressure_guard",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "eject: low-pressure TF opening interlock missing",
+            "eject: cap pressure must not drive oil into TF at the beginning of motion"
+          ]
+        },
+        {
+          "name": "press_MR_and_MT_overlap",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "press: MR and MT overlap outside timed handover",
+            "press: missing pilot/drain for MR: SAX.A → MR.X"
+          ]
+        },
+        {
+          "name": "press_rod_ports_blocked",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "press: rod pressure can intensify with cap feed and blocked rod port",
+            "press: CYM.B → T0.T, [['MT']]"
+          ]
+        },
+        {
+          "name": "remove_handover_overlap_opening",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "handover: exclusive timed edge overlap with pump isolated and rod pressure monitored",
+            "handover: MT must open to tank before MR closes",
+            "handover_regen_press: CYM.B → T0.T, [['MT', 'F2']]"
+          ]
+        },
+        {
+          "name": "block_nose_before_it_moves",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "pre_up: nose clearance must be proved after command by the travel/deadline"
+          ]
+        },
+        {
+          "name": "unknown_guard_sensor",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "press: verify both edges before resuming MP",
+            "press: VR at center and both float positions required",
+            "press: absent_sensor"
+          ]
+        },
+        {
+          "name": "underrated_cap_relief",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "RVM: pressure rating below design",
+            "RVM.P: pressure rating 250 < 315 bar"
+          ]
+        },
+        {
+          "name": "energize_MP_in_overlap",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "handover: exclusive timed edge overlap with pump isolated and rod pressure monitored",
+            "handover: power feed still reaches MA",
+            "handover_regen_press: unintended P1.P → CYM.A"
+          ]
+        },
+        {
+          "name": "wrong_ZSF_installation",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "ZSF: application case 4, available 950 L/min; case 2 required"
+          ]
+        },
+        {
+          "name": "remove_eject_gate_permission",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "eject: live mechanical permission and stop on loss required"
+          ]
+        },
+        {
+          "name": "remove_gate_close_ram_permission",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "gate_close: live mechanical permission and stop on loss required"
+          ]
+        },
+        {
+          "name": "remove_feed_nose_permissions",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "feed: live mechanical permission and stop on loss required"
+          ]
+        },
+        {
+          "name": "remove_eject_gate_condition",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "eject: live mechanical permission and stop on loss required",
+            "phases/eject/conditions: missing ['gate_open', 'rapid_hydraulics_proven']"
+          ]
+        },
+        {
+          "name": "increase_gate_close_ram_limit",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "gate_close: live mechanical permission and stop on loss required",
+            "phases/gate_close/conditions: missing ['ram_mm <= 285']"
+          ]
+        },
+        {
+          "name": "remove_feed_nose2_condition",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "feed: live mechanical permission and stop on loss required"
+          ]
+        },
+        {
+          "name": "common_ZUP_drain",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "deenergized: missing safe route ZU.X → T0.DZ via ('ZUP',)",
+            "stop: missing safe route ZU.X → T0.DZ via ('ZUP',)",
+            "nose_loss: missing safe route ZU.X → T0.DZ via ('ZUP',)",
+            "zsf_pilot_loss: missing safe route ZU.X → T0.DZ via ('ZUP',)",
+            "zsf_position_fault: missing safe route ZU.X → T0.DZ via ('ZUP',)"
+          ]
+        },
+        {
+          "name": "unpowered_MD_opens",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "MD: closed when de-energized required",
+            "gate_open: keep main pressure supply, decompression and main regeneration isolated",
+            "eject: keep main pressure supply, decompression and main regeneration isolated",
+            "hold: unintended CYM.A → T0.E"
+          ]
+        },
+        {
+          "name": "hold_loses_rapid_float",
+          "status": "FAIL",
+          "new": false,
+          "diagnostics": [
+            "hold: keep both rapid cylinders floating",
+            "hold: CYR1.B → T0.RF, [['RFB']]",
+            "hold: CYR2.B → T0.RF, [['RFB']]"
+          ]
+        },
+        {
+          "name": "guard_library_press_chain:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/press_chain: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "guard_library_press_chain:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/press_chain: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "guard_library_press_chain:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/press_chain: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "guard_library_press_chain:zsf_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/press_chain: missing ['zsf_closed']"
+          ]
+        },
+        {
+          "name": "guard_library_press_chain:mbt_locked",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/press_chain: missing ['mbt_locked']"
+          ]
+        },
+        {
+          "name": "guard_library_service:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/service: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "guard_library_service:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/service: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "guard_library_service:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/service: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "guard_library_fill_chain:prefill_bar >= 0.55",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/fill_chain: missing ['prefill_bar >= 0.55']"
+          ]
+        },
+        {
+          "name": "guard_library_fill_chain:prefill_bar < 1.2",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "guard_library/fill_chain: missing ['prefill_bar < 1.2']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_press_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/press/conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_press_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/press/conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_press_conditions:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/press/conditions: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_press_conditions:zsf_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/press/conditions: missing ['zsf_closed']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_press_conditions:mbt_locked",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/press/conditions: missing ['mbt_locked']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_pre_down_conditions:cap1_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/pre_down/conditions: missing ['cap1_bar <= 3']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_pre_down_conditions:cap2_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/pre_down/conditions: missing ['cap2_bar <= 3']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_pre_up_conditions:cap1_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/pre_up/conditions: missing ['cap1_bar <= 3']"
+          ]
+        },
+        {
+          "name": "mechanical_permissions_pre_up_conditions:cap2_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "mechanical_permissions/pre_up/conditions: missing ['cap2_bar <= 3']"
+          ]
+        },
+        {
+          "name": "phases_prefill_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "phases_prefill_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "phases_prefill_conditions:rg_open_proven",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/conditions: missing ['rg_open_proven']"
+          ]
+        },
+        {
+          "name": "phases_prefill_conditions:rt_closed_proven",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/conditions: missing ['rt_closed_proven']"
+          ]
+        },
+        {
+          "name": "phases_prefill_conditions:rapid_hydraulics_proven",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/conditions: missing ['rapid_hydraulics_proven']"
+          ]
+        },
+        {
+          "name": "phases_eject_conditions:gate_open",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "eject: live mechanical permission and stop on loss required",
+            "phases/eject/conditions: missing ['gate_open']"
+          ]
+        },
+        {
+          "name": "phases_eject_conditions:rapid_hydraulics_proven",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/eject/conditions: missing ['rapid_hydraulics_proven']"
+          ]
+        },
+        {
+          "name": "phases_return_conditions:rapid_hydraulics_proven",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/return/conditions: missing ['rapid_hydraulics_proven']"
+          ]
+        },
+        {
+          "name": "phases_closed_ports_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/closed_ports/conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "phases_closed_ports_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/closed_ports/conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "phases_closed_ports_conditions:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/closed_ports/conditions: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "phases_closed_ports_conditions:zsf_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "closed_ports: MBT WK must be piloted closed and ZSF seated",
+            "phases/closed_ports/conditions: missing ['zsf_closed']",
+            "closed_ports: pressurization requires valid closed feedback"
+          ]
+        },
+        {
+          "name": "phases_closed_ports_conditions:mbt_locked",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "closed_ports: MBT WK must be piloted closed and ZSF seated",
+            "phases/closed_ports/conditions: missing ['mbt_locked']"
+          ]
+        },
+        {
+          "name": "phases_press_additional_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "press: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/press/additional_conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "phases_press_additional_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "press: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/press/additional_conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "phases_press_additional_conditions:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "press: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/press/additional_conditions: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "phases_press_additional_conditions:zsf_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "press: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "press: MBT WK must be piloted closed and ZSF seated",
+            "phases/press/additional_conditions: missing ['zsf_closed']",
+            "press: pressurization requires valid closed feedback"
+          ]
+        },
+        {
+          "name": "phases_press_additional_conditions:mbt_locked",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "press: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "press: MBT WK must be piloted closed and ZSF seated",
+            "phases/press/additional_conditions: missing ['mbt_locked']"
+          ]
+        },
+        {
+          "name": "phases_regen_additional_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "regen: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/regen/additional_conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "phases_regen_additional_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "regen: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/regen/additional_conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "phases_regen_additional_conditions:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "regen: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/regen/additional_conditions: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "phases_regen_additional_conditions:zsf_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "regen: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "regen: MBT WK must be piloted closed and ZSF seated",
+            "phases/regen/additional_conditions: missing ['zsf_closed']",
+            "regen: pressurization requires valid closed feedback"
+          ]
+        },
+        {
+          "name": "phases_regen_additional_conditions:mbt_locked",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "regen: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "regen: MBT WK must be piloted closed and ZSF seated",
+            "phases/regen/additional_conditions: missing ['mbt_locked']"
+          ]
+        },
+        {
+          "name": "phases_hold_additional_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "hold: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/hold/additional_conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "phases_hold_additional_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "hold: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/hold/additional_conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "phases_hold_additional_conditions:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "hold: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "phases/hold/additional_conditions: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "phases_hold_additional_conditions:zsf_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "hold: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "hold: MBT WK must be piloted closed and ZSF seated",
+            "phases/hold/additional_conditions: missing ['zsf_closed']",
+            "hold: pressurization requires valid closed feedback"
+          ]
+        },
+        {
+          "name": "phases_hold_additional_conditions:mbt_locked",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "hold: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "hold: MBT WK must be piloted closed and ZSF seated",
+            "phases/hold/additional_conditions: missing ['mbt_locked']"
+          ]
+        },
+        {
+          "name": "phases_unload_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/unload/conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "phases_unload_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/unload/conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "phases_unload_conditions:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/unload/conditions: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "phases_gate_open_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/gate_open/conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "phases_gate_open_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/gate_open/conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "phases_pre_down_conditions:cap1_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_down/conditions: missing ['cap1_bar <= 3']"
+          ]
+        },
+        {
+          "name": "phases_pre_down_conditions:cap2_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_down/conditions: missing ['cap2_bar <= 3']"
+          ]
+        },
+        {
+          "name": "phases_pre_down_conditions:pre_a_bar <= 132",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_down/conditions: missing ['pre_a_bar <= 132']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_conditions:cap1_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/conditions: missing ['cap1_bar <= 3']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_conditions:cap2_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/conditions: missing ['cap2_bar <= 3']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_entry_conditions:ram_mm >= 295",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/entry_conditions: missing ['ram_mm >= 295']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_entry_conditions:gate_open",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/entry_conditions: missing ['gate_open']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_entry_conditions:cap1_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/entry_conditions: missing ['cap1_bar <= 3']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_entry_conditions:cap2_bar <= 3",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/entry_conditions: missing ['cap2_bar <= 3']"
+          ]
+        },
+        {
+          "name": "phases_gate_close_conditions:ram_mm <= 285",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "gate_close: live mechanical permission and stop on loss required",
+            "phases/gate_close/conditions: missing ['ram_mm <= 285']"
+          ]
+        },
+        {
+          "name": "phases_pilot_reserve_conditions:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pilot_reserve/conditions: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "phases_pilot_reserve_conditions:ram_mm <= 1",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pilot_reserve/conditions: missing ['ram_mm <= 1']"
+          ]
+        },
+        {
+          "name": "phases_pilot_reserve_conditions:shoe_mm <= 1",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pilot_reserve/conditions: missing ['shoe_mm <= 1']"
+          ]
+        },
+        {
+          "name": "phases_pilot_reserve_conditions:nose1_clear",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pilot_reserve/conditions: missing ['nose1_clear']"
+          ]
+        },
+        {
+          "name": "phases_pilot_reserve_conditions:nose2_clear",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pilot_reserve/conditions: missing ['nose2_clear']"
+          ]
+        },
+        {
+          "name": "switching_windows_handover_regen_press_additional_conditions:nose1_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "switching_windows/handover_regen_press/additional_conditions: missing ['nose1_seated']"
+          ]
+        },
+        {
+          "name": "switching_windows_handover_regen_press_additional_conditions:nose2_seated",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "switching_windows/handover_regen_press/additional_conditions: missing ['nose2_seated']"
+          ]
+        },
+        {
+          "name": "switching_windows_handover_regen_press_additional_conditions:gate_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "switching_windows/handover_regen_press/additional_conditions: missing ['gate_closed']"
+          ]
+        },
+        {
+          "name": "switching_windows_handover_regen_press_additional_conditions:zsf_closed",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "switching_windows/handover_regen_press/additional_conditions: missing ['zsf_closed']"
+          ]
+        },
+        {
+          "name": "switching_windows_handover_regen_press_additional_conditions:mbt_locked",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "switching_windows/handover_regen_press/additional_conditions: missing ['mbt_locked']"
+          ]
+        },
+        {
+          "name": "switching_windows_handover_regen_press_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "switching_windows/handover_regen_press/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "switching_windows_handover_regen_press_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "switching_windows/handover_regen_press/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "switching_windows_handover_regen_press_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "switching_windows/handover_regen_press/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "operating_branches_cool_water_entry_conditions:oil_C >= 45",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "operating_branches/cool_water/entry_conditions: missing ['oil_C >= 45']"
+          ]
+        },
+        {
+          "name": "operating_branches_cool_water_continuation_conditions:water_flow_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "operating_branches/cool_water/continuation_conditions: missing ['water_flow_ok']"
+          ]
+        },
+        {
+          "name": "operating_branches_cool_water_exit_conditions:oil_C <= 42",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "operating_branches/cool_water/exit_conditions: missing ['oil_C <= 42']"
+          ]
+        },
+        {
+          "name": "cooling_run_proof_water_oil_guards:cool_flow_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "cooling_run_proof/water/oil_guards: missing ['cool_flow_ok']"
+          ]
+        },
+        {
+          "name": "cooling_run_proof_water_oil_guards:oil_C <= 55",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "cooling_run_proof/water/oil_guards: missing ['oil_C <= 55']"
+          ]
+        },
+        {
+          "name": "cooling_run_proof_water_on_demand_water_guards:water_flow_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "cooling_run_proof/water/on_demand_water_guards: missing ['water_flow_ok']"
+          ]
+        },
+        {
+          "name": "cooling_run_proof_air_oil_guards:cool_flow_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "cooling_run_proof/air/oil_guards: missing ['cool_flow_ok']"
+          ]
+        },
+        {
+          "name": "cooling_run_proof_air_oil_guards:cooler_1_flow_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "cooling_run_proof/air/oil_guards: missing ['cooler_1_flow_ok']"
+          ]
+        },
+        {
+          "name": "cooling_run_proof_air_oil_guards:cooler_2_flow_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "cooling_run_proof/air/oil_guards: missing ['cooler_2_flow_ok']"
+          ]
+        },
+        {
+          "name": "cooling_run_proof_air_oil_guards:oil_C <= 55",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "cooling_run_proof/air/oil_guards: missing ['oil_C <= 55']"
+          ]
+        },
+        {
+          "name": "phases_pre_down_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_down/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_pre_down_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_down/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_pre_down_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_down/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_prefill_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_prefill_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_prefill_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_closed_ports_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/closed_ports/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_closed_ports_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/closed_ports/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_closed_ports_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/closed_ports/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_regen_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/regen/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_regen_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/regen/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_regen_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/regen/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_press_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/press/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_press_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/press/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_press_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/press/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_hold_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/hold/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_hold_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/hold/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_hold_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/hold/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_unload_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/unload/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_unload_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/unload/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_unload_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/unload/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_gate_open_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/gate_open/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_gate_open_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/gate_open/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_gate_open_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/gate_open/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_eject_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/eject/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_eject_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/eject/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_eject_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/eject/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_return_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/return/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_return_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/return/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_return_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/return/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_gate_close_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/gate_close/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_gate_close_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/gate_close/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_gate_close_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/gate_close/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_pre_up_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pre_up/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_feed_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/feed/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_feed_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/feed/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_feed_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/feed/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_pilot_reserve_common_conditions:selected_cooling_ok",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pilot_reserve/common_conditions: missing ['selected_cooling_ok']"
+          ]
+        },
+        {
+          "name": "phases_pilot_reserve_common_conditions:dfe_z_bar >= 20",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pilot_reserve/common_conditions: missing ['dfe_z_bar >= 20']"
+          ]
+        },
+        {
+          "name": "phases_pilot_reserve_common_conditions:dfe_z_bar <= 50",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/pilot_reserve/common_conditions: missing ['dfe_z_bar <= 50']"
+          ]
+        },
+        {
+          "name": "phases_prefill_additional_conditions:prefill_bar >= 0.55",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/prefill/additional_conditions: missing ['prefill_bar >= 0.55']"
+          ]
+        },
+        {
+          "name": "phases_prefill_additional_conditions:prefill_bar < 1.2",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "prefill: low-pressure TF opening interlock missing",
+            "phases/prefill/additional_conditions: missing ['prefill_bar < 1.2']"
+          ]
+        },
+        {
+          "name": "phases_eject_additional_conditions:prefill_bar >= 0.55",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/eject/additional_conditions: missing ['prefill_bar >= 0.55']"
+          ]
+        },
+        {
+          "name": "phases_eject_additional_conditions:prefill_bar < 1.2",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "eject: low-pressure TF opening interlock missing",
+            "phases/eject/additional_conditions: missing ['prefill_bar < 1.2']"
+          ]
+        },
+        {
+          "name": "phases_return_additional_conditions:prefill_bar >= 0.55",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/return/additional_conditions: missing ['prefill_bar >= 0.55']"
+          ]
+        },
+        {
+          "name": "phases_return_additional_conditions:prefill_bar < 1.2",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "phases/return/additional_conditions: missing ['prefill_bar < 1.2']"
+          ]
+        },
+        {
+          "name": "merge_nose_channels",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "Nose: both independent seated sensors are required",
+            "duplicate sensor tags",
+            "closed_ports: nose2_seated",
+            "gate_open: nose2_seated",
+            "handover_regen_press: nose2_seated"
+          ]
+        },
+        {
+          "name": "remove_nose_trip",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "Nose: either channel must trip independent safety outputs"
+          ]
+        },
+        {
+          "name": "lose_unlock_source",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "pre_up: main pump and verified minimum unlock force required"
+          ]
+        },
+        {
+          "name": "lower_unlock_pressure",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "pre_up: main pump and verified minimum unlock force required"
+          ]
+        },
+        {
+          "name": "return_regen_active",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "return: rapid regeneration must be isolated"
+          ]
+        },
+        {
+          "name": "lose_air_branch_flow",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "Cooling: require both FT1/FT2 and FT in air mode"
+          ]
+        },
+        {
+          "name": "switch_cooling_during_motion",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "Cooling: stopped machine needed for changeover"
+          ]
+        },
+        {
+          "name": "unlock_sensor_missing_proof",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "pre_up: nose clearance must be proved after command by the travel/deadline"
+          ]
+        },
+        {
+          "name": "cool_bypass_feeds_flowmeter",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "Cooling: bypass must not prove cooler flow through FT"
+          ]
+        },
+        {
+          "name": "increase_shoe_relief",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "Shoe: independent branch relief must limit full-cap force to 171 kN"
+          ]
+        },
+        {
+          "name": "disable_dfe_relief",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "DFE1Z port Z: independent 50 bar relief required"
+          ]
+        },
+        {
+          "name": "allow_flexible_main_pressure_line",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "HP: rigid steel construction required"
+          ]
+        },
+        {
+          "name": "TT_full_before_30",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "TT requires valid live input, 31/30 °C hysteresis and 1005 L/min warmup cap"
+          ]
+        },
+        {
+          "name": "TT_no_hysteresis",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "TT requires valid live input, 31/30 °C hysteresis and 1005 L/min warmup cap"
+          ]
+        },
+        {
+          "name": "TT_invalid_allows_rapid",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "TT requires valid live input, 31/30 °C hysteresis and 1005 L/min warmup cap"
+          ]
+        },
+        {
+          "name": "TT_no_live_cancel",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "TT requires valid live input, 31/30 °C hysteresis and 1005 L/min warmup cap"
+          ]
+        },
+        {
+          "name": "TT_warmup_flow_too_high",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "TT requires valid live input, 31/30 °C hysteresis and 1005 L/min warmup cap"
+          ]
+        },
+        {
+          "name": "TT_prefill_unlinked",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "prefill: TT mode and live validity required"
+          ]
+        },
+        {
+          "name": "TT_eject_loses_validity",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "eject: TT mode and live validity required"
+          ]
+        },
+        {
+          "name": "P1_pre_up_low_setting",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "pre_up: verified P1 pressure of at least 45 bar until nose is clear"
+          ]
+        },
+        {
+          "name": "P1_pre_up_low_live_bound",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "pre_up: verified P1 pressure of at least 45 bar until nose is clear"
+          ]
+        },
+        {
+          "name": "P1_pre_up_drop_live_proof",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "pre_up: verified P1 pressure of at least 45 bar until nose is clear"
+          ]
+        },
+        {
+          "name": "P1_pre_up_drop_entry_proof",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "pre_up: verified P1 pressure of at least 45 bar until nose is clear"
+          ]
+        },
+        {
+          "name": "VG_open_misconnected_to_LP",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "VG must be supplied from HP with LG and its lines removed",
+            "gate_open: P1.P → CYG.B, [['VG']]",
+            "gate_open: unintended ALP.A → CYG.B",
+            "gate_close: P1.P → CYG.A, [['VG']]",
+            "gate_close: unintended ALP.A → CYG.A"
+          ]
+        },
+        {
+          "name": "VG_close_LP_added",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "gate_close: require P1 through VG and exclude the LP route"
+          ]
+        },
+        {
+          "name": "TF_wrong_length",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "TF to ZSF.A: steel pipe of at most 0.5 m required"
+          ]
+        },
+        {
+          "name": "TF_flexible",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "TF to ZSF.A: steel pipe of at most 0.5 m required"
+          ]
+        },
+        {
+          "name": "main_pockets_flexible",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "Main pressure lines and MC/ZSF cavities must be rigid steel"
+          ]
+        },
+        {
+          "name": "cap_pressure_bound_weakened",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "Gate: require two live upper-bound readings ≤3 bar and keep 5 bar load estimate"
+          ]
+        },
+        {
+          "name": "remove_ZSF",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "deenergized ZSF: expected fill",
+            "unknown command ZSF=fill",
+            "unknown command ZSF=fill",
+            "unknown command ZSF=fill",
+            "unknown command ZSF=fill"
+          ]
+        },
+        {
+          "name": "reverse_ZSF",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: require passive A→B and B→A only with pilot; check A/B/X ports",
+            "prefill: TF.A → CYM.A, [['ZSF']]",
+            "eject: TF.A → CYM.A, [['ZSF']]",
+            "return: CYM.A → TF.A, [['ZSF']]",
+            "eject+pre_up: TF.A → CYM.A, [['ZSF']]"
+          ]
+        },
+        {
+          "name": "return_through_cover_MA",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: require passive A→B and B→A only with pilot; check A/B/X ports"
+          ]
+        },
+        {
+          "name": "no_piloted_reverse",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: require passive A→B and B→A only with pilot; check A/B/X ports",
+            "return: CYM.A → TF.A, [['ZSF']]",
+            "return+pre_up: CYM.A → TF.A, [['ZSF']]",
+            "return+gate_close: CYM.A → TF.A, [['ZSF']]",
+            "return+gate_close+pre_up: CYM.A → TF.A, [['ZSF']]"
+          ]
+        },
+        {
+          "name": "open_ZSF_in_press",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "TF: supply or work chamber reaches TF during high pressure",
+            "press: ZSF pilot enabled outside permitted phases or missing when needed"
+          ]
+        },
+        {
+          "name": "pilot_enabled_in_press",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "press: ZSF pilot enabled outside permitted phases or missing when needed"
+          ]
+        },
+        {
+          "name": "ZSF_not_closed_for_press",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "press: missing safety conditions ['gate_closed', 'mbt_locked', 'nose1_seated', 'nose2_seated', 'zsf_closed', 'zsf_position_valid']",
+            "press: MBT WK must be piloted closed and ZSF seated",
+            "phases/press/additional_conditions: missing ['zsf_closed']",
+            "press: pressurization requires valid closed feedback"
+          ]
+        },
+        {
+          "name": "pilot_open_at_eject",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: both independent cap ≤3 bar, valid position, settled ram and unload completion before X"
+          ]
+        },
+        {
+          "name": "open_pilot_while_unloading",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "unload: ZSF pilot enabled outside permitted phases or missing when needed"
+          ]
+        },
+        {
+          "name": "ZSF_release_above_3bar",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: both independent cap ≤3 bar, valid position, settled ram and unload completion before X"
+          ]
+        },
+        {
+          "name": "open_without_decompression",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: both independent cap ≤3 bar, valid position, settled ram and unload completion before X"
+          ]
+        },
+        {
+          "name": "eject_with_reverse_flow",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "eject: cap pressure must not drive oil into TF at the beginning of motion"
+          ]
+        },
+        {
+          "name": "return_without_open_feedback",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "return: full open, live X pressure and valid position required throughout movement"
+          ]
+        },
+        {
+          "name": "return_ignores_closed_feedback",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "return: full open, live X pressure and valid position required throughout movement"
+          ]
+        },
+        {
+          "name": "return_without_pilot_pressure",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "return: full open, live X pressure and valid position required throughout movement"
+          ]
+        },
+        {
+          "name": "continue_after_pilot_loss",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "return: full open, live X pressure and valid position required throughout movement"
+          ]
+        },
+        {
+          "name": "pilot_loss_keeps_return_flow",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "zsf_pilot_loss: remove return drive, isolate LP and MBT",
+            "zsf_pilot_loss: missing pilot/drain for VR: SAX.A → VR.X"
+          ]
+        },
+        {
+          "name": "pilot_loss_keeps_P1",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "zsf_pilot_loss: remove power from P1",
+            "zsf_pilot_loss: remove return drive, isolate LP and MBT"
+          ]
+        },
+        {
+          "name": "remove_open_feedback",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "missing feedback ZSO/zsf_open",
+            "piloted_prefill_return: missing function components",
+            "return: zsf_open",
+            "zsf_pilot_loss: zsf_open",
+            "zsf_position_fault: zsf_open"
+          ]
+        },
+        {
+          "name": "position_fault_ignored",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: timed position proof, vent only after stopped return, latch sensor failures"
+          ]
+        },
+        {
+          "name": "remove_position_diagnostic",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "return: full open, live X pressure and valid position required throughout movement"
+          ]
+        },
+        {
+          "name": "close_ZSF_while_moving",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: timed position proof, vent only after stopped return, latch sensor failures"
+          ]
+        },
+        {
+          "name": "close_ZSF_too_early",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "ZSF: timed position proof, vent only after stopped return, latch sensor failures"
+          ]
+        },
+        {
+          "name": "remove_open_damper_D00",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "D00: Ø1,0 damper in the P port and forward check required",
+            "gate_open: XZR.P → ZSF.X, [['XZR', 'OXO', 'XZV', 'CZX']]",
+            "eject: XZR.P → ZSF.X, [['XZR', 'OXO', 'XZV', 'CZX']]",
+            "return: XZR.P → ZSF.X, [['XZR', 'OXO', 'XZV', 'CZX']]",
+            "eject+pre_up: XZR.P → ZSF.X, [['XZR', 'OXO', 'XZV', 'CZX']]"
+          ]
+        },
+        {
+          "name": "shunt_open_damper_D00",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "D00: pilot supply must not bypass opening damper",
+            "XZP: line connects fewer than two ports"
+          ]
+        },
+        {
+          "name": "wrong_open_damper_D00",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "D00: Ø1,0 damper in the P port and forward check required"
+          ]
+        },
+        {
+          "name": "remove_close_orifice",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "X discharge: t_close=0.000000 s below 2×t_min; missing, bypassed or oversized orifice",
+            "X discharge: calibrated 1.35 mm restriction and dedicated low-backpressure drain",
+            "X chamber: only local throttle/check block and its pressure sensor may connect",
+            "zsf_after_return: ZSF.X → T0.DZX, [['OXC', 'XZV']]",
+            "zsf_pilot_loss: ZSF.X → T0.DZX, [['OXC', 'XZV']]"
+          ]
+        },
+        {
+          "name": "oversize_close_orifice",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "X discharge: t_close=0.057645 s below 2×t_min; missing, bypassed or oversized orifice",
+            "X discharge: calibrated 1.35 mm restriction and dedicated low-backpressure drain"
+          ]
+        },
+        {
+          "name": "widen_close_tolerance",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "X discharge: t_close=0.071954 s below 2×t_min; missing, bypassed or oversized orifice",
+            "X discharge: calibrated 1.35 mm restriction and dedicated low-backpressure drain"
+          ]
+        },
+        {
+          "name": "shunt_close_orifice",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "X discharge: t_close=0.000000 s below 2×t_min; missing, bypassed or oversized orifice",
+            "X discharge: calibrated 1.35 mm restriction and dedicated low-backpressure drain"
+          ]
+        },
+        {
+          "name": "invert_X_check",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "X discharge: t_close=0.000000 s below 2×t_min; missing, bypassed or oversized orifice",
+            "X discharge: calibrated 1.35 mm restriction and dedicated low-backpressure drain"
+          ]
+        },
+        {
+          "name": "pressurize_X_when_deenergized",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "deenergized XZV: expected vent"
+          ]
+        },
+        {
+          "name": "control_loss_opens_MBT",
+          "status": "FAIL",
+          "new": true,
+          "diagnostics": [
+            "zsf_pilot_loss: missing explicit safe command MBT=closed",
+            "zsf_pilot_loss: fault releases stored pressure into TF",
+            "zsf_pilot_loss: remove return drive, isolate LP and MBT",
+            "zsf_pilot_loss: missing pilot/drain for MBT: SAX.A → MBT.X"
+          ]
+        }
+      ],
+      "expected": 227,
+      "retired_MF_only": {
+        "enable_MF_in_press": "Команда WK MF снята вместе с MF. Замена — запрет XZV/ZSF на силовых шагах.",
+        "miswire_2nd_MF_B": "Второй порт B Double-B и его корпус сняты. Замена — проверка портов A/B/X ZSF.",
+        "guard_library_press_chain:mf_locked": "ZMF и WK MF сняты. Проверки посадки ZSF и WK MBT действуют.",
+        "mechanical_permissions_press_conditions:mf_locked": "ZMF и WK MF сняты. Проверки посадки ZSF и WK MBT действуют.",
+        "phases_closed_ports_conditions:mf_locked": "ZMF и WK MF сняты. Проверки посадки ZSF и WK MBT действуют.",
+        "phases_press_additional_conditions:mf_locked": "ZMF и WK MF сняты. Проверки посадки ZSF и WK MBT действуют.",
+        "phases_regen_additional_conditions:mf_locked": "ZMF и WK MF сняты. Проверки посадки ZSF и WK MBT действуют.",
+        "phases_hold_additional_conditions:mf_locked": "ZMF и WK MF сняты. Проверки посадки ZSF и WK MBT действуют.",
+        "switching_windows_handover_regen_press_additional_conditions:mf_locked": "ZMF и WK MF сняты. Проверки посадки ZSF и WK MBT действуют."
+      },
+      "new_interlocks": 195
+    },
+    "defects": 0
+  },
+  "test_interlocks_passed": 229
 }

@@ -1,8 +1,40 @@
 """ZSF.A rarefaction and reflection with the TF gas compliance."""
 
-from math import pi
+from math import log10, pi
 
 from transient import BAR_PA, line_response, wave_speed
+
+
+def intake_screen(model, length_m, flow_L_min):
+    """Replay the inherited T-2.9b pressure allowance on the physical tube."""
+    oil, tank, valves = model["oil"], model["tank"], model["valves"]
+    pipe = valves["fill_pipe"]
+    bore_m = pipe["cap_ID_mm"] / 1000
+    density = oil["density_kg_m3"]
+    velocity_m_s = flow_L_min / 60_000 / (pi * bore_m**2 / 4)
+    boost_bar = tank["gauge_bar"] - tank["band_bar"]
+    static_bar = density * 9.81 * pipe["static_head_m"] / BAR_PA
+    accel_bar = (density * model["mechanics"]["crosshead_accel_m_s2"] * length_m *
+                 (.280 / bore_m)**2 / BAR_PA)
+    valve_intercept_bar = valves["zsf_curve_L_min_bar"][0][1]
+    reference_L_min, reference_bar = valves["zsf_curve_L_min_bar"][1]
+    dynamic_bar = (reference_bar - valve_intercept_bar) * flow_L_min / reference_L_min
+    anchors = [(log10(temperature + 273.15), log10(log10(viscosity + .7)))
+               for temperature, viscosity in oil["viscosity_C_mm2_s"]]
+    (x0, y0), (x1, y1) = anchors
+    rows = []
+    for temperature_C in (30, 50, 55):
+        weight = (log10(temperature_C + 273.15) - x0) / (x1 - x0)
+        viscosity_mm2_s = 10**(10**(y0 + weight * (y1 - y0))) - .7
+        reynolds = velocity_m_s * bore_m / (viscosity_mm2_s * 1e-6)
+        darcy = max(pipe["darcy_factor"], 64 / reynolds)
+        pipe_bar = ((pipe["local_K"] + darcy * length_m / bore_m) *
+                    density * velocity_m_s**2 / (2 * BAR_PA))
+        port_bar = tank["ambient_bar"] + boost_bar + static_bar - pipe_bar - accel_bar
+        valve_bar = valve_intercept_bar + dynamic_bar * max(1., viscosity_mm2_s / 46)
+        rows.append({"temperature_C": temperature_C, "viscosity_mm2_s": viscosity_mm2_s,
+                     "port_A_abs_bar": port_bar, "chamber_A_abs_bar": port_bar - valve_bar})
+    return rows
 
 
 def port_a_envelope(model, length_m, flow_L_min, duration_s, profile, cells):
