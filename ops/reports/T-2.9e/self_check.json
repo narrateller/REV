@@ -1,0 +1,66 @@
+{
+  "task": "T-2.9e",
+  "status": "STOP",
+  "python": "3.13.17",
+  "diagnostic_gate_runs": {
+    "gates.t29e.json": {
+      "input": "calc\\T-2.9e\\diagnostics\\T-2.9c_reference_cap_0p8.yaml",
+      "overall": "PASS",
+      "results": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      }
+    },
+    "gates.t29e_cover.json": {
+      "input": "calc\\T-2.9e\\diagnostics\\T-2.9c_reference_cap_3p816.yaml",
+      "overall": "FAIL",
+      "results": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "FAIL"
+      }
+    }
+  },
+  "reference_circuit": {
+    "defects": 0,
+    "mutations_total": 227,
+    "mutations_rejected": 227,
+    "passed": true
+  },
+  "reference_interlock_tests": {
+    "passed": 229,
+    "failed": 0,
+    "cli_cases": 2,
+    "suite": "calc/T-2.9c/test_interlocks.py"
+  },
+  "release_checks": {
+    "check_circuit": "not_run_STOP",
+    "test_interlocks": "not_run_STOP",
+    "params_to_circuit_match": "not_run_STOP",
+    "reason": "No qualified T-2.9e variant or release circuit"
+  },
+  "reproducing_command": "E:/Tools/Python313/python.exe -B calc/T-2.9e/verify.py",
+  "repeat": {
+    "passes": 2,
+    "byte_identical": true,
+    "sha256": {
+      "calc/T-2.9e/results.json": "3e5aef8eabff2f7380dbc44263341d9ec3c251d8a6d4b579f516c354b917e25e",
+      "gates.t29e.json": "ffe9154ebcc6dee27cb9ed373d9a720b34353a4cc87d86825ff24b7f46912dde",
+      "gates.t29e_cover.json": "5383415c6243a9a07b6a1916f66329c241d9f4ea319309b31b53da48fe787a91",
+      "calc/T-2.9e/diagnostics/instant_diagnostic_cap_0p8.json": "f293260017051ed4b44b90f6d355d20719e0e26b445a6f231c19d4a4d030988c",
+      "calc/T-2.9e/diagnostics/instant_diagnostic_cap_3p816.json": "864c4631bf28505111ff5d0ce2a69b6a16336e774053fa98dc2d522c55e526d4",
+      "calc/T-2.9e/diagnostics/instant_diagnostic_cap_4p5.json": "3bd540f937214b7184c22382ab3f8835c117610ebecc884e98db36159fde73f8",
+      "calc/T-2.9e/diagnostics/instant_diagnostic_cap_5p0.json": "5e14cdf1958a01c85e31323dfba8a202659b05e6d1f59faa4a6d451d54d0d0c8",
+      "calc/T-2.9e/diagnostics/instant_diagnostic_cap_base_plus_channel.json": "81b40c4eb1504b881e31c2a4c859b756ce8a2597afe5911dcddc49882ae1311a",
+      "calc/T-2.9e/diagnostics/instant_diagnostic_cap_cover_plus_channel.json": "270fcc5336cb9fda69f8f08a24586d0fbe25f0087000918e211db699b4fc760c",
+      "calc/T-2.9e/diagnostics/T-2.9c_reference_cap_4p5.json": "4e789029219439523882e36055ae368736a92ec5a37780ba2877b379fb62cfaa",
+      "calc/T-2.9e/diagnostics/T-2.9c_reference_cap_5p0.json": "7deedfeb05e60038875d72adacf1fdf67cc7f3ba224bde4523d8859f19b5f960"
+    }
+  },
+  "report_encoding": {
+    "encoding": "UTF-8",
+    "question_mark_count": 0,
+    "replacement_character_count": 0
+  }
+}

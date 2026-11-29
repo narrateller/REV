@@ -1,0 +1,56 @@
+task: T-2.9e
+references:
+  criteria: {path: ops/criteria/design_criteria.yaml, section: "v5, C-PERF-01, C-PWR-01, C-HYD-01"}
+  decisions: {path: DECISIONS.md, section: "D-GK-23, D-GK-28–31, D-OP-26, D-OP-28"}
+  previous_scheme: {path: design/hydraulics/T-2.9c_circuit.yaml, section: "MD, OR8, TRF, T0.E, F2, GL, PF, ZSF, OXO, OXC"}
+  previous_sources: {path: calc/T-2.9c/sources.yaml, section: "engineering_screen, catalogs.zsf_2020"}
+  cover: {path: calc/T-2.2k/params/params.t22k.yaml, section: "cycle_model.oil.cap_dead_L"}
+  qualification: {path: ops/reports/T-0.4b/GK_review.md, section: "модель, числа и требования вперёд"}
+catalogues:
+  rexroth_2wrce:
+    path: calc/T-1.4b/sources.yaml
+    document: "Bosch Rexroth RE 29406, 2019-11"
+    pages: "2, 6–7, 13–18; таблица ISO при X = 150 бар"
+    section: catalogs.rexroth_2wrce
+    caveat: "Номинальная точка при 5 бар и типовой отклик. Гарантированные Q_max и отклик при фактическом X, B→A, HLP46 и противодавлении в выписке отсутствуют."
+  wrce_mounting:
+    path: calc/T-2.2k/sources.yaml
+    document: "Bosch Rexroth RE 29406, 2021-06"
+    pages: "7–8, 26, 31–32"
+    section: "catalogue_parts.MD и MP; монтажные отверстия и массы"
+  wrce_wk_feedback:
+    path: calc/T-1.6/sources.yaml
+    document: "Bosch Rexroth RE 29406, 2019-11"
+    pages: "6"
+    section: "catalogs.WRC.mass_where; WK +1,6 кг, E +1,1 кг"
+  alternative_cartridges:
+    path: calc/T-2.2k/sources.yaml
+    document: "Sun DFFA, HydraForce HPC42-J49, Parker MSG11-3378UK и MSG11-5715-734/UK"
+    pages: "DFFA с. 127; HPC42-J49 с. 1–2; Parker с. 3, 7, 9 и руководство с. 6"
+    caveat: "В выписках нет гарантированного времени открытия нужной сборки. Для DFFA выписка T-1.6 даёт 50 мс типового отклика одного пилота DTAF, исполнение НО."
+  filter:
+    path: calc/T-1.6/sources.yaml
+    document: "HYDAC RF series, RF ON 1300VP10LE1.1/16"
+    pages: "карточка RF ON 1300VP10LE1.1/16"
+    section: "catalogs.RF; 1300 л/мин номинально, 25 бар корпус"
+  cooler:
+    path: design/hydraulics/T-2.9c_circuit.yaml
+    document: "Bowman Hydraulic Oil Cooler Brochure, 2018"
+    pages: "модель GL180-1428-3; страница в исходной ведомости отсутствует"
+    section: "elements.GL; 12 бар, отдельная циркуляция"
+  oil_and_orifice:
+    path: calc/T-2.9c/sources.yaml
+    document: "NASA KSC-STD-Z-0017 и инженерный вход T-2.9c"
+    pages: "печатная с. 24, §7.6.3"
+    caveat: "Cd = 0,62 по карточке. Допуск отверстия OR8 и кавитационная характеристика кромки отсутствуют."
+screen:
+  peak_dp_dt_bar_ms: 4.13
+  peak_first_stage_L_min: 522
+  extra_switch_delay_ms: 10
+  diameter_minus_mm: 0.02  # чувствительность, без назначения IT чертежа
+  switch_setpoint_quantum_bar: 0.1
+  ported_branch_d_mm: 20
+  ported_branch_length_mm: 80
+  TRF_ID_mm: 100
+  TRF_wall_mm: 4  # оценка по аналогии с PF
+  TRF_lengths_m: [0.5, 1.0, 2.0]
