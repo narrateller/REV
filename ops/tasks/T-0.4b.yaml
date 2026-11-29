@@ -1,0 +1,92 @@
+id: T-0.4b
+stage: S2-tool
+role: TOOL-CALC            # TOOLS: инструмент гейта, изменение ops/gates/** разрешено (allow_protected)
+backend: bos               # резерв: alm, voh; запуск строго по одному (песочница Windows, 1909)
+effort: high
+objective: >
+  G-CYCLE: длительность фазы unload от физики декомпрессии (D-GK-30, D-OP-28). Сейчас process.unload_s = 0,20 с —
+  фиксированный вход с минимумом квалификации 0,20 с, и цикл не зависит от сжатого объёма. По модели T-2.9c (OR8 Ø8,5,
+  Cd 0,62, податливость × 2, MD и TRF последовательно) для крышки T-2.2k (cap_dead 3,816 л) спуск до 3 бар занимает 140,3 мс,
+  до 0,534 бар — 150,8 мс. Полезное окно — 130 мс (0,20 − 0,070 переключения). Нужно, чтобы гейт сам считал физический минимум
+  unload из сжатого объёма V_in + V_out с K_eff и паспортной характеристики тракта декомпрессии и не пропускал
+  unload_s ниже этого минимума. Гейт не ослаблять, критерии не менять.
+inputs:
+  - DECISIONS.md                           # D-GK-19, D-GK-29, D-GK-30, D-OP-28
+  - ops/reports/T-2.2k/GK_review.md, ops/reports/T-2.9c/GK_review.md, ops/reports/T-0.4/  # история и текущая методика
+  - ops/gates/calc_gates.py, ops/gates/cycle_model/*.py   # hydraulics.simulate: фазы hold/unload; inputs.configure; qualification.MINIMUMS
+  - calc/T-2.9c/cycle_checks.py            # check_early_opening — действующая проверка декомпрессии T-2.9c (только читать; гейт не импортирует calc/**)
+  - calc/T-2.9c/sources.yaml               # decompression_* (Cd 0,62, × 2, противодавление 0,20, запас 0,05)
+  - calc/T-2.2k/decompression.py, calc/T-2.2k/results.json   # 140,3 / 150,8 мс для 3,816 л; results.json читать скриптом по ключам
+  - calc/T-2.6/cycle/sources.yaml          # тракт эталона T-2.6: OR8 Ø8,5, Cd 0,62, × 2, цель 5 бар
+  - design/hydraulics/T-2.9c_circuit.yaml  # MD (catalog_flow_at_5bar_L_min 1100), OR8, линия TRF (1100 л/мин при 5 бар); читать только эти элементы
+  - design/hydraulics/T-2.9c_interlocks.yaml   # gate_cap_pressure.true_pressure_max_bar 3 (два датчика)
+  - design/params.schema.yaml, design/params.t22d.yaml, calc/T-2.6/params/params.t26a.yaml
+  - calc/T-2.9c/params/params.t29c.yaml, calc/T-2.2k/params/params.t22k.yaml
+  - ops/calibration/cycle_t04.py, ops/calibration/cycle_t04.json, ops/calibration/cycle_t04/*.params.yaml
+  - tests/ops/test_calc_gates.py, tests/ops/test_cycle_model.py
+  - ops/criteria/design_criteria.yaml      # v5, только читать
+reference_values:                          # для регрессии и теста, не входы гейта
+  T-2.2d: {params: design/params.t22d.yaml, cycle_s: 5.62375}
+  A: {params: calc/T-2.6/params/params.t26a.yaml, cycle_s: 5.905}
+  T-2.9c: {params: calc/T-2.9c/params/params.t29c.yaml, cycle_s: 5.910, rms_kW: 29.790, flow_time_to_3bar_ms: 125.14}
+  T-2.2k_cover: {params: calc/T-2.2k/params/params.t22k.yaml, cap_dead_L: 3.8158659398618378, flow_time_to_3bar_ms: 140.3, flow_time_to_0p534bar_ms: 150.8}
+methods:
+  - "Физика (как в check_early_opening T-2.9c, перенести в ops/gates/cycle_model, не импортируя calc/**): податливость C = (cap_dead + A_cap · x_press_end) / E_oil · K_eff; тракт — последовательные квадратичные сопротивления: дроссель (Cd · π/4 · d² · √(2/ρ)) и клапаны/линии по паспортной точке (Q_ном при Δp_ном), 1/G² = Σ 1/G_i²; спуск p(t) от p_start = max(пик давления подачи на press, номинальное давление прессования) до цели с противодавлением p_b: t = 2C/G · (√(p_start − p_b) − √(p_цель − p_b)). p_start берётся из расчёта фазы press в той же модели, не из входа."
+  - "Входы: новый раздел params cycle_model.decompression (схема в design/params.schema.yaml), каждое число — с источником в комментарии: compliance_multiplier (K_eff), discharge_backpressure_bar, release_guard_bar (давление поршневой полости, при котором разрешено открытие ворот; T-2.9c — gate_cap_pressure.true_pressure_max_bar 3; T-2.6 — decompression_cap_target_bar 5), необязательный eject_entry_bar (T-2.9c — порт A TF минус запас 0,05; если задан, выталкивание стартует не раньше, чем полость спустится до него — спуск продолжается во время gate_open, при нехватке времени старт eject задерживается, цикл растёт), path — список элементов тракта: {kind: orifice, d_mm, cd} или {kind: rated, Q_L_min, dp_bar}, с допуском структуры для двух ступеней (вторая ступень подключается параллельно при давлении ≤ заданного; нужно для T-2.9e). Плотность и E_oil — из cycle_model.oil."
+  - "Квалификация (qualification.py): process.unload_s квалифицирован, только если unload_s ≥ max(0,20 с — инженерный допуск sources.yaml engineering_inputs.unload_s, valve_switch_s + t_спуска до release_guard_bar); иначе FAIL cycle_model_inputs_qualified с числом физического минимума в details. Границы новых входов: compliance_multiplier ≥ 2,0; orifice cd ≤ 0,62; discharge_backpressure_bar ≥ 0,20 для тракта T-2.9c и ≥ 0 для T-2.6 (по источнику); release_guard_bar ≤ значения блокировки в источнике. Отсутствие cycle_model.decompression при method reference_model — FAIL cycle_model_inputs_qualified (не WARN, не 0,20 по умолчанию)."
+  - "Модель цикла: фаза unload длится process.unload_s (квалифицированная граница — не ниже физики), фаза gate_open без изменений; при eject_entry_bar — задержка старта eject по физике спуска. В details G-CYCLE: decompression {compliance_mL_bar, conductance, p_start_bar, t_to_release_guard_s, t_to_eject_entry_s, physical_min_unload_s, unload_s_input, binding: allowance|physics, eject_wait_s, Q_peak_L_min, max_dp_dt_bar_ms}. Q_peak и dp/dt — только отчёт для T-2.9e, без новых порогов."
+  - "Параметры: добавить cycle_model.decompression в design/params.t22d.yaml и calc/T-2.6/params/params.t26a.yaml (тракт эталона T-2.6: OR8 Ø8,5, Cd 0,62, × 2, цель 5 бар — по calc/T-2.6/cycle/sources.yaml и схеме того времени; если в эталоне T-2.6 тракт декомпрессии другой — взять его и описать), в calc/T-2.9c/params/params.t29c.yaml и calc/T-2.2k/params/params.t22k.yaml (тракт T-2.9c: OR8 + MD 1100 л/мин при 5 бар + TRF 1100 л/мин при 5 бар, Cd 0,62, × 2, p_b 0,20, guard 3, eject_entry по T-2.9c). Больше ничего в этих файлах не менять; process.unload_s не трогать. Регенерировать ops/calibration/cycle_t04/*.params.yaml скриптом cycle_t04.py из t26a."
+  - "Крышка: копия ops/calibration/cycle_t04b/t22k_unload_physical.params.yaml = params.t22k с process.unload_s, равным физическому минимуму, округлённому вверх до 1 мс (единственное отличие, сверить diff в report.md). На ней — G-CYCLE как есть, ожидание ГК ≈ 5,966 с (писать фактическое число, статус любой)."
+  - "Противоподгонка и мутации (tests/ops/test_cycle_model.py): (а) params.t22k без правки unload_s → FAIL cycle_model_inputs_qualified, физический минимум в details 0,070 + 0,140…0,151 с; (б) cap_dead +1 л, d дросселя −10 %, K_eff 2,0 → 2,5 — физический минимум растёт; (в) K_eff 1,9, cd 0,70, нет раздела decompression — FAIL квалификации; (г) unload_s на 1 мс ниже минимума — FAIL, на минимуме — квалифицирован; (д) двухступенчатый тракт с большой второй ступенью — минимум не больше одноступенчатого с малой; (е) монотонность по объёму на сетке 0,8…8 л. Плюс независимая проверка формулы спуска численным интегрированием dp/dt = −G·√(p − p_b)/C (шаг ≤ 0,1 мс): расхождение ≤ 0,5 %."
+deliverables:
+  - ops/gates/calc_gates.py
+  - ops/gates/cycle_model/**
+  - design/params.schema.yaml
+  - design/params.t22d.yaml               # + cycle_model.decompression
+  - calc/T-2.6/params/params.t26a.yaml    # + cycle_model.decompression
+  - calc/T-2.9c/params/params.t29c.yaml   # + cycle_model.decompression
+  - calc/T-2.2k/params/params.t22k.yaml   # + cycle_model.decompression
+  - ops/calibration/cycle_t04.py, ops/calibration/cycle_t04.json, ops/calibration/cycle_t04/*.params.yaml
+  - ops/calibration/cycle_t04b/**         # t22k_unload_physical.params.yaml, decompression_t04b.json (таблица: файл | объём | t_спуска | минимум | цикл до/после)
+  - tests/ops/test_calc_gates.py, tests/ops/test_cycle_model.py
+  - report.md                             # формулы, источники каждого входа, регрессия, тест крышки, мутации, что не учтено (знак и порядок)
+  - metrics.json                          # {T-2.2d, A, T-2.9c, T-2.2k, t22k_unload_physical}: cycle_s до/после, delta, physical_min_unload_s, binding, t_to_guard_ms
+  - self_check.json
+  - gates.t04b.t22d.json, gates.t04b.A.json, gates.t04b.t29c.json, gates.t04b.t22k.json, gates.t04b.t22k_phys.json
+acceptance:
+  - "регрессия: T-2.2d 5,62375 и A 5,905 — ±0,005 с или обоснованный сдвиг вверх (с объяснением по физике); T-2.9c 5,910 ±0,005 с, RMS 29,790 ±0,01 — или обоснованный сдвиг вверх; G-PFACE и G-DOSE на всех файлах — как в main"
+  - "крышка 3,816 л (тракт T-2.9c): время спуска до 3 бар 140–151 мс; T-2.9c 0,8 л — 125,14 мс ±1 %; params.t22k без правки unload_s → FAIL cycle_model_inputs_qualified"
+  - "t22k_unload_physical: цикл записан как есть, отличие от params.t22k только process.unload_s"
+  - "гейт не ослаблен: ни одна существующая граница qualification.py не снижена, проверки G-CYCLE те же; ops/criteria/** без изменений"
+  - "калибровки: w02_04 MATCH, w02_A_V1/w02_B_V1 и x1_overlap, t12b_overlap* — как в main; cycle_t04.json — выборка в прежних допусках T-0.4 (−0,02…+0,15 с к эталону) или сдвиг вверх с объяснением"
+  - "мутации (а)–(е) зелёные; численная проверка формулы ≤ 0,5 %"
+  - "pytest tests зелёный (REV_PYTHON -m pytest -p no:cacheprovider --basetemp <внутри worktree>); время гейта ≤ 60 с на один params"
+  - "гейты: REV_PYTHON ops/gates/calc_gates.py --params <файл> --criteria ops/criteria/design_criteria.yaml --out <worktree>/gates.t04b.<имя>.json для пяти файлов из deliverables"
+  - "self_check: двойной прогон даёт одинаковые gates.t04b.*.json и decompression_t04b.json; report.md пишется из Python в UTF-8 и проверяется чтением на отсутствие «?»"
+allowed_paths:
+  - ops/gates/**
+  - ops/calibration/**
+  - tests/**
+  - design/params.schema.yaml
+  - design/params.t22d.yaml
+  - calc/T-2.6/params/params.t26a.yaml
+  - calc/T-2.9c/params/params.t29c.yaml
+  - calc/T-2.2k/params/params.t22k.yaml
+  - report.md
+  - metrics.json
+  - self_check.json
+  - gates.t04b.t22d.json
+  - gates.t04b.A.json
+  - gates.t04b.t29c.json
+  - gates.t04b.t22k.json
+  - gates.t04b.t22k_phys.json
+allow_protected: ["ops/gates/**"]
+forbidden: [git commit, git push, изменение ops/criteria/**, изменение calc/** кроме четырёх params из deliverables, изменение design/** кроме перечисленных, изменение process.unload_s в действующих params, снижение любой существующей границы квалификации, изменение ops/run_task.py и ops/lib/**, изменение .github/**, сеть, входы гейта из выходов эталона, коэффициенты под конкретную схему, запись в DECISIONS.md и PLAN.md]
+gates: [G-PFACE, G-DOSE, G-CYCLE]
+gate_inputs: {params: calc/T-2.9c/params/params.t29c.yaml}
+timebox_min: 150
+stop_and_ask_if:
+  - "T-2.2d или A после правки дают цикл ниже прежнего больше чем на 0,005 с — значит, физика ниже допуска 0,20 стала определять результат; опиши, не снижай"
+  - "модель спуска T-2.9c (check_early_opening) и перенесённая в гейт расходятся больше чем на 1 % на 0,8 л или 3,816 л — опиши причину, calc/** не исправляй"
+  - "для элемента тракта декомпрессии T-2.2d/A нет паспортной характеристики в источниках — перечисли и возьми тракт T-2.6 OR8 без MD, отметив в отчёте"
+  - "время спуска крышки вне 140–151 мс — дай разбор по составляющим (C, G, p_start, p_b) и не подгоняй"
