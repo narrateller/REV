@@ -1359,6 +1359,22 @@ cycle_model:
     valve_switch_s: 0.07
     handover_interlock_s: 0.02  # T-1.6 interlocks 90 ms less nominal valve allowance 70 ms
     gate_release_cap_bar: 5.0  # T-1.6 interlocks, 3 bar instrument threshold plus up to 2 bar error
+  decompression:
+    reference: T-2.9c  # T-0.4b round 2 D4: use the T-2.9c unload path for this reference replay.
+    compliance_multiplier: 2.0  # calc/T-2.9c/sources.yaml engineering_screen.decompression_compliance_multiplier
+    discharge_backpressure_bar: 0.20  # calc/T-2.9c/sources.yaml engineering_screen.decompression_discharge_backpressure_bar
+    release_guard_bar: 3.0  # design/hydraulics/T-2.9c_interlocks.yaml gate_cap_pressure.true_pressure_max_bar
+    eject_entry_bar: 0.5341388  # Round 2 D3: this params tank gauge - band + static oil head - 0.05 bar (T-2.9c/sources.yaml decompression_proof_margin_bar).
+    path:
+    - kind: orifice  # design/hydraulics/T-2.9c_circuit.yaml elements.OR8
+      d_mm: 8.5  # elements.OR8.DN_mm
+      cd: 0.62  # calc/T-2.9c/sources.yaml engineering_screen.decompression_orifice_cd
+    - kind: rated  # design/hydraulics/T-2.9c_circuit.yaml elements.MD
+      Q_L_min: 1100  # elements.MD.catalog_flow_at_5bar_L_min
+      dp_bar: 5.0  # elements.MD.catalog_flow_at_5bar_L_min
+    - kind: rated  # design/hydraulics/T-2.9c_circuit.yaml lines.TRF
+      Q_L_min: 1100  # lines.TRF.Q_L_min
+      dp_bar: 5.0  # lines.TRF.p_design_bar
   pump:  # T-2.1/sources.yaml, Rexroth RE 92050/92088, MEC OMT3-IE3 and T-2.6 regulator settings.
     curve: [[0, 270, 2, 2], [50, 267, 24, 3], [100, 265, 48, 4], [150, 263, 72, 5], [200, 260, 96, 6], [250, 258, 121, 7], [300, 255, 145, 8], [350, 253, 170, 9]]  # [bar, full-flow L/min, full-swash kW, zero-swash kW] from RE 92050
     map_rpm: 1500

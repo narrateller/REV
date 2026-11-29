@@ -92,6 +92,28 @@ def test_gate_selection(tmp_path):
     assert (code, report["overall"], report["gates"][0]["status"]) == (2, "FAIL", "ERROR")
 
 
+@pytest.mark.parametrize("missing", ["decompression", "decompression.eject_entry_bar"])
+def test_reference_cli_without_decompression_inputs_fails_only_cycle(tmp_path, missing):
+    path = tmp_path / "without_decompression_input.params.yaml"
+    source = ROOT / "design/params.t22d.yaml"
+    data = load_yaml(source.read_bytes(), source)
+    parent = data["cycle_model"]
+    section, _, field = missing.partition(".")
+    if field:
+        del parent[section][field]
+    else:
+        del parent[section]
+    path.write_text(json.dumps(data), encoding="utf-8")
+    code, report = run_calc(tmp_path, path)
+    assert code == 1
+    face, dose, cycle = report["gates"]
+    assert face["status"] == dose["status"] == "PASS"
+    assert cycle["status"] == "FAIL" and cycle["value"] is None
+    assert not cycle["details"]["checks"]["cycle_model_inputs_qualified"]
+    violation, = cycle["details"]["cycle_model_input_violations"]
+    assert violation["field"] == f"cycle_model.{missing}"
+
+
 @pytest.mark.parametrize("key, limit, check", [
     ("p_work_bar", 300, "working_pressure_limit"), ("p_relief_bar", 315, "relief_pressure_limit"),
 ])

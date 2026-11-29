@@ -4,7 +4,7 @@ import argparse
 from copy import deepcopy
 from itertools import combinations
 import json
-from math import pi
+from math import ceil, pi
 from pathlib import Path
 import sys
 from time import perf_counter
@@ -17,6 +17,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(ROOT))
 
 from ops.gates.calc_gates import evaluate_cycle, validate_params
+from ops.gates.cycle_model.qualification import eject_entry_limit_bar
 from ops.gates.gate_report import load_yaml, read_criteria
 
 
@@ -35,6 +36,10 @@ LP_RETURN = ["return", "pre_up", "pre_down", "gate_open", "gate_close"]
 def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
                     encoding="utf-8", newline="\n")
+
+
+def round_up_to_ms(seconds):
+    return ceil(seconds * 1000) / 1000
 
 
 def physical_holdouts():
@@ -114,6 +119,12 @@ def physical_holdouts():
     }
     cases.update({name: {path: (value, "T-2.6/run.py OperatingPoint and T-2.6/sources.yaml")
                          for path, value in changes.items()} for name, changes in sensitivity.items()})
+    legacy = cases["legacy_0p45_bar_derated"]
+    legacy_model = apply_changes(origin, legacy)["cycle_model"]
+    legacy["decompression.eject_entry_bar"] = (
+        eject_entry_limit_bar(legacy_model),
+        "T-0.4b round 2 D3: tank gauge - band + static oil head - T-2.9c proof margin.",
+    )
     return cases
 
 
@@ -154,11 +165,21 @@ def render_variants():
         output.write_bytes(content)
 
 
-def compare_case(path, reference, criteria, *, phases=False):
+def compare_case(path, reference, criteria, *, phases=False, requalify_unload=False):
     params = load_yaml(path.read_bytes(), path)
     validate_params(params)
     start = perf_counter()
     gate = evaluate_cycle(params, criteria)
+    adjustment = None
+    # Preserve the historical holdout file, then compare at the first whole
+    # millisecond that qualifies if source timings now fail the physical bound.
+    if requalify_unload and gate["details"].get("reason") == "unload_below_physical_minimum":
+        release = gate["details"]["decompression"]
+        unload_s = round_up_to_ms(release["physical_min_unload_s"])
+        adjustment = dict(input_gate_status=gate["status"], input_unload_s=release["unload_s_input"],
+                          physical_min_unload_s=release["physical_min_unload_s"], replay_unload_s=unload_s)
+        params["cycle_model"]["process"]["unload_s"] = unload_s
+        gate = evaluate_cycle(params, criteria)
     elapsed_s = perf_counter() - start
     details = gate["details"]
     assert details["checks"]["cycle_model_inputs_qualified"], (path, details["cycle_model_input_violations"])
@@ -168,6 +189,8 @@ def compare_case(path, reference, criteria, *, phases=False):
     row = dict(params=path.relative_to(ROOT).as_posix(), gate_status=gate["status"], gate=measured, ref=known,
                delta={key: measured[key] - known[key] for key in POWER_FIELDS},
                integration_delta_s=details["integration"]["adjacent_delta_s"])
+    if adjustment is not None:
+        row["unload_requalification"] = adjustment
     if phases:
         reference_events = reference["motion_events"]
         row["motion_elapsed_delta_s"] = {
@@ -192,7 +215,7 @@ def compare():
         if load_yaml(path.read_bytes(), path) != apply_changes(origin, changes):
             raise ValueError(f"{path}: differs from A beyond the declared physical changes")
         section = "variants" if name.startswith("A_") else "selected_sensitivity"
-        holdout[name], runtime[name] = compare_case(path, reference[section][name], criteria)
+        holdout[name], runtime[name] = compare_case(path, reference[section][name], criteria, requalify_unload=True)
     order_errors = [
         [left, right] for (left, a), (right, b) in combinations(holdout.items(), 2)
         if abs(a["ref"]["cycle_s"] - b["ref"]["cycle_s"]) > .03

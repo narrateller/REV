@@ -10,11 +10,11 @@ import sys
 
 if __package__:
     from .cycle_model import evaluate as run_reference_cycle
-    from .cycle_model.qualification import input_violations
+    from .cycle_model.qualification import input_violations, unload_violation
     from .gate_report import InputError, error_result, finite_number, load_yaml, read_criteria, result, write_report
 else:
     from cycle_model import evaluate as run_reference_cycle
-    from cycle_model.qualification import input_violations
+    from cycle_model.qualification import input_violations, unload_violation
     from gate_report import InputError, error_result, finite_number, load_yaml, read_criteria, result, write_report
 
 
@@ -859,18 +859,32 @@ def evaluate_reference_cycle(params, criteria):
         "cycle_model_input_violations": violations, "checks": checks, "warnings": warnings,
         "motor_kW": drive["motor_kW"], "installed_kW": installed_kW,
     }
-    if violations:
+    if any(row["field"] != "cycle_model.process.unload_s" for row in violations):
         details.update(feasible=False, reason="Входы cycle_model вне квалифицированных диапазонов")
         return result("G-CYCLE", None, threshold, "s", CRITERIA_IDS["G-CYCLE"], details, status="FAIL")
 
     process = model["process"]
-    if process["valve_switch_s"] > min(process["hold_s"], process["unload_s"]):
-        raise InputError("cycle_model.process: switching time exceeds hold or unload allowance")
+    if process["valve_switch_s"] > process["hold_s"]:
+        raise InputError("cycle_model.process: switching time exceeds hold allowance")
     pump = model["pump"]
     if pump["main_shaft_limit_kW"] > pump["combined_shaft_limit_kW"]:
         raise InputError("cycle_model.pump: main shaft limit exceeds combined shaft limit")
 
     output = run_reference_cycle(params, hyd["max_working_bar"])
+    release = output.get("decompression")
+    if release is not None:
+        violation = unload_violation(release)
+        if violation and (not violations or violation["limit"] > violations[0]["limit"]):
+            violations[:] = [violation]
+    if violations:
+        checks["cycle_model_inputs_qualified"] = False
+        reason = "Входы cycle_model вне квалифицированных диапазонов"
+        if release is not None:
+            details["decompression"] = release
+            if output.get("reason") == "unload_below_physical_minimum":
+                reason = "unload_below_physical_minimum"
+        details.update(feasible=False, reason=reason)
+        return result("G-CYCLE", None, threshold, "s", CRITERIA_IDS["G-CYCLE"], details, status="FAIL")
     details.update(output)
     checks["model_feasible"] = output["feasible"]
     if output["feasible"]:

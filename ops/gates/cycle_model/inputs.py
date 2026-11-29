@@ -244,6 +244,8 @@ def configure(params, max_working_bar):
                     accumulator_shell_L=lp_settings.pop("shell_L"), accumulator_kwargs=lp_settings,
                     boost_branches=tuple(lp["routes"]), charge_drop_bar=lp["charge_drop_bar"],
                     prefill=prefill, pilot_idle_s=pilot["idle_charge_reserve_s"])
+    if "decompression" in cfg:
+        settings.update(decompression=cfg["decompression"], oil_density_kg_m3=oil["density_kg_m3"])
     if mp is not None:
         recharge_s = 60 * mp["cycle_budget_L"] / pump.capacity_L_min(mp["high_bar"] + lp["charge_drop_bar"])
         settings.update(mp_accumulator_kwargs=accumulator_kwargs(mp), mp_branches=tuple(mp["routes"]),

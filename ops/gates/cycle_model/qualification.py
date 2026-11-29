@@ -4,7 +4,8 @@ from math import isclose
 from operator import ge, le
 
 from .drive import linear_value
-from .inputs import FLOW, cylinder_from, metering_areas_m2
+from .hydraulics import BAR_PA
+from .inputs import FLOW, GRAVITY_M_S2, cylinder_from, metering_areas_m2
 
 
 ENGINEERING = "calc/T-2.6/cycle/sources.yaml engineering_inputs"
@@ -16,11 +17,17 @@ BASE_CAM = "calc/T-1.2b/shoe_load.py design_lock"
 A_CAM = "calc/T-2.2f/candidates.py drive, A_90"
 BASE_RETURN = "calc/T-2.6/cycle/drive.py scenario: 6000 N + excess shoe weight from T-1.2b design_lock"
 A_RETURN = "calc/T-2.6/cycle/compare.py CandidateStudy.configuration: 6000 N + excess shoe weight from T-2.2f A_90"
+UNLOAD_ALLOWANCE_S = .20
+RELEASE_SOURCE = "T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s)"
+T29C_INPUTS = "calc/T-2.9c/sources.yaml engineering_screen"
+GUARD_SOURCE = "design/hydraulics/T-2.9c_interlocks.yaml gate_cap_pressure.true_pressure_max_bar"
+EJECT_PROOF_MARGIN_BAR = .05
+EJECT_SOURCE = f"T-2.9c cycle_checks.check_early_opening / {T29C_INPUTS}.decompression_proof_margin_bar"
 
 MINIMUMS = (
     ("process.valve_switch_s", .070, f"{ENGINEERING}.valve_allowance_s (24 + 20 + 26 ms)"),
     ("process.hold_s", .30, f"{ENGINEERING}.hold_s"),
-    ("process.unload_s", .20, f"{ENGINEERING}.unload_s"),
+    ("process.unload_s", UNLOAD_ALLOWANCE_S, f"{ENGINEERING}.unload_s"),
     ("process.feed_s", .64, f"{STUDY}.feed_s"),
     ("process.handover_interlock_s", .02,
      "design/hydraulics/T-1.6_interlocks.yaml handover_regen_press.modeled_switch_budget_s (90 − 70 ms)"),
@@ -86,6 +93,35 @@ SHOE_FIELDS = (("valves.cam_metering_L_min", le), ("mechanics.cam_resistance_N",
                ("mechanics.pre_return_resistance_N", ge))
 
 
+def bound_violation(field, actual, operator, limit, source, quantity=None):
+    label = f"cycle_model.{field}"
+    subject = f"{label} ({quantity})" if quantity else label
+    return dict(field=label, actual=actual, operator=operator, limit=limit, source=source,
+                message=f"{subject}: {actual:.12g}; требуется {operator} {limit:.12g} ({source})")
+
+
+def required_input(field, source):
+    label = f"cycle_model.{field}"
+    return dict(field=label, actual=None, operator="required", limit=None, source=source,
+                message=f"{label}: требуется для reference_model")
+
+
+def eject_entry_limit_bar(model):
+    tank = model["tank"]
+    head_m = model["valves"]["fill_pipe"]["static_head_m"]
+    head_bar = model["oil"]["density_kg_m3"] * GRAVITY_M_S2 * head_m / BAR_PA
+    return tank["gauge_bar"] - tank["band_bar"] + head_bar - EJECT_PROOF_MARGIN_BAR
+
+
+def unload_violation(release):
+    physical_s = release["physical_min_unload_s"]
+    release["binding"] = "physics" if physical_s > UNLOAD_ALLOWANCE_S else "allowance"
+    if release["unload_s_input"] < physical_s:
+        return bound_violation("process.unload_s", release["unload_s_input"], ">=",
+                               physical_s, RELEASE_SOURCE, "s")
+    return None
+
+
 def input_violations(params):
     cfg = params["cycle_model"]
     pump, mech, valves = (cfg[name] for name in ("pump", "mechanics", "valves"))
@@ -95,10 +131,7 @@ def input_violations(params):
         if compare(actual, limit) or isclose(actual, limit, rel_tol=1e-12):
             return
         operator = "<=" if compare is le else ">="
-        label = f"cycle_model.{field}"
-        subject = f"{label} ({quantity})" if quantity else label
-        violations.append(dict(field=label, actual=actual, operator=operator, limit=limit, source=source,
-                               message=f"{subject}: {actual:.12g}; требуется {operator} {limit:.12g} ({source})"))
+        violations.append(bound_violation(field, actual, operator, limit, source, quantity))
 
     for rules, compare in ((MINIMUMS, ge), (MAXIMUMS, le)):
         for field, limit, source in rules:
@@ -142,4 +175,37 @@ def input_violations(params):
             check(f"pump.curve@{pressure_bar:g}bar.{quantity}",
                   linear_value(pressure_bar, series) * rpm_ratio, compare,
                   linear_value(pressure_bar, catalog), CATALOG_SOURCE)
+    decompression = cfg.get("decompression")
+    if decompression is None:
+        violations.append(required_input("decompression", RELEASE_SOURCE))
+    else:
+        check_decompression(cfg, check, violations)
     return violations
+
+
+def check_decompression(model, check, violations):
+    cfg = model["decompression"]
+    check("decompression.compliance_multiplier", cfg["compliance_multiplier"], ge, 2.,
+          f"{T29C_INPUTS}.decompression_compliance_multiplier")
+    backpressure_bar = cfg["discharge_backpressure_bar"]
+    guard_bar = cfg["release_guard_bar"]
+    check("decompression.discharge_backpressure_bar", backpressure_bar, ge, .20,
+          f"{T29C_INPUTS}.decompression_discharge_backpressure_bar")
+    check("decompression.release_guard_bar", guard_bar, le, 3., GUARD_SOURCE)
+    check("decompression.release_guard_bar", guard_bar, ge, backpressure_bar, RELEASE_SOURCE)
+    entry_field = "decompression.eject_entry_bar"
+    entry_bar = cfg.get("eject_entry_bar")
+    if entry_bar is None:
+        violations.append(required_input(entry_field, EJECT_SOURCE))
+    else:
+        check(entry_field, entry_bar, le, eject_entry_limit_bar(model), EJECT_SOURCE, "bar")
+        if entry_bar <= backpressure_bar:
+            violations.append(bound_violation(entry_field, entry_bar, ">", backpressure_bar, RELEASE_SOURCE, "bar"))
+    paths = {"path": cfg["path"]}
+    if "second_stage" in cfg:
+        paths["second_stage.path"] = cfg["second_stage"]["path"]
+    for field, path in paths.items():
+        for index, element in enumerate(path):
+            if element["kind"] == "orifice":
+                check(f"decompression.{field}[{index}].cd", element["cd"], le, .62,
+                      f"{T29C_INPUTS}.decompression_orifice_cd")

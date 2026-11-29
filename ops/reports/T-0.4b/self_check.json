@@ -1,0 +1,488 @@
+{
+  "task": "T-0.4b",
+  "round": 2,
+  "python": "3.13.17",
+  "main_baseline_commit": "6f5c870c14e40e43aedeb96e814db0db6ecaa160",
+  "existing_qualification_limits_match_main": true,
+  "legacy_calibration": {
+    "w02_04": {
+      "main_match": true,
+      "cycle_s": 59.87518077346884,
+      "statuses": {
+        "G-PFACE": "FAIL",
+        "G-DOSE": "FAIL",
+        "G-CYCLE": "FAIL"
+      },
+      "reference_json_matches_main": true,
+      "verdict": "MATCH"
+    },
+    "x1_overlap": {
+      "main_match": true,
+      "cycle_s": 5.8537710841880894,
+      "statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      }
+    },
+    "t12b_overlap": {
+      "main_match": true,
+      "cycle_s": 6.789299365856619,
+      "statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "FAIL"
+      }
+    },
+    "t12b_overlap_feed064": {
+      "main_match": true,
+      "cycle_s": 6.929299365856619,
+      "statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "FAIL"
+      }
+    },
+    "w02_A_V1": {
+      "reference_json_matches_main": true,
+      "statuses": {
+        "G-ENV": "FAIL",
+        "G-MASS": "FAIL",
+        "G-COLL": "PASS",
+        "G-FEED": "FAIL",
+        "G-CLEAR": "FAIL"
+      }
+    },
+    "w02_B_V1": {
+      "reference_json_matches_main": true,
+      "statuses": {
+        "G-ENV": "FAIL",
+        "G-MASS": "FAIL",
+        "G-COLL": "PASS",
+        "G-FEED": "FAIL",
+        "G-CLEAR": "FAIL"
+      }
+    }
+  },
+  "criteria_match_main": true,
+  "active_params_only_added_decompression": true,
+  "cover_params_only_difference": {
+    "field": "cycle_model.process.unload_s",
+    "before_s": 0.2,
+    "after_s": 0.221
+  },
+  "gates": {
+    "command": [
+      "E:\\Tools\\Python313\\python.exe",
+      "-B",
+      "ops/calibration/cycle_t04b.py"
+    ],
+    "criteria": "ops/criteria/design_criteria.yaml",
+    "runs": [
+      [
+        {
+          "case": "t22d",
+          "exit_code": 0,
+          "runtime_s": 4.568401800002903,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          }
+        },
+        {
+          "case": "A",
+          "exit_code": 0,
+          "runtime_s": 4.899400099995546,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          }
+        },
+        {
+          "case": "t29c",
+          "exit_code": 0,
+          "runtime_s": 2.8191475000057835,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          }
+        },
+        {
+          "case": "t22k",
+          "exit_code": 1,
+          "runtime_s": 1.7586820000142325,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "FAIL"
+          }
+        },
+        {
+          "case": "t22k_phys",
+          "exit_code": 0,
+          "runtime_s": 2.80839950000518,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          }
+        }
+      ],
+      [
+        {
+          "case": "t22d",
+          "exit_code": 0,
+          "runtime_s": 4.571892699983437,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          }
+        },
+        {
+          "case": "A",
+          "exit_code": 0,
+          "runtime_s": 4.942256099981023,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          }
+        },
+        {
+          "case": "t29c",
+          "exit_code": 0,
+          "runtime_s": 2.803612699994119,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          }
+        },
+        {
+          "case": "t22k",
+          "exit_code": 1,
+          "runtime_s": 1.7262816999864299,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "FAIL"
+          }
+        },
+        {
+          "case": "t22k_phys",
+          "exit_code": 0,
+          "runtime_s": 2.814469300006749,
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          }
+        }
+      ]
+    ],
+    "max_runtime_s": 4.942256099981023,
+    "all_within_60_s": true,
+    "G_PFACE_and_G_DOSE_match_main": {
+      "T-2.2d": true,
+      "A": true,
+      "T-2.9c": true,
+      "T-2.2k": true,
+      "t22k_unload_physical": true
+    },
+    "t22k_unmodified_qualification_fail": true
+  },
+  "reproducibility": {
+    "runs": 2,
+    "identical_bytes": true,
+    "sha256": {
+      "gates.t04b.t22d.json": "bfaff0254761eacf6c2b6b888e59a0b31c5af5b09e7a1f2bfc553936e65f367b",
+      "gates.t04b.A.json": "782ff386416eb8f7c5045123cda48cc6c05895507e3bb32a65fc2437f9a46abb",
+      "gates.t04b.t29c.json": "228a859067e8134315972e6d370fbebf63c935326691d49718aa092db23b7151",
+      "gates.t04b.t22k.json": "50c7646eeb680b1c2651789f55fefd1f41c051393af5276891aa8be61fc0664a",
+      "gates.t04b.t22k_phys.json": "34f0d8ea4a78def6bdf9b6b001f38992b5fa9a11e3ac1bcd8f51f79bd3885ba3",
+      "ops/calibration/cycle_t04b/decompression_t04b.json": "d26edabc96b8237952f82997816f3789ca435788fda918a3cf13332357a07f22",
+      "ops/calibration/cycle_t04b/t22k_unload_physical.params.yaml": "27ab4659fb62324f646354191e26b29bb0004b7cbdfcf08691b89ee7db29ff13",
+      "metrics.json": "bfc313ca930ae89f10d53f8b3b14ff3eaa3147c7b15ba254f65572877bf71e84"
+    }
+  },
+  "physical_replay": {
+    "T-2.9c": [
+      {
+        "target": "release_guard",
+        "reference_ms": 116.46230849585135,
+        "gate_ms": 116.49220811881524,
+        "relative_error_percent": 0.025673218528865505,
+        "integration_ms": 116.43521057754151,
+        "integration_error_percent": 0.04892820060169445
+      },
+      {
+        "target": "eject_entry",
+        "reference_ms": 125.14345794626436,
+        "gate_ms": 125.17335756922829,
+        "relative_error_percent": 0.023892278074000295,
+        "integration_ms": 125.08981204121066,
+        "integration_error_percent": 0.06674385799023685
+      }
+    ],
+    "T-2.2k": [
+      {
+        "target": "release_guard",
+        "reference_ms": 140.29813309289491,
+        "gate_ms": 140.34503966816897,
+        "relative_error_percent": 0.03343349924906924,
+        "integration_ms": 140.28803499111538,
+        "integration_error_percent": 0.040617521779440224
+      },
+      {
+        "target": "eject_entry",
+        "reference_ms": 150.75601493229487,
+        "gate_ms": 150.80292150756893,
+        "relative_error_percent": 0.031114231359286038,
+        "integration_ms": 150.71938369794532,
+        "integration_error_percent": 0.055395352283948984
+      }
+    ],
+    "numerical_step_s": 5e-05,
+    "all_source_relative_errors_percent_le_1": true,
+    "all_integration_relative_errors_percent_le_0p5": true
+  },
+  "physical_mutations": {
+    "dead_volume_plus_1_L": {
+      "status": "FAIL",
+      "qualified": false,
+      "physical_min_unload_s": 0.22928540636226322,
+      "violations": [
+        {
+          "field": "cycle_model.process.unload_s",
+          "actual": 0.2,
+          "operator": ">=",
+          "limit": 0.22928540636226322,
+          "source": "T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s)",
+          "message": "cycle_model.process.unload_s (s): 0.2; требуется >= 0.229285406362 (T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s))"
+        }
+      ]
+    },
+    "orifice_minus_10_percent": {
+      "status": "FAIL",
+      "qualified": false,
+      "physical_min_unload_s": 0.2559075119683135,
+      "violations": [
+        {
+          "field": "cycle_model.process.unload_s",
+          "actual": 0.2,
+          "operator": ">=",
+          "limit": 0.2559075119683135,
+          "source": "T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s)",
+          "message": "cycle_model.process.unload_s (s): 0.2; требуется >= 0.255907511968 (T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s))"
+        }
+      ]
+    },
+    "compliance_to_2p5": {
+      "status": "FAIL",
+      "qualified": false,
+      "physical_min_unload_s": 0.25850365188446117,
+      "violations": [
+        {
+          "field": "cycle_model.process.unload_s",
+          "actual": 0.2,
+          "operator": ">=",
+          "limit": 0.25850365188446117,
+          "source": "T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s)",
+          "message": "cycle_model.process.unload_s (s): 0.2; требуется >= 0.258503651884 (T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s))"
+        }
+      ]
+    },
+    "second_stage": {
+      "status": "PASS",
+      "qualified": true,
+      "physical_min_unload_s": 0.1881488043477258,
+      "rated_element_flows": [
+        {
+          "element": "path[1]",
+          "Q_peak_L_min": 521.7887680470337,
+          "Q_max_L_min": 400.0,
+          "exceeds_Q_max": true
+        },
+        {
+          "element": "path[2]",
+          "Q_peak_L_min": 521.7887680470337,
+          "Q_max_L_min": 1100.0,
+          "exceeds_Q_max": false
+        },
+        {
+          "element": "second_stage.path[1]",
+          "Q_peak_L_min": 1073.6150944573842,
+          "Q_max_L_min": null,
+          "exceeds_Q_max": null
+        }
+      ]
+    },
+    "unload_220_ms": {
+      "status": "FAIL",
+      "qualified": false,
+      "physical_min_unload_s": 0.22080292150756894,
+      "violations": [
+        {
+          "field": "cycle_model.process.unload_s",
+          "actual": 0.22,
+          "operator": ">=",
+          "limit": 0.22080292150756894,
+          "source": "T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s)",
+          "message": "cycle_model.process.unload_s (s): 0.22; требуется >= 0.220802921508 (T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s))"
+        }
+      ]
+    },
+    "reference_with_relaxed_limits": {
+      "status": "FAIL",
+      "qualified": false,
+      "physical_min_unload_s": null,
+      "violations": [
+        {
+          "field": "cycle_model.decompression.discharge_backpressure_bar",
+          "actual": 0.0,
+          "operator": ">=",
+          "limit": 0.2,
+          "source": "calc/T-2.9c/sources.yaml engineering_screen.decompression_discharge_backpressure_bar",
+          "message": "cycle_model.decompression.discharge_backpressure_bar: 0; требуется >= 0.2 (calc/T-2.9c/sources.yaml engineering_screen.decompression_discharge_backpressure_bar)"
+        },
+        {
+          "field": "cycle_model.decompression.release_guard_bar",
+          "actual": 5.0,
+          "operator": "<=",
+          "limit": 3.0,
+          "source": "design/hydraulics/T-2.9c_interlocks.yaml gate_cap_pressure.true_pressure_max_bar",
+          "message": "cycle_model.decompression.release_guard_bar: 5; требуется <= 3 (design/hydraulics/T-2.9c_interlocks.yaml gate_cap_pressure.true_pressure_max_bar)"
+        }
+      ]
+    },
+    "eject_above_tf_limit": {
+      "status": "FAIL",
+      "qualified": false,
+      "physical_min_unload_s": null,
+      "violations": [
+        {
+          "field": "cycle_model.decompression.eject_entry_bar",
+          "actual": 0.535,
+          "operator": "<=",
+          "limit": 0.5341387999999999,
+          "source": "T-2.9c cycle_checks.check_early_opening / calc/T-2.9c/sources.yaml engineering_screen.decompression_proof_margin_bar",
+          "message": "cycle_model.decompression.eject_entry_bar (bar): 0.535; требуется <= 0.5341388 (T-2.9c cycle_checks.check_early_opening / calc/T-2.9c/sources.yaml engineering_screen.decompression_proof_margin_bar)"
+        }
+      ]
+    },
+    "backpressure_equal_to_entry": {
+      "status": "FAIL",
+      "qualified": false,
+      "physical_min_unload_s": null,
+      "violations": [
+        {
+          "field": "cycle_model.decompression.eject_entry_bar",
+          "actual": 0.5341388,
+          "operator": ">",
+          "limit": 0.5341388,
+          "source": "T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s)",
+          "message": "cycle_model.decompression.eject_entry_bar (bar): 0.5341388; требуется > 0.5341388 (T-0.4b round_2 / D-GK-30, D-OP-28: valve_switch_s + max(t_to_eject_entry_s, t_to_release_guard_s))"
+        }
+      ]
+    }
+  },
+  "cycle_t04": {
+    "command": [
+      "E:\\Tools\\Python313\\python.exe",
+      "-B",
+      "ops/calibration/cycle_t04.py",
+      "--write-params"
+    ],
+    "checks": {
+      "nominal": true,
+      "holdout_bounds": true,
+      "holdout_order": true,
+      "grids": true
+    },
+    "runtime_s": {
+      "T-2.2d": 4.0714006999915,
+      "A": 4.387701800005743,
+      "A_existing": 4.483118599979207,
+      "A_prefill_and_LP": 4.468132799986051,
+      "A_combined_no_pilot_reserve": 4.3518879000039306,
+      "A_combined_NG50_33_kW": 2.2781075999955647,
+      "A_combined_and_MP": 2.465435600024648,
+      "A_combined_NG63": 4.311380900006043,
+      "DFE1_minus_5_percent": 4.512526099977549,
+      "valves_85_ms": 5.561161799996626,
+      "combined": 4.522229800000787,
+      "legacy_0p45_bar_derated": 2.3708419000031427
+    },
+    "total_runtime_s": 55.36936360000982,
+    "identical_bytes": true,
+    "holdout_summary": {
+      "n": 10,
+      "min_delta_s": 0.0,
+      "max_delta_s": 0.012250000001727379,
+      "order_errors": []
+    },
+    "valves_85_ms": {
+      "input_gate_status": "FAIL",
+      "input_unload_s": 0.2,
+      "physical_min_unload_s": 0.21017335756922828,
+      "replay_unload_s": 0.211
+    }
+  },
+  "pytest": {
+    "full": {
+      "command": [
+        "E:\\Tools\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "tests/.pytest-t04b-r2-full"
+      ],
+      "exit_code": 2,
+      "elapsed_s": 2.1421750000154134,
+      "summary": "1 error in 1.08s",
+      "blocker": "ModuleNotFoundError: verify_output in tests/test_operator_rotation.py (file matches main)"
+    },
+    "gates_and_repository": {
+      "command": [
+        "E:\\Tools\\Python313\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/ops",
+        "tests/test_repository.py",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "tests/.pytest-t04b-r2-gates_and_repository"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 175.12873639998725,
+      "summary": "227 passed, 1 skipped in 174.06s (0:02:54)",
+      "passed": 227,
+      "skipped": 1,
+      "skip_reason": "FreeCAD Python module unavailable in Python 3.13"
+    }
+  },
+  "nominal_regression_pass": true,
+  "report": {
+    "encoding": "UTF-8",
+    "no_question_marks_or_replacement_characters": true
+  },
+  "pytest_temp_cleanup": {
+    "removed": [
+      ".pytest-t04b-r2-gates_and_repository",
+      ".t04b-r2-baseline.json",
+      ".t04b-r2-physics.json",
+      ".t04b-r2-pytest.json"
+    ],
+    "blocked": []
+  }
+}

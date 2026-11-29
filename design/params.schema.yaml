@@ -200,6 +200,28 @@ $defs:
       rod_mm: {$ref: '#/$defs/positive'}
       stroke_mm: {$ref: '#/$defs/positive'}
       eta: {$ref: '#/$defs/efficiency'}
+  decompression_path:
+    type: array
+    minItems: 1
+    items:
+      anyOf:
+        - type: object
+          additionalProperties: false
+          required: [kind, d_mm, cd]
+          properties:
+            kind: {const: orifice}
+            d_mm: {$ref: '#/$defs/positive'}
+            cd: {$ref: '#/$defs/positive'}
+        - type: object
+          additionalProperties: false
+          required: [kind, Q_L_min, dp_bar]
+          properties:
+            kind: {const: rated}
+            Q_L_min: {$ref: '#/$defs/positive'}
+            dp_bar: {$ref: '#/$defs/positive'}
+            Q_max_L_min:
+              $ref: '#/$defs/positive'
+              description: Maximum catalogue flow for reporting peak-flow exceedance.
   # The reference solver accepts hardware, material laws and controller interlocks only.
   physical_cycle_model:
     type: object
@@ -273,6 +295,31 @@ $defs:
           valve_switch_s: {$ref: '#/$defs/positive'}
           handover_interlock_s: {$ref: '#/$defs/nonnegative'}
           gate_release_cap_bar: {$ref: '#/$defs/nonnegative'}
+      decompression:
+        # Missing data is handled as G-CYCLE qualification failure.
+        type: object
+        additionalProperties: false
+        required: [compliance_multiplier, discharge_backpressure_bar, release_guard_bar, path]
+        properties:
+          reference:
+            enum: [T-2.6, T-2.9c]
+            description: Source label only. Qualification uses the same bounds for all paths.
+          compliance_multiplier: {$ref: '#/$defs/positive'}
+          discharge_backpressure_bar: {$ref: '#/$defs/nonnegative'}
+          release_guard_bar: {$ref: '#/$defs/nonnegative'}
+          eject_entry_bar:
+            $ref: '#/$defs/nonnegative'
+            description: Required by G-CYCLE qualification. Pressure must be reached before unload ends.
+          path: {$ref: '#/$defs/decompression_path'}
+          second_stage:
+            type: object
+            additionalProperties: false
+            required: [activate_at_bar, path]
+            properties:
+              activate_at_bar: {$ref: '#/$defs/nonnegative'}
+              path:
+                $ref: '#/$defs/decompression_path'
+                description: Branch opened in parallel with the first path at or below activate_at_bar.
       pump:
         type: object
         additionalProperties: false

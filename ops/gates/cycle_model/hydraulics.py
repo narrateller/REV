@@ -5,6 +5,8 @@ from dataclasses import dataclass, field, replace
 from math import ceil, exp, pi, sqrt
 from typing import Callable
 
+from .decompression import pressure_decay
+
 BAR_PA = 1e5
 M3_TO_L = 1000
 M3_S_TO_L_MIN = 60000
@@ -619,10 +621,10 @@ class Cycle:
             self.energy["hp_charge_kJ"] += charged_kJ
             self.energy["hp_gas_in_kJ"] += gas_kJ
 
-    def idle(self, duration_s):
+    def idle(self, duration_s, *, allow_charge=True):
         steps = ceil(duration_s / self.dt_s)
         for _ in range(steps):
-            self.idle_step(duration_s / steps)
+            self.idle_step(duration_s / steps, allow_charge=allow_charge)
 
     def switch(self, name):
         self.switches.append({"command": name, "time_s": self.time_s})
@@ -890,7 +892,8 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
              pump_tau_s=.035, prefill=None, hp_accumulator_kwargs=None, hp_threshold_bar=180.,
              charge_drop_bar=3., initial_swash=(), lp_window_guard=False,
              mp_accumulator_kwargs=None, mp_branches=(), mp_assist_L_min=0.,
-             mp_cycle_budget_L=None, lp_tail_reserve_s=0., pilot_idle_s=0., max_working_bar=MAX_WORKING_BAR):
+             mp_cycle_budget_L=None, lp_tail_reserve_s=0., pilot_idle_s=0., max_working_bar=MAX_WORKING_BAR,
+             decompression=None, oil_density_kg_m3=None):
     assert 0 < dt_s <= DT_S
     sequence = motions(model, cylinder, bulk_kg_m3, prefill)
     required_peak_bar = max(
@@ -934,6 +937,21 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
     press_keys.extend(["regen", "press"])
     for key in press_keys:
         cycle.run_group([sequence[key]])
+    nominal_press_bar = supply_bar(cylinder, model.nominal_N, "extend", model.losses_bar)
+    release = None
+    if decompression is not None:
+        release = pressure_decay(
+            decompression, density_kg_m3=oil_density_kg_m3,
+            cap_volume_m3=model.cap_dead_m3 + cylinder.cap_m2 * model.press_end_m,
+            bulk_modulus_Pa=model.oil_bulk_Pa,
+            p_start_bar=max(cycle.events["press"]["peak_supply_bar"], nominal_press_bar),
+        )
+        # MD closes at gate_open. Both pressure targets must be met in unload.
+        physical_min_s = switch_s + max(release["t_to_eject_entry_s"], release["t_to_release_guard_s"])
+        release.update(physical_min_unload_s=physical_min_s, unload_s_input=unload_s)
+        if unload_s < physical_min_s:
+            return dict(feasible=False, reason="unload_below_physical_minimum",
+                        required_peak_working_bar=None, decompression=release)
     for name, duration_s in (("hold", hold_s), ("unload", unload_s)):
         start_s = cycle.time_s
         cycle.idle_window = name
@@ -987,7 +1005,7 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
         "hydraulic_s": hydraulic_s, "briquettes_per_h": 3600 / cycle.time_s,
         "dose_throughput_kg_h": 3600 * model.dose_kg / cycle.time_s,
         "pump_oil_L": cycle.pump_oil_L, "peak_working_bar": max(cycle.peak_bar, required_peak_bar),
-        "nominal_setpoint_bar": supply_bar(cylinder, model.nominal_N, "extend", model.losses_bar),
+        "nominal_setpoint_bar": nominal_press_bar, "decompression": release,
         "shaft_energy_kJ": cycle.shaft_kJ, "peak_shaft_kW": cycle.peak_kW,
         "average_shaft_kW": cycle.shaft_kJ / cycle.time_s,
         "shaft_square_kW2_s": cycle.shaft_square_kW2_s,

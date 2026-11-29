@@ -59,6 +59,7 @@ def evaluate(params, max_working_bar):
                     + (cfg["mp"]["pilot_shift_L"] if cfg["mp"] else 0.)
                     + cfg["valves"]["mf_extra_pilot_shift_L"])
     runs, power = [], []
+    unload_rejected = False
     delta_s = None
     for step_s in STEPS_S:
         try:
@@ -66,17 +67,33 @@ def evaluate(params, max_working_bar):
                                process["feed_s"], settings, step_s)
         except RuntimeError as exc:
             return dict(feasible=False, reason=str(exc), required_peak_working_bar=None)
-        if not run["feasible"]:
+        if not run["feasible"] and "decompression" not in run:
             return run
         runs.append(run)
+        unload_rejected |= not run["feasible"]
+        if unload_rejected:
+            # The press trace remains available on rejected inputs. Compare
+            # both meshes even when advancing to gate_open was disallowed.
+            if len(runs) > 1:
+                previous_s, current_s = (row["decompression"]["physical_min_unload_s"] for row in runs[-2:])
+                if abs(current_s - previous_s) <= CONVERGENCE_S:
+                    break
+            continue
         power.append(shaft_balance(run, pilot, settings["switch_s"], handover_s,
                                    pump["combined_shaft_limit_kW"], tolerance, extra_shift_L))
         if len(runs) > 1:
             delta_s = abs(runs[-1]["cycle_s"] - runs[-2]["cycle_s"])
             if delta_s <= CONVERGENCE_S:
                 break
+    if unload_rejected:
+        return max((run for run in runs if not run["feasible"]),
+                   key=lambda row: row["decompression"]["physical_min_unload_s"])
 
     slowest = max(zip(runs, power), key=lambda pair: pair[1]["cycle_s"])[0]
+    # Qualify against the largest physical minimum across the evaluated grids.
+    release = slowest["decompression"]
+    if release is not None:
+        release = max((run["decompression"] for run in runs), key=lambda row: row["physical_min_unload_s"])
     cycle_s = max(row["cycle_s"] for row in power)
     # Envelope average and RMS independently. Express the corresponding
     # first and second energy integrals over the reported conservative cycle.
@@ -107,6 +124,7 @@ def evaluate(params, max_working_bar):
         lp_assist_L=slowest["boost_L"], mp_assist_L=slowest["mp_boost_L"],
         switch_count=slowest["switch_count"], total_pump_oil_L=slowest["pump_oil_L"],
         phases=phases, stages=slowest["stage_events"], switches=slowest["switches"], handover_interlock_s=handover_s,
+        decompression=release,
         actuator_travel_mm=travel_mm, actuator_residual_mm=residual_mm,
         integration=dict(adjacent_delta_s=delta_s, limit_s=CONVERGENCE_S, converged=delta_s <= CONVERGENCE_S,
                          grids=[{"step_s": run["dt_s"], **row} for run, row in zip(runs, power, strict=True)]),
