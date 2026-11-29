@@ -1,0 +1,72 @@
+id: T-2.9f
+stage: S2
+role: HYD                  # гидравлика: линия слива декомпрессии, пилот, разрыв столба
+backend: bos               # резерв: alm, voh; запуск строго по одному (песочница Windows, 1909)
+effort: high
+objective: >
+  Выпустить тракт декомпрессии машины A с OR8 Ø9,5 (D-OP-30, D-GK-34) и закрыть три дефекта круга 2 T-2.9e:
+  (1) пик давления в трубе слива TRF ≤ 4,65 бар изб. только конструктивно — рампа открытия MD (2WRCE, электроника), DN и/или длина TRF;
+  (2) давление пилота X150 ≥ 120 бар на всём цикле, включая весь ход декомпрессии, на фактическом объёме (крышка 3,816 л и бюджет);
+  (3) разрыв столба масла в TRF — мера защиты и двухфазная проверка, вывод для принятой T-2.9c (D-GK-29).
+  TF поднимается до 58,3 л масла (83,3 л полный объём). Цикл с рампой ≤ 5,98 с, RMS ≤ 30,0 кВт (D-OP-29). Функция и порядок блокировок
+  T-2.9c не меняются, кроме рампы MD и выбранной меры против разрыва столба.
+inputs:
+  - DECISIONS.md                           # D-GK-23, D-GK-28, D-GK-29, D-GK-31, D-GK-33, D-GK-34, D-OP-29, D-OP-30
+  - ops/reports/T-2.9e/r2/GK_review.md, ops/reports/T-2.9e/r2/report.md, ops/reports/T-2.9e/GK_review.md, ops/reports/T-0.4b/GK_review.md, ops/reports/T-2.9d/GK_review.md
+  - design/hydraulics/T-2.9c_circuit.yaml, design/hydraulics/T-2.9c_interlocks.yaml, design/hydraulics/station.t29c.yaml   # действующая схема (только читать; svg не читать)
+  - calc/T-2.9e/**                         # инструменты кругов 1–2: study.py, round2_hydraulics.py, round2_cycle.py, transient.py, cavitation.py, pilot_close.py, cycle_checks.py (pilot_power_replay), check_circuit.py, test_interlocks.py, sources.yaml, diagnostics/budget_t29e_b_TF_raised.yaml (только читать; results.json — скриптом по ключам)
+  - calc/T-2.9c/*.py, calc/T-2.9c/sources.yaml, calc/T-2.9c/params/params.t29c.yaml
+  - calc/T-2.6/sources.yaml, calc/T-2.6/run.py, calc/T-2.6/inventory.csv   # набор неблагоприятного сочетания, масса TF
+  - ops/gates/cycle_model/*.py, ops/gates/calc_gates.py   # модель гейта (только читать)
+  - ops/criteria/design_criteria.yaml      # v5, только читать
+methods:
+  - "Копировать нужные инструменты calc/T-2.9e в calc/T-2.9f и править копии. Одна схема, без параллельных вариантов в выпуске; сравнение мер — в report.md таблицей, итог — один вариант."
+  - "Пик TRF (порог карточки P1: ≤ 4,65 бар изб. — уровень T-2.9c Ø8,5 при 2 м): модель характеристик (MOC) трубы TRF с MD → OR8 → TRF → T0.E, длины 0,5 / 1,0 / 1,5 / 2,0 м (худшая, пока нет компоновки), DN100 и DN125 (стандартный размер трубы с источником), Q(ход) MD — из RE 29406 в репозитории; при отсутствии кривой при малом Δp — линейная по площади кромки (консервативно: быстрый рост расхода) и отдельно линейная по расходу, худший случай «до подтверждения». Рампа команды MD — время t_ramp (выбрать; диапазон рампы электроники — из источника или «до подтверждения»), учесть время спуска до eject_entry и 3 бар при нижнем допуске Ø9,50, cap_dead 3,816 л и бюджете. Пересчёт ГК в круге 2: пик ≈ 2ρLv/t_r — показать согласие модели с этой оценкой."
+  - "Цикл с рампой: гейт моделирует MD мгновенным. Если время спуска с рампой + valve_switch_s > 0,20 с, поднять process.unload_s в params до этого минимума (округление вверх до 1 мс, только вверх) с комментарием-источником. Бюджет cap_dead при цикле 5,98 с — заново, с рампой и TF 58,3 / 83,3 л (сравнить с 6,163 л T-2.9e)."
+  - "Пилот X150 (порог P2: минимум ≥ 120 бар на всём цикле, в т. ч. от начала unload до конца декомпрессии; low_bar params): pilot_power_replay из calc/T-2.9e/cycle_checks.py (XZV, утечки, сдвиг), на params крышки и бюджета, сетки интегрирования гейта; нижний предел модели не должен достигаться (если модель упирается в 100 бар — расширить модель, не считать это результатом). Сначала разложить, почему крышка снижает X150 (баланс заряда пилота по фазам). Меры: газовый объём / давление предзарядки аккумулятора пилота, подача тандем-насоса, перенос нагрузок пилота по фазам — каталожные элементы из источников репозитория (HYDAC и др.); масса, объём, RMS с пилотом ≤ 30,0 кВт."
+  - "Разрыв столба в TRF (порог P3): однофазная модель недостаточна. Двухфазная модель с дискретными газовыми/паровыми полостями (DGCM или DVCM по MOC, давление выделения воздуха и пара масла HLP46 — из источника или консервативно p_v 0,02 бар абс., выделение воздуха 0,3 бар абс. «до подтверждения»), сценарии: открытие MD с рампой, закрытие MD в конце unload, отказ (закрытие MD без рампы, потеря питания), холодное масло 30 °C и горячее 55 °C. Порог P3: (а) после меры минимум абсолютного давления в TRF ≥ 0,3 бар абс. во всех сценариях, или (б) если полость образуется — её объём и пик при схлопывании ≤ 4,65 бар изб. и ≤ номиналов элементов линии; (а) предпочтительно. Меры: рампа закрытия MD, вакуумный клапан/обратный клапан подсоса из бака в верхней точке TRF, погружённый выход T0.E с подпором, уклон и длина TRF — с паспортами из репозитория. Тот же расчёт для T-2.9c (Ø8,5, мгновенный MD): в report.md явно — затрагивает ли это D-GK-29 и что нужно для T-2.9c."
+  - "TF 58,3 л: design/hydraulics/station.t29f.yaml — ведомость T-2.9c построчно; строки TF (сухая масса сосуда, разделителя и регулятора — пересчёт от T25-TF_dry пропорционально полному объёму или по каталогу; масло 58,26 л × плотность из источника), объёмы (масло, полный), источник каждой строки. Плюс строки меры пилота и меры против разрыва столба, изменение TRF (DN, длина) и OR8. Итог: прирост массы против station.t29c (1651,00 кг) по строкам. Прирост > 10 кг — stop_and_ask."
+  - "Отдельные проверки (решение ГК, D-OP-30): calc/T-2.9f/checks/pilot_check.py и calc/T-2.9f/checks/trf_check.py — запуск REV_PYTHON calc/T-2.9f/checks/<x>.py --params <params> --circuit design/hydraulics/T-2.9f_circuit.yaml --out <json>; порог берут из аргументов по умолчанию, равных порогам карточки (P1 4,65 бар изб., P2 120 бар, P3 0,3 бар абс.), пишут status PASS/FAIL, минимум/пик, сценарий, сетку. Не зависят от кода calc/T-2.9f/study.py (импорт только ops/gates/cycle_model и стандартных библиотек), чтобы ГК прогонял их независимо. G-CYCLE и ops/** не менять."
+  - "Выпуск: design/hydraulics/T-2.9f_circuit.yaml (+ .svg генератором) = T-2.9c + OR8 Ø9,50 +0,02/−0, MD с рампой (параметры электроники в элементе), TRF (DN, длина, номинал), мера против разрыва столба, мера пилота, номиналы линии; design/hydraulics/T-2.9f_interlocks.yaml = T-2.9c + рампа открытия и закрытия MD, контроль рампы (отказ рампы → безопасное состояние и сигнал), тайм-аут unload по новому времени спуска; check_circuit и test_interlocks с мутациями на новые элементы (каждая ловится)."
+  - "G-CYCLE: calc/T-2.9f/params/params.t29f_cover.yaml — копия params.t29c.yaml с изменениями только: cycle_model.decompression (тракт точно по T-2.9f_circuit, Ø9,50 при нижнем допуске, Q_max MD 1100 «до подтверждения»), oil.cap_dead_L 3,8158659398618378, tank.oil_L 58,26 / gross_L 83,26 (точно по station.t29f), process.unload_s (только вверх, по рампе), cycle_model.pilot (только мера пилота, с источником). calc/T-2.9f/params/params.t29f_budget.yaml — то же с cap_dead_L на найденном бюджете (округлить вниз до 0,01 л). Diff против t29c — в report.md."
+  - "Неблагоприятное сочетание (справочно, D-OP-30): набор T-2.6 round2.adverse на params.t29c, t29f_cover и t29f_budget текущим гейтом; разложить прирост круга 2 (+0,0675 с: бюджет (б) против t29c) и новый прирост по фазам (prefill/press сжатие/hold/unload/gate_open/eject/return/feed) — таблица details гейта, вклад объёма, рампы и unload."
+deliverables:
+  - design/hydraulics/T-2.9f_circuit.yaml, design/hydraulics/T-2.9f_circuit.svg, design/hydraulics/T-2.9f_interlocks.yaml, design/hydraulics/station.t29f.yaml
+  - calc/T-2.9f/**                        # study.py, копии инструментов, checks/pilot_check.py, checks/trf_check.py, sources.yaml, params/params.t29f_cover.yaml, params/params.t29f_budget.yaml, diagnostics/*, results.json
+  - report.md                             # меры и выбор, пик TRF по длинам и DN, рампа и время спуска, пилот по фазам, двухфазная проверка и вывод для T-2.9c/D-GK-29, ведомость TF и прирост массы, блокировки, бюджет, разложение неблагоприятного сочетания, diff params, вопросы изготовителям (D-OP-30) — что из них влияет на результат
+  - "metrics.json: t_ramp_ms, TRF {DN, L_m, peak_bar_by_L}, t_entry_ms {3.816, budget}, unload_s {cover, budget}, cycle_s {cover, budget}, rms_kW {cover, budget, with_pilot}, X150_min_bar {cover, budget}, TRF_min_abs_bar {сценарий: значение} для T-2.9f и T-2.9c, cavity_volume_mL, collapse_peak_bar, cap_dead_budget_L, TF {oil_L, gross_L, dry_kg, oil_kg}, mass_added_kg_by_row, mass_added_kg, station_kg, adverse {t29c, cover, budget, decomposition}, check_circuit, interlock_tests, checks {pilot, trf}"
+  - self_check.json
+  - gates.t29f_cover.json, gates.t29f_budget.json, checks.pilot.cover.json, checks.pilot.budget.json, checks.trf.json
+acceptance:
+  - "P1: пик TRF ≤ 4,65 бар изб. на худшей длине 0,5–2,0 м (или на длине по обоснованной компоновке), при верхнем допуске Ø9,52 и худшей Q(ход) MD; пересчёт 2ρLv/t_r согласуется с моделью ≤ 30 %"
+  - "P2: X150 ≥ 120 бар на всём цикле на params.t29f_cover и params.t29f_budget (модель без упора в нижний предел); RMS с пилотом ≤ 30,0 кВт"
+  - "P3: двухфазная проверка TRF во всех сценариях — минимум ≥ 0,3 бар абс. или полость с пиком схлопывания ≤ 4,65 бар изб. и ≤ номиналов; вывод для T-2.9c/D-GK-29 в report.md"
+  - "G-PFACE, G-DOSE, G-CYCLE PASS на params.t29f_cover и params.t29f_budget (REV_PYTHON ops/gates/calc_gates.py --params <p> --criteria ops/criteria/design_criteria.yaml --out <worktree>/gates.<имя>.json); цикл ≤ 5,98 с, RMS ≤ 30,0 кВт; unload_s квалифицирован; params совпадают со схемой и ведомостью (скриптом: Ø, Cd, MD, TRF, TF oil/gross, пилот)"
+  - "checks/pilot_check.py и checks/trf_check.py дают PASS на выпуске и FAIL на мутациях (без меры пилота; без меры против разрыва; рампа 0 мс) — мутации в self_check"
+  - "ведомость station.t29f построчно, прирост массы ≤ 10 кг против station.t29c; check_circuit 0 дефектов, все мутации пойманы; test_interlocks зелёный"
+  - "порт A ZSF ≤ 16 бар; закрытие пилота ZSF (OXC Ø1,35 ± 0,02, t_close ≥ 2·t_min) не хуже T-2.9c"
+  - "self_check: двойной прогон даёт одинаковые results.json, gates и checks; report.md пишется из Python в UTF-8 и проверяется на отсутствие «?» и U+FFFD"
+allowed_paths:
+  - design/hydraulics/T-2.9f_circuit.yaml
+  - design/hydraulics/T-2.9f_circuit.svg
+  - design/hydraulics/T-2.9f_interlocks.yaml
+  - design/hydraulics/station.t29f.yaml
+  - calc/T-2.9f/**
+  - report.md
+  - metrics.json
+  - self_check.json
+  - gates.t29f_cover.json
+  - gates.t29f_budget.json
+  - checks.pilot.cover.json
+  - checks.pilot.budget.json
+  - checks.trf.json
+forbidden: [git commit, git push, изменение ops/** (гейты, критерии, границы квалификации), изменение calc/** кроме calc/T-2.9f/**, изменение существующих design/** (T-2.9c и раньше — только читать), сеть из shell, выдуманные паспортные данные (только из sources.yaml/каталогов в репозитории или «до подтверждения» с перечнем запроса), изменение полей params кроме перечисленных в методах, снижение K_eff ниже 2,0 и Cd выше 0,62, рукава на главном сжимаемом тракте, параллельные альтернативные схемы в выпуске, подгонка порогов P1–P3 в checks под результат]
+gates: [G-PFACE, G-DOSE, G-CYCLE]
+gate_inputs: {params: calc/T-2.9f/params/params.t29f_cover.yaml}
+timebox_min: 180
+stop_and_ask_if:
+  - "P1 недостижим конструктивно без цикла > 5,98 с на крышке — таблица (t_ramp, DN, L, пик, цикл), лучший честный вариант"
+  - "P2 недостижим без прироста массы > 10 кг или RMS > 30 кВт — разложение баланса пилота и варианты с массой"
+  - "P3: мера требует элемента без паспорта в репозитории или меняет функцию T-2.9c вне линии слива — опиши, перечень запроса изготовителю"
+  - "прирост массы ведомости > 10 кг против station.t29c"
+  - "бюджет cap_dead с рампой < 5,5 л (сверх крышки < 1,7 л) — скан и разложение, не подгонять"
