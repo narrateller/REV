@@ -1,0 +1,116 @@
+{
+  "task": "T-2.9e",
+  "round": 2,
+  "status": "STOP",
+  "python": "3.13.17",
+  "diagnostic_gate_runs": {
+    "t29e": {
+      "command": [
+        "ops/gates/calc_gates.py",
+        "--params",
+        "calc/T-2.9e/diagnostics/t29e_candidate.yaml",
+        "--criteria",
+        "ops/criteria/design_criteria.yaml",
+        "--out",
+        "gates.t29e.json"
+      ],
+      "exit_code": 0,
+      "results": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      }
+    },
+    "cover": {
+      "command": [
+        "ops/gates/calc_gates.py",
+        "--params",
+        "calc/T-2.9e/diagnostics/t29e_candidate_cover.yaml",
+        "--criteria",
+        "ops/criteria/design_criteria.yaml",
+        "--out",
+        "gates.t29e_cover.json"
+      ],
+      "exit_code": 0,
+      "results": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      }
+    }
+  },
+  "reference_circuit": {
+    "defects": 0,
+    "mutations_total": 227,
+    "mutations_rejected": 227
+  },
+  "interlock_tests": {
+    "reference_passed": 229,
+    "diagnostic_passed": 5,
+    "release": "not_applicable_STOP"
+  },
+  "check_circuit": {
+    "diagnostic_inherited_rules_passed": true,
+    "parameter_path_match": true,
+    "provisional_pressure_defects": [
+      "TRF or T0.E rating is below the transient peak"
+    ],
+    "release_passed": false,
+    "unqualified_elements": [
+      "TRF, труба",
+      "TRF, фитинги и уплотнения",
+      "D1, присоединения и уплотнения",
+      "T0.E, патрубок и диффузор",
+      "T0.E, сварной ввод",
+      "RV0.T"
+    ],
+    "mutation_rejections": {
+      "or8_diameter_outside_tolerance": [
+        "OR8 diameter or manufacturing tolerance differs from the candidate"
+      ],
+      "or8_shunted": [
+        "MD.A must lead through OR8 to TRF and T0.E"
+      ],
+      "t0_e_below_peak": [
+        "TRF or T0.E rating is below the transient peak"
+      ]
+    }
+  },
+  "independent_integration": {
+    "tested_diameters": [
+      "9.4",
+      "9.5",
+      "9.6"
+    ],
+    "maximum_relative_timing_error_pct": 2.1635652225349133e-05
+  },
+  "repeat": {
+    "passes": 2,
+    "byte_identical": true,
+    "sha256": {
+      "calc/T-2.9e/results.json": "3520c19c364bf586140000f69d7b1a681bef98d82111e279309e6b9d6a146926",
+      "gates.t29e.json": "dc71aa8be70b01cb490ab5c1e306e8b901842be3ab239d977c16e49853e8a894",
+      "gates.t29e_cover.json": "2d0561f0a0f93cbd2f75f5b8f15aa86be58a3ad1060b5b19e2d55f214f5933bb",
+      "calc/T-2.9e/diagnostics/t29e_candidate.yaml": "9e75e517768bb75ab72a602a430249a8fec0fab7b71ee9568dfd9140ffd2ad9f",
+      "calc/T-2.9e/diagnostics/t29e_candidate_cover.yaml": "8f4a2e20a7705eb4ef8b8aaa24b1234c695977f0490c56a8a51cb40ed22ca0ca",
+      "calc/T-2.9e/diagnostics/budget_t29c_ref_a_TF55.yaml": "3fa9d0a0748ebd0f17b0f4668c337d36122282c28edab929cfa52c2986af1894",
+      "calc/T-2.9e/diagnostics/budget_t29c_ref_b_TF_raised.yaml": "32afa4f3454927cdb7f13477e1128518a3a100ecefb22a67251b84d67fb1786b",
+      "calc/T-2.9e/diagnostics/budget_t29e_a_TF55.yaml": "38ea83209bfacbc82c3a6de3cecb5f580b645f6fe37484d6c4c838c70b570168",
+      "calc/T-2.9e/diagnostics/budget_t29e_b_TF_raised.yaml": "1d47654dc23f7ac16c2dead86350633beb8e2bcb48d31e8e9b27bc1dfde089ec",
+      "calc/T-2.9e/diagnostics/adverse_budget_b.json": "790ff9780d647e84bdce2d11b10ead13fc7967c9cb77eaf65e6be81e3e798cff",
+      "calc/T-2.9e/diagnostics/adverse_budget_b.yaml": "7397868ed96884cf27c8f03511c8717ef4917d2857fb6b6b87f88fe5c6e353b9",
+      "calc/T-2.9e/diagnostics/adverse_cover.json": "f87c0fc9336f27aca0a9bdd37eeb730c24fcfc439dddd8bdcc8ee7fc7e2166d7",
+      "calc/T-2.9e/diagnostics/adverse_cover.yaml": "a2a9027618b2ea62a47ea03d874ad5e0f6c854af73200000fa355133334aa9fa",
+      "calc/T-2.9e/diagnostics/adverse_t29c.json": "e074a97f312d084fa2385a90cca05b11c6a9986e46ec8cd1510c04283ad8280b",
+      "calc/T-2.9e/diagnostics/adverse_t29c.yaml": "cd91eb5bb8a75bf2e629975b8b310ac5e70e06c521d32d1463718f5577d9a377",
+      "calc/T-2.9e/diagnostics/adverse_t29c_matched_cover.json": "61280d9ca7962ec424ea3d62b596a0fb5e0c26400b5ebb210c0be8cebc048e02",
+      "calc/T-2.9e/diagnostics/adverse_t29c_matched_cover.yaml": "4b3dc3b8e0e93baac83cb6414aa172e92c3a2965a1f9352e47747f0d74587b74"
+    }
+  },
+  "reproducing_command": "E:/Tools/Python313/python.exe -B calc/T-2.9e/verify.py",
+  "report_encoding": {
+    "encoding": "UTF-8",
+    "question_mark_count": 0,
+    "replacement_character_count": 0
+  }
+}

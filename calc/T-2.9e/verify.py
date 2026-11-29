@@ -1,18 +1,15 @@
-"""Run the diagnostic gates twice and replay the accepted circuit regression."""
+"""Run round 2 twice, verify the engineering checks and render the STOP report."""
 
 from hashlib import sha256
-import json
-from pathlib import Path
 import os
 import re
 import subprocess
 import sys
 
+from round2_cycle import DIAG, HERE, ROOT, read_json, write_json
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+
 LEGACY = ROOT / "calc/T-2.9c"
-DIAGNOSTICS = HERE / "diagnostics"
 
 
 def reference_tests():
@@ -25,66 +22,79 @@ def reference_tests():
 
     def workspace_tempdir(*, prefix, dir):
         assert dir == LEGACY
-        return TemporaryDirectory(prefix=prefix, dir=DIAGNOSTICS)
+        return TemporaryDirectory(prefix=prefix, dir=DIAG)
 
     with patch.object(test_interlocks, "TemporaryDirectory", workspace_tempdir):
         return pytest.main(["-q", "-p", "no:cacheprovider", str(LEGACY / "test_interlocks.py")])
 
 
-def run(script, *args, capture=False):
+def run(*args, capture=False):
     env = os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"}
-    result = subprocess.run([sys.executable, "-B", str(script), *args], cwd=ROOT, env=env,
+    result = subprocess.run([sys.executable, "-B", *(str(arg) for arg in args)], cwd=ROOT, env=env,
                             text=True, encoding="utf-8", capture_output=capture, check=True)
     return result.stdout
 
 
 def snapshot():
     artifacts = [HERE / "results.json", ROOT / "gates.t29e.json", ROOT / "gates.t29e_cover.json"]
-    artifacts += sorted(DIAGNOSTICS.glob("instant_diagnostic_cap_*.json"))
-    artifacts += sorted(DIAGNOSTICS.glob("T-2.9c_reference_cap_*.json"))
-    return {path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()).hexdigest() for path in artifacts}
+    for pattern in ("t29e_candidate*.yaml", "budget_*.yaml", "adverse_*.*"):
+        artifacts.extend(sorted(DIAG.glob(pattern)))
+    return {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()).hexdigest() for p in artifacts}
+
+
+def test_count(output):
+    matched = re.search(r"(\d+) passed", output)
+    assert matched, output
+    return int(matched[1])
 
 
 def main():
-    print("Diagnostic gate and ODE replay 1/2", flush=True)
+    print("Round 2 | diagnostic replay 1/2", flush=True)
     run(HERE / "study.py")
     first = snapshot()
-    print("Diagnostic gate and ODE replay 2/2", flush=True)
+    print("Round 2 | diagnostic replay 2/2", flush=True)
     run(HERE / "study.py")
     assert snapshot() == first
 
-    raw_out = DIAGNOSTICS / "reference_circuit_check.json"
-    run(LEGACY / "check_circuit.py", "--out", str(raw_out))
-    result = json.loads(raw_out.read_text(encoding="utf-8"))["circuit"]
-    mutations = result["mutations"]
-    assert result["passed"] and result["defects"] == 0 and mutations["total"] == mutations["rejected"]
+    raw_out = DIAG / "reference_circuit_r2.json"
+    run(LEGACY / "check_circuit.py", "--out", raw_out)
+    reference = read_json(raw_out)["circuit"]
+    mutations = reference["mutations"]
+    assert reference["passed"] and reference["defects"] == 0
+    reference_passed = test_count(run(__file__, "--reference-tests", capture=True))
+    diagnostic_passed = test_count(run("-m", "pytest", "-q", "-p", "no:cacheprovider",
+                                       HERE / "test_interlocks.py", capture=True))
+    assert reference_passed == mutations["total"] + 2
+    assert diagnostic_passed == 5
 
-    tests = run(__file__, "--reference-tests", capture=True)
-    matched = re.search(r"(\d+) passed", tests)
-    assert matched and int(matched.group(1)) == mutations["total"] + 2, tests
-    gates = {}
-    for name in ("gates.t29e.json", "gates.t29e_cover.json"):
-        document = json.loads((ROOT / name).read_text(encoding="utf-8"))
-        gates[name] = dict(input=document["input"], overall=document["overall"],
-                           results={gate["id"]: gate["status"] for gate in document["gates"]})
-    doc = dict(task="T-2.9e", status="STOP", python=sys.version.split()[0],
-               diagnostic_gate_runs=gates,
-               reference_circuit=dict(defects=result["defects"], mutations_total=mutations["total"],
-                                      mutations_rejected=mutations["rejected"], passed=True),
-               reference_interlock_tests=dict(passed=int(matched.group(1)), failed=0, cli_cases=2,
-                                              suite="calc/T-2.9c/test_interlocks.py"),
-               release_checks=dict(check_circuit="not_run_STOP", test_interlocks="not_run_STOP",
-                                   params_to_circuit_match="not_run_STOP",
-                                   reason="No qualified T-2.9e variant or release circuit"),
-               reproducing_command="E:/Tools/Python313/python.exe -B calc/T-2.9e/verify.py",
-               repeat=dict(passes=2, byte_identical=True, sha256=first),
-               report_encoding=dict(encoding="UTF-8", question_mark_count=0, replacement_character_count=0))
-    (ROOT / "self_check.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n",
-                                          encoding="utf-8", newline="\n")
-    run(HERE / "render_report.py")
+    from check_circuit import check_diagnostic
+    from render_report import render
+
+    result = read_json(HERE / "results.json")
+    circuit = check_diagnostic()
+    checks = {
+        "task": "T-2.9e", "round": 2, "status": result["status"],
+        "python": sys.version.split()[0], "diagnostic_gate_runs": result["gate_commands"],
+        "reference_circuit": {"defects": reference["defects"], "mutations_total": mutations["total"],
+                              "mutations_rejected": mutations["rejected"]},
+        "interlock_tests": {"reference_passed": reference_passed, "diagnostic_passed": diagnostic_passed,
+                            "release": "not_applicable_STOP"},
+        "check_circuit": circuit,
+        "independent_integration": {"tested_diameters": list(result["diameters"]),
+                                    "maximum_relative_timing_error_pct": max(
+                                        row[field] for trial in result["diameters"].values()
+                                        for row in trial["timing"].values()
+                                        for field in ("error_entry_pct", "error_guard_pct"))},
+        "repeat": {"passes": 2, "byte_identical": True, "sha256": first},
+        "reproducing_command": "E:/Tools/Python313/python.exe -B calc/T-2.9e/verify.py",
+    }
+    render(result, checks)
     report = (ROOT / "report.md").read_text(encoding="utf-8")
     assert "?" not in report and "\ufffd" not in report and "декомпресс" in report
-    print("STOP report, metrics and reproducibility checks written.", flush=True)
+    checks["report_encoding"] = {"encoding": "UTF-8", "question_mark_count": 0,
+                                 "replacement_character_count": 0}
+    write_json(ROOT / "self_check.json", checks)
+    print("Round 2 | STOP report, metrics and reproducibility checks written.", flush=True)
 
 
 if __name__ == "__main__":

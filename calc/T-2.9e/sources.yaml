@@ -54,3 +54,51 @@ screen:
   TRF_ID_mm: 100
   TRF_wall_mm: 4  # оценка по аналогии с PF
   TRF_lengths_m: [0.5, 1.0, 2.0]
+round_2:
+  decisions: "DECISIONS.md, D-OP-29, D-GK-33"
+  orifice:
+    nominal_candidates_mm: [9.4, 9.5, 9.6]
+    tolerance_mm: {minus: 0.0, plus: 0.02}
+    Cd: 0.62
+    basis: "Проект REV, TASK.md round_2; допуск из карточки, Cd из действующего тракта. Характеристика кромки OR8 не измерена."
+  drain:
+    MD.A:
+      document: "Bosch Rexroth RE 29406, 2019-11, с. 6–7"
+      excerpt: "calc/T-1.6/sources.yaml catalogs.WRC.where; A/B 420 бар"
+      pressure_bar: 420
+      rated_flow_L_min: 1100
+      rated_drop_bar: 5.0
+      flow_status: "Номинальная точка, временный предел по D-GK-33; гарантированный Q_max отсутствует."
+      opening_front:
+        document: "Bosch Rexroth RE 29406, 2019-11, с. 13–18"
+        excerpt: "calc/T-1.4b/sources.yaml catalogs.rexroth_2wrce.iso_response_ms_by_ng[32]"
+        typical_ms: 11
+        test_pilot_bar: 150
+        guarantee: "Типовой отклик ISO; минимальная длительность фронта потока на исполнении MD не подтверждена."
+    RV0.T:
+      document: "Bosch Rexroth RE 25802, 2024-12, с. 7–10"
+      excerpt: "calc/T-1.6/sources.yaml catalogs.DB; 350 бар на входе, 650 л/мин для NG32"
+      pressure_bar: null
+      request: "Для DB 30 5X /350 XY подтвердить допустимые статическое и импульсное давления на T, влияние противодавления на P(Q) и допустимый фронт."
+    TRF:
+      loss_point_L_min: 1100
+      loss_point_bar: 5.0
+      basis: "calc/T-2.9c/params/params.t29c.yaml cycle_model.decompression.path[2]; сохранённая расчётная точка сопротивления, отдельно от предела прочности."
+      wall_scenario:
+        standard: "EN 10305-4, E355; проектный аналог по требованиям к стальным линиям T-2.9c"
+        od_mm: 108
+        nominal_wall_mm: 4
+        assumed_minimum_wall_mm: 3.6
+        indicative_yield_MPa: 355
+        required_static_factor: 1.5
+        basis: "Размер 108×4 встречается в station.t29c.yaml для местной линии наполнения. Принят для оценки TRF и цилиндрической горловины T0.E; материал, допуск и геометрия фактических деталей TRF/T0.E отсутствуют."
+      fittings_and_seals:
+        pressure_bar: null
+        request: "Указать типы, DN и артикулы тройника, переходников, фланцев и уплотнений TRF/D1. Запросить импульсный номинал сборки на HLP46, 30–55 °C, и допустимую цикличность."
+    T0.E:
+      pressure_bar: 5.0
+      basis: "design/hydraulics/T-2.9c_circuit.yaml elements.T0.port_rated_bar.E"
+      request: "Уточнить стенки патрубка и диффузора, перфорацию и свободную площадь, толщину стенки бака, усиление и эффективное сечение сварного ввода."
+  vapour_pressure_screen:
+    upper_abs_bar: 0.02
+    basis: "Консервативный проектный порог для оценки объёмной фазы HLP46 при 30–55 °C, без зачёта запаса по растворённому воздуху. Паспортного числа HLP46 и индекса начала кавитации кромки OR8 нет."
