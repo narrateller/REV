@@ -1,0 +1,61 @@
+id: T-2.9e
+stage: S2
+role: HYD                  # гидравлика: декомпрессия главного цилиндра
+backend: bos               # резерв: alm, voh; запуск строго по одному (песочница Windows, 1909)
+effort: high
+objective: >
+  Декомпрессия поршневой полости ГЦ под фактический сжатый объём (D-GK-30, D-OP-28, D-GK-31). После T-0.4b гейт G-CYCLE
+  требует, чтобы полость спустилась до eject_entry (0,534 бар) внутри unload. Действующий тракт T-2.9c (OR8 Ø8,5 + MD NG32 + TRF):
+  при cap_dead 0,8 л — 125,2 мс (запас 4,8 мс к окну 130 мс), с одной задней крышкой (3,816 л) — 150,8 мс → unload 0,221 с,
+  цикл 5,966 с > цели 5,95. Нужен тракт декомпрессии, который укладывается в окно 130 мс (unload остаётся на допуске 0,20 с)
+  при cap_dead до 5,0 л с допусками, не увеличивая удар декомпрессии, расход через элементы сверх паспорта, всплеск на сливе
+  и риск кавитации против принятого T-2.9c. Функция и блокировки T-2.9c в остальном не меняются.
+inputs:
+  - DECISIONS.md                           # D-GK-23, D-GK-28, D-GK-29, D-GK-30, D-GK-31, D-OP-26, D-OP-28
+  - ops/reports/T-0.4b/GK_review.md, ops/reports/T-2.9c/GK_review.md, ops/reports/T-2.9d/GK_review.md, ops/reports/T-2.2k/GK_review.md
+  - design/hydraulics/T-2.9c_circuit.yaml, design/hydraulics/T-2.9c_interlocks.yaml, design/hydraulics/station.t29c.yaml   # действующая схема (только читать; svg не читать)
+  - calc/T-2.9c/*.py, calc/T-2.9c/sources.yaml, calc/T-2.9c/params/params.t29c.yaml   # build_scheme, check_circuit, test_interlocks, transient, cavitation, pilot_close, zsf_checks, cycle_checks, mass (только читать; results.json — скриптом по ключам)
+  - calc/T-2.2k/params/params.t22k.yaml    # крышка, cap_dead 3,816 л
+  - ops/gates/cycle_model/decompression.py, ops/gates/calc_gates.py   # модель спуска гейта (только читать)
+  - ops/criteria/design_criteria.yaml      # v5, только читать
+methods:
+  - "Сравнительное исследование (одно, не параллельные ветки КД): (1) один дроссель большего диаметра; (2) двухступенчатая декомпрессия — первая ступень OR8 (или меньше) до давления переключения p_sw, затем параллельная большая ступень (второй седельный/пропорциональный клапан или вторая кромка MD) с паспортной характеристикой; (3) MD большего типоразмера. Для каждого: время до eject_entry при cap_dead 0,8 / 3,816 / 5,0 л, пиковый расход через каждый элемент против паспортного Q_max, максимум dp/dt, всплеск в линии TRF/T0 и на фильтре/охладителе слива, масса и объём добавленных элементов, соединённый с полостью A объём (идёт в cap_dead). Выбор — по критериям ниже, итог — один вариант."
+  - "Модель спуска — та же, что в гейте (ops/gates/cycle_model/decompression.py): C = (cap_dead + A·x_press_end)/E·K_eff, K_eff 2,0, Cd ≤ 0,62, p_b 0,20, p0 из прогона press. Независимо — численное интегрирование с переключением ступени по давлению и временем срабатывания второй ступени по паспорту (не мгновенно). Допуски: диаметры дросселей −IT по чертежу (худший), Cd 0,62, задержка переключения по паспорту + 10 мс."
+  - "Ограничение удара: максимум dp/dt и пиковый расход через первую ступень не выше, чем у принятого T-2.9c на 0,8 л (4,13 бар/мс, 522 л/мин), и не выше паспорта элемента; вторая ступень включается при p ≤ p_sw, где энергия сжатия мала; p_sw обосновать (энергия ½·C·p², расход ≤ паспорта). Если без превышения 4,13 бар/мс окно 130 мс при 5,0 л недостижимо — stop_and_ask с таблицей."
+  - "Повторная проверка T-2.9c по новому расходу (инструменты calc/T-2.9c — копировать в calc/T-2.9e/ и править копии): всплеск давления в TRF и T0 (p_design TRF 5 бар, фильтр и охладитель слива по паспорту), порт A ZSF (≤ 16 бар, D-GK-23), кавитация за дросселями и в полости при подключении второй ступени, закрытие пилота ZSF (D-GK-28: OXC Ø1,35 ± 0,02, t_close ≥ 2·t_min) — не ухудшено. Пилотная энергия и резерв пилота с новым клапаном (pilot_power_replay)."
+  - "Выпуск: design/hydraulics/T-2.9e_circuit.yaml (+ .svg генератором) — T-2.9c с изменённым трактом декомпрессии; design/hydraulics/T-2.9e_interlocks.yaml — блокировки T-2.9c плюс логика второй ступени (включение по двухканальному давлению или по времени с контролем давления, отказ второй ступени → декомпрессия первой ступенью с увеличенным unload и сигналом, не опасно); check_circuit и test_interlocks с мутациями на новые элементы (каждая мутация ловится); design/hydraulics/station.t29e.yaml — ведомость с добавленными элементами (масса, источник)."
+  - "G-CYCLE: calc/T-2.9e/params/params.t29e.yaml — копия calc/T-2.9c/params/params.t29c.yaml, меняется только cycle_model.decompression (path и параметры второй ступени — точно по элементам T-2.9e_circuit, Q_max_L_min из паспорта на каждый rated-элемент) и, если добавленный объём соединён с A, oil.cap_dead_L (только вверх). Плюс calc/T-2.9e/params/params.t29e_cover.yaml — то же с cap_dead_L крышки 3,8158659398618378 + добавка; плюс скан cap_dead_L 0,8 / 3,816 / 4,5 / 5,0 л: цикл, RMS, physical_min_unload_s, binding. Найти cap_dead_L, при котором цикл = 5,95 с (бюджет V_out для T-2.3)."
+deliverables:
+  - design/hydraulics/T-2.9e_circuit.yaml, design/hydraulics/T-2.9e_circuit.svg, design/hydraulics/T-2.9e_interlocks.yaml, design/hydraulics/station.t29e.yaml
+  - calc/T-2.9e/**                        # study.py, decompression.py, transient/cavitation копии, check_circuit.py, test_interlocks.py, mass.py, sources.yaml, params/params.t29e.yaml, params/params.t29e_cover.yaml, results.json
+  - report.md                             # сравнение вариантов, выбор, проверки удара/всплеска/кавитации, блокировки, масса, скан, бюджет V_out
+  - metrics.json                          # chosen, t_entry_ms {0.8, 3.816, 5.0}, physical_min_unload_s, max_dp_dt_bar_ms, Q_peak_by_element_L_min, Q_max_by_element_L_min, surge_TRF_bar, surge_portA_bar, cavitation_min_abs_bar, cycle_s {t29e, cover}, rms_kW, cap_dead_at_5p95_L, mass_added_kg, station_kg, check_circuit, interlock_tests
+  - self_check.json
+  - gates.t29e.json, gates.t29e_cover.json
+acceptance:
+  - "декомпрессия: при cap_dead 5,0 л с допусками время до eject_entry ≤ 130 мс (unload_s 0,20 квалифицирован гейтом, binding allowance); на 3,816 л и 0,8 л — тоже"
+  - "удар: max dp/dt ≤ 4,13 бар/мс, Q через каждый элемент ≤ паспортного Q_max; всплеск TRF/T0 ≤ p_design и паспортов фильтра/охладителя; порт A ZSF ≤ 16 бар; кавитационные проверки T-2.9c не хуже"
+  - "G-PFACE, G-DOSE, G-CYCLE PASS на params.t29e и params.t29e_cover (REV_PYTHON ops/gates/calc_gates.py --params calc/T-2.9e/params/params.t29e.yaml --criteria ops/criteria/design_criteria.yaml --out <worktree>/gates.t29e.json; то же для _cover → gates.t29e_cover.json); цикл t29e ≤ 5,91 + 0,005 с, крышка ≤ 5,95 с, RMS ≤ 30,0 кВт; отличие params от t29c — только decompression и cap_dead_L вверх (diff в report.md)"
+  - "тракт в params совпадает с элементами T-2.9e_circuit (скриптом: d, Cd, Q, Δp, Q_max, p_sw); источники паспортов — в sources.yaml с документом и страницей"
+  - "check_circuit 0 дефектов, все мутации пойманы; test_interlocks зелёный; ведомость station.t29e с массой и источниками"
+  - "self_check: двойной прогон даёт одинаковые results.json, gates.t29e*.json; report.md пишется из Python в UTF-8 и проверяется чтением на отсутствие «?»"
+allowed_paths:
+  - design/hydraulics/T-2.9e_circuit.yaml
+  - design/hydraulics/T-2.9e_circuit.svg
+  - design/hydraulics/T-2.9e_interlocks.yaml
+  - design/hydraulics/station.t29e.yaml
+  - calc/T-2.9e/**
+  - report.md
+  - metrics.json
+  - self_check.json
+  - gates.t29e.json
+  - gates.t29e_cover.json
+forbidden: [git commit, git push, изменение ops/** (гейты, критерии, границы квалификации), изменение calc/** кроме calc/T-2.9e/**, изменение существующих design/** (T-2.9c и раньше — только читать), сеть из shell, выдуманные паспортные данные (только из sources.yaml/каталогов в репозитории или stop_and_ask), изменение process.unload_s и других полей params кроме decompression и cap_dead_L вверх, рукава на главном сжимаемом тракте, снижение K_eff ниже 2,0 и Cd выше 0,62, параллельные альтернативные схемы в выпуске (одна схема)]
+gates: [G-PFACE, G-DOSE, G-CYCLE]
+gate_inputs: {params: calc/T-2.9e/params/params.t29e.yaml}
+timebox_min: 180
+stop_and_ask_if:
+  - "окно 130 мс при cap_dead 5,0 л недостижимо без max dp/dt > 4,13 бар/мс или Q сверх паспорта — таблица вариантов (t_entry, dp/dt, Q, масса), лучший честный вариант"
+  - "паспортной характеристики нужного клапана нет в источниках репозитория — перечисли, что нужно запросить у изготовителя, расчёт по ближайшему документированному аналогу пометь «до подтверждения»"
+  - "вариант требует изменить функцию T-2.9c вне тракта декомпрессии (слив через ZSF, пилот ZSF, регенерация, блок MA на крышке) — опиши, не меняй"
+  - "даже при спуске в окне цикл крышки > 5,95 с (влияние cap_dead на сжатие в press) — дай скан и бюджет cap_dead при 5,95 с, не подгоняй"
