@@ -17,7 +17,7 @@
 - Рутинную проверку отдавай подагенту на Sonnet. Opus — только для критичной проверки (TECH, HYD, FEA, силовой CAD, приёмка этапа).
 
 ## 3. Исполнители Codex
-Команду сверить с `codex exec --help` (версия 0.169.0). Шаблон:
+Команду сверить с `codex exec --help` (версия 0.173.0, флаги -m/-c/--sandbox/-C сверены 03.12.2026). Шаблон:
 ```powershell
 $env:CODEX_HOME = "<home аккаунта>"
 codex exec -C "<worktree>" -m gpt-6.2-sol -c model_reasoning_effort=<high|medium> `
