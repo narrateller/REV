@@ -1,0 +1,62 @@
+{
+  "task": "T-0.3d",
+  "card_gates": [],
+  "checks": [
+    {
+      "name": "tests/ops",
+      "command": "E:/Tools/Python313/python.exe -B -m pytest -q -p no:cacheprovider tests/ops",
+      "returncode": 0,
+      "passed_count": 179,
+      "skipped_count": 1,
+      "failed_count": 0,
+      "passed_subtest_count": 10
+    },
+    {
+      "name": "FreeCAD geometry",
+      "entrypoint": "tests/ops/test_geom_gates.py::check_freecad",
+      "runtime": "E:/Tools/FreeCAD-1.1/bin/python.exe (FreeCAD 1.1.4, Python 3.11.14)",
+      "returncode": 0
+    },
+    {
+      "name": "T-2.9f real run",
+      "run": "ops/runs/T-2.9f/20261129T092412.005085Z-a0853718",
+      "worktree": "E:/Projects/REV-wt/T-2.9f",
+      "returncode": 0,
+      "markdown_line_count": 31,
+      "stdout_identical_to_file": true,
+      "scope": "PASS",
+      "calc": {
+        "G-PFACE": "ERROR",
+        "G-DOSE": "ERROR",
+        "G-CYCLE": "ERROR"
+      },
+      "calc_returncode": 2,
+      "card_params_missing": true,
+      "output_files": [
+        "calc_gates.01.json",
+        "scope_gate.json",
+        "summary.json",
+        "summary.md"
+      ]
+    },
+    {
+      "name": "T-2.9f diagnostic params",
+      "params": "calc/T-2.9f/diagnostics/cover_DN125_2m_82ms.yaml",
+      "returncode": 0,
+      "markdown_line_count": 36,
+      "stdout_identical_to_file": true,
+      "scope": "PASS",
+      "calc": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      }
+    },
+    {
+      "name": "writes restricted to --out",
+      "fixture_content_snapshot_unchanged": true,
+      "real_watched_path_count": 121,
+      "real_watched_path_change_count": 0
+    }
+  ]
+}
