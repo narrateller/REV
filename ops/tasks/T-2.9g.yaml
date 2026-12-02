@@ -1,0 +1,69 @@
+id: T-2.9g
+stage: S2
+role: HYD
+backend: alm               # резерв: bos, voh; строго по одному
+effort: high
+objective: >
+  Выпустить тракт декомпрессии машины A (D-GK-35). Топология T-2.9c: MD NG32 → OR8 Ø9,50 +0,02/−0 сразу за MD. Слив после OR8 — короткий
+  диффузор (≤ 0,3 м) в местный открытый бак декомпрессии (БД) на машине у крышки ГЦ: вентилируемый, сапун, успокоитель. Из БД масло уходит
+  самотёком в T0 через зону дегазации. Линия TRF остаётся только под RV0, DN по 265 л/мин. Пилот — независимые секции XV/XVA (T-2.9f r2).
+  TF 58,26 / 83,26 л. Цикл ≤ 5,98 с, RMS ≤ 30,0 кВт (D-OP-29).
+inputs:
+  - DECISIONS.md                           # D-GK-23, 28, 29, 31, 33, 34, 35; D-OP-29, D-OP-30
+  - ops/tasks/T-2.9f.yaml                  # методы, пороги P1–P3, выпуск, checks, ведомость, неблагоприятное сочетание — действуют, если ниже не сказано иное
+  - ops/reports/T-2.9f/r2/GK_review.md, ops/reports/T-2.9f/r2/report.md, ops/reports/T-2.9f/r1/report.md, ops/reports/T-2.9e/r2/GK_review.md
+  - calc/T-2.9f/**, calc/T-2.9e/**         # инструменты (MOC/DVCM, pilot replay XV/XVA, ведомость, неблагоприятное сочетание) — только читать, копировать в calc/T-2.9g
+  - design/hydraulics/T-2.9c_circuit.yaml, T-2.9c_interlocks.yaml, station.t29c.yaml
+  - ops/gates/**, ops/criteria/design_criteria.yaml   # только читать
+methods:
+  - "Тракт: MD (фронт 11 мс по RE 29406, худшая из двух зависимостей открытия «до подтверждения») → D1 короткий канал блока → OR8 → диффузор ≤ 0,3 м → БД.
+     Проверить: dp/dt ≤ 4,40 бар/мс при 3,816 л и Ø9,52; Q MD ≤ 1100 л/мин; спуск ≤ 130 мс при 3,816 л и Ø9,50 (как T-2.9e r2: 121 мс, 4,29, 653).
+     Короткий участок OR8 → БД — MOC/DVCM с подпором уровня БД: P1 ≤ 4,65 бар изб.; P3 по сценариям T-2.9f (открытие, штатное закрытие, потеря питания на пике и в конце, 30/55 °C)."
+  - "БД — проектный сварной сосуд. Объём, уровни и площадь зеркала задаются:
+     - сброс за цикл C·p0 при 3,816 л и на бюджете;
+     - пиковый приток 653 л/мин за спуск;
+     - пена с запасом по высоте, не меньше 2× объёма сброса;
+     - перелив исключён при отказе слива на N циклов (N обосновать, сигнал уровня);
+     - успокоитель или отбойник под струёй.
+     Сапун и фильтр сапуна — по каталогу в репозитории или «до подтверждения»."
+  - "Самотёчный слив БД → T0: ID ≥ 50, уклон ≥ 3 %, расчёт пропускной способности самотёком (частично заполненная труба), опорожнение БД до следующего спуска ≤ 5,5 с при худшем объёме. Ввод в T0 — в зону дегазации, ниже минимального уровня."
+  - "Компоновка: отметка дна БД ≥ максимального уровня T0 + 0,3 м — по действующим геометрическим данным design/** и calc/** (найти скриптом отметки оси ГЦ, крышки, станции и T0); если данных нет — принять консервативно и вынести в stop_and_ask перечнем."
+  - "Пилот: независимые секции XV/XVA (T-2.9f r2: X150 130,8 / 131,4 бар) — повторный replay на params T-2.9g крышки и бюджета; переключение под нагрузкой — «до подтверждения» (Parker)."
+  - "Ведомость station.t29g построчно против station.t29c: TF (+1,50 / +2,84), БД с заправкой, диффузор, самотёчный слив, сапун, TRF RV0 DN50 вместо прежней (кредит — только если прежняя TRF выделяется в исходной ведомости, иначе без кредита), мера пилота (0 кг, существующие клапаны). Прирост ≤ 10 кг."
+  - "G-CYCLE: params.t29g_cover.yaml и params.t29g_budget.yaml по методу T-2.9f (меняются только decompression, cap_dead_L, tank oil/gross, unload_s вверх, pilot). Бюджет cap_dead при 5,98 с — заново."
+  - "checks/pilot_check.py и checks/trf_check.py — по топологии T-2.9g (trf_check: участок OR8 → БД, P1, P3, уровень и перелив БД). Мутации: без БД (длинная линия низкого давления 2 м) → FAIL; без меры пилота → FAIL; БД ниже уровня T0 + 0,3 м → FAIL."
+  - "Неблагоприятное сочетание и вывод по D-GK-29 — по T-2.9f, кратко."
+deliverables:
+  - design/hydraulics/T-2.9g_circuit.yaml, design/hydraulics/T-2.9g_circuit.svg, design/hydraulics/T-2.9g_interlocks.yaml, design/hydraulics/station.t29g.yaml
+  - calc/T-2.9g/**   # в т. ч. params/params.t29g_cover.yaml, params/params.t29g_budget.yaml, checks/*.py, sources.yaml, results.json
+  - report.md (первым — «## Итог» ≤ 12 строк по AGENTS.md), metrics.json (с acceptance), self_check.json
+  - gates.t29g_cover.json, gates.t29g_budget.json, checks.pilot.cover.json, checks.pilot.budget.json, checks.trf.json
+acceptance:
+  - "dp/dt ≤ 4,40 бар/мс (3,816 л, Ø9,52), Q MD ≤ 1100 л/мин, спуск ≤ 130 мс (3,816 л, Ø9,50)"
+  - "P1 ≤ 4,65 бар изб. и P3 (≥ 0,3 бар абс. или схлопывание ≤ 4,65) на участке OR8 → БД во всех сценариях; БД без перелива, слив опорожняет БД ≤ 5,5 с"
+  - "P2: X150 ≥ 120 бар на всём цикле (крышка и бюджет); RMS с пилотом ≤ 30,0 кВт"
+  - "G-PFACE, G-DOSE, G-CYCLE PASS на обоих params; цикл ≤ 5,98 с; бюджет cap_dead ≥ 5,5 л"
+  - "ведомость построчно, прирост ≤ 10 кг; check_circuit 0 дефектов, мутации пойманы; test_interlocks зелёный; checks PASS на выпуске и FAIL на мутациях"
+  - "self_check: двойной прогон даёт одинаковые results.json, gates и checks; report.md UTF-8 без «?» и U+FFFD"
+allowed_paths:
+  - design/hydraulics/T-2.9g_circuit.yaml
+  - design/hydraulics/T-2.9g_circuit.svg
+  - design/hydraulics/T-2.9g_interlocks.yaml
+  - design/hydraulics/station.t29g.yaml
+  - calc/T-2.9g/**
+  - report.md
+  - metrics.json
+  - self_check.json
+  - gates.t29g_cover.json
+  - gates.t29g_budget.json
+  - checks.pilot.cover.json
+  - checks.pilot.budget.json
+  - checks.trf.json
+forbidden: [git commit, git push, изменение ops/**, изменение calc/** кроме calc/T-2.9g/**, изменение существующих design/**, сеть, выдуманные паспортные данные, изменение порогов P1–P3 и D-GK-33, рампа MD как средство пройти dp/dt, параллельные альтернативы в выпуске]
+gates: [G-PFACE, G-DOSE, G-CYCLE]
+gate_inputs: {params: calc/T-2.9g/params/params.t29g_cover.yaml}
+timebox_min: 180
+stop_and_ask_if:
+  - "БД нельзя поставить выше максимального уровня T0 + 0,3 м по имеющейся геометрии — отметки и варианты"
+  - "пена или перелив БД не закрываются объёмом ≤ 15 л — расчёт"
+  - "прирост массы > 10 кг; бюджет < 5,5 л; любой порог приёмки не выполнен — таблица, не подгонять"

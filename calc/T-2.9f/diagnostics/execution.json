@@ -1,0 +1,33 @@
+[
+  {
+    "command": [
+      "calc/T-2.9f/diagnostics/trf_probe.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "calc/T-2.9f/diagnostics/cycle_probe.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "calc/T-2.9c/check_circuit.py",
+      "--out",
+      "calc/T-2.9f/diagnostics/circuit.t29c.json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "calc/T-2.9c/test_interlocks.py"
+    ],
+    "exit_code": 0
+  }
+]

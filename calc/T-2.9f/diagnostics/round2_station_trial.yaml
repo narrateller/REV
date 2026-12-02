@@ -1,0 +1,451 @@
+# T-2.9f diagnostic input | no engineering release
+task: T-2.9f
+status: STOP_DIAGNOSTICS
+base: design/hydraulics/station.t29c.yaml
+mass_kg: 1660.3133848903526
+mass_rows_sum_kg: 1660.3133848903528
+baseline_reconciliation_kg: 0.0
+TRF_credits_verified: false
+mass_rows:
+- id: T25-M1
+  part: ABB M3AA 200MLA 4 3GAA202410-BDK IM B5
+  mass_kg: 246
+  source: https://www.electricautomationnetwork.com/PDF/PIM/ABB/EN_3GAA202410-BDK.pdf
+  replaces_or_adjusts: T16-01
+  basis: Масса нетто точного артикула IM3001. Колокол и муфта учтены в T16-06.
+- id: T25-P1
+  part: Rexroth A4VSO180 /30 без проходного вала
+  mass_kg: 102
+  source: https://rextonhydraulic.com/wp-content/uploads/2024/09/A4VSO-series-1x-and-30-Data-Sheet.pdf
+  replaces_or_adjusts: T16-01
+  through_drive: U04 (масса дельты открыта)
+- id: T25-P1_DFE1Z
+  part: Резерв на регулятор DFE1Z и адаптер
+  mass_kg: 7
+  source: calc/T-2.1/results.json
+  replaces_or_adjusts: T16-01
+- id: T16-02
+  part: Основной бак
+  mass_kg: 94.756
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Envelope 900×700×400 mm, sheet 4 mm and 15 kg for baffles, fittings and mounts
+- id: T16-03
+  part: Основное масло
+  mass_kg: 165.3
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Initial main tank inventory × oil density; cylinder fill already carried
+    with cylinders
+- id: T25-AX
+  part: AX — HYDAC SB330 10 L 3047170
+  mass_kg: 31
+  source: https://www.hydac.com/download/accumulator-technology-product-catalogue-1000443492-en.pdf
+  replaces_or_adjusts: T16-04
+  pressure_bar: 330
+- id: T16-06
+  part: Рама станции
+  mass_kg: 42.35456
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: 2×900 + 4×700 mm RHS 80×40×4, 10 kg feet/motor plate/mounting hardware, transport
+    to verify
+  composition: RHS 80×40×4, опоры, колокол/муфта и крепёж в ведомости.
+- id: T16-07
+  part: Картриджи 2WRCE
+  mass_kg: 227.89999999999998
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Circuit inventory × masses in RE 29406, NG32/40/50
+  composition: MBT NG40, LR NG32 и прочие установленные 2WRCE.
+- id: T16-08
+  part: Коллекторы, малая арматура и защита
+  mass_kg: 128
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Project allowance including DB, gate valve, LC/LFA, SAF bodies, sensors and
+    safety cartridges
+  composition: SAF32E SAL/SAX 24,8 кг за пару до адаптеров. Исторический резерв сохраняется
+    полностью.
+- id: T16-09
+  part: Фильтры, трубы, вспомогательные насосы
+  mass_kg: 44.3
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Project allowance for wider return and separate cooling loop Остаток прежнего
+    резерва после аналитического выделения KF125 и двигателя. Происхождение массы
+    PC 0,55 кВт в исторической сборке подлежит сверке.
+  composition: F1, FX, F2, линии станции, вспомогательные насосы и PC. Строка проектного
+    резерва.
+- id: T16-10
+  part: ZSF NG100 D00, пилотное открытие
+  mass_kg: 15
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: RE 20478 and T-1.4b
+- id: T25-TF_dry
+  part: TF 83.26 L, shell, separator, regulator
+  mass_kg: 38.42769230769231
+  source: calc/T-2.6/inventory.csv
+  replaces_or_adjusts: T16-11
+  basis: T25-TF_dry scaled by 83.26/80; calc/T-2.6/inventory.csv
+- id: T25-TF_oil
+  part: TF oil 58.26 L
+  mass_kg: 50.6862
+  source: calc/T-2.6/inventory.csv
+  replaces_or_adjusts: T16-11
+  basis: 58.26 L x 0.870 kg/L
+- id: T16-12
+  part: Местные линии наполнения
+  mass_kg: 24
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Engineering allowance for Ø125/100 and matching supports as already reserved
+    in T-1.4b
+  composition: Две местные линии наполнения 133×4 и 108×4, крепёж по унаследованной
+    строке.
+- id: T16-13
+  part: Клапаны плавания и подпитки
+  mass_kg: 28.400000000000002
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: RE 21040 and RE 21010. Both check inserts in the shared manifold with its
+    own cover allowance.
+  composition: Седла плавания и подпитки, включая MC по ведомости T-2.6 без добавочной
+    массы.
+- id: T16-14
+  part: Седло регенерации
+  mass_kg: 9.3
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: RE 21010 LC/LFA NG40
+  composition: LC/LFA NG40, седло регенерации.
+- id: T16-15
+  part: Масляный предохранительный TF
+  mass_kg: 48.5
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Goetze Series 455 DN65/100 gastight catalogued mass
+  composition: Goetze 455 DN65/100 F, уставка 1,9 бар.
+- id: T16-16
+  part: monitored_unloader_and_adapter
+  mass_kg: 13.881044130518074
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Round-two engineering allowance; weigh actual procurement assembly; separate
+    2 m steel Ø16/12 drain and fittings
+  composition: Контролируемый разгрузчик ZU/ZUP, адаптер, отдельный дренаж.
+- id: T16-17
+  part: float_common_cover_and_mounts
+  mass_kg: 26.0
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Two standard LFA NG50 (RE 21010 p. 6); retain predecessor allowance for mounts
+  composition: Крышки LFA NG50 и их крепления.
+- id: T16-18
+  part: TF_relief_flange_and_return_support
+  mass_kg: 5
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Round-two engineering allowance; weigh actual procurement assembly
+  composition: Фланец штатного RTF и опоры возврата.
+- id: T16-19
+  part: emergency_dump_poppets_and_returns
+  mass_kg: 22
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Round-two engineering allowance; weigh actual procurement assembly
+  composition: Аварийные клапаны ME1/ME2/MEB и раздельные возвраты.
+- id: T16-20
+  part: pilot_tandem_and_feedback
+  mass_kg: 23
+  source: calc/T-1.6/results.json#mass.station_rows
+  basis: Round-two engineering allowance; weigh actual procurement assembly
+  composition: Тандем PX/PXA и контроль состояний.
+- id: T26-RA_RB_sensors
+  part: Rexroth HM20-2X/400-C-K35-N
+  qty: 2
+  dry_kg: 0.12
+  oil_kg: 0.0
+  mass_kg: 0.12
+  source: https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/proportional_electronics/re30272-2.pdf
+  basis: catalogue
+  ledger_source: calc/T-2.6/inventory.csv
+- id: T26-regen_valves
+  part: Rexroth LC25 + LFA25, bridge RB→RA and cutoff RB→tank
+  qty: 2
+  dry_kg: 5.6
+  oil_kg: 0.0
+  mass_kg: 5.6
+  source: https://boschrexroth.africa/public/front_end/pdfs/products/f22bdb50be8e4bd3925a023acf68d873.pdf
+  basis: catalogue
+  ledger_source: calc/T-2.6/inventory.csv
+- id: T26-regen_pilots
+  part: Rexroth 4WE6, 24 V DC single coil
+  qty: 2
+  dry_kg: 2.9
+  oil_kg: 0.0
+  mass_kg: 2.9
+  source: https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/directional_valves/re23178.pdf
+  basis: catalogue
+  ledger_source: calc/T-2.6/inventory.csv
+- id: T26-regen_housings
+  part: Parker CB025A16510W ISO 7368 (fit/pilot port routing to verify)
+  qty: 2
+  dry_kg: 22
+  oil_kg: 0.0
+  mass_kg: 22.0
+  source: https://www.thehopegroup.com/wp-content/uploads/2022/09/Cat_MSG14-3200_Slip-In_Cartridge_Valves.pdf
+  basis: catalogue
+  ledger_source: calc/T-2.6/inventory.csv
+- id: T26-regen_routes
+  part: STAUFF E355 38×5, 2030043517
+  qty: 1
+  dry_kg: 4.884
+  oil_kg: 0.6428452551481579
+  mass_kg: 5.526845255148158
+  source: https://oilsolutions.com.au/wp-content/uploads/Stauff/STAUFF-Catalogue-2.4-STAUFF-Tube-English.pdf
+  basis: catalogue unit mass, layout length
+  ledger_source: calc/T-2.6/inventory.csv
+- id: T26-lp_eject_route
+  part: STAUFF E355 38×5, 2030043517, LR→RA
+  qty: 1
+  dry_kg: 4.884
+  oil_kg: 0.6428452551481579
+  mass_kg: 5.526845255148158
+  source: https://oilsolutions.com.au/wp-content/uploads/Stauff/STAUFF-Catalogue-2.4-STAUFF-Tube-English.pdf
+  basis: catalogue unit mass, layout length
+  ledger_source: calc/T-2.6/inventory.csv
+- id: T25B-HX
+  part: Bowman GL180-1428-3 с водой
+  mass_kg: 24.7848
+  source: https://ej-bowman.com/wp-content/uploads/2025/01/GL-Series-Product-Profile-4.pdf
+  basis: Сухой 21 кг и 3,8 л воды. Заполнение маслом учтено отдельной строкой.
+  category: cooler
+  mass_basis: catalogue
+- id: T25B-HX_oil
+  part: Масло в кожухе охладителя
+  mass_kg: 4.176
+  source: https://ej-bowman.com/wp-content/uploads/2025/01/GL-Series-Product-Profile-4.pdf
+  basis: 4,8 л × плотность HLP46. Учтено сверх заправки T0 190 л.
+  category: oil
+  mass_basis: catalogue
+- id: T25B-HX_mount
+  part: Опоры GL180, крепёж и развязка вибраций
+  mass_kg: 4.0
+  source: https://ej-bowman.com/wp-content/uploads/2025/01/HOC-IOMG-Issue-E-English-5.pdf
+  basis: Две сборки примерно по 2 кг с опорными пластинами, M10, накладками и вибропрокладками.
+  category: mount
+  mass_basis: проектный резерв
+- id: T25B-WV
+  part: Danfoss EV220B 25 032U7125 EPDM NC
+  mass_kg: 1.325
+  source: https://designcenter.danfoss.com/en-us/products/climate-solutions-for-heating/solenoid-valves-fluid-controls/solenoid-valves-fluid-controls/ev220b/p/032U7125?tab=attribute-details
+  basis: Нетто корпуса без катушки.
+  category: water
+  mass_basis: catalogue
+- id: T25B-WV_coil
+  part: Катушка BB024DS, IP-разъём и крепёж
+  mass_kg: 0.6
+  source: https://designcenter.danfoss.com/tr-tr/products/sensing-solutions/valves/coils-for-solenoid-valves/ba-bd-bb-be-bf-bg-bn-bo-bj-bx-by-bq-am-az-as-ap/p/018F7397
+  basis: Резерв на катушку типоразмера BB, герметичный разъём и провод к клеммнику.
+  category: water
+  mass_basis: проектный резерв
+- id: T25B-WS
+  part: Spirax Sarco Fig 3616, DN40 PN16 mesh 40
+  mass_kg: 9.0
+  source: https://content.spiraxsarco.com/-/media/spiraxsarco/international/documents/en/ti/fig_3616-ti-p160-05-en.ashx
+  basis: Масса типоразмера DN40. Сопрягаемые фланцы посчитаны с трубами.
+  category: water
+  mass_basis: catalogue
+- id: T25B-WB
+  part: Два шаровых крана DN40
+  mass_kg: 4.0
+  source: TASK.md
+  basis: По 2 кг на полнопроходной резьбовой кран с ручкой. Фланцы границы отдельно.
+  category: water
+  mass_basis: проектный резерв
+- id: T25B-WF
+  part: ifm SM9500, расход и температура на возврате
+  mass_kg: 2.751
+  source: https://media.ifm.com/dam/fa354e68-9821-4699-93d1-4698b4db4a19/Original/SM9500-01_EN-GB.pdf
+  basis: Паспортная масса DN40.
+  category: water
+  mass_basis: catalogue
+- id: T25B-WT
+  part: Pt100 на входе воды, гильза и два отбора давления аппарата
+  mass_kg: 1.2
+  source: TASK.md
+  basis: 0,6 кг на датчик с гильзой и по 0,3 кг на два измерительных порта с заглушками.
+  category: water
+  mass_basis: проектный резерв
+- id: T25B-WP
+  part: Трубопровод воды DN40 с заполнением
+  mass_kg: 7.637651626680146
+  source: calc/T-1.6/sources.yaml
+  basis: 2,0 м трубы 48,3×2 мм. Сталь 4.567 кг, вода 3.070 кг.
+  category: water
+  mass_basis: масса по геометрии
+- id: T25B-WI
+  part: Фланцы границы и фильтра, фитинги, переходы и хомуты
+  mass_kg: 8.0
+  source: TASK.md
+  basis: Четыре ответных фланца DN40 примерно по 1 кг, 4 кг на переходы, колена, опоры
+    и отборы Δp фильтра.
+  category: water
+  mass_basis: проектный резерв
+- id: T25B-WD
+  part: Слив воды и ручной воздухоотводчик
+  mass_kg: 1.0
+  source: https://ej-bowman.com/wp-content/uploads/2025/01/HOC-IOMG-Issue-E-English-5.pdf
+  basis: Два малых клапана и отвод в нижней точке. Доступ с сервисной стороны.
+  category: water
+  mass_basis: проектный резерв
+- id: T25B-WW
+  part: Вода в арматуре и расходомере
+  mass_kg: 2.5
+  source: TASK.md
+  basis: Резерв 2,5 л на полости DN40, грязевик и клапаны сверх трубы и аппарата.
+  category: water
+  mass_basis: проектный резерв
+- id: T25B-PC_oil
+  part: Ветка PC, переходы G1½, линии и контроль потока
+  mass_kg: 8.0
+  source: design/hydraulics/T-1.6_circuit.yaml
+  basis: Резерв на 1,2 м трубы с проходом 50 мм, два перехода, крепления и малопотерные
+    датчики. PC, CB, CD и общий FT остаются в T16-09.
+  category: oil
+  mass_basis: проектный резерв
+- id: T25B-PC_fill
+  part: Дополнительное масло в местных линиях PC
+  mass_kg: 2.04988920646734
+  source: calc/T-1.6/sources.yaml
+  basis: Заполнение 1,2 м при проходе 50 мм.
+  category: oil
+  mass_basis: масса по геометрии
+- id: T25B-AO
+  part: Присоединения воздушной опции и трасса кабеля
+  mass_kg: 9.0
+  source: https://asahydraulics.com/wp-content/uploads/2022/05/ASA-Series-AC.pdf
+  basis: Резерв на два тройника, две глухие ответные части, крепёж, короткие отводы
+    и кабельную подготовку.
+  category: air_option_interface
+  mass_basis: проектный резерв
+- id: T25B-LP
+  part: LP, Parker EHV 20-330/90-A25GC-200
+  mass_kg: 49.0
+  source: https://www.parker.com/content/dam/Parker-com/Literature/Accumulator---Cooler-Division---Europe/catalogues/accumulator/bladder_accumulator/CADE_EHV_catalogue.pdf
+  replaces: T25-ALP
+  basis: Сосуд 20 л / 330 бар, точный артикул 10837101125
+  effective_shell_L: 17.8
+- id: T25B-LP_fit
+  part: Резерв на крепление и стыковку LP G2 с SAF32E
+  mass_kg: 3.0
+  source: https://www.parker.com/parkerimages/Parker.com/Divisions-2011/Accumulator%20and%20Cooler%20Division%20-%20Europe/MSG10-4082_2020_FastTrack_Distribution_English.pdf
+  basis: Два хомута и переходник/уплотнения. Резерв сверх имеющегося SAF32E.
+- id: T29B-PC
+  part: KRACHT KF 180, SAE 3 inch, DIN F, without D-valve
+  mass_kg: 24.8
+  source: https://www.kracht-media.eu/wp-content/uploads/KF25-630-EN-08-2024.pdf
+  basis: С. 23, масса корпуса с портом SAE без D-клапана. Кандидат.
+- id: T29B-MPC
+  part: ABB M3AA 100LC 6 (3GAA103530-••J, IE3)
+  mass_kg: 28.0
+  source: https://new.abb.com/docs/librariesprovider9/documentation-meps/1txh000065l0303_offre-process-performance.pdf
+  basis: С. 91, 6 полюсов IE3. Базовая строка T16-09, прокси в sources.yaml.
+- id: T29B-PC-VFD
+  part: ABB ACS180-04S-04A0-4, R1
+  mass_kg: 1.24
+  source: https://library.e.abb.com/public/97413d87ab064a0cb0a32c0363da81c4/EN_ACS180_HW_E.pdf
+  basis: Масса ПЧ. Потери и снабжение энкодером в КД.
+- id: T29B-RGC
+  part: CXHAXAN
+  mass_kg: 0.42
+  source: https://www.wojanis.com/customer/docs/skudocs/cxhaxan.pdf
+  basis: Каталожная масса вставки.
+- id: T29B-RGC-BODY
+  part: IAX/S, T-16A G1, 350 бар
+  mass_kg: 2.33
+  source: https://www.hydraspecma.com/store/se/en/find/item/IAX_S/sun-steel-valve-block-t16a-1
+  basis: Каталожная масса корпуса-кандидата. Сверить потери при 222 л/мин.
+- id: T29B-XZD
+  part: PRFB-CBN
+  mass_kg: 0.36
+  source: https://paro.nl/library/storage/datasheets/Sun/Cartridges/Sun_PRFB.pdf/datasheet.html
+  basis: Масса вставки T-2A.
+- id: T29B-PTZ
+  part: ifm PT5402
+  mass_kg: 0.059
+  source: https://media.ifm.com/dam/96fda789-9689-4c83-a08a-0f0bb39f3f5c/Original/PT5402-01_EN-GB.pdf
+  basis: Масса датчика-кандидата без переходника.
+- id: T29B-RVZ
+  part: Sun RDBA, пружина D
+  mass_kg: 0.1
+  source: https://staging-hydnet.demoplatsen.com/wp-content/uploads/RDBA.pdf
+  basis: Масса вставки-кандидата. Настройка P–Q ≤ 50 бар и корпус открыты.
+- id: T29C-XZV
+  part: 4WE 6 D6X
+  mass_kg: 1.45
+  source: https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/directional_valves/re23178.pdf
+  basis: Пружинный сброс, соленоид 24 В DC.
+- id: T29C-OXO
+  part: Демпфер Ø1,0
+  mass_kg: 0.025
+  source: calc/T-2.9c/sources.yaml#station_mass_estimates
+  basis: Шайба в P распределителя, проектная оценка.
+- id: T29C-OXC
+  part: Дроссель Ø1,35
+  mass_kg: 0.025
+  source: calc/T-2.9c/sources.yaml#station_mass_estimates
+  basis: Вставка в блок X, проектная оценка.
+- id: T29C-CZX
+  part: M-SR 8 KE05
+  mass_kg: 0.03
+  source: https://apps.boschrexroth.com/products/compact-hydraulics/ch-catalog/pdf/RE20380.pdf
+  basis: Обход OXC в сторону X при подаче.
+- id: T29C-XZR
+  part: Редукционный клапан
+  mass_kg: 0.5
+  source: calc/T-2.9c/sources.yaml#station_mass_estimates
+  basis: Ограничить питание X ≤150 бар, заложен бюджет на клапан.
+- id: T29C-Блок X и плита XZV
+  part: Блок на X и плита NG6
+  mass_kg: 4.0
+  source: calc/T-2.9c/sources.yaml#station_mass_estimates
+  basis: Верхняя оценка по сплошным стальным габаритам.
+- id: T29C-Линии и крепёж X
+  part: Питание, индивидуальный слив, крепёж
+  mass_kg: 2.5
+  source: calc/T-2.9c/sources.yaml#station_mass_estimates
+  basis: Прирост по верхней оценке без кредита за старые линии.
+- id: T29C-Контроль пилота ZSF
+  part: PTZX, PTZF, ZSO, контроль малых Δp
+  mass_kg: 1.0
+  source: calc/T-2.9c/sources.yaml#station_mass_estimates
+  basis: Дополнительные сигналы и крепления, бюджет.
+- id: T29C-Торцевой блок MA
+  part: Компактный блок MA
+  mass_kg: 12.0
+  source: calc/T-2.9c/sources.yaml#station_mass_estimates
+  basis: Проектный резерв сверх переноса существующих клапанов.
+- id: D1_pipe
+  mass_kg: 18.150865715380387
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Round 2 candidate
+- id: D1_oil
+  mass_kg: 1.9733600094258925
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Round 2 candidate
+- id: D1_end_flange_envelopes
+  mass_kg: 1.4956707933510731
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Round 2 candidate
+- id: OR8_block_envelope
+  mass_kg: 1.1485939531724914
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Round 2 candidate
+- id: diffuser_body_and_end
+  mass_kg: 2.0375333225607717
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Round 2 candidate
+- id: diffuser_oil
+  mass_kg: 1.3665928043115603
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Round 2 candidate
+- id: TRF_pipe_change_assumed
+  mass_kg: -11.506070527402006
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Unverified baseline credit in T16-09/T16-03
+- id: TRF_oil_change_assumed
+  mass_kg: -9.695688962101613
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Unverified baseline credit in T16-09/T16-03
+- id: XV_XVA_existing_hydraulic_hardware
+  mass_kg: 0.0
+  source: calc/T-2.9f/diagnostics/round2_station.py
+  basis: Round 2 candidate

@@ -1,0 +1,265 @@
+{
+  "status": "STOP",
+  "round": 2,
+  "gate_runs": {
+    "cover": {
+      "command": [
+        "ops/gates/calc_gates.py",
+        "--params",
+        "calc/T-2.9f/diagnostics/round2_trial_cover.yaml",
+        "--criteria",
+        "ops/criteria/design_criteria.yaml",
+        "--out",
+        "calc/T-2.9f/diagnostics/gates.round2_trial_cover.json"
+      ],
+      "returncode": 0,
+      "gates": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "params_diff": {
+        "decompression.path": [
+          [
+            {
+              "kind": "orifice",
+              "d_mm": 8.5,
+              "cd": 0.62
+            },
+            {
+              "kind": "rated",
+              "Q_L_min": 1100,
+              "dp_bar": 5.0
+            },
+            {
+              "kind": "rated",
+              "Q_L_min": 1100,
+              "dp_bar": 5.0
+            }
+          ],
+          [
+            {
+              "kind": "rated",
+              "Q_L_min": 1100,
+              "dp_bar": 5.0,
+              "Q_max_L_min": 1100
+            },
+            {
+              "kind": "rated",
+              "Q_L_min": 653.0,
+              "dp_bar": 0.7379270202288931
+            },
+            {
+              "kind": "orifice",
+              "d_mm": 9.5,
+              "cd": 0.62
+            },
+            {
+              "kind": "rated",
+              "Q_L_min": 653.0,
+              "dp_bar": 0.0005266194814240805
+            }
+          ]
+        ],
+        "oil.cap_dead_L": [
+          0.8,
+          3.8158659398618378
+        ],
+        "tank.oil_L": [
+          55,
+          58.26
+        ],
+        "tank.gross_L": [
+          80,
+          83.26
+        ]
+      },
+      "station_TF_match": true
+    },
+    "budget": {
+      "command": [
+        "ops/gates/calc_gates.py",
+        "--params",
+        "calc/T-2.9f/diagnostics/round2_trial_budget.yaml",
+        "--criteria",
+        "ops/criteria/design_criteria.yaml",
+        "--out",
+        "calc/T-2.9f/diagnostics/gates.round2_trial_budget.json"
+      ],
+      "returncode": 0,
+      "gates": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "params_diff": {
+        "process.unload_s": [
+          0.2,
+          0.211
+        ],
+        "decompression.path": [
+          [
+            {
+              "kind": "orifice",
+              "d_mm": 8.5,
+              "cd": 0.62
+            },
+            {
+              "kind": "rated",
+              "Q_L_min": 1100,
+              "dp_bar": 5.0
+            },
+            {
+              "kind": "rated",
+              "Q_L_min": 1100,
+              "dp_bar": 5.0
+            }
+          ],
+          [
+            {
+              "kind": "rated",
+              "Q_L_min": 1100,
+              "dp_bar": 5.0,
+              "Q_max_L_min": 1100
+            },
+            {
+              "kind": "rated",
+              "Q_L_min": 653.0,
+              "dp_bar": 0.7379270202288931
+            },
+            {
+              "kind": "orifice",
+              "d_mm": 9.5,
+              "cd": 0.62
+            },
+            {
+              "kind": "rated",
+              "Q_L_min": 653.0,
+              "dp_bar": 0.0005266194814240805
+            }
+          ]
+        ],
+        "oil.cap_dead_L": [
+          0.8,
+          5.89
+        ],
+        "tank.oil_L": [
+          55,
+          58.26
+        ],
+        "tank.gross_L": [
+          80,
+          83.26
+        ]
+      },
+      "station_TF_match": true
+    }
+  },
+  "interlocks": {
+    "passed": 229,
+    "execution": [
+      {
+        "command": [
+          "calc/T-2.9c/check_circuit.py",
+          "--out",
+          "calc/T-2.9f/diagnostics/round2_circuit_t29c.json"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "calc/T-2.9c/test_interlocks.py",
+          "-k",
+          "not test_cli"
+        ],
+        "exit_code": 0,
+        "passed": 228
+      },
+      {
+        "command": [
+          "calc/T-2.9c/check_circuit.py",
+          "--interlocks",
+          "<return_without_open_feedback>",
+          "--out",
+          "<temporary>"
+        ],
+        "exit_code": 1,
+        "expected_exit_code": 1
+      }
+    ]
+  },
+  "circuit": {
+    "baseline_defects": 0,
+    "baseline_mutations": 227
+  },
+  "diagnostic_checks": {
+    "pilot": {
+      "cover": "PASS",
+      "budget": "PASS"
+    },
+    "trf": {
+      "status": "FAIL",
+      "failed_cases": {
+        "P1": 0,
+        "P3_LP": 0,
+        "R2_D1": 93,
+        "MD_flow": 240,
+        "D_GK_33": 400
+      }
+    },
+    "scope": "diagnostic calculations; release CLI checks not run",
+    "mutations": {
+      "OR8_upstream_2m": {
+        "peak_bar": 15.080812259335303,
+        "collapse_peak_bar": 12.800812124598828,
+        "status": "FAIL"
+      },
+      "D1_wall_6mm": {
+        "weld_fatigue_factor": 0.8378224674564193,
+        "status": "FAIL"
+      },
+      "coupled_XV_XVA": {
+        "cover": "FAIL",
+        "budget": "FAIL"
+      }
+    }
+  },
+  "release_tests": "blocked by R2 and D-GK-33",
+  "reproducibility": {
+    "byte_identical_on_repeat": true,
+    "full_core_diagnostics_rerun": true,
+    "boundary_sensitivity_rerun": true,
+    "final_report_results_metrics_rendered_twice": true,
+    "sha256": {
+      "calc/T-2.9f/diagnostics/round2_transient_audit.json": "04f7be5ebd58e69bb9ec9efecfa1f0e8656ddfafb4bbe89b546934486b064362",
+      "calc/T-2.9f/diagnostics/round2_boundary_probe.json": "27309039325c36afc09186fb61daf49ca49d84eddc0a4243b8f118679d75e6a6",
+      "calc/T-2.9f/diagnostics/round2_cycle_pilot.json": "02ce6a398779654ab68196bd19dff39d88cfedd32884026934dcfca3ca51f0a3",
+      "calc/T-2.9f/diagnostics/round2_front_sensitivity.json": "c306fb8b5e221e09a1302f9cd8f499f446a541331fb9adf2635e335865c2b72e",
+      "calc/T-2.9f/diagnostics/round2_station.json": "349f4208baf6762360f7598fadea6c343dfaa3a08bc4aeea3566e21dae747aac",
+      "calc/T-2.9f/diagnostics/round2_station_trial.yaml": "74625f3f19ecdaaca9d5381d52d2a51d6af67e378140eda18cb692deada36a51",
+      "calc/T-2.9f/diagnostics/round2_reference.json": "0d3b85ed9ba0967e4b3fb50db96f60520edbb7a27c5a027f94ffc1c8a2dba64b",
+      "calc/T-2.9f/diagnostics/round2_circuit_t29c.json": "ec91888f71e68a049e88a6411809f2ce9c8baf7989a37b4544e24be692c4a112",
+      "calc/T-2.9f/diagnostics/gates.round2_trial_cover.json": "6561d17d81a653b7fb62947c3c682bb951bf9512f3e6b3ac2b24a576a2737264",
+      "calc/T-2.9f/diagnostics/gates.round2_trial_budget.json": "ac2973bb401ab6f05d2dbeba6b56994c83613028b4620753f2b0bfd8cb639d6c",
+      "calc/T-2.9f/diagnostics/round2_trial_cover.yaml": "821d6e5efb44c7bb862b6291fcd87153d32ef0eb2a551aab67d7d78b46a62ff5",
+      "calc/T-2.9f/diagnostics/round2_trial_budget.yaml": "af14e5fc52d8e931d2949ae56117a3d620cd96d0965a94e49e1c79bf8b3eb79d",
+      "calc/T-2.9f/results.json": "9d17b2b5387537ebcc8d84d3188ed6a3b510c699fc6a21cb3c334c8b8937f00e",
+      "metrics.json": "9d17b2b5387537ebcc8d84d3188ed6a3b510c699fc6a21cb3c334c8b8937f00e",
+      "report.md": "bda44bac6785809c5b402cddecdb088f2b7446df93bb1c8403e24911ec6b6601"
+    }
+  },
+  "report_encoding": {
+    "utf8": true,
+    "question_marks": 0,
+    "replacement_characters": 0
+  },
+  "scope": {
+    "tracked_changes": [],
+    "preexisting_task_card": "TASK.md"
+  }
+}

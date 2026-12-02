@@ -1,0 +1,89 @@
+task: T-2.9f
+status: STOP_DIAGNOSTICS
+decisions: 'DECISIONS.md, D-GK-23, 28, 29, 31, 33, 34 и D-OP-29, 30'
+references:
+  old_circuit: design/hydraulics/T-2.9c_circuit.yaml
+  old_station: design/hydraulics/station.t29c.yaml
+  old_parameters: calc/T-2.9c/params/params.t29c.yaml
+  old_source_data: calc/T-2.9c/sources.yaml
+  round2_evidence: calc/T-2.9e/sources.yaml
+  adverse: calc/T-2.6/sources.yaml
+or8:
+  diameter_min_mm: 9.50
+  diameter_max_mm: 9.52
+  discharge_coefficient: 0.62
+  source: 'TASK.md, D-GK-33 и D-GK-34'
+md:
+  source: 'RE 29406, 2019-11, с. 6–7, 13–18, выписки calc/T-1.4b/sources.yaml и calc/T-1.6/sources.yaml'
+  rated_L_min: 1100
+  rated_drop_bar: 5.0
+  response_typical_ms: 11
+  response_test_pilot_bar: 150
+  profiles: [edge_area, linear_flow]
+  pending: 'Гарантированные границы Q(ход, Δp), диапазон рампы, фронт B→A без питания и объём пилота'
+trf:
+  geometry_source: 'calc/T-2.6/sources.yaml, round2.inventory.parts.{cap_fill_pipe,annular_fill_pipe}; rff Basics EN 10220. Аналог, а не спецификация TRF'
+  length_sweep_m: [0.5, 1.0, 1.5, 2.0]
+  pipe_od_wall_mm: [[108, 4], [133, 4]]
+  physical_roughness_darcy_floor: 0.035
+  pipe_E_Pa: 210000000000
+  loss_point: 'Сохранена эквивалентная точка TRF 5 бар при 1100 л/мин из params.t29c. Остаток сверх трения трубы локализован на входе, как сценарий'
+  static_baseline: '0,20 бар изб. из тракта T-2.9c, условная граница в MOC. Минимальный уровень T0, профиль и распределение потерь остаются открыты'
+  two_phase_model:
+    name: DVCM
+    vapour_abs_bar: 0.02
+    air_sensitivity_abs_bar: 0.30
+    source: 'TASK.md, до подтверждения. Порог 0,30 бар задаёт альтернативную полость при постоянном давлении, выделение и повторное растворение воздуха не моделируются'
+  oil_source: 'calc/T-2.6/sources.yaml round2.oil, Shell Tellus S2 MX46; температурная вязкость по интерполяции ASTM D341'
+  oil_rho_kg_m3: 870
+  pending: 'RV0.T RE 25802, артикулы и циклические номиналы TRF и D1, чертёж патрубка, диффузора, шва и высотные отметки'
+pilot:
+  source: 'calc/T-1.6/sources.yaml catalogs.SB, catalogs.pilot_pump; calc/T-2.6/inventory.csv; гидросхема T-2.9c'
+  charge_options: 'HYDAC 3047170 и 3047174, 9,3 и 18,4 л эффективного объёма, сухая масса 31 и 63 кг'
+  pump_options: 'Parker PGP511 0040 и 0080, HY11-3293. Масса конкретных тандемных исполнений подлежит подтверждению'
+  precharge_example: '107 бар номинально при рабочей температуре. Ограничение p0 ≤ 0,9 p_min из calc/T-1.4b/sources.yaml, перепад температур и допуск предзарядки открыты'
+tf:
+  source: 'station.t29c.yaml T25-TF_dry и T25-TF_oil, calc/T-2.6/sources.yaml round2.inventory. Масса масштабируется по полному объёму'
+  oil_L: 58.26
+  gross_L: 83.26
+
+
+round2:
+  topology: "MD.B>A -> D1 -> OR8 at tank bulkhead -> submerged diffuser -> T0; RV0 retains separate TRF"
+  basis: "TASK.md round_2, D-OP-30 and D-GK-29/31/33/34"
+  status: STOP_DIAGNOSTICS
+  D1:
+    material: "EN 10305-4 E355, project assumption under R1; actual certificate and welded detail pending"
+    nominal_OD_wall_mm: [54, 8]
+    wall_min_mm: 7.2
+    admissible_bore_derived_mm: [37.23, 39.6]
+    length_m: [0.5, 1, 2]
+    reference_flow_L_min: 653
+    velocity_screen_m_s: 10
+    p_design_bar: 315
+    p_cycle_bar: 268
+    cycles: 20000000
+    static: "Lame closed-end cylinder and nominal EN 13480-3 tube formula, provisional yield 355 MPa, E 210 GPa, joint factor 1"
+    fatigue: "IIW/FKM nominal-stress screen for full-penetration girth butt joint, FAT100 provisional, weld safety factor 1.35, m=3 to 2e7 as a conservative continuation"
+    pending: "Availability and tolerances, material and weld traceability, root profile and alignment, NDT, flange/block/seal and support fatigue, pressure proof"
+  low_side:
+    trial_ID_length_wall_mm: [200, 50, 4]
+    start_screen_outlet_gauge_bar: [0.0, 0.02]
+    time_screen_outlet_gauge_bar: 0.20
+    basis: "Uniform flooded 1D tube approximation. Geometry and submerged exit from station.t29c T0 envelope, free-jet mixing at OR8 and actual baffling excluded"
+  rv0_only_trf:
+    OD_wall_mm: [60.3, 3.2]
+    source: "EN 10220 DN50 design screen; verify exact size and welds with documentation"
+    design_Q_L_min: 265
+    pending: "RE 25802 port T/B nominals and relief P(Q) vs backpressure; count bends, outlet and fit-up"
+  station:
+    baseline: "design/hydraulics/station.t29c.yaml, T16-09 generic allowance, T16-03 tank fill, T25-TF_dry/oil"
+    baseline_TRF_credits_verified: false
+    diffuser_top_trial_above_bottom_mm: 155
+    independent_XV_XVA_mass_increment_screen_kg: 0
+    mass_pending: "Confirm baseline DN100 TRF length and charge, D1 flanges and block, diffuser integration, harness/controller allocation"
+  independent_pilot:
+    measure: "Independent existing discharge valves XV and XVA retain an eligible section when the other section changes"
+    sources: "T-2.9c_circuit.yaml elements XV/XVA/PX/PXA; calc/T-1.6/sources.yaml pilot_pump and revision.pilot"
+    pending: "Allowable section transition under load, minimum delivery at 120–150 bar and 30/55 C, check-valve leakage, individual transition time and interface with rating of the common drive"
+    gate_encoding: "Existing schema has no independent_unloaders; the measure is applied in the external replay, never to the production gate model"
