@@ -1,0 +1,46 @@
+id: T-0.3d
+stage: S0
+role: TOOL                 # инструмент ГК, не инженерный результат
+backend: bos
+effort: medium
+objective: >
+  Сократить расход токенов ГК на разбор прогона. Одна команда выдаёт компактную сводку (≤ 40 строк) прогона исполнителя.
+  Сводка заменяет 5–8 ручных вызовов: чтение meta.json, итога отчёта, acceptance, запуск гейтов на params из worktree, G-SCOPE, diff params.
+inputs:
+  - AGENTS.md                              # правило «## Итог» и metrics.json acceptance (03.12.2026)
+  - ops/run_task.py, ops/runs/T-2.9f/20261129T092412.005085Z-a0853718/meta.json   # формат meta.json (только читать)
+  - ops/gates/calc_gates.py, ops/gates/scope_gate.py, ops/gates/gate_report.py      # CLI и формат отчётов (только читать)
+  - ops/tasks/T-2.9f.yaml                  # пример карточки: gates, gate_inputs, deliverables
+methods:
+  - "CLI: py -3.13 ops/gk/summarize_run.py --task <T-x.y> [--worktree <wt>] [--run <run_dir>] [--base <commit>] [--params <p> ...] [--ref-params <p>] [--out <dir>]. По умолчанию: worktree E:/Projects/REV-wt/<task>; последний run_dir в ops/runs/<task>; base из meta.json; params — карточные gate_inputs.params плюс все calc/<task>/params/*.yaml из worktree."
+  - "Шаги:"
+  - "  (1) meta.json — status, backend, model, effort, elapsed, tokens, returncode; поиск 'usage_limit' в логе.
+       Флаг QUOTA, если лимит был."
+  - "  (2) report.md — только блок «## Итог» (до следующего «## »); нет блока — WARN и первые 12 строк."
+  - "  (3) metrics.json acceptance — таблица pass/fail; нет ключа — WARN."
+  - "  (4) Гейты calc_gates.py на каждом params кодом из worktree, если ops/gates изменён в worktree, иначе кодом main.
+       В строку: статусы гейтов, G-CYCLE value и rms_power_kW."
+  - "  (5) scope_gate.py по карточке."
+  - "  (6) Diff params против --ref-params (по умолчанию нет) — только изменённые ключи (путь: было → стало), не больше 30 строк."
+  - "  (7) Список изменённых и новых файлов worktree по git status: числом по каталогам, не перечнем."
+  - "Вывод: summary.md (≤ 40 строк, UTF-8) и summary.json в --out (по умолчанию ops/reports/<task>/gk_summary/); в stdout — тот же summary.md. JSON отчётов гейтов сохраняются рядом."
+  - "Никаких сетевых вызовов. Не менять гейты и критерии. Только стандартная библиотека + PyYAML."
+deliverables:
+  - ops/gk/summarize_run.py
+  - tests/ops/test_summarize_run.py         # фикстура tmp: поддельные worktree/run/params; проверки: блок «Итог» вырезается, нет блока → WARN, acceptance → таблица, QUOTA по логу, diff params, ≤ 40 строк
+  - report.md, metrics.json, self_check.json
+acceptance:
+  - "pytest -q -p no:cacheprovider tests/ops — все зелёные (включая существующие)"
+  - "реальный прогон на ops/runs/T-2.9f/20261129T092412.005085Z-a0853718 с worktree E:/Projects/REV-wt/T-2.9f (только чтение) даёт summary.md ≤ 40 строк с гейтами и итогом; приложить вывод в report.md"
+  - "скрипт не пишет никуда, кроме --out"
+allowed_paths:
+  - ops/gk/**
+  - tests/ops/test_summarize_run.py
+  - report.md
+  - metrics.json
+  - self_check.json
+forbidden: [git commit, git push, изменение ops/gates/**, ops/criteria/**, ops/run_task.py, запись в чужие worktree, сеть]
+gates: []
+timebox_min: 60
+stop_and_ask_if:
+  - "формат meta.json или отчётов гейтов не позволяет надёжно извлечь поле — перечисли и предложи"
