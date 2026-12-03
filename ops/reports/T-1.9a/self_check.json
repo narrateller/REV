@@ -1,0 +1,35 @@
+{
+  "task": "T-1.9a",
+  "python": "3.13.17",
+  "gates": [],
+  "gate_note": "Карточка не задаёт гейтов.",
+  "verification_command": "E:/Tools/Python313/python.exe -X utf8 calc/T-1.9a/reproduce.py --check",
+  "checks": {
+    "yaml_load": {
+      "files": [
+        "benchmark.yaml",
+        "patterns.yaml",
+        "sources.yaml"
+      ],
+      "pass": true
+    },
+    "records_sources_and_calculation_inputs": {
+      "records": 24,
+      "pass": true
+    },
+    "class_limits_and_profile_mass": {
+      "pass": true
+    },
+    "recalculation_of_metrics_and_T18_balance": {
+      "pass": true
+    },
+    "report_encoding_and_acceptance_table": {
+      "summary_lines": 12,
+      "pass": true
+    }
+  },
+  "acceptance_failed": [
+    "≥ 8 машин класса с массой и производительностью из источников; ≥ 5 из них с данными гидросхемы (насосы, аккумуляторы, давление)",
+    "3–5 ближайших аналогов BP500 ≤ 4 т описаны по силовому пути и гидросхеме"
+  ]
+}

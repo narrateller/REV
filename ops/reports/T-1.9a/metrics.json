@@ -1,0 +1,142 @@
+{
+  "status": "STOP",
+  "benchmark_records": 24,
+  "class_models_with_mass_and_throughput": 10,
+  "class_model_ids": [
+    "amis_zbp500",
+    "ruf_lignum_classic",
+    "ruf_lignum_r2",
+    "ruf_lignum_r4",
+    "ruf_lignum_r6",
+    "ruf_300",
+    "ruf_400",
+    "ruf_500",
+    "ruf_600",
+    "ruf_800"
+  ],
+  "class_complete_hydraulics": 0,
+  "class_complete_hydraulics_ids": [],
+  "pump_and_pressure_configurations_including_reference_and_variants": [
+    "ump_bp500",
+    "ruf_rb440",
+    "ruf_lignum_early",
+    "ruf_600",
+    "ruf_800"
+  ],
+  "closest_profiles_kg_le_4000": 5,
+  "closest_fully_verified_profiles": 0,
+  "BP500": {
+    "mass_kg": 3050,
+    "output_kg_h": 498.0,
+    "nominal_comparison_force_N": 1500417.45,
+    "max_face_pressure_MPa": 166.71305,
+    "max_hydraulic_pressure_bar": 300,
+    "cycle_s": 6.0,
+    "main_drive_kW": 30,
+    "mass_per_throughput_kg_per_kg_h": 6.124498,
+    "mass_per_force_kg_MN": 2032.767614,
+    "mass_per_main_drive_kg_kW": 101.666667
+  },
+  "BP500_and_A_balance": {
+    "A_main_path_group_kg": [
+      2602.84,
+      2646.2
+    ],
+    "T18_joint_unallocated_kg": 736,
+    "GK_conditional_BP500_balance": {
+      "wet": {
+        "station_kg": [
+          622,
+          903
+        ],
+        "main_force_path_kg": [
+          1676,
+          1957
+        ],
+        "frame_max_feasible_kg": 1581,
+        "A_minus_BP500_station_kg": [
+          762.95,
+          1043.95
+        ],
+        "A_minus_BP500_main_force_path_kg": [
+          645.84,
+          970.2
+        ]
+      },
+      "dry": {
+        "station_kg": [
+          451,
+          903
+        ],
+        "main_force_path_kg": [
+          1676,
+          2128
+        ],
+        "frame_max_feasible_kg": 1752,
+        "A_minus_BP500_station_kg": [
+          762.95,
+          1214.95
+        ],
+        "A_minus_BP500_main_force_path_kg": [
+          474.84,
+          970.2
+        ]
+      }
+    },
+    "A_minus_BP500_mass_kg": [
+      2089,
+      2132
+    ],
+    "A_to_BP500_mass_ratio": [
+      1.6849,
+      1.699
+    ],
+    "A2_required_mass_saving_kg": [
+      1139,
+      1182
+    ],
+    "A2_required_non_station_mass_saving_kg": [
+      539,
+      882
+    ],
+    "BP500_ideal_bore_mm": 252.348,
+    "BP500_bore_with_T18_efficiency_mm": 260.277,
+    "BP500_ideal_flow_at_max_pressure_L_min": 60.0,
+    "BP500_ideal_volume_at_max_pressure_per_cycle_L": 6.0,
+    "A_fatigue_life_at_nominal_cycle_h": 16666.667
+  },
+  "mass_source_comparisons": {
+    "BP500_web_vs_reference_pct": -1.64,
+    "BP500A_dealer_vs_reference_pct": -3.33,
+    "BP500A_BP600A_listing_net_vs_reference_pct": 3.28,
+    "Lignum_Classic_listing_vs_manufacturer_pct": 36.36
+  },
+  "quantity_sources": "benchmark.yaml, sources.yaml, patterns.yaml и reproduce.py.",
+  "acceptance": {
+    "≥ 8 машин класса с массой и производительностью из источников; ≥ 5 из них с данными гидросхемы (насосы, аккумуляторы, давление)": {
+      "value": "10 машин, 0 полных гидросхем",
+      "limit": "≥ 8 машин, ≥ 5 гидросхем",
+      "pass": false
+    },
+    "у каждого числа источник и уровень; оценки отделены от паспортных данных; выдуманных значений нет": {
+      "value": "Поля и расчёты связаны с источниками",
+      "limit": "Источник и уровень для каждого числа",
+      "pass": true
+    },
+    "3–5 ближайших аналогов BP500 ≤ 4 т описаны по силовому пути и гидросхеме": {
+      "value": "5 профилей, 0 полностью подтверждённых",
+      "limit": "3–5 описаний силового пути и гидросхемы",
+      "pass": false
+    },
+    "таблица паттернов с эффектом на массу машины A; вилка BP500 из T-1.8 проверена": {
+      "value": "6 паттернов, баланс BP500 пересчитан",
+      "limit": "Паттерны и проверка вилки BP500",
+      "pass": true
+    },
+    "report.md UTF-8 без «?» и U+FFFD; self_check: YAML валидны, все записи benchmark имеют sources": {
+      "value": "UTF-8, 3 YAML, 24/24 записей с sources",
+      "limit": "Чистый UTF-8, YAML и sources",
+      "pass": true
+    }
+  }
+}

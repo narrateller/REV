@@ -1,0 +1,2533 @@
+readme: Одна запись на модель или на особо оговорённую серийную конфигурацию. records.fields хранит сведения источника,
+  records.derived — пересчёты и их входы. Поля без опубликованных данных опущены и перечислены в unknown_fields.
+  Уровень, URL, дата и страница каждого поля раскрываются через source в sources.yaml. Число машин класса посчитано
+  без BP500, торговых дублей и записей с неподтверждённым критерием.
+records:
+- id: ump_bp500
+  model: BP500
+  manufacturer: UMP Technika
+  status: reference
+  sources:
+  - ump3
+  - ump4
+  - ump_photo
+  - ump_web
+  - ump_a
+  - ump_a_dealer
+  - ump_a_price
+  - ump_public
+  fields:
+    main_drive_kW:
+      value: 30
+      source: ump3
+    installed_power_kW:
+      value: 34.2
+      source: ump3
+    max_hydraulic_pressure_bar:
+      value: 300
+      source: ump3
+    tank_L:
+      value: 260
+      source: ump3
+    pump_count:
+      value: 2
+      source: ump3
+    cylinder_count:
+      value: 3
+      source: ump3
+    oil_grade:
+      value: HVLP 32
+      source: ump3
+    cooler_drive_kW:
+      value: 1.5
+      source: ump3
+    precharge_direction:
+      value: вертикальная
+      source: ump3
+    oil_cooling:
+      value: управляемое охлаждение масла и нагрев при пуске
+      source: ump3
+    system_layout:
+      value: насосы, бак, клапаны и три цилиндра на общей металлической опорной раме
+      source: ump3
+    mass_kg:
+      value: 3050
+      source: ump4
+    envelope_LWH_mm:
+      value:
+      - 2100
+      - 1900
+      - 2200
+      source: ump4
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ump4
+    length_mm:
+      value:
+      - 40
+      - 110
+      source: ump4
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ump4
+    output_pcs_h:
+      value: 600
+      source: ump4
+    briquette_kg:
+      value: 0.83
+      source: ump4
+    warranty_months:
+      value: 24
+      source: ump4
+    warranty_work_h:
+      value: 2000
+      source: ump4
+    ejection:
+      value: выводные направляющие; способ привода выдачи в паспорте не указан
+      source: ump4
+    frame_visible:
+      value: четыре окончания стяжек или крепёжных осей по углам передней плиты; корпус закрыт кожухом
+      source: ump_photo
+    web_mass_kg:
+      value: 3000
+      source: ump_web
+    web_main_drive_kW:
+      value: 33
+      source: ump_web
+    web_envelope_LWH_mm:
+      value:
+      - 1800
+      - 1800
+      - 1900
+      source: ump_web
+    web_tank_L:
+      value: 260
+      source: ump_web
+    older_mass_kg:
+      value: 3000
+      source: ump_a
+    older_electric_power_kW:
+      value: 33
+      source: ump_a
+    older_face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ump_a
+    older_length_mm:
+      value:
+      - 40
+      - 105
+      source: ump_a
+    older_envelope_LWH_mm:
+      value:
+      - 1800
+      - 1800
+      - 1900
+      source: ump_a
+    used_bp500a_mass_lb:
+      value: 6500
+      source: ump_a_dealer
+    used_bp500a_output_kg_h:
+      value: 500
+      source: ump_a_dealer
+    used_bp500a_max_hydraulic_pressure_bar:
+      value: 300
+      source: ump_a_dealer
+    listing_net_mass_kg:
+      value: 3150
+      source: ump_a_price
+    listing_gross_mass_kg:
+      value: 3200
+      source: ump_a_price
+    listing_price_EUR:
+      value: 51000
+      source: ump_a_price
+    listing_date:
+      value: '2017-03-16'
+      source: ump_a_price
+    listing_trade_basis:
+      value: EXW Ukmergė, для заголовка BP500A/BP600A
+      source: ump_a_price
+  notes:
+  - Паспортная масса использована без поправки на заправку. Условия её взвешивания не опубликованы.
+  - Гарантия до первого из двух пределов. Проектная долговечность неизвестна.
+  - Веб-версия и лист BP500A хранятся как варианты. Штучный выпуск и формат объявления PM-84547 не использованы
+    из-за расхождения с паспортом.
+  unknown_fields:
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_density_kg_m3
+  - fatigue_life_cycles
+  - price_EUR
+  derived:
+    used_bp500a_mass_kg:
+      value: 2948.350405
+      source: calc
+      inputs:
+      - used_bp500a_mass_lb
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    cycle_s:
+      value: 6.0
+      source: calc
+      inputs:
+      - output_pcs_h
+      note: Паспортный интервал выдачи брикета при указанном выпуске.
+    output_kg_h:
+      value: 498.0
+      source: calc
+      inputs:
+      - output_pcs_h
+      - briquette_kg
+    mass_per_throughput_kg_per_kg_h:
+      value: 6.124498
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2032.767614
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 101.666667
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: amis_zbp500
+  model: ZBP 500
+  manufacturer: AMIS
+  status: class
+  sources:
+  - amis1
+  - amis2
+  - amis_web
+  fields:
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: amis1
+    min_face_pressure_kgf_cm2:
+      value: 1000
+      source: amis1
+    output_pcs_min:
+      value: 9
+      source: amis1
+    press_stage:
+      value: гидроцилиндр образует брикет в прессующей камере
+      source: amis1
+    mass_kg:
+      value: 3000
+      source: amis2
+    output_kg_h:
+      value:
+      - 450
+      - 500
+      source: amis2
+      note: В листе единица напечатана как kg. Часовая производительность следует из раздела выпуска и принятой
+        формы каталога.
+    main_drive_kW:
+      value: 30
+      source: amis2
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: amis2
+    length_mm:
+      value:
+      - 40
+      - 105
+      source: amis2
+    hopper_L:
+      value: 125
+      source: amis2
+    oil_cooling:
+      value: маслоохладитель в стандартной комплектации
+      source: amis2
+    envelope_LWH_mm:
+      value:
+      - 3305
+      - 1842
+      - 1918
+      source: amis2
+      note: Ориентировочная внешняя размерная цепь габаритного чертежа; границы комплекта отличаются от BP500.
+  notes:
+  - Исполнение учтено как отдельная торговая модель. OEM и степень унификации с BP500 не установлены.
+  unknown_fields:
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    min_face_pressure_MPa:
+      value: 98.0665
+      source: calc
+      inputs:
+      - min_face_pressure_kgf_cm2
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    output_pcs_h:
+      value: 540
+      source: calc
+      inputs:
+      - output_pcs_min
+    cycle_s:
+      value: 6.666667
+      source: calc
+      inputs:
+      - output_pcs_h
+      note: Паспортный интервал выдачи брикета при указанном выпуске.
+    mass_per_throughput_kg_per_kg_h:
+      value:
+      - 6.0
+      - 6.666667
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 1999.443555
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 100.0
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: winter_bp500
+  model: BP 500
+  manufacturer: WINTER Holztechnik
+  status: possible_rebrand
+  sources:
+  - winter
+  fields:
+    mass_kg:
+      value: 3000
+      source: winter
+    output_kg_h:
+      value: 450
+      source: winter
+    main_drive_kW:
+      value: 33
+      source: winter
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: winter
+    min_face_pressure_kgf_cm2:
+      value: 1000
+      source: winter
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: winter
+    length_mm:
+      value:
+      - 40
+      - 105
+      source: winter
+    envelope_LWH_mm:
+      value:
+      - 1800
+      - 1800
+      - 1900
+      source: winter
+    price_EUR:
+      value: 65000
+      source: winter
+    price_basis:
+      value: нетто, упаковывающая станция в комплектации
+      source: winter
+  notes:
+  - Торговый лист близок к компактному BP500A. Независимость OEM не доказана, исключён из минимальной выборки.
+  unknown_fields:
+  - cycle_s
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    min_face_pressure_MPa:
+      value: 98.0665
+      source: calc
+      inputs:
+      - min_face_pressure_kgf_cm2
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 6.666667
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 1999.443555
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 90.909091
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_lignum_classic
+  model: LIGNUM Classic
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_lignum4
+  - ruf_lignum3
+  - ruf_classic_web
+  - gtr
+  fields:
+    mass_kg:
+      value: 3300
+      source: ruf_lignum4
+    output_kg_h:
+      value: 410
+      source: ruf_lignum4
+    main_drive_kW:
+      value: 30
+      source: ruf_lignum4
+    envelope_LWH_mm:
+      value:
+      - 2100
+      - 1900
+      - 2000
+      source: ruf_lignum4
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_lignum4
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_lignum4
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_lignum3
+    oil_cooling:
+      value: охладитель масла в штатной комплектации
+      source: ruf_lignum3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_lignum3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_lignum3
+    conflicting_listing_mass_kg:
+      value: 4500
+      source: gtr
+      note: Страница смешивает торговое название Lignum Classic, производителя WEIMA и описание TH 1500. Сопоставление
+        экземпляров невозможно.
+  id_note: Формат и давление относятся к каталожной комплектации. Базовая схематизация RMP относится к раннему Lignum
+    без суффикса.
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 8.04878
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2199.38791
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 110.0
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_lignum_r2
+  model: LIGNUM R2
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_lignum4
+  - ruf_lignum3
+  fields:
+    mass_kg:
+      value: 3800
+      source: ruf_lignum4
+    output_kg_h:
+      value: 490
+      source: ruf_lignum4
+    main_drive_kW:
+      value: 22
+      source: ruf_lignum4
+    envelope_LWH_mm:
+      value:
+      - 2900
+      - 2000
+      - 2100
+      source: ruf_lignum4
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_lignum4
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_lignum4
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_lignum3
+    oil_cooling:
+      value: охладитель масла в штатной комплектации
+      source: ruf_lignum3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_lignum3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_lignum3
+  id_note: Формат и давление относятся к каталожной комплектации. Базовая схематизация RMP относится к раннему Lignum
+    без суффикса.
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 7.755102
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2532.628503
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 172.727273
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_lignum_r4
+  model: LIGNUM R4
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_lignum4
+  - ruf_lignum3
+  fields:
+    mass_kg:
+      value: 4100
+      source: ruf_lignum4
+    output_kg_h:
+      value: 580
+      source: ruf_lignum4
+    main_drive_kW:
+      value: 30
+      source: ruf_lignum4
+    envelope_LWH_mm:
+      value:
+      - 2900
+      - 2100
+      - 2100
+      source: ruf_lignum4
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_lignum4
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_lignum4
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_lignum3
+    oil_cooling:
+      value: охладитель масла в штатной комплектации
+      source: ruf_lignum3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_lignum3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_lignum3
+  id_note: Формат и давление относятся к каталожной комплектации. Базовая схематизация RMP относится к раннему Lignum
+    без суффикса.
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 7.068966
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2732.572858
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 136.666667
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_lignum_r6
+  model: LIGNUM R6
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_lignum4
+  - ruf_lignum3
+  fields:
+    mass_kg:
+      value: 4200
+      source: ruf_lignum4
+    output_kg_h:
+      value: 720
+      source: ruf_lignum4
+    main_drive_kW:
+      value: 37
+      source: ruf_lignum4
+    envelope_LWH_mm:
+      value:
+      - 2900
+      - 2100
+      - 2100
+      source: ruf_lignum4
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_lignum4
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_lignum4
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_lignum3
+    oil_cooling:
+      value: охладитель масла в штатной комплектации
+      source: ruf_lignum3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_lignum3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_lignum3
+  id_note: Формат и давление относятся к каталожной комплектации. Базовая схематизация RMP относится к раннему Lignum
+    без суффикса.
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 5.833333
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2799.220977
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 113.513514
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_lignum_early
+  model: Lignum, ранняя стандартная комплектация
+  manufacturer: RUF
+  status: variant_unresolved
+  sources:
+  - rmp_lignum4
+  - rmp_lignum2
+  fields:
+    mass_kg:
+      value: 3270
+      source: rmp_lignum4
+    output_pcs_h:
+      value: 500
+      source: rmp_lignum4
+    main_drive_kW:
+      value: 30
+      source: rmp_lignum4
+    max_hydraulic_pressure_bar:
+      value: 300
+      source: rmp_lignum4
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: rmp_lignum4
+    tank_L:
+      value: 200
+      source: rmp_lignum4
+    pump_description:
+      value: аксиально-поршневой регулируемый насос в перечне стандартной комплектации
+      source: rmp_lignum4
+    envelope_LWH_mm:
+      value:
+      - 2710
+      - 1800
+      - 2100
+      source: rmp_lignum4
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: rmp_lignum4
+    length_mm:
+      value:
+      - 40
+      - 110
+      source: rmp_lignum4
+    mass_basis:
+      value: без опций; комплект отгрузки заправлен маслом
+      source: rmp_lignum4
+    precharge_direction:
+      value: вертикальная
+      source: rmp_lignum2
+    oil_cooling:
+      value: принудительное охлаждение масла
+      source: rmp_lignum2
+    ejection:
+      value: попеременный сдвиг двухпозиционной формы; выталкиватель параллельно главному цилиндру выдаёт брикет
+        предыдущего такта через переднюю плиту
+      source: rmp_lignum2
+    system_layout:
+      value: насос в баковую систему с охладителем и фильтрами; путь распределения не показан
+      source: rmp_lignum2
+  notes:
+  - Самостоятельный индекс текущей серии и массовый выпуск в листе отсутствуют. Не добавлен к числу машин класса
+    и не перенесён в поля Classic/R2.
+  unknown_fields:
+  - output_kg_h
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_density_kg_m3
+  - cylinder_count
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    cycle_s:
+      value: 7.2
+      source: calc
+      inputs:
+      - output_pcs_h
+      note: Паспортный интервал выдачи брикета при указанном выпуске.
+    mass_per_force_kg_MN:
+      value: 2179.393475
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 109.0
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_300
+  model: RUF 300
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_300
+  - ruf_biomass3
+  fields:
+    mass_kg:
+      value: 3300
+      source: ruf_300
+    output_kg_h:
+      value: 300
+      source: ruf_300
+    main_drive_kW:
+      value: 18.5
+      source: ruf_300
+    envelope_LWH_mm:
+      value:
+      - 1800
+      - 1900
+      - 2100
+      source: ruf_300
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_300
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_300
+    alternative_rectangles_mm:
+      value:
+      - - 150
+        - 70
+      - - 150
+        - 75
+      source: ruf_300
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_biomass3
+    oil_cooling:
+      value: охладитель масла штатно; водяной указан опцией
+      source: ruf_biomass3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_biomass3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_biomass3
+  notes: []
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 11.0
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2199.38791
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 178.378378
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_400
+  model: RUF 400
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_400
+  - ruf_biomass3
+  fields:
+    mass_kg:
+      value: 3600
+      source: ruf_400
+    output_kg_h:
+      value: 360
+      source: ruf_400
+    main_drive_kW:
+      value: 22
+      source: ruf_400
+    envelope_LWH_mm:
+      value:
+      - 1800
+      - 1900
+      - 2100
+      source: ruf_400
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_400
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_400
+    alternative_rectangles_mm:
+      value:
+      - - 150
+        - 70
+      - - 150
+        - 75
+      source: ruf_400
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_biomass3
+    oil_cooling:
+      value: охладитель масла штатно; водяной указан опцией
+      source: ruf_biomass3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_biomass3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_biomass3
+  notes: []
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 10.0
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2399.332266
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 163.636364
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_500
+  model: RUF 500
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_500
+  - ruf_biomass3
+  fields:
+    mass_kg:
+      value: 3700
+      source: ruf_500
+    output_kg_h:
+      value: 500
+      source: ruf_500
+    main_drive_kW:
+      value: 22
+      source: ruf_500
+    envelope_LWH_mm:
+      value:
+      - 2000
+      - 2000
+      - 2100
+      source: ruf_500
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_500
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_500
+    alternative_rectangles_mm:
+      value:
+      - - 150
+        - 70
+      - - 150
+        - 75
+      source: ruf_500
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_biomass3
+    oil_cooling:
+      value: охладитель масла штатно; водяной указан опцией
+      source: ruf_biomass3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_biomass3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_biomass3
+  notes: []
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 7.4
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2465.980384
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 168.181818
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_600
+  model: RUF 600
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_600
+  - ruf_biomass3
+  - rmp_600_4
+  - rmp_600_2
+  fields:
+    mass_kg:
+      value: 4100
+      source: ruf_600
+    output_kg_h:
+      value: 590
+      source: ruf_600
+    main_drive_kW:
+      value: 30
+      source: ruf_600
+    envelope_LWH_mm:
+      value:
+      - 2000
+      - 2000
+      - 2100
+      source: ruf_600
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_600
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_600
+    alternative_rectangles_mm:
+      value:
+      - - 150
+        - 70
+      - - 150
+        - 75
+      source: ruf_600
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_biomass3
+    oil_cooling:
+      value: охладитель масла штатно; водяной указан опцией
+      source: ruf_biomass3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_biomass3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_biomass3
+    dealer_max_hydraulic_pressure_bar:
+      value: 300
+      source: rmp_600_4
+    dealer_tank_L:
+      value: 600
+      source: rmp_600_4
+    dealer_pump_count:
+      value: 2
+      source: rmp_600_4
+    dealer_pump_type:
+      value: регулируемые аксиально-поршневые
+      source: rmp_600_4
+    dealer_main_drive_kW:
+      value: 37
+      source: rmp_600_4
+    dealer_cooler_drive_kW:
+      value: 2.2
+      source: rmp_600_4
+    dealer_valves:
+      value: электромагнитные распределительные клапаны Parker
+      source: rmp_600_4
+  notes:
+  - Насосы и давление опубликованы для дилерского исполнения с приводом другой мощности; перенос на каталожный RUF
+    600 не подтверждён.
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 6.949153
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2732.572858
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 136.666667
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_800
+  model: RUF 800
+  manufacturer: RUF
+  status: class
+  sources:
+  - ruf_800_catalog
+  - ruf_biomass3
+  - rmp_800_4
+  - rmp_800_5
+  - ruf_600
+  - rmp_800_2
+  fields:
+    mass_kg:
+      value: 4200
+      source: ruf_800_catalog
+    output_kg_h:
+      value: 670
+      source: ruf_600
+      note: Сравнительная таблица Weitere Pressen für Biomasse, колонка RUF 800. Значение согласуется с RMP.
+    main_drive_kW:
+      value: 37
+      source: ruf_800_catalog
+    envelope_LWH_mm:
+      value:
+      - 2000
+      - 2000
+      - 2100
+      source: ruf_800_catalog
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: ruf_800_catalog
+    max_face_pressure_kgf_cm2:
+      value: 1700
+      source: ruf_800_catalog
+    alternative_rectangles_mm:
+      value:
+      - - 150
+        - 70
+      - - 150
+        - 75
+      source: ruf_800_catalog
+    system_layout:
+      value: блок управления, бак, фильтры, охладитель и главный электропривод с насосом на общей установке
+      source: ruf_biomass3
+    oil_cooling:
+      value: охладитель масла штатно; водяной указан опцией
+      source: ruf_biomass3
+    pump_description:
+      value: каталог семейства обозначает насос на главном приводе; число и тип насосов конкретной модели не раскрыты
+      source: ruf_biomass3
+    precharge_stage:
+      value: подпрессовщик и главный пуансон
+      source: ruf_biomass3
+    dealer_max_hydraulic_pressure_bar:
+      value: 300
+      source: rmp_800_4
+    dealer_tank_L:
+      value: 600
+      source: rmp_800_4
+    dealer_pump_count:
+      value: 2
+      source: rmp_800_4
+    dealer_pump_type:
+      value: регулируемые аксиально-поршневые
+      source: rmp_800_4
+    dealer_main_drive_kW:
+      value: 37
+      source: rmp_800_4
+    dealer_cooler_drive_kW:
+      value: 2.2
+      source: rmp_800_4
+    dealer_valves:
+      value: электромагнитные распределительные клапаны Parker
+      source: rmp_800_4
+    max_hydraulic_pressure_bar:
+      value: 300
+      source: rmp_800_4
+    tank_L:
+      value: 600
+      source: rmp_800_4
+    pump_count:
+      value: 2
+      source: rmp_800_4
+    pump_type:
+      value: регулируемые аксиально-поршневые
+      source: rmp_800_4
+    cooler_drive_kW:
+      value: 2.2
+      source: rmp_800_4
+    valves:
+      value: электромагнитные распределительные клапаны Parker
+      source: rmp_800_4
+    dealer_main_bore_mm:
+      value: 250
+      source: rmp_800_5
+    dealer_force_tonf:
+      value: 150
+      source: rmp_800_5
+    dealer_mass_kg:
+      value: 4200
+      source: rmp_800_5
+    dealer_output_pcs_h:
+      value: 780
+      source: rmp_800_5
+    dealer_briquette_kg:
+      value: 0.835
+      source: rmp_800_5
+    dealer_envelope_LWH_mm:
+      value:
+      - 3200
+      - 2000
+      - 2100
+      source: rmp_800_5
+    length_mm:
+      value:
+      - 40
+      - 110
+      source: rmp_800_5
+    precharge_direction:
+      value: вертикальная
+      source: rmp_800_5
+    main_cylinder_direction:
+      value: горизонтальная
+      source: rmp_800_5
+  notes:
+  - Строка габаритов RMP шире по длине. Масса и мощность совпадают с каталожными. Усилие и удельное давление округлены.
+  unknown_fields:
+  - cycle_s
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 166.71305
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1500417.45
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    dealer_ideal_cylinder_force_N:
+      value: 1472621.55637
+      source: calc
+      inputs:
+      - dealer_main_bore_mm
+      - dealer_max_hydraulic_pressure_bar
+      note: Геометрическая площадь поршня и давление без потерь.
+    mass_per_throughput_kg_per_kg_h:
+      value: 6.268657
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2799.220977
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 113.513514
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: ruf_rb440
+  model: RB 440
+  manufacturer: RUF
+  status: class_pressure_dealer
+  sources:
+  - rb440
+  - rb440_usda
+  - rb440_dealer
+  - rmp_lignum2
+  fields:
+    mass_kg:
+      value: 3100
+      source: rb440
+    main_drive_kW:
+      value: 30
+      source: rb440
+    max_hydraulic_pressure_bar:
+      value: 300
+      source: rb440
+    tank_L:
+      value: 200
+      source: rb440
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: rb440
+    length_mm:
+      value:
+      - 40
+      - 110
+      source: rb440
+    output_pcs_h:
+      value: 440
+      source: rb440
+    envelope_LWH_mm:
+      value:
+      - 1640
+      - 1780
+      - 2000
+      source: rb440
+    guide_allowance_mm:
+      value: 1500
+      source: rb440
+    oil_cooling:
+      value: бак с маслоохладителем
+      source: rb440
+    pump_description:
+      value: регулируемый по мощности аксиально-поршневой насос
+      source: rb440
+    system_layout:
+      value: бак с охладителем, аксиально-поршневой насос и электромагнитные клапаны; карта соединений не опубликована
+      source: rb440
+    ejection:
+      value: два выводных канала
+      source: rb440
+    precharge_stage:
+      value: предварительная подпрессовка
+      source: rb440
+    output_kg_h:
+      value: 325
+      source: rb440_usda
+    avg_electrical_demand_kW:
+      value: 19
+      source: rb440_usda
+    dealer_mass_kg:
+      value: 3000
+      source: rb440_dealer
+    dealer_output_kg_h:
+      value: 440
+      source: rb440_dealer
+    max_face_pressure_kgf_cm2:
+      value: 1420
+      source: rb440_dealer
+  notes:
+  - Выпуск в основной колонке измерен для другого экземпляра модели. Дилерская строка полного усилия имеет противоречивые
+    единицы. В расчёте давления используется только явно указанное число в кгс/см²; оценка паспортной силы по нему
+    условна.
+  - Число насосов, гидроаккумуляторы и конструкция силовой рамы не раскрыты.
+  unknown_fields:
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    max_face_pressure_MPa:
+      value: 139.25443
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1253289.87
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    cycle_s:
+      value: 8.181818
+      source: calc
+      inputs:
+      - output_pcs_h
+      note: Паспортный интервал выдачи брикета при указанном выпуске.
+    mass_per_throughput_kg_per_kg_h:
+      value: 9.538462
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 2473.490031
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value: 103.333333
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: brikstar_magnum
+  model: BrikStar Magnum 300
+  manufacturer: Briklis
+  status: incomplete_class
+  sources:
+  - briklis2
+  - briklis3
+  - briklis4
+  fields:
+    face_rect_mm:
+      value:
+      - 135
+      - 65
+      source: briklis2
+    length_mm:
+      value:
+      - 80
+      - 100
+      source: briklis2
+    die:
+      value: охлаждаемая форма
+      source: briklis2
+    mass_kg:
+      value: 3060
+      source: briklis3
+    output_kg_h:
+      value:
+      - 250
+      - 500
+      source: briklis3
+    installed_power_kW:
+      value: 26.5
+      source: briklis3
+    hopper_m3:
+      value: 2
+      source: briklis3
+    oil_cooling:
+      value: маслоохладитель в таблице оснащения
+      source: briklis3
+    drawing_ABCD_mm:
+      value:
+      - 2830
+      - 2290
+      - 1610
+      - 1400
+      source: briklis4
+  notes:
+  - Паспорт публикует общую установленную мощность. Главный привод и удельное давление не раскрыты.
+  unknown_fields:
+  - envelope_LWH_mm
+  - cycle_s
+  - main_drive_kW
+  - max_face_pressure_MPa
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 8775
+      source: calc
+      inputs:
+      - face_rect_mm
+    mass_per_throughput_kg_per_kg_h:
+      value:
+      - 6.12
+      - 12.24
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+- id: bison_be720_500
+  model: BISON BE 720-500
+  manufacturer: Wropol
+  status: incomplete_class
+  sources:
+  - bison
+  fields:
+    mass_kg:
+      value: 3800
+      source: bison
+    output_kg_h:
+      value: 500
+      source: bison
+    main_drive_kW:
+      value: 30
+      source: bison
+    envelope_LWH_mm:
+      value:
+      - 2000
+      - 2000
+      - 2000
+      source: bison
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: bison
+    length_mm:
+      value:
+      - 80
+      - 100
+      source: bison
+  notes:
+  - Удельное и системное давление этой комплектации в карточке не раскрыты.
+  unknown_fields:
+  - cycle_s
+  - max_face_pressure_MPa
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    mass_per_throughput_kg_per_kg_h:
+      value: 7.6
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_main_drive_kg_kW:
+      value: 126.666667
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: bison_be720_550
+  model: BISON BE 720-550
+  manufacturer: Wropol
+  status: incomplete_class
+  sources:
+  - bison
+  fields:
+    mass_kg:
+      value: 3600
+      source: bison
+    output_kg_h:
+      value: 550
+      source: bison
+    main_drive_kW:
+      value: 30
+      source: bison
+    envelope_LWH_mm:
+      value:
+      - 1800
+      - 2300
+      - 2300
+      source: bison
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: bison
+    length_mm:
+      value:
+      - 80
+      - 100
+      source: bison
+  notes:
+  - Удельное и системное давление этой комплектации в карточке не раскрыты.
+  unknown_fields:
+  - cycle_s
+  - max_face_pressure_MPa
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    mass_per_throughput_kg_per_kg_h:
+      value: 6.545455
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_main_drive_kg_kW:
+      value: 120.0
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: bison_be720_600
+  model: BISON BE 720-600
+  manufacturer: Wropol
+  status: incomplete_class
+  sources:
+  - bison
+  fields:
+    mass_kg:
+      value: 4200
+      source: bison
+    output_kg_h:
+      value: 600
+      source: bison
+    main_drive_kW:
+      value: 37
+      source: bison
+    envelope_LWH_mm:
+      value:
+      - 1800
+      - 2300
+      - 2300
+      source: bison
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: bison
+    length_mm:
+      value:
+      - 80
+      - 100
+      source: bison
+  notes:
+  - Удельное и системное давление этой комплектации в карточке не раскрыты.
+  unknown_fields:
+  - cycle_s
+  - max_face_pressure_MPa
+  - max_hydraulic_pressure_bar
+  - tank_L
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    mass_per_throughput_kg_per_kg_h:
+      value: 7.0
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_main_drive_kg_kW:
+      value: 113.513514
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: weima_th1500
+  model: TH 1500
+  manufacturer: WEIMA
+  status: incomplete_class
+  sources:
+  - weima_th_spec
+  - weima_th_catalog
+  - weima_th_model
+  - weima_th_hydro
+  - weima_th_dealer
+  fields:
+    mass_kg:
+      value: 4500
+      source: weima_th_spec
+    output_kg_h:
+      value: 400
+      source: weima_th_spec
+    main_drive_options_kW:
+      value:
+      - 30
+      - 37
+      source: weima_th_spec
+    tank_L:
+      value: 1000
+      source: weima_th_spec
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: weima_th_spec
+    envelope_LWH_mm:
+      value:
+      - 3620
+      - 1520
+      - 1978
+      source: weima_th_spec
+    oil_cooling:
+      value: маслоохладитель штатно
+      source: weima_th_spec
+    alternate_tank_L:
+      value: 630
+      source: weima_th_catalog
+    alternate_envelope_LWH_mm:
+      value:
+      - 3357
+      - 1802
+      - 1971
+      source: weima_th_catalog
+    die:
+      value: подвижная закрытая матрица с твёрдым хромом и сменными плитами
+      source: weima_th_model
+    system_layout:
+      value: отдельная станция Bosch Rexroth с баком и охлаждением
+      source: weima_th_model
+    pump_description:
+      value: аксиально-поршневой насос указан для семейства TH Industrial
+      source: weima_th_hydro
+    dealer_max_face_pressure_kgf_cm2:
+      value: 1750
+      source: weima_th_dealer
+  notes:
+  - Удельное давление этой модели не перенесено с TH 800 M. Паспортные объёмы бака сохранены как разные публикации.
+  - Сведения дилера по давлению оставлены отдельно. У того же поставщика карточка с названием Classic содержит данные
+    WEIMA.
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_face_pressure_MPa
+  - max_hydraulic_pressure_bar
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    mass_per_throughput_kg_per_kg_h:
+      value: 11.25
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_main_drive_kg_kW:
+      value:
+      - 121.621622
+      - 150.0
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_options_kW
+- id: weima_th800m
+  model: TH 800 M
+  manufacturer: WEIMA
+  status: outside_class
+  sources:
+  - weima_th_catalog
+  - weima_th_hydro
+  fields:
+    mass_kg:
+      value: 3000
+      source: weima_th_catalog
+    output_kg_h:
+      value: 300
+      source: weima_th_catalog
+    main_drive_options_kW:
+      value:
+      - 5.5
+      - 15
+      source: weima_th_catalog
+    tank_L:
+      value: 250
+      source: weima_th_catalog
+    face_diameter_mm:
+      value: 80
+      source: weima_th_catalog
+    envelope_LWH_mm:
+      value:
+      - 1995
+      - 2259
+      - 1861
+      source: weima_th_catalog
+    max_face_pressure_kgf_cm2:
+      value: 3900
+      source: weima_th_hydro
+    pump_description:
+      value: аксиально-поршневой насос указан для семейства TH Industrial
+      source: weima_th_hydro
+  notes:
+  - Площадь сечения ниже диапазона и удельное давление выше диапазона.
+  unknown_fields:
+  - cycle_s
+  - length_mm
+  - max_hydraulic_pressure_bar
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 5026.548246
+      source: calc
+      inputs:
+      - face_diameter_mm
+    max_face_pressure_MPa:
+      value: 382.45935
+      source: calc
+      inputs:
+      - max_face_pressure_kgf_cm2
+    nominal_comparison_force_N:
+      value: 1922450.374909
+      source: calc
+      inputs:
+      - max_face_pressure_MPa
+      - face_area_mm2
+      note: Из удельного давления на указанном формате. Для RB 440 давление дилерское.
+    mass_per_throughput_kg_per_kg_h:
+      value: 10.0
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_force_kg_MN:
+      value: 1560.508422
+      source: calc
+      inputs:
+      - mass_kg
+      - nominal_comparison_force_N
+    mass_per_main_drive_kg_kW:
+      value:
+      - 200.0
+      - 545.454545
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_options_kW
+- id: weima_hd1500
+  model: HD 1500
+  manufacturer: WEIMA
+  status: incomplete_class
+  sources:
+  - weima_hd
+  fields:
+    mass_kg:
+      value: 2800
+      source: weima_hd
+    output_kg_h:
+      value: 300
+      source: weima_hd
+    main_drive_kW:
+      value: 22
+      source: weima_hd
+    tank_L:
+      value: 600
+      source: weima_hd
+    face_rect_mm:
+      value:
+      - 150
+      - 60
+      source: weima_hd
+    system_layout:
+      value: отдельный маслобак, управление клапанами, температурный контроль
+      source: weima_hd
+  notes:
+  - Удельное и системное давление не опубликованы в проверенном каталоге.
+  unknown_fields:
+  - envelope_LWH_mm
+  - cycle_s
+  - length_mm
+  - max_face_pressure_MPa
+  - max_hydraulic_pressure_bar
+  - pump_count
+  - pump_type
+  - accumulator_status
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 9000
+      source: calc
+      inputs:
+      - face_rect_mm
+    mass_per_throughput_kg_per_kg_h:
+      value: 9.333333
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_main_drive_kg_kW:
+      value: 127.272727
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: weima_th200
+  model: TH 200 Galant 1
+  manufacturer: WEIMA
+  status: outside_class
+  sources:
+  - weima200_4
+  - weima200_33
+  fields:
+    mass_kg:
+      value: 500
+      source: weima200_4
+    output_kg_h:
+      value:
+      - 30
+      - 50
+      source: weima200_4
+    main_drive_kW:
+      value: 5.5
+      source: weima200_4
+    face_diameter_mm:
+      value: 50
+      source: weima200_4
+    footprint_LW_mm:
+      value:
+      - 1570
+      - 1130
+      source: weima200_4
+    max_hydraulic_pressure_bar:
+      value: 150
+      source: weima200_33
+    pump_count:
+      value: 1
+      source: weima200_33
+    pump_flow_L_min:
+      value: 30
+      source: weima200_33
+    accumulator_status:
+      value: absent
+      source: weima200_33
+    cylinder_count:
+      value: 3
+      source: weima200_33
+    system_layout:
+      value: насос, распределители, цилиндры заполнения, прессования и зажима
+      source: weima200_33
+  notes:
+  - Схема подтверждает отсутствие аккумулятора в опубликованной конфигурации. Производительность, сечение и привод
+    за пределами класса.
+  unknown_fields:
+  - envelope_LWH_mm
+  - cycle_s
+  - length_mm
+  - max_face_pressure_MPa
+  - tank_L
+  - pump_type
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    face_area_mm2:
+      value: 1963.495408
+      source: calc
+      inputs:
+      - face_diameter_mm
+    mass_per_throughput_kg_per_kg_h:
+      value:
+      - 10.0
+      - 16.666667
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
+    mass_per_main_drive_kg_kW:
+      value: 90.909091
+      source: calc
+      inputs:
+      - mass_kg
+      - main_drive_kW
+- id: prodeco_e55
+  model: E55
+  manufacturer: Prodeco
+  status: outside_class
+  sources:
+  - prodeco6
+  - prodeco41
+  fields:
+    mass_kg:
+      value: 600
+      source: prodeco6
+    main_drive_hp_as_printed:
+      value: 7.5
+      source: prodeco6
+    max_hydraulic_pressure_bar:
+      value: 150
+      source: prodeco6
+    tank_L:
+      value: 110
+      source: prodeco6
+    pump_count:
+      value: 1
+      source: prodeco41
+    pump_displacement_cm3_rev:
+      value: 25
+      source: prodeco41
+    pump_model:
+      value: W2 25DAC
+      source: prodeco41
+    system_layout:
+      value: один насос, предохранительный и последовательные клапаны, распределители и фильтр в возврате
+      source: prodeco41
+  notes:
+  - Размерность HP оставлена как в руководстве. Обозначение титула H55 отличается от строк E55 в таблице и ведомости.
+  unknown_fields:
+  - output_kg_h
+  - envelope_LWH_mm
+  - cycle_s
+  - main_drive_kW
+  - face_area_mm2
+  - length_mm
+  - max_face_pressure_MPa
+  - pump_type
+  - accumulator_status
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - cylinder_count
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived: {}
+- id: ars_rst500
+  model: RST-500-1025
+  manufacturer: Applied Recovery Systems
+  status: outside_class
+  sources:
+  - ars3
+  - ars4
+  - ars_web
+  - ars26
+  fields:
+    main_bore_in:
+      value: 8
+      source: ars3
+    main_stroke_in:
+      value: 14.5
+      source: ars3
+    cylinder_count:
+      value: 3
+      source: ars3
+    mass_lb:
+      value: 4500
+      source: ars4
+    output_lb_h:
+      value:
+      - 250
+      - 1000
+      source: ars4
+    face_diameter_in:
+      value: 2.75
+      source: ars4
+    max_hydraulic_pressure_psi:
+      value: 4000
+      source: ars4
+    envelope_LWH_in:
+      value:
+      - 96
+      - 64
+      - 65
+      source: ars4
+    material:
+      value: металлическая стружка, пластик, опилки и шлифовальные отходы; выпуск дан общим диапазоном
+      source: ars4
+    pump_count:
+      value: 2
+      source: ars26
+      note: Два насосных элемента с общим электродвигателем.
+    accumulator_status:
+      value: present
+      source: ars26
+    system_layout:
+      value: насосные элементы с общей приводной линией, ветвь разгрузки, аккумулятор, распределители ветвей прессования,
+        подпрессовки и затвора, теплообменник и обратный фильтр
+      source: ars26
+  notes:
+  - Площадь сечения вне класса. Руководство онлайн относится к другому серийному номеру.
+  unknown_fields:
+  - cycle_s
+  - main_drive_kW
+  - length_mm
+  - max_face_pressure_MPa
+  - tank_L
+  - pump_type
+  - oil_cooling
+  - frame_type
+  - cylinder_is_crosshead
+  - precharge_direction
+  - precharge_density_kg_m3
+  - ejection
+  - fatigue_life_cycles
+  - warranty_months
+  - price_EUR
+  derived:
+    mass_kg:
+      value: 2041.165665
+      source: calc
+      inputs:
+      - mass_lb
+    output_kg_h:
+      value:
+      - 113.398093
+      - 453.59237
+      source: calc
+      inputs:
+      - output_lb_h
+    face_diameter_mm:
+      value: 69.85
+      source: calc
+      inputs:
+      - face_diameter_in
+    envelope_LWH_mm:
+      value:
+      - 2438.4
+      - 1625.6
+      - 1651.0
+      source: calc
+      inputs:
+      - envelope_LWH_in
+    max_hydraulic_pressure_bar:
+      value: 275.790292
+      source: calc
+      inputs:
+      - max_hydraulic_pressure_psi
+    main_bore_mm:
+      value: 203.2
+      source: calc
+      inputs:
+      - main_bore_in
+    main_stroke_mm:
+      value: 368.3
+      source: calc
+      inputs:
+      - main_stroke_in
+    face_area_mm2:
+      value: 3831.975311
+      source: calc
+      inputs:
+      - face_diameter_mm
+    mass_per_throughput_kg_per_kg_h:
+      value:
+      - 4.5
+      - 18.0
+      source: calc
+      inputs:
+      - mass_kg
+      - output_kg_h
