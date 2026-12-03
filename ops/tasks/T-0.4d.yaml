@@ -1,0 +1,87 @@
+id: T-0.4d
+stage: S1-tool             # пересмотр архитектуры к ≈ 4 т (D-OP-34): инструмент для варианта В
+role: TOOL-CALC            # инструмент гейта, изменение ops/gates/** разрешено (allow_protected)
+backend: alm               # резерв: voh, bos; строго по одному Codex
+effort: high
+web_search: true           # каталоги насосов производителей (D-OP-34: сеть разрешена)
+objective: >
+  G-CYCLE должен считать гидростанцию без аккумуляторов главного контура (класс BP500: два насоса, бак 260 л, D-GK-40)
+  так же честно, как действующую схему A с A4VSO180 и аккумуляторами LP/MP.
+  Сейчас это невозможно:
+  - configure() в ops/gates/cycle_model/inputs.py требует cycle_model.lp, mp, pilot и pump;
+  - привод — только A4VSO180Drive;
+  - без подзарядки аккумулятора расчёт падает (T-1.8: вариант «два насоса» — ERROR).
+  Действующие params должны давать побайтно тот же результат.
+inputs:
+  - DECISIONS.md                           # D-GK-06 (A4VSO180), D-GK-38 (T-0.4c), D-GK-39, D-GK-40, D-OP-34
+  - ops/reports/T-1.9a/GK_review.md, calc/T-1.9a/patterns.yaml        # класс: насосы RB 440 / TH 1500, ограничение 30 кВт / 300 бар ≈ 6 л за цикл
+  - ops/reports/T-1.8/GK_review.md         # C4: почему вариант не посчитан
+  - ops/gates/calc_gates.py, ops/gates/cycle_model/*.py                # Model.accumulator / mp_accumulator / hp_accumulator уже Optional; pump.names — кортеж
+  - calc/T-2.1/cycle/drive.py, calc/T-2.1/pumps.py                     # PV180Drive / A4VSO180Drive и методика карт насосов T-2.1 — только читать, не импортировать
+  - calc/T-2.9g/params/params.t29g_cover.yaml, calc/T-2.9g/params/params.t29g_budget.yaml, calc/T-2.9c/params/params.t29c.yaml, calc/T-2.2k/params/params.t22k.yaml, calc/T-2.6/params/params.t26a.yaml, design/params.t22d.yaml
+  - design/params.schema.yaml, ops/calibration/**, tests/ops/test_calc_gates.py, tests/ops/test_cycle_model.py
+  - ops/criteria/design_criteria.yaml      # только читать
+reference_values:                          # регрессия: побайтно тот же JSON гейта, что на main 8992cde
+  T-2.9g_cover: {params: calc/T-2.9g/params/params.t29g_cover.yaml, cycle_s: 5.945, rms_kW: 29.925}
+  T-2.9g_budget: {params: calc/T-2.9g/params/params.t29g_budget.yaml, cycle_s: 5.97975, rms_kW: 29.787}
+  others: "t29c, t22k, t22d, t26a и все калибровки ops/calibration — без изменений статусов и чисел"
+methods:
+  - "Привод — сменная модель. Общий интерфейс в cycle_model (выбор по cycle_model.pump.type; без поля — A4VSO180, как сейчас).
+     Новый тип pump_set: 1–3 насоса на одном моторе. Для каждого насоса:
+     - вид: постоянный / регулятор давления / регулятор мощности;
+     - рабочий объём, кривые объёмного и гидромеханического КПД от давления (и вязкости, если есть в каталоге);
+     - давление разгрузки (для «большой насос низкого давления + малый высокого давления»), задержки переключения.
+     На каждом шаге — подача, давление, крутящий момент и мощность на валу; ограничение мотора по C-PWR-01 (пик ≤ 40, RMS ≤ 30)
+     тем же способом, что для A4VSO180."
+  - "Аккумуляторы главного контура lp / mp / hp необязательны. Если их нет — нет подпитки и подзарядки; скорость каждой фазы
+     ограничена подачей насосов, мощностью и дросселями. Пилотный аккумулятор X150 и его проверка — без изменений, работают в обеих схемах.
+     Декомпрессия ВД/НД, prefill ZSF, тепло — те же проверки."
+  - "Каталожные данные насосов: найти и выписать в calc/T-0.4d/pumps/*.yaml (URL, дата, страница, таблица/график).
+     Минимум два исполнения, пригодные для 30 кВт / 300 бар:
+     - спаренный насос «большой НД + малый ВД» с разгрузкой (пластинчатый или шестерённый, например Denison T6, Parker, Rexroth PGH/PGF);
+     - два аксиальных (например Rexroth A10VSO / A4VSO меньшего размера).
+     Числа с графиков — с пометкой «оцифровано». Если данных нет — «до подтверждения» с консервативным КПД, перечень в отчёте."
+  - "Тесты:
+     (а) аналитический: один постоянный насос, без нагрузки на фазах — время фазы = объём / подача ±0,5 %;
+     (б) мощность = p·Q/η ±0,5 %;
+     (в) переключение разгрузки по давлению;
+     (г) все действующие params — побайтно тот же JSON гейта;
+     (д) мутации: насос не тянет давление прессования → FAIL G-CYCLE с понятной причиной; удалён пилот X150 → FAIL, как сейчас."
+  - "Демонстрация (не решение): calc/T-0.4d/params/params.pumponly_{vane,axial}.yaml — копия t29g_cover без lp/mp/hp, с pump_set из каталога.
+     Цикл, RMS, пик, тепло, объём масла ВД за цикл против подачи — честно, даже если > 6,0 с.
+     Разложить время цикла по фазам против схемы A (что съедает время без аккумуляторов)."
+deliverables:
+  - ops/gates/calc_gates.py, ops/gates/cycle_model/**
+  - design/params.schema.yaml             # + новые поля pump.type / pump_set, lp/mp/hp необязательны
+  - calc/T-0.4d/**                        # pumps/*.yaml, params/*.yaml, sources.yaml
+  - tests/ops/test_cycle_model.py, tests/ops/test_calc_gates.py (+ новые тесты в tests/ops/)
+  - ops/calibration/cycle_t04d/**         # эталоны аналитических случаев
+  - report.md                             # «## Итог» ≤ 12 строк первым разделом (AGENTS.md)
+  - metrics.json                          # acceptance; по каждому params: cycle_s, rms_kW, peak_kW, статус до/после
+  - self_check.json
+  - gates.t04d.*.json                     # t29g_cover, t29g_budget, pumponly_vane, pumponly_axial
+acceptance:
+  - "все действующие params и калибровки — побайтно тот же JSON G-CYCLE (сравнение с main 8992cde приложено)"
+  - "аналитические тесты (а)–(в) ±0,5 %; мутации (д) FAIL по ожидаемой проверке"
+  - "оба демонстрационных params считаются без ERROR; цикл, RMS, пик, тепло и разложение по фазам в отчёте"
+  - "каталожные числа насосов с источником; оцифровка и «до подтверждения» отмечены"
+  - "pytest -q -p no:cacheprovider tests/ops — зелёный (basetemp вне tests/); self_check: двойной прогон — те же JSON"
+allowed_paths:
+  - ops/gates/**
+  - ops/calibration/cycle_t04d/**
+  - tests/ops/**
+  - design/params.schema.yaml
+  - calc/T-0.4d/**
+  - report.md
+  - metrics.json
+  - self_check.json
+  - gates.t04d.*.json
+allow_protected: ["ops/gates/**"]
+forbidden: [git commit, git push, изменение ops/criteria/**, изменение действующих params и calc/** кроме calc/T-0.4d/**, изменение design/** кроме params.schema.yaml, импорт из calc/**, ослабление существующих проверок G-CYCLE, изменение чисел цикла действующих params, вход в аккаунты и отправка форм на сайтах, скачивание и запуск исполняемых файлов]
+gates: [G-PFACE, G-DOSE, G-CYCLE]
+gate_inputs: {params: calc/T-2.9g/params/params.t29g_cover.yaml}
+timebox_min: 180
+stop_and_ask_if:
+  - "любой действующий params меняет cycle_s, RMS или статус — причина, не подгонять"
+  - "для насосной схемы нужна функция модели вне карточки (например, динамика разгрузочного клапана, которую нельзя взять из каталога) — описать и предложить"
+  - "демонстрационный вариант не укладывается даже по объёму ВД масла за цикл (подача × время < требуемого) — дать числа и остановиться на расчёте, без подбора"
