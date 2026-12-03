@@ -1,0 +1,79 @@
+inputs:
+  criteria: ops/criteria/design_criteria.yaml
+  gate_params: calc/T-2.9g/params/params.t29g_cover.yaml
+  frame: design/frame.t17d.yaml
+  cylinders: design/cylinders.t17d.yaml
+  chamber: design/chamber_roof.t22i.yaml
+  gate: design/slide_gate.t17d.yaml
+  rear_cover: design/main_cylinder_rear.t22.yaml
+  t25_results: calc/T-2.5/results.json
+  station: design/hydraulics/station.t29g.yaml
+  circuit: design/hydraulics/T-2.9g_circuit.yaml
+  hydraulics_sources: calc/T-1.6/sources.yaml
+  station_t29c: design/hydraulics/station.t29c.yaml
+  d1: ops/reports/D1/D1_package.md
+  frame_results: calc/T-1.7/results.json
+  hydraulics_results: calc/T-1.6/results.json
+  integration: ops/reports/T-1.7b/GK_review.md
+  friction: calc/T-2.7/literature.md
+  curve: calc/T-1.1/curve.yaml
+  t12: calc/T-1.2/results.json
+passports:
+  BP500:
+    pdf: sources/raw/Target_object_BP500.pdf
+    pages: [3, 4]
+    mass_kg: 3050
+    pressure_max_bar: 300
+    motor_kW: 30
+    installed_kW: 34.2
+    hydraulic_tank_L: 260
+    pump_count: 2
+    cylinder_count: 3
+    face_kgf_cm2: 1700
+    section_mm: [150, 60]
+    briquettes_h: 600
+    briquette_kg: 0.83
+    accumulators: null
+  Prodeco E55:
+    pdf: sources/raw/additional_Prodeco_E55.pdf
+    pages: [6, 25]
+    mass_kg: 600
+    pressure_max_bar: 150
+    motor_hp: 7.5
+    main_piston_mm: 120
+  Weima TH200:
+    pdf: sources/raw/additional_Weima200.pdf
+    pages: [4, 33]
+    mass_kg: 500
+    motor_kW: 5.5
+    throughput_kg_h: [30, 50]
+  ARS:
+    pdf: sources/raw/additional_Ars_Rst_500.pdf
+    ocr: unavailable
+screens:
+  steel_density_kg_mm3: 0.00000785
+  oil_density_kg_L: 0.870
+  bp500:
+    description: Условная модель при компактной топологии и материалах REV. Три цилиндра, без LP и AX, масса заправленной машины. Интерфейсы и состояние заправки BP500 не опубликованы.
+    main_eta: 0.94
+    motor_proxy_kg: 189 # station.t29g, Siemens 1LE1083-2AB5 B3, 30 кВт
+    frame_tie_length_mm: 1000 # Оценка внутри паспортной длины 2100 мм
+    traverse_width_mm: 340 # T-1.7 ширина силовой площадки камеры
+    chamber_wall_support_mm: 60 # Оценка пролёта стенки
+    main_min_stroke_mm: 200 # Оценка: обжатие от 461 кг/м³ плюс выдача, без крыши 90 мм
+    cap_support_factor: 0.75 # Круглая защемлённая плита, краевой момент pR²/8
+    steel_Rp02_MPa: 600 # T-1.6 sources.project.column_certified_yield_min_MPa
+    main_cylinder_parts_allowance_kg: 20 # Оценка уплотнений, масла вне хода и крепежа
+    ancillary_kg: 345 # T-1.6: подача и бункер 180, ограждения 90, электрика 75
+  friction:
+    K_trial: 0.30
+    steel_point_mu: [0.25, 0.299] # T-2.7: Wilczyński 2022 и Trinh 2020
+    max_loaded_length_mm: 89.4
+  pumps:
+    LP_flow_L_min_at_1500rpm: 200
+    HP_flow_L_min_at_1500rpm: 70
+    blend_start_bar: 50
+    blend_end_bar: 65
+    extra_unloading_mass_proxy_id: T16-16
+    extra_pump_mass_proxy_id: T29B-PC # Массовый аналог насоса НД, без подбора артикула
+    integrated_ga_mass_ids: [T25B-LP, T25B-LP_fit, T25-AX, T26-lp_eject_route]

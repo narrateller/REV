@@ -1,0 +1,163 @@
+{
+  "task": "T-1.8",
+  "status": "STOP",
+  "acceptance": {
+    "дерево массы A сходится с действующими ведомостями ±1 %; у каждого узла назван определяющий параметр": {
+      "value": "≤ 0,002 %, параметры указаны",
+      "limit": "±1 %, все узлы",
+      "pass": true
+    },
+    "BP500 реконструирован с нижней и верхней границей; паспортные значения отделены от оценок": {
+      "value": "Станция 622–1 358 кг, силовой путь 1 221–1 957 кг",
+      "limit": "Нижняя и верхняя границы",
+      "pass": true
+    },
+    "C1–C4 посчитаны отдельно и в сочетаниях; у каждого Δкг формула и источник; C3/C4 с G-CYCLE (JSON гейта приложен)": {
+      "value": "C1–C3 и чувствительность C4 посчитаны, точный C4 ERROR",
+      "limit": "Цикл и RMS всех C3/C4",
+      "pass": false
+    },
+    "таблица вывода E заполнена; ответ «ошибка базы — да/нет» с доказательством": {
+      "value": "Ошибка технологической базы не установлена, ошибка сводки D1 +90,6 кг",
+      "limit": "Вывод с численным основанием",
+      "pass": true
+    },
+    "self_check: двойной прогон даёт одинаковые results.json; report.md UTF-8 без «?» и U+FFFD": {
+      "value": "Два одинаковых results.json, UTF-8",
+      "limit": "Совпадение побайтно, 0 запрещённых символов",
+      "pass": true
+    }
+  },
+  "machine_A_kg_range": [
+    5138.661813091015,
+    5182.016730856043
+  ],
+  "station_A_kg": 1665.9493354094136,
+  "mass_reconciliation_max_error_pct": 0.0014501260334309762,
+  "d1_rounded_summary_overstatement_kg": 90.59429963509592,
+  "technological_parameter_error_confirmed": false,
+  "baseline_cycle_s": 5.945000000000744,
+  "baseline_rms_kW": 29.92481704640402,
+  "BP500_station_kg_range": [
+    621.9551462878386,
+    1358.389446047001
+  ],
+  "BP500_strength_path_kg_range": [
+    1220.640553952999,
+    1957.0748537121615
+  ],
+  "C1_fatigue_1pct_delta_kg": -70.73233075660714,
+  "C2_roof_optimistic_delta_kg": -20.097566469328523,
+  "C3_estimated_delta_kg": {
+    "600": -31.37396568233754,
+    "700": 25.866100921962698
+  },
+  "C4_estimated_delta_kg": -49.845801124630086,
+  "C5_historical_delta_kg": -59,
+  "gates": {
+    "rho461": {
+      "cycle_s": 5.945000000000744,
+      "dp_dt_bar_ms": 4.306998929973804,
+      "error": null,
+      "failed_checks": [],
+      "report": "calc/T-1.8/baseline.gates.json",
+      "returncode": 0,
+      "rms_kW": 29.92481704640402,
+      "status": "PASS"
+    },
+    "rho461_no_lp": {
+      "cycle_s": 6.747500000001154,
+      "dp_dt_bar_ms": 4.306998929973804,
+      "error": null,
+      "failed_checks": [
+        "cycle_time_limit"
+      ],
+      "report": "calc/T-1.8/rho461_no_lp.gates.json",
+      "returncode": 1,
+      "rms_kW": 26.57583781837617,
+      "status": "FAIL"
+    },
+    "rho461_two_pump": {
+      "cycle_s": null,
+      "dp_dt_bar_ms": null,
+      "error": "params.cycle_model.lp.shell_L: numeric value outside its schema bounds",
+      "failed_checks": [],
+      "report": "calc/T-1.8/rho461_two_pump.gates.json",
+      "returncode": 2,
+      "rms_kW": null,
+      "status": "ERROR"
+    },
+    "rho600": {
+      "cycle_s": 6.527500000001042,
+      "dp_dt_bar_ms": 5.126608005533218,
+      "error": null,
+      "failed_checks": [
+        "decompression_hp_dp_dt",
+        "cycle_time_limit"
+      ],
+      "report": "calc/T-1.8/rho600.gates.json",
+      "returncode": 1,
+      "rms_kW": 28.685699411553433,
+      "status": "FAIL"
+    },
+    "rho600_no_lp": {
+      "cycle_s": 7.458125000001468,
+      "dp_dt_bar_ms": 5.126608005533218,
+      "error": null,
+      "failed_checks": [
+        "decompression_hp_dp_dt",
+        "cycle_time_limit"
+      ],
+      "report": "calc/T-1.8/rho600_no_lp.gates.json",
+      "returncode": 1,
+      "rms_kW": 25.296046010741872,
+      "status": "FAIL"
+    },
+    "rho600_two_pump": {
+      "cycle_s": null,
+      "dp_dt_bar_ms": null,
+      "error": "params.cycle_model.lp.shell_L: numeric value outside its schema bounds",
+      "failed_checks": [],
+      "report": "calc/T-1.8/rho600_two_pump.gates.json",
+      "returncode": 2,
+      "rms_kW": null,
+      "status": "ERROR"
+    },
+    "rho700": {
+      "cycle_s": 7.976875000001684,
+      "dp_dt_bar_ms": 5.635426889737547,
+      "error": null,
+      "failed_checks": [
+        "decompression_hp_dp_dt",
+        "cycle_time_limit"
+      ],
+      "report": "calc/T-1.8/rho700.gates.json",
+      "returncode": 1,
+      "rms_kW": 26.922131862848154,
+      "status": "FAIL"
+    },
+    "rho700_no_lp": {
+      "cycle_s": 8.92687500000088,
+      "dp_dt_bar_ms": 5.635426889737547,
+      "error": null,
+      "failed_checks": [
+        "decompression_hp_dp_dt",
+        "cycle_time_limit"
+      ],
+      "report": "calc/T-1.8/rho700_no_lp.gates.json",
+      "returncode": 1,
+      "rms_kW": 24.03477712114086,
+      "status": "FAIL"
+    },
+    "rho700_two_pump": {
+      "cycle_s": null,
+      "dp_dt_bar_ms": null,
+      "error": "params.cycle_model.lp.shell_L: numeric value outside its schema bounds",
+      "failed_checks": [],
+      "report": "calc/T-1.8/rho700_two_pump.gates.json",
+      "returncode": 2,
+      "rms_kW": null,
+      "status": "ERROR"
+    }
+  }
+}
