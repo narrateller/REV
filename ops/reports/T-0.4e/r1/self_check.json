@@ -1,0 +1,105 @@
+{
+  "status": "STOP",
+  "python": "3.13.17",
+  "pytest": {
+    "command": "python -B -m pytest -q -p no:cacheprovider tests/ops --basetemp <system-temp>",
+    "passed": 227,
+    "skipped": 1,
+    "skipped_reason": "FreeCAD Python modules unavailable under Python 3.13",
+    "subtests_passed": 10,
+    "exit_code": 0,
+    "elapsed_s": 586.18
+  },
+  "gates": {
+    "ids": [
+      "G-PFACE",
+      "G-DOSE",
+      "G-CYCLE"
+    ],
+    "runs": {
+      "a2-0": {
+        "file": "gates.t04e.a2-0.json",
+        "sha256": "05187360387ada677e7146679e6176a91a7291aa7fd2a21dc426f1391c3ea9d6",
+        "repeat_sha256": "05187360387ada677e7146679e6176a91a7291aa7fd2a21dc426f1391c3ea9d6",
+        "byte_identical": true,
+        "exit_codes": [
+          1,
+          1
+        ]
+      },
+      "t29g_cover": {
+        "file": "gates.t04e.t29g_cover.json",
+        "sha256": "6629ef36fd90074785e83ec0ac2240948f8c767b641329c10ddef84e514ef453",
+        "repeat_sha256": "6629ef36fd90074785e83ec0ac2240948f8c767b641329c10ddef84e514ef453",
+        "byte_identical": true,
+        "exit_codes": [
+          0,
+          0
+        ]
+      },
+      "t29g_budget": {
+        "file": "gates.t04e.t29g_budget.json",
+        "sha256": "b288d780313fe5949503c6c0ba8c9878d6072579e193b8187a2f348811cfaae5",
+        "repeat_sha256": "b288d780313fe5949503c6c0ba8c9878d6072579e193b8187a2f348811cfaae5",
+        "byte_identical": true,
+        "exit_codes": [
+          0,
+          0
+        ]
+      }
+    },
+    "status_by_input": {
+      "a2-0": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "FAIL"
+      },
+      "t29g_cover": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "t29g_budget": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      }
+    }
+  },
+  "regression": {
+    "command": "python -B calc/T-0.4e/regression.py --jobs 5",
+    "base_commit": "cbb8ece2afeeaaaf01284a7bb2168bddf7f26725",
+    "cases": 85,
+    "calibration_inputs": 22,
+    "byte_identical": 85,
+    "exit_code": 0,
+    "evidence": "calc/T-0.4e/regression.json"
+  },
+  "diagnostics": {
+    "command": "python -B calc/T-0.4e/diagnostics.py",
+    "exit_code": 0,
+    "evidence": "calc/T-0.4e/diagnostics.json"
+  },
+  "utf8": {
+    "report.md": {
+      "utf8": true,
+      "double_question_mark_count": 0,
+      "replacement_character_count": 0
+    },
+    "metrics.json": {
+      "utf8": true,
+      "double_question_mark_count": 0,
+      "replacement_character_count": 0
+    }
+  },
+  "overlap_tests": {
+    "executed": false,
+    "reason": "STOP on A2-0 physical capacity"
+  },
+  "freecad_geometry_supplement": {
+    "command": "FreeCAD 1.1.4 embedded Python -> tests/ops/test_geom_gates.py:check_freecad",
+    "fixture_dir": "system temporary directory",
+    "passed": true,
+    "exit_code": 0
+  }
+}

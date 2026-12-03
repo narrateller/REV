@@ -681,7 +681,43 @@ def evaluate_serial_phases(cycle, cylinders, drive, positions_mm, power_profile,
 
 def evaluate_cycle(params, criteria):
     if "cycle_model" in params:
-        return evaluate_reference_cycle(params, criteria)
+        model = params["cycle_model"]
+        sequence = model.get("sequence")
+        feed = sequence.get("feed_overlap") if isinstance(sequence, dict) else None
+        if not isinstance(feed, dict) or feed.get("enabled") is not True:
+            return evaluate_reference_cycle(params, criteria)
+
+        cases = []
+        for bulk_kg_m3 in criteria["C-RAW-01"]["bulk_density_kg_m3"]:
+            process = model["process"] | {"bulk_density_kg_m3": bulk_kg_m3}
+            case = evaluate_reference_cycle(params | {"cycle_model": model | {"process": process}}, criteria)
+            cases.append((bulk_kg_m3, case))
+            if case["details"]["cycle_model_input_violations"]:
+                return case
+        bulk_kg_m3, worst = max(cases, key=lambda row: (row[1]["value"] is None, row[1]["value"] or 0.))
+        worst["details"]["feed_overlap_cycle_governing_bulk_kg_m3"] = bulk_kg_m3
+        worst["details"]["feed_overlap_by_density"] = [
+            dict(bulk_density_kg_m3=density, cycle_s=case["value"], status=case["status"],
+                 reason=case["details"].get("reason"), checks=case["details"]["checks"].copy(),
+                 dosing=case["details"].get("feed_overlap"), stages=case["details"].get("stages"),
+                 phases=case["details"].get("phases"), integration=case["details"].get("integration"),
+                 tail_oil_priority=case["details"].get("tail_oil_priority"),
+                 rms_kW=case["details"].get("rms_power_kW"), peak_kW=case["details"].get("peak_drive_power_kW"),
+                 oil_heat_kW=case["details"].get("hydraulic_summary", {}).get("oil_heat_kW"))
+            for density, case in cases
+        ]
+        details = worst["details"]
+        for _, case in cases:
+            if case["status"] == "FAIL":
+                worst["status"] = "FAIL"
+            for check, passed in case["details"]["checks"].items():
+                details["checks"][check] = details["checks"].get(check, True) and passed
+        if details["feasible"]:
+            for key in ("average_power_kW", "rms_power_kW", "peak_drive_power_kW", "max_pressure_bar"):
+                details[key] = max(case["details"][key] for _, case in cases)
+            details["total_motor_energy_kJ"] = details["average_power_kW"] * worst["value"]
+            details["squared_power_time_kW2_s"] = details["rms_power_kW"]**2 * worst["value"]
+        return worst
     return evaluate_legacy_cycle(params, criteria)
 
 
@@ -835,7 +871,11 @@ def evaluate_reference_cycle(params, criteria):
     if pump["main_shaft_limit_kW"] > pump["combined_shaft_limit_kW"]:
         raise InputError("cycle_model.pump: main shaft limit exceeds combined shaft limit")
 
-    output = run_reference_cycle(params, hyd["max_working_bar"])
+    options = model.get("sequence", {})
+    priority = options.get("tail_oil_priority", {})
+    feed = options.get("feed_overlap")
+    summary = {"include_hydraulic_summary": True} if ((feed and feed["enabled"]) or "hardware" in priority) else {}
+    output = run_reference_cycle(params, hyd["max_working_bar"], **summary)
     release = output.get("decompression")
     if release is not None:
         from ops.gates.cycle_model.decompression_hp import check_high_pressure

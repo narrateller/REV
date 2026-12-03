@@ -7,6 +7,9 @@ from math import pi
 from .drive import DriveStep, linear_value, viscosity_mm2_s
 
 
+POWER_EPS_KW = 1e-7
+
+
 @dataclass(frozen=True)
 class SectionState:
     fraction: float
@@ -130,13 +133,17 @@ class PumpSetDrive:
             section.sample(pressure, goal)[0]
             for section, pressure, goal, active in zip(self.sections, outlet_bar, goals, connected) if active))
 
-    def step(self, previous, header_bar, requested_L_min, step_s, envelope=None):
+    def step(self, previous, header_bar, requested_L_min, step_s, *, restart_L_min_s=None):
+        # After a pressure-entry interruption, an inertial load starts again
+        # from rest. The caller supplies its ramp in flow units.
         requested_L_min = min(requested_L_min, self.line_limit_L_min)
         remaining_s = step_s
         state = previous
         energy_kJ = square_kW2_s = bypass_kJ = useful_L_s_min = bypass_L_s_min = 0.
         peak_kW = 0.
         locked = False
+        blocked_s = 0.
+        restarted_s = 0.
         section_steps = []
         while remaining_s > 1e-14:
             targets = tuple(s.wants_load(header_bar, x.loaded) for s, x in zip(self.sections, state))
@@ -154,22 +161,34 @@ class PumpSetDrive:
                               default=0.)
             admitted = not any(waiting) and self.fixed_pressure_available(header_bar) and headroom_kW >= -1e-9
             if admitted:
-                # Check torque on entry to a higher pressure before moving the consumer.
-                starting_kW = self.loss_kW + sum(s.sample(p, x.fraction)[1]
-                                                for s, p, x in zip(self.sections, outlet_bar, state))
-                # Independent ramps can finish at different times, so a safe
-                # start and target alone do not guarantee a safe transition.
+                points = tuple(s.point(p)[1] for s, p in zip(self.sections, outlet_bar))
+                base_kW = self.loss_kW + sum(s.loss_kW for s in self.sections)
                 ramps = self.ramps(state, goals)
-                if starting_kW > self.limit_kW + 1e-7 or any(
-                    self.loss_kW + sum(s.sample(p, self.fraction_at(ramp, t))[1]
-                                       for s, p, ramp in zip(self.sections, outlet_bar, ramps)) > self.limit_kW + 1e-7
-                        for t in sorted({min(dt, interval_s) for _, _, dt in ramps})):
-                    admitted = False
-                    # First remove displacement from the high-load sections;
-                    # admit the header again before increasing any of them.
+                start_kW = base_kW + sum(kW * self.fraction_at(ramp, 0.) for kW, ramp in zip(points, ramps))
+                if start_kW > self.limit_kW + POWER_EPS_KW:
                     goals = [min(goal, x.fraction) for goal, x in zip(goals, state)]
+                    ramps = self.ramps(state, goals)
+                    start_kW = base_kW + sum(kW * self.fraction_at(ramp, 0.) for kW, ramp in zip(points, ramps))
+                    admitted = start_kW <= self.limit_kW + POWER_EPS_KW
+                    if admitted:
+                        # An instantaneous increase would overlap a decrease.
+                        interval_s = min((interval_s, *(t for _, _, t in ramps if t > 1e-14)))
+                    else:
+                        # Reopen at the actual torque crossing, on this step.
+                        interval_s = self.power_crossing_s(ramps, points, start_kW, interval_s, decreasing=True)
+                elif any(a != b for a, b, _ in ramps):
+                    safe_s = self.power_crossing_s(ramps, points, start_kW, interval_s, decreasing=False)
+                    if safe_s > 1e-14:
+                        interval_s = safe_s
+                    else:
+                        # At the limit, defer increases until a decreasing
+                        # section reaches its target.
+                        goals = [min(goal, x.fraction) for goal, x in zip(goals, state)]
+                        reducing = self.ramps(state, goals)
+                        interval_s = min((interval_s, *(t for _, _, t in reducing if t > 1e-14)))
             if not admitted:
                 locked = True
+                blocked_s += interval_s
                 # Until the LP check closes, the unloading path limits the
                 # common pump outlet and the consumer remains isolated.
                 outlet_bar = tuple(max(s.standby_bar, trigger_bar) if active or wait else s.standby_bar
@@ -178,6 +197,10 @@ class PumpSetDrive:
 
             ramps = self.ramps(state, goals)
             edges_s = {0., interval_s}
+            if admitted and locked and restart_L_min_s is not None and restart_L_min_s > 0.:
+                capped_s = requested_L_min / restart_L_min_s - restarted_s
+                if 0. < capped_s < interval_s:
+                    edges_s.add(capped_s)
             for s, pressure, (start, goal, ramp_s) in zip(self.sections, outlet_bar, ramps):
                 if 0. < ramp_s < interval_s:
                     edges_s.add(ramp_s)
@@ -193,12 +216,18 @@ class PumpSetDrive:
                 dt_s = b_s - a_s
                 power = [self.loss_kW + sum(kW for _, kW in row) for row in points]
                 raw_L_min = [sum(q for (q, _), active in zip(row, connected) if active) for row in points]
-                useful = [min(q, requested_L_min) for q in raw_L_min]
-                mean_useful = sum(useful) / 2
-                low, high = sorted(raw_L_min)
-                if low < requested_L_min < high:
-                    drained = requested_L_min - low
-                    mean_useful = requested_L_min - drained**2 / (2 * (high - low))
+                if admitted and locked and restart_L_min_s is not None:
+                    demand = [min(requested_L_min, restart_L_min_s * (restarted_s + t)) for t in (a_s, b_s)]
+                    mean_useful = sum(min(q, d) for q, d in zip(raw_L_min, demand)) / 2
+                    low, high = sorted(q - d for q, d in zip(raw_L_min, demand))
+                    if low < 0. < high:
+                        mean_useful = sum(demand) / 2 - low**2 / (2 * (high - low))
+                else:
+                    mean_useful = sum(min(q, requested_L_min) for q in raw_L_min) / 2
+                    low, high = sorted(raw_L_min)
+                    if low < requested_L_min < high:
+                        drained = requested_L_min - low
+                        mean_useful = requested_L_min - drained**2 / (2 * (high - low))
                 useful_L_s_min += dt_s * mean_useful
                 energy_kJ += dt_s * sum(power) / 2
                 square_kW2_s += dt_s * (power[0]**2 + power[0] * power[1] + power[1]**2) / 3
@@ -216,14 +245,28 @@ class PumpSetDrive:
                 x.pending_s + interval_s if timer > interval_s + 1e-14 else 0.)
                 for ramp, goal, timer, active, x in zip(ramps, targets, timers_s, loaded, state))
             remaining_s -= interval_s
+            restarted_s = restarted_s + interval_s if admitted else 0.
         return DriveStep(state, header_bar if useful_L_s_min or not locked else 0.,
                          useful_L_s_min / step_s, energy_kJ / step_s, peak_kW, square_kW2_s / step_s,
                          bypass_kJ / step_s, bypass_L_s_min / step_s, max(x.fraction for x in previous + state),
-                         interlocked=locked, sections=tuple(section_steps))
+                         interlocked=locked, sections=tuple(section_steps), blocked_s=blocked_s)
 
     def ramps(self, state, goals):
         return tuple((x.fraction, goal, abs(goal - x.fraction) * (s.on_s if goal > x.fraction else s.off_s))
                      for s, x, goal in zip(self.sections, state, goals))
+
+    def power_crossing_s(self, ramps, points, start_kW, interval_s, *, decreasing):
+        """Find the first crossing on piecewise linear displacement ramps."""
+        limit_kW = self.limit_kW + POWER_EPS_KW
+        start_s = 0.
+        for stop_s in sorted({min(t, interval_s) for _, _, t in ramps if t > 0.} | {interval_s}):
+            stop_kW = start_kW + sum(
+                kW * (self.fraction_at(ramp, stop_s) - self.fraction_at(ramp, start_s))
+                for kW, ramp in zip(points, ramps))
+            if (stop_kW <= limit_kW if decreasing else stop_kW > limit_kW):
+                return start_s + (stop_s - start_s) * (limit_kW - start_kW) / (stop_kW - start_kW)
+            start_s, start_kW = stop_s, stop_kW
+        return interval_s
 
     @staticmethod
     def fraction_at(ramp, elapsed_s):

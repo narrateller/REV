@@ -1,0 +1,65 @@
+description: Dosing into a rectangular chamber at 10 L/s and a single power regulator.
+feed:
+  area_mm2: 30000
+  window_z_mm: 60
+  window_start_x_mm: 5
+  punch_top_z_mm: 60
+  freeboard_mm: 5
+  inlet_top_z_mm: 105
+  park_z_mm: 265
+  cam_stroke_mm: 0
+  start_after: shoe_clears_inlet
+  main_travel_mm: 305
+  bulk_kg_m3: 90
+  # Shoe reaches inlet at 2 s, parks at 2.2 s. Punch clears at 3 s.
+  # At the inlet the shoe offers 1.2 L. At park it offers 6.0 or 8.4 L.
+  # When the punch clears, the chamber adds 1.8 L.
+  return_steps:
+    - [2.0, 1.0, 0, 0, 0, 0, 300]
+    - [3.0, 1.0, 0, 0, 0, 0, 305]
+  shoe_steps:
+    - [1.0, 1.0, 0, 0, 0, 0, 45]
+    - [2.0, 0.2, 0, 0, 0, 0, 205]
+  cases:
+    - name: partial_fill
+      park_z_mm: 345
+      shoe_travel_mm: 285
+      tail_end_s: 3.2
+      dose_kg: 0.9
+      feed_s: 1.0
+      window_clear_s: 3.0
+      before_clear_L: 8.4
+      feed_end_s: 3.16
+      ready_s: 3.2
+    - name: remainder_on_critical_path
+      park_z_mm: 345
+      shoe_travel_mm: 285
+      tail_end_s: 3.2
+      dose_kg: 0.9
+      feed_s: 1.5
+      window_clear_s: 3.0
+      before_clear_L: 6.533333333333333
+      feed_end_s: 3.52
+      ready_s: 3.52
+    - name: full_dose_before_window_clear
+      park_z_mm: 265
+      shoe_travel_mm: 205
+      tail_end_s: 4.0
+      dose_kg: 0.45
+      feed_s: 1.0
+      window_clear_s: 3.0
+      before_clear_L: 5.0
+      feed_end_s: 3.0
+      ready_s: 4.0
+power_guard:
+  rpm: 1500
+  displacement_cm3_rev: 40
+  initial_fraction: 0.8
+  destroke_s: 0.2
+  pressure_bar: 100
+  power_limit_kW: 5
+  window_s: 0.1
+  lock_s: 0.06
+  mean_flow_L_min: 12
+  restart_L_min_s: 100
+  restarted_mean_flow_L_min: 0.8

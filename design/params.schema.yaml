@@ -273,6 +273,76 @@ $defs:
         opening_s: {$ref: '#/$defs/positive'}
         closing_s: {$ref: '#/$defs/positive'}
         post_close_transits: {type: integer, minimum: 1}
+  cycle_sequence:
+    type: object
+    additionalProperties: false
+    properties:
+      feed_overlap:
+        type: [object, boolean]
+        default: false
+        if: {type: object}
+        then:
+          type: object
+          additionalProperties: false
+          required: [enabled]
+          properties:
+            enabled: {type: boolean}
+            feed_start_after:
+              enum: [shoe_clears_inlet, pre_up, return_window_clear]
+              default: shoe_clears_inlet
+            feed_inlet_top_z_mm: {$ref: '#/$defs/positive'}
+            inlet_geometry_source: {$ref: '#/$defs/sourced_string'}
+            shoe_park_z_mm: {$ref: '#/$defs/positive'}
+            freeboard_mm: {$ref: '#/$defs/positive'}
+            punch_top_z_mm: {$ref: '#/$defs/positive'}
+            punch_geometry_source: {$ref: '#/$defs/sourced_string'}
+            interlocks:
+              type: object
+              additionalProperties: false
+              required: [shoe_parked, feed_complete, main_home, gate_closed]
+              properties:
+                shoe_parked: {$ref: '#/$defs/sourced_string'}
+                feed_complete: {$ref: '#/$defs/sourced_string'}
+                main_home: {$ref: '#/$defs/sourced_string'}
+                gate_closed: {$ref: '#/$defs/sourced_string'}
+            justification:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                additionalProperties: false
+                required: [url, accessed_on, locator, paraphrase_ru]
+                properties:
+                  url: {type: string, pattern: '^https?://[^/\s]+[^\s]*$'}
+                  accessed_on: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}
+                  locator: {$ref: '#/$defs/sourced_string'}
+                  paraphrase_ru: {$ref: '#/$defs/sourced_string'}
+          if: {properties: {enabled: {const: true}}}
+          then:
+            required: [feed_inlet_top_z_mm, inlet_geometry_source, shoe_park_z_mm, freeboard_mm,
+              punch_top_z_mm, punch_geometry_source, interlocks, justification]
+        else: {const: false}
+      tail_oil_priority:
+        type: object
+        additionalProperties: false
+        required: [order]
+        properties:
+          order:
+            type: array
+            minItems: 3
+            maxItems: 3
+            uniqueItems: true
+            default: [main, gate, pre]
+            items: {enum: [main, gate, pre]}
+          hardware:
+            type: object
+            additionalProperties: false
+            required: [kind, location, pressure_drop_bar, source]
+            properties:
+              kind: {const: three_way_pressure_compensated_priority_valve}
+              location: {$ref: '#/$defs/sourced_string'}
+              pressure_drop_bar: {$ref: '#/$defs/positive'}
+              source: {$ref: '#/$defs/sourced_string'}
   cycle_transient_qualification:
     type: object
     properties:
@@ -326,7 +396,10 @@ $defs:
   # The reference solver accepts hardware, material laws and controller interlocks only.
   physical_cycle_model:
     # The CLI delegates this subschema to G-CYCLE input qualification.
-    allOf: [{$ref: '#/$defs/cycle_transient_qualification'}]
+    allOf:
+      - {$ref: '#/$defs/cycle_transient_qualification'}
+      - properties:
+          sequence: {$ref: '#/$defs/cycle_sequence'}
     type: object
     additionalProperties: false
     required: [mechanics, material, outlet, process, pump, oil, rapid_pair, valves, tank]
@@ -339,6 +412,7 @@ $defs:
     else:
       required: [pilot]
     properties:
+      sequence: {}
       mechanics:
         type: object
         additionalProperties: false

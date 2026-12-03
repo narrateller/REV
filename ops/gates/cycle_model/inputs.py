@@ -5,6 +5,7 @@ from math import expm1, prod
 
 from .drive import build_drive, linear_value
 from .hydraulics import BAR_PA, Cylinder, Model, area_m2
+from .sequence import DEFAULT_TAIL_ORDER, Prechamber
 
 
 FLOW = 60_000  # L/min per m³/s
@@ -246,6 +247,13 @@ def configure(params, max_working_bar):
                     switch_s=process["valve_switch_s"], hold_s=process["hold_s"], unload_s=process["unload_s"],
                     charge_drop_bar=charge_drop_bar,
                     prefill=prefill, pilot_idle_s=pilot["idle_charge_reserve_s"])
+    controls = cfg.get("sequence", {})
+    feed = controls.get("feed_overlap")
+    if feed and feed["enabled"]:
+        settings["feed_overlap"] = Prechamber.from_params(params, feed)
+    priority = controls.get("tail_oil_priority")
+    if priority and (tuple(priority["order"]) != DEFAULT_TAIL_ORDER or "hardware" in priority):
+        settings["tail_oil_priority"] = priority
     if lp:
         lp_settings = accumulator_kwargs(lp)
         settings.update(lp_window_guard=pump.anticipation, accumulator_shell_L=lp_settings.pop("shell_L"),

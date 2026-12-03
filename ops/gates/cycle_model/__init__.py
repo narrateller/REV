@@ -12,6 +12,7 @@ from .pilot_replay import check_pilot
 # across the evaluated meshes. The cap bounds the work on ill-conditioned input.
 STEPS_S = (0.000625, 0.0003125, 0.00015625, 0.000078125)
 CONVERGENCE_S = 0.005
+PUMP_SET_STEPS_S = STEPS_S + tuple(STEPS_S[-1] / 2**n for n in range(1, 5))
 
 
 def sequence_checks(run):
@@ -24,8 +25,16 @@ def sequence_checks(run):
         (cmd["return"], event["eject"]["end_s"]),
         (cmd["gate_close"], event["return"]["gate_clear_s"]),
         (cmd["pre_up"], event["eject"]["unlock_clear_s"]),
-        (stage["feed"][0], max(event[name]["end_s"] for name in ("return", "gate_close", "pre_up"))),
     ]
+    tail_ready_s = max(event[name]["end_s"] for name in ("return", "gate_close", "pre_up"))
+    if "feed_overlap" in run:
+        dosing = run["feed_overlap"]
+        pairs.extend(((stage["feed"][0], dosing["inlet_clear_s"]),
+                      (dosing["precompaction_ready_s"], stage["feed"][1]),
+                      (dosing["precompaction_ready_s"], tail_ready_s),
+                      (run["cycle_s"], dosing["precompaction_ready_s"])))
+    else:
+        pairs.append((stage["feed"][0], tail_ready_s))
     return all(command + 1e-9 >= condition for command, condition in pairs)
 
 
@@ -80,7 +89,7 @@ def hydraulic_summary(run, power, drive, cycle_s, handover_s):
         press_high_pressure_oil_L=fsum(row[2] for row in high_pressure),
         pump_oil_during_high_pressure_press_L=fsum(
             dt_s * flow_L_min / 60 for _, dt_s, phase, header_bar, _, _, _, _, flow_L_min, _ in run["power_steps"]
-            if phase == "press" and header_bar >= threshold_bar),
+            if phase.removesuffix("/interlock") == "press" and header_bar >= threshold_bar),
         supply_at_300_bar_L_min=supply_L_min, supply_at_300_bar_over_6_s_L=supply_L_min * 6 / 60,
         press_high_pressure_time_s=fsum(row[1] for row in high_pressure),
         peak_base_shaft_kW=run["peak_shaft_kW"],
@@ -99,10 +108,10 @@ def evaluate(params, max_working_bar, *, include_hydraulic_summary=False):
     handover_s = process["handover_interlock_s"]
     tolerance = (1 + pump["torque_tolerance"]) * pump["speed_ceiling_rpm"] / pump["rated_motor_rpm"]
     extra_shift_L = extra_shift_volume_L(cfg)
-    runs, power = [], []
+    runs, power, grid_reports = [], [], []
     unload_rejected = False
     delta_s = None
-    for step_s in STEPS_S:
+    for step_s in PUMP_SET_STEPS_S if pump_set else STEPS_S:
         try:
             run = periodic_run(model, cylinder, process["bulk_density_kg_m3"],
                                process["feed_s"], settings, step_s)
@@ -127,9 +136,17 @@ def evaluate(params, max_working_bar, *, include_hydraulic_summary=False):
             continue
         power.append(shaft_balance(run, pilot, settings["switch_s"], handover_s,
                                    pump["combined_shaft_limit_kW"], tolerance, extra_shift_L))
+        grid_reports.append({"step_s": step_s, **power[-1]})
+        if pump_set and len(runs) > 2:
+            del runs[0], power[0]
         if len(runs) > 1:
+            prior_delta_s = delta_s
             delta_s = abs(runs[-1]["cycle_s"] - runs[-2]["cycle_s"])
-            if delta_s <= CONVERGENCE_S:
+            # Confirm a pump set that needed refinement on another
+            # independent halving before selecting the final pair.
+            if delta_s <= CONVERGENCE_S and (
+                not pump_set or prior_delta_s is None or prior_delta_s <= CONVERGENCE_S
+            ):
                 break
     if unload_rejected:
         return max((run for run in runs if not run["feasible"]),
@@ -175,12 +192,17 @@ def evaluate(params, max_working_bar, *, include_hydraulic_summary=False):
         decompression=release,
         actuator_travel_mm=travel_mm, actuator_residual_mm=residual_mm,
         integration=dict(adjacent_delta_s=delta_s, limit_s=CONVERGENCE_S, converged=delta_s <= CONVERGENCE_S,
-                         grids=[{"step_s": run["dt_s"], **row} for run, row in zip(runs, power, strict=True)]),
+                         grids=grid_reports),
     )
+    if "feed_overlap" in slowest:
+        result["feed_overlap"] = slowest["feed_overlap"]
+    if "tail_oil_priority" in slowest:
+        result["tail_oil_priority"] = slowest["tail_oil_priority"]
     if pump_set or include_hydraulic_summary:
         result["hydraulic_summary"] = hydraulic_summary(slowest, slowest_power, settings["pump"],
                                                         cycle_s, handover_s)
     if pump_set:
+        result["hydraulic_summary"]["pump_guard_block_s"] = slowest["guard_block_s"]
         sections = {}
         for section in pump["pump_set"]:
             name = section["name"]

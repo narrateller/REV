@@ -8,6 +8,7 @@ from .drive import linear_value
 from .hydraulics import BAR_PA
 from .inputs import FLOW, GRAVITY_M_S2, cylinder_from, metering_areas_m2
 from .pilot import extra_shift_volume_L
+from .sequence import DEFAULT_TAIL_ORDER, Prechamber, SEQUENCE_SOURCE
 
 
 ENGINEERING = "calc/T-2.6/cycle/sources.yaml engineering_inputs"
@@ -136,6 +137,27 @@ def input_violations(params):
     except InputError as exc:
         field, _, reason = str(exc).partition(": ")
         return [dict(field=field, reason=reason, source=TRANSIENT_SOURCE)]
+    sequence = cfg.get("sequence", {})
+    prefix = "cycle_model.sequence"
+    try:
+        validate(sequence, definitions["cycle_sequence"], definitions, prefix)
+    except InputError as exc:
+        field, _, reason = str(exc).partition(": ")
+        return [dict(field=field, reason=reason, source=SEQUENCE_SOURCE)]
+    priority = sequence.get("tail_oil_priority")
+    if priority:
+        order = tuple(priority["order"])
+        if len(set(order)) != len(DEFAULT_TAIL_ORDER):
+            return [dict(field=f"{prefix}.tail_oil_priority.order",
+                         reason="tail_priority_must_be_a_permutation", source=SEQUENCE_SOURCE)]
+        if order != DEFAULT_TAIL_ORDER and "hardware" not in priority:
+            return [required_input("sequence.tail_oil_priority.hardware", SEQUENCE_SOURCE)]
+    feed = sequence.get("feed_overlap")
+    if feed and feed["enabled"]:
+        try:
+            Prechamber.from_params(params, feed)
+        except ValueError as exc:
+            return [dict(field=f"{prefix}.feed_overlap", reason=str(exc), source=SEQUENCE_SOURCE)]
     pump, mech, valves = (cfg[name] for name in ("pump", "mechanics", "valves"))
     violations = []
     pump_set = pump.get("type") == "pump_set"
@@ -171,7 +193,8 @@ def input_violations(params):
     for (field, compare), actual, (limit, source), quantity in zip(
         SHOE_FIELDS, shoe_values, (cam, cam_load, return_load), ("Q/A, m/s", None, None), strict=True
     ):
-        check(field, actual, compare, limit, source, quantity)
+        if field == "mechanics.pre_return_resistance_N" or mech["cam_stroke_mm"] > 0.:
+            check(field, actual, compare, limit, source, quantity)
     for index, limit in enumerate(LINE_LOSS_MINIMUMS_BAR):
         check(f"valves.line_loss_bar[{index}]", valves["line_loss_bar"][index], ge, limit,
               f"{ENGINEERING}.line_drop_inlet_tank_regen_bar")

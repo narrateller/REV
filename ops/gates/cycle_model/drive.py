@@ -38,6 +38,7 @@ class DriveStep:
     peak_fraction: float
     interlocked: bool = False
     sections: tuple = ()
+    blocked_s: float | None = None
 
 
 def build_drive(cfg, oil, pilot_standby_kW):

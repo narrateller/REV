@@ -2,10 +2,11 @@
 
 from bisect import bisect_left
 from dataclasses import dataclass, field, replace
-from math import ceil, exp, pi, sqrt
+from math import ceil, exp, fsum, pi, sqrt
 from typing import Callable
 
 from .decompression import pressure_decay
+from .sequence import TAIL_BRANCH
 
 BAR_PA = 1e5
 M3_TO_L = 1000
@@ -500,12 +501,15 @@ class Cycle:
             envelope.append(allowed)
         return dx_m, list(reversed(envelope))
 
-    def step_pump(self, step_s, header_bar, demand_m3_s, stage, envelope=None):
+    def step_pump(self, step_s, header_bar, demand_m3_s, stage, envelope=None, *, restart_L_min_s=None):
         requested_L_min = min(self.max_L_min, demand_m3_s * M3_S_TO_L_MIN)
-        row = self.pump.step(self.actual, header_bar, requested_L_min, step_s, envelope)
+        if self.pump.anticipation:
+            row = self.pump.step(self.actual, header_bar, requested_L_min, step_s, envelope)
+        else:
+            row = self.pump.step(self.actual, header_bar, requested_L_min, step_s, restart_L_min_s=restart_L_min_s)
         self.actual = row.state
         if row.interlocked:
-            self.guard_block_s += step_s
+            self.guard_block_s += step_s if row.blocked_s is None else row.blocked_s
             stage += "/interlock"
         self.energy["bypass_kJ"] += row.bypass_kW * step_s
         if self.pump.record_power_steps:
@@ -541,9 +545,9 @@ class Cycle:
         self.peak_bar = max(self.peak_bar, header_bar)
         self.peak_pump_L_min = max(self.peak_pump_L_min, pump_m3_s * M3_S_TO_L_MIN)
 
-    def move_pump(self, step_s, header_bar, demand_m3_s, stage, envelope=None):
+    def move_pump(self, step_s, header_bar, demand_m3_s, stage, envelope=None, *, restart_L_min_s=None):
         if self.pump:
-            return self.step_pump(step_s, header_bar, demand_m3_s, stage, envelope)
+            return self.step_pump(step_s, header_bar, demand_m3_s, stage, envelope, restart_L_min_s=restart_L_min_s)
         flow = self.ideal_capacity_m3_s(header_bar, demand_m3_s, step_s) if header_bar else 0.
         self.advance(step_s, header_bar, flow, stage=stage)
         return flow
@@ -609,8 +613,8 @@ class Cycle:
         self.switches.append({"command": name, "time_s": self.time_s})
         self.idle(self.switch_s)
 
-    def run_group(self, group, *, gate_clear_return_m=0.0, unlock_eject_m=None):
-        """Independent spool delays, common pump pressure, main → gate → pre priority."""
+    def run_group(self, group, *, gate_clear_return_m=0.0, unlock_eject_m=None, oil_priority=None):
+        """Run overlapping motions with independent spool delays and a common header."""
         start_s = self.time_s
         positions_m = dict.fromkeys((motion.name for motion in group), 0.0)
         commanded = {}
@@ -618,6 +622,7 @@ class Cycle:
         envelopes = {motion.name: self.pressure_envelope(motion) for motion in group}
         self.charge_branch = None
         group_name = "+".join(m.name for m in group)
+        ranking = {branch: index for index, branch in enumerate(oil_priority or ())}
         while any(positions_m[m.name] < m.stroke_m - 1e-10 for m in group):
             if self.time_s - start_s > 15:
                 raise RuntimeError("hydraulic stage timeout")
@@ -670,6 +675,8 @@ class Cycle:
                 self.idle_step(step_s, allow_charge=not self.pump)
                 continue
 
+            if ranking:
+                demands.sort(key=lambda item: ranking.get(TAIL_BRANCH.get(item[0].name), len(ranking)))
             header_bar = max(pressure for _, _, pressure, _ in demands)
             if self.pump:
                 header_bar = max(self.pump.standby_bar, header_bar)
@@ -682,6 +689,7 @@ class Cycle:
                     and not (any(boosts.values()) or any(mp_boosts.values()))):
                 raise PumpSupplyError(limiting_motion.name, header_bar)
             envelope = None
+            restart_L_min_s = None
             if self.pump and self.pump.anticipation:
                 # Pre-limit during the valve-confirmation time for another
                 # branch of this group that is about to join the header.
@@ -695,7 +703,10 @@ class Cycle:
                         time_left_s = commanded[name] + self.switch_s - self.time_s
                         ceiling = tuple(x + self.pump.slew(50., False) * time_left_s for x in ceiling)
                     envelope = ceiling if envelope is None else tuple(map(min, envelope, ceiling))
-            pump_m3_s = self.move_pump(step_s, header_bar, demand_m3_s, limiting_motion.name, envelope)
+            elif self.pump and len(demands) == 1 and limiting_motion.accel_m_s2:
+                restart_L_min_s = limiting_motion.accel_m_s2 * demands[0][1] * M3_S_TO_L_MIN
+            pump_m3_s = self.move_pump(step_s, header_bar, demand_m3_s, limiting_motion.name, envelope,
+                                       restart_L_min_s=restart_L_min_s)
             x_m = positions_m[limiting_motion.name] + limiting_motion.offset_m
             transition = None
             if limiting_motion.name in ("regen", "prefill") and abs(x_m - self.approach_m) <= .005:
@@ -882,9 +893,17 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
              charge_drop_bar=3., initial_swash=(), lp_window_guard=False,
              mp_accumulator_kwargs=None, mp_branches=(), mp_assist_L_min=0.,
              mp_cycle_budget_L=None, lp_tail_reserve_s=0., pilot_idle_s=0., max_working_bar=MAX_WORKING_BAR,
-             decompression=None, oil_density_kg_m3=None):
+             decompression=None, oil_density_kg_m3=None, feed_overlap=None, tail_oil_priority=None):
     assert 0 < dt_s <= DT_S
     sequence = motions(model, cylinder, bulk_kg_m3, prefill)
+    if tail_oil_priority and "hardware" in tail_oil_priority:
+        branch = tail_oil_priority["order"][0]
+        drop_bar = tail_oil_priority["hardware"]["pressure_drop_bar"]
+        for name, motion in sequence.items():
+            if TAIL_BRANCH.get(name) == branch:
+                inlet, exhaust, regen = motion.losses_bar
+                sequence[name] = replace(motion, losses_bar=(inlet + drop_bar, exhaust, regen),
+                                         pressure_bar=lambda x, pressure=motion.pressure_bar: pressure(x) + drop_bar)
     required_peak_bar = max(
         motion.pressure_bar(position_m)
         for motion in sequence.values()
@@ -968,15 +987,23 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
         if early_unlock:
             tail.insert(0, sequence["eject"])
         cycle.run_group(tail, gate_clear_return_m=model.overtravel_m + model.gate_close_punch_inset_m,
-                        unlock_eject_m=unlock_x_m - model.press_end_m if early_unlock else None)
+                        unlock_eject_m=unlock_x_m - model.press_end_m if early_unlock else None,
+                        oil_priority=tail_oil_priority["order"] if tail_oil_priority else None)
     else:
         for motion in tail:
             cycle.run_group([motion])
     hydraulic_s = cycle.time_s
     cycle.idle_window = "feed"
-    cycle.idle(feed_s)
+    dosing = None
+    if feed_overlap is not None:
+        dosing = feed_overlap.schedule(
+            cycle.motion_steps, hydraulic_s, model.main_travel_m * 1000, model.dose_kg, bulk_kg_m3, feed_s)
+        cycle.idle(dosing["precompaction_ready_s"] - hydraulic_s)
+        cycle.stages["feed"] = [dosing["feed_start_s"], dosing["feed_end_s"]]
+    else:
+        cycle.idle(feed_s)
+        cycle.stages["feed"] = [hydraulic_s, cycle.time_s]
     cycle.idle_window = "after_feed"
-    cycle.stages["feed"] = [hydraulic_s, cycle.time_s]
     recharge_tail_s = 0.0
     if cycle.accumulator or cycle.mp_accumulator or cycle.hp_accumulator:
         while (cycle.boost_L - cycle.charge_L > 1e-6
@@ -992,6 +1019,14 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
         for _ in range(steps):
             cycle.idle_step(pilot_idle_s / steps, allow_charge=False)
         cycle.stages["pilot_reserve"] = [start_s, cycle.time_s]
+    priority_report = {}
+    if tail_oil_priority:
+        order = tail_oil_priority["order"]
+        drop_bar = tail_oil_priority["hardware"]["pressure_drop_bar"]
+        volume_L = fsum(row[2] for name, rows in cycle.motion_steps.items() if TAIL_BRANCH.get(name) == order[0]
+                        for row in rows)
+        priority_report["tail_oil_priority"] = dict(order=order, priority_oil_L=volume_L,
+                                                   pressure_drop_bar=drop_bar, metering_loss_kJ=drop_bar * volume_L / 10)
     return {
         "pump_max_flow_L_min": max_L_min, "peak_pump_flow_L_min": cycle.peak_pump_L_min,
         "feasible": True, "overlap": overlap, "accumulator": accumulator, "bulk_density_kg_m3": bulk_kg_m3,
@@ -1037,6 +1072,8 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
             name: sequence[name].mass_kg * event["peak_speed_m_s"]**2 / 2000
             for name, event in cycle.events.items() if sequence[name].accel_m_s2
         },
+        **({"feed_overlap": dosing} if dosing else {}),
+        **priority_report,
     }
 
 
