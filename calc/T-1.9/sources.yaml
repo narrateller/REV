@@ -1,0 +1,156 @@
+accessed: '2026-12-03'
+sources:
+  pump:
+    publisher: Bosch Rexroth
+    url: https://www.tdshidrolik.com.tr/assets/datasheets/re92050_2023-06-15.pdf#page=13
+    pages: '12–13, данные по VG46 при 50 °C, регуляторы LR2D в RE 92050'
+    use: График NG180; числа по той же кривой из CATALOG_CURVE действующего G-CYCLE. Модель частичного хода выведена из графика, требует стенда.
+  pump_mass:
+    publisher: Bosch Rexroth
+    url: https://www.utah-hydraulique.com/wp-content/uploads/2016/01/pompe-piston-rexroth-re92050-A4VSO-A.pdf#page=7
+    pages: '7, 26; RE 92050 (2023-06-15), ?. 12'
+    use: Массы без проходного вала NG40/125/180 39/88/102 кг.
+  pks_pumps:
+    publisher: PKS Hydraulics
+    url: https://eshop.pks-servis.com/axial-piston-pumps
+    use: 'Цены нетто EUR 11800 NG180 LR2D, 8070 NG125 DR, 2700 A10VSO45 DFLR; DR и A10VSO — аналоги для оценки.'
+  abb:
+    publisher: ABB
+    url: https://www.abb.com/global/en/products/3gaa202410-bdk
+    use: 30 кВт, 400 В; масса и обороты из D-GK-21, 246 кг и 1481 об/мин, расчёт при 1480.
+  motor_price:
+    publisher: DCS Cleantech
+    url: https://shop.dcs.fi/en/shop/3gbp202410-adk-abb-process-performance-ie3-cast-iron-motor-30-kw-400-v-3gbp202410-adk-701-704-26473
+    use: '3658 EUR нетто, аналог 4P, 30 кВт, чугунный ABB; цена алюминиевого исполнения — оценка.'
+  prefill:
+    publisher: Bosch Rexroth
+    url: https://hyquip.co.uk/modules/teapotknowledgehub/uploads/re_20478_202012-6641ce6d93d31.pdf
+    pages: '2–4, 6–8, 15–16'
+    use: 'NG125 26 кг, всасывание 2600 л/мин при 0,30 бар (случай 2), пилот 59,4 мл. Кривая 10 B→A. Принято 0,30 бар при 1600 л/мин для сливной ветви, требуется стенд.'
+  prefill_price:
+    publisher: Ludwig Meister
+    url: https://www.ludwigmeister.de/de/sortiment/pid/10691/cid/38912
+    use: Пример семейства ZSF R900574729 1303,12 EUR нетто, оценка NG100 с поправкой за размер.
+  discharge:
+    publisher: Bosch Rexroth
+    url: https://hollandmotiongroup.com/nl/wp-content/uploads/sites/3/2021/05/Data-sheet-directional-high-responce-cartridge-klep-2WRCE.pdf#page=8
+    pages: '7–8'
+    use: MD NG32 семейства 2WRCE, номинальная точка 1100 л/мин при 5 бар калибрована D-GK-33, тракт эквивалента A2 требует подтверждения.
+  spool_price:
+    publisher: PKS Hydraulics
+    url: https://eshop.pks-servis.com/directional-control-valves-spool/644
+    use: H-4WEH25 R.../B10D3, код продавца 012615, цена 1690 EUR нетто, масштаб стоимостей секций NG25.
+  pilot_valve_price:
+    publisher: PKS Hydraulics
+    url: https://eshop.pks-servis.com/en-directional-spool-valve-4we10ha5x-eg24n9k4-m
+    use: Клапан NG10 255 EUR нетто как ориентир издержек малой арматуры.
+  parker:
+    publisher: Parker
+    url: https://www.vogel-gruppe.de/fileadmin/user_upload/Produktinformationen_Parker/Speichertechnik/Parker-Olaer-Speicher-ACDE-Accumulator-Vogel-4004-UK.pdf#page=36
+    pages: '36'
+    use: 'Parker EHV 10-330/90: газ 9,2 л, 330 бар, каталожная масса 31 кг. В бюджете 35 кг по весу позиции дилера.'
+  parker_price:
+    publisher: Flixpart
+    url: https://www.flixpart.de/parker-10837001125
+    use: 1423,75 EUR нетто, 34,98 кг для 10837001125.
+  cooler:
+    publisher: Bowman
+    url: https://ej-bowman.com/wp-content/uploads/2025/01/Hydraulic-Oil-Coolers-English-5.pdf
+    use: GL180-1428-3; рабочая точка и загрязнение из D-GK-20, каталожная тепловая мощность напрямую не переносится.
+  cooler_price:
+    publisher: Lancing Marine
+    url: https://www.lancingmarine.com/price-book/page-88/
+    use: 1192 GBP за GL180-1428-3; в оценке EUR 1,17 за GBP как бюджетное допущение.
+  steel_market:
+    publisher: Salzgitter AG
+    url: https://www.salzgitter-ag.com/fileadmin/finanzberichte/2026/9m/en/presentation/2026-11-12-SZAG-Presentation-of-the-Group.pdf#page=19
+    use: 850 EUR/т за плиту EXW Ruhr в июле 2026 г., разовые припуски, марка и закупка учтены множителями.
+  steel_grade:
+    publisher: Salzgitter и Interacciai
+    url: https://salzgitter.hu/en/termek/flat-products/heavy-plates
+    strength_url: https://www.interacciai.it/prodotti/altri-acciai/s355j2/
+    use: S355J2+N доступен в толстом листе; 285 МПа и Rm 450 МПа — справочный минимум для интервала 150–200 мм, подтвердить сертификатом партии.
+  labor:
+    publisher: Eurostat
+    url: https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/23015.pdf#page=1
+    use: 34,9 EUR/ч EU в 2025, множитель ставки цеха и штучные нормы — инженерные допущения.
+  vdi:
+    publisher: VDI
+    url: https://www.vdi.de/en/home/vdi-standards/details/vdi-2230-blatt-1-systematische-berechnung-hochbeanspruchter-schraubenverbindungen-zylindrische-einschraubenverbindungen
+    use: Схема двух жёсткостей, остаточный прижим, сборка, разброс и концентрация по нагруженному болту.
+  iiw:
+    publisher: IIW, A. F. Hobbacher
+    url: https://doi.org/10.1007/978-3-319-23757-2
+    pages: '37–89'
+    use: S–N, класс детали, влияние толщины; FAT71 здесь условный класс для отбора, уточнить шов по выполняемой форме.
+  winter:
+    publisher: Winter Holztechnik
+    url: https://www.winter-holztechnik.pl/winter-brykieciarka-do-trocin-hydrauliczna-typ-bp-500/
+    use: '65000 EUR нетто, 3000 кг, 450 кг/ч; включает упаковочное оборудование и ПЧ. Расчётные критерии проекта взяты по паспорту UMP.'
+  length:
+    publisher: RUF
+    url: https://rufgroup.com/en/materials/wood
+    use: Зависимость однородности от насыпной плотности, опубликованная регулировка длины и веса в классе.
+  service:
+    publisher: RUF
+    url: https://rufgroup.com/en/service/ruf-service-center
+    use: Изнашиваемые детали и доступность запчастей стимулируют сменные кассеты и сервисный доступ.
+  cleaning:
+    publisher: UMP Technika
+    url: https://www.youtube.com/watch?v=gT5DNxz1BFg
+    use: BP500A, ручной режим очистки. Отсутствие количественных сведений о затратах на сервис.
+  pilot_spool:
+    publisher: HydraForce
+    url: https://www.hydraforce.com/globalassets/product-pdf-files2/sv08-30_25sep2024_04-02.pdf#page=1
+    pages: '1'
+    use: '82/164 мл/мин при 207 бар по позиции, десять клапанов, +10% на нагрев.'
+  main_seated_cartridge:
+    publisher: Sun Hydraulics
+    url: https://www.sunhydraulics.com/sites/default/files/media_library/tech_resources/TT_US_PODirectional.pdf#page=4
+    pages: '4'
+    use: 'Аналог седельной вставки: до 0,7 мл/мин при 350 бар между рабочими портами.'
+  pilot_switching:
+    publisher: Bosch Rexroth
+    url: https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/directional_valves/re23178.pdf
+    pages: '12–13'
+    use: 'WE6 DC ON 25–45 мс без расхода. 50 мс — чувствительность всей коммутации.'
+  polaris:
+    publisher: Casappa
+    url: https://www.lakeudenhydro.fi/storage/product_files/1/66821-CasappaPLP_1ef037defd3d65aeee3b0d3a838b6e82.pdf
+    pages: '7, 9, 44'
+    use: 'PLP10/10, секции 1,60 и 3,34 см³/об. 85/75% КПД и 50 мс реакции — допущения.'
+  polaris_price:
+    publisher: HTL
+    url: https://www.htluk.co.uk/ProductGrp/casappa_aluminium_gear_pump_group_1_plp10
+    use: 'Одиночная PLP10.2 — 236,11 GBP без НДС. Котировки тандема нет.'
+  pilot_accumulator:
+    publisher: HYDAC
+    url: https://betterfit-us.hydac.com/wp-content/uploads/Accumulators.pdf#page=17
+    pages: '17–19'
+    use: 'SB330 ном. 6 л, 340 in³ эффективного газа ≈5,57 л, 15 кг. В расчёте 5,55 л и предзаряд 105 бар.'
+  pump71_mass:
+    publisher: Bosch Rexroth
+    url: https://www.tdshidrolik.com.tr/assets/datasheets/re92050_2023-06-15.pdf#page=12
+    pages: '12'
+    use: 'NG71 53 кг без проходного вала.'
+  main_spool_timing:
+    publisher: Bosch Rexroth
+    url: https://dc-mkt-prod.cloud.bosch.tech/us/media/products_1/product_groups/goto_products/hydraulics/directional_valves/re24751.pdf#page=18
+    pages: '18, 22–23'
+    use: 'NG25 WEH22 без дросселя при 70 бар: 40–70 мс ON, 50–70 мс OFF. Для WEH25 при 70 бар 70–100 и 100–130 мс. Конкретный золотник выбрать по кривым расхода; 50 мс полной коммутации не гарантированы.'
+  prefill_high_flow_pilot:
+    publisher: HydraForce
+    url: https://www.hydraforce.com/products/cartridge-valves/solenoid-valves/sv16-20/
+    use: 'Кандидат для отдельной линии X ZSF. SV16-20: 227,4 л/мин при 34,4 бар, 241 бар, утечка до 5 капель/мин при номинале, 0,32 кг. Сборочное время переключения не подтверждено.'
+local:
+  - calc/T-1.1/curve.yaml
+  - calc/T-1.2/results.json
+  - calc/T-2.7/results.json
+  - calc/T-1.9a/benchmark.yaml
+  - calc/T-1.9a/patterns.yaml
+  - calc/T-0.4d/pumps/axial.yaml
+  - calc/T-2.9g/params/params.t29g_cover.yaml
+  - ops/reports/T-1.8/GK_review.md
+  - ops/reports/D1/D1_package.md
+  - docs/M-1_master_calc.md
+

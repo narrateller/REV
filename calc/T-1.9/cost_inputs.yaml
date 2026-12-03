@@ -1,0 +1,35 @@
+scope: 'Штучное изготовление в ЕС, нетто. Включены сборка, заводская наладка, проверка и производственные накладные. Исключены НИОКР, перевозка, внешний монтаж, упаковочная линия, наценка и НДС.'
+plate_EUR_kg: 0.85
+labor: {EU_2025_EUR_h: 34.9, shop_rate_multiplier: 1.5, assembly_h: 72}
+manufacturing_overhead_fraction: 0.12
+sensitivity_factors: [0.80, 1.25]
+fabricated:
+  plain_weldment: {material_multiplier: 1.45, shop_h_kg: 0.040}
+  machined_plate: {material_multiplier: 1.55, shop_h_kg: 0.068}
+  welded_window_frame: {material_multiplier: 1.60, shop_h_kg: 0.100}
+  precision_steel: {material_multiplier: 3.2, shop_h_kg: 0.090}
+  honed_and_forged: {material_multiplier: 3.6, shop_h_kg: 0.116}
+  tool_steel: {material_multiplier: 3.8, shop_h_kg: 0.140}
+  hydraulic_cylinders: {material_multiplier: 3.2, shop_h_kg: 0.155}
+purchased:
+  motor_30kW: {cost_EUR: 3658, source_id: motor_price, method: 'оценка: метод — цена сопоставимого чугунного двигателя ABB'}
+  pump180: {cost_EUR: 11800, source_id: pks_pumps, method: 'каталожная цена LR2D; комплектование отдельно'}
+  pump125: {cost_EUR: 9684, source_id: pks_pumps, method: 'оценка: метод — 8070 за DR × 1,20 на LR2D'}
+  pump40: {cost_EUR: 4050, source_id: pks_pumps, method: 'оценка: метод — 2700 за аналог A10VSO45 DFLR × 1,50'}
+  unloader: {cost_EUR: 2028, source_id: spool_price, method: 'оценка: метод — один эквивалент NG25 × 1,20 с обратным клапаном'}
+  auxiliary_pumps: {cost_EUR: 1720, source_id: pks_pumps, method: 'оценка: метод — 600 за малый пилотный тандем и 1120 за циркуляционный узел, 0,64 от аналога A10VSO45 суммарно'}
+  prefill: {cost_EUR: 1954.68, source_id: prefill_price, method: 'оценка: метод — 1303,12 × 1,50 для размера NG100'}
+  large_valves: {cost_EUR: 9971, source_id: spool_price, method: 'оценка: метод — 4 золотника, MD NG32 за 1,25 эквивалента, 2 вставки за 0,325 каждая по 1690 за эквивалент'}
+  small_valves: {cost_EUR: 2550, source_id: pilot_valve_price, method: 'оценка: метод — 10 эквивалентов NG10, в том числе предохранитель'}
+  pilot_acc: {cost_EUR: 1993.25, source_id: parker_price, method: 'оценка: метод — 1423,75 × 1,40 с блоком AX'}
+  cooler: {cost_EUR: 1795, source_id: cooler_price, method: 'оценка: метод — 1192 GBP × 1,17 EUR/GBP + 400 EUR обвязка'}
+  hydraulic_distribution: {cost_EUR: 3549, source_id: spool_price, method: 'оценка: метод — трубы, фильтры, коллекторы и MC, 2,1 эквивалента NG25'}
+  work_acc: {cost_EUR: 1423.75, source_id: parker_price, method: 'цена нового 10837001125 нетто'}
+  work_acc_block: {cost_EUR: 1183, source_id: spool_price, method: 'оценка: метод — 0,70 эквивалента NG25 за блок отключения/разряда и фитинги'}
+  oil: {cost_EUR_kg: 3.50, method: 'оценка: метод — бюджетная ставка расходника на килограмм'}
+  electrical: {cost_EUR: 2890, method: 'оценка: метод — 950 ПЛК и HMI, 890 силовая автоматика, 650 датчики, 400 корпус и разводка'}
+
+  pump71: {cost_EUR: 5730, source_ids: [pks_pumps, pump71_mass], method: 'оценка: 4050 × (71/40)^0,6 с округлением'}
+  compact_auxiliary: {cost_EUR: 1720, source_ids: [polaris_price, pks_pumps], method: 'оценка: 600 тандем с арматурой, 1120 циркуляция'}
+  compact_pilot_acc: {cost_EUR: 1635, source_ids: [parker_price, pilot_accumulator], method: 'оценка: 1993,25 × (5,55/9,3)^0,4, включая арматуру'}
+  prefill125: {cost_EUR: 2290, source_ids: [prefill_price, prefill], method: 'оценка: 1955 × (26/15)^0,29 с округлением'}
