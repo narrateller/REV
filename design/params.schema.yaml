@@ -329,7 +329,15 @@ $defs:
     allOf: [{$ref: '#/$defs/cycle_transient_qualification'}]
     type: object
     additionalProperties: false
-    required: [mechanics, material, outlet, process, pump, oil, rapid_pair, valves, tank, lp, mp, pilot]
+    required: [mechanics, material, outlet, process, pump, oil, rapid_pair, valves, tank]
+    if:
+      properties:
+        pump:
+          required: [type]
+          properties:
+            type: {const: pump_set}
+    else:
+      required: [pilot]
     properties:
       mechanics:
         type: object
@@ -426,42 +434,13 @@ $defs:
                 minItems: 1
                 description: Branch opened in parallel with the first path at or below activate_at_bar.
       pump:
-        type: object
-        additionalProperties: false
-        required: [curve, map_rpm, motor_rpm, rated_motor_rpm, speed_ceiling_rpm, displacement_cm3_rev, standby_bar, destroke_s,
-          onstroke_s, control_delay_s, line_limit_L_min, delivery_fraction, regulator_fraction, main_shaft_limit_kW, nominal_regulator_kW,
-          combined_shaft_limit_kW, coupling_loss_kW, torque_tolerance]
-        properties:
-          curve:
-            type: array
-            minItems: 2
-            items:
-              type: array
-              minItems: 4
-              maxItems: 4
-              prefixItems:
-              - {$ref: '#/$defs/nonnegative'}
-              - {$ref: '#/$defs/positive'}
-              - {$ref: '#/$defs/positive'}
-              - {$ref: '#/$defs/nonnegative'}
-          map_rpm: {$ref: '#/$defs/positive'}
-          motor_rpm: {$ref: '#/$defs/positive'}
-          rated_motor_rpm: {$ref: '#/$defs/positive'}
-          speed_ceiling_rpm: {$ref: '#/$defs/positive'}
-          displacement_cm3_rev: {$ref: '#/$defs/positive'}
-          standby_bar: {$ref: '#/$defs/positive'}
-          destroke_s: {$ref: '#/$defs/positive'}
-          onstroke_s: {$ref: '#/$defs/positive'}
-          control_delay_s: {$ref: '#/$defs/positive'}
-          line_limit_L_min: {$ref: '#/$defs/positive'}
-          # G-CYCLE reports fractions above unity as qualification failures.
-          delivery_fraction: {$ref: '#/$defs/positive'}
-          regulator_fraction: {$ref: '#/$defs/positive'}
-          main_shaft_limit_kW: {$ref: '#/$defs/positive'}
-          nominal_regulator_kW: {$ref: '#/$defs/positive'}
-          combined_shaft_limit_kW: {$ref: '#/$defs/positive'}
-          coupling_loss_kW: {$ref: '#/$defs/nonnegative'}
-          torque_tolerance: {$ref: '#/$defs/nonnegative'}
+        if:
+          type: object
+          required: [type]
+          properties:
+            type: {const: pump_set}
+        then: {$ref: '#/$defs/pump_set_drive'}
+        else: {$ref: '#/$defs/a4vso180_drive'}
       oil:
         type: object
         additionalProperties: false
@@ -554,7 +533,7 @@ $defs:
           enforce_saturation_reserve: {type: boolean}
           saturation_reserve_bar: {$ref: '#/$defs/nonnegative'}
       lp:
-        type: object
+        type: [object, 'null']
         additionalProperties: false
         required: [shell_L, precharge_bar, low_bar, high_bar, delivery_L_min, exponent, charge_drop_bar, routes]
         properties:
@@ -590,6 +569,18 @@ $defs:
             cycle_budget_L: {$ref: '#/$defs/positive'}
             changeover_allowance_s: {$ref: '#/$defs/positive'}
             pilot_shift_L: {$ref: '#/$defs/nonnegative'}
+      hp:
+        type: [object, 'null']
+        additionalProperties: false
+        required: [shell_L, precharge_bar, low_bar, high_bar, delivery_L_min, exponent]
+        properties:
+          shell_L: {$ref: '#/$defs/positive'}
+          precharge_bar: {$ref: '#/$defs/positive'}
+          low_bar: {$ref: '#/$defs/positive'}
+          high_bar: {$ref: '#/$defs/positive'}
+          delivery_L_min: {$ref: '#/$defs/positive'}
+          exponent: {$ref: '#/$defs/positive'}
+          activation_bar: {$ref: '#/$defs/nonnegative'}
       pilot:
         type: object
         additionalProperties: false
@@ -695,3 +686,129 @@ $defs:
                 type: array
                 minItems: 0
                 items: {enum: [XF, XFR, XG, XLR, XM, XMD, XMR, XMT, XN, XP, XPU, XR, XRF]}
+
+  a4vso180_drive:
+    type: object
+    additionalProperties: false
+    required: [curve, map_rpm, motor_rpm, rated_motor_rpm, speed_ceiling_rpm, displacement_cm3_rev, standby_bar, destroke_s,
+      onstroke_s, control_delay_s, line_limit_L_min, delivery_fraction, regulator_fraction, main_shaft_limit_kW, nominal_regulator_kW,
+      combined_shaft_limit_kW, coupling_loss_kW, torque_tolerance]
+    properties:
+      type: {const: A4VSO180}
+      curve:
+        type: array
+        minItems: 2
+        items:
+          type: array
+          minItems: 4
+          maxItems: 4
+          prefixItems:
+          - {$ref: '#/$defs/nonnegative'}
+          - {$ref: '#/$defs/positive'}
+          - {$ref: '#/$defs/positive'}
+          - {$ref: '#/$defs/nonnegative'}
+      map_rpm: {$ref: '#/$defs/positive'}
+      motor_rpm: {$ref: '#/$defs/positive'}
+      rated_motor_rpm: {$ref: '#/$defs/positive'}
+      speed_ceiling_rpm: {$ref: '#/$defs/positive'}
+      displacement_cm3_rev: {$ref: '#/$defs/positive'}
+      standby_bar: {$ref: '#/$defs/positive'}
+      destroke_s: {$ref: '#/$defs/positive'}
+      onstroke_s: {$ref: '#/$defs/positive'}
+      control_delay_s: {$ref: '#/$defs/positive'}
+      line_limit_L_min: {$ref: '#/$defs/positive'}
+      # G-CYCLE reports fractions above unity as qualification failures.
+      delivery_fraction: {$ref: '#/$defs/positive'}
+      regulator_fraction: {$ref: '#/$defs/positive'}
+      main_shaft_limit_kW: {$ref: '#/$defs/positive'}
+      nominal_regulator_kW: {$ref: '#/$defs/positive'}
+      combined_shaft_limit_kW: {$ref: '#/$defs/positive'}
+      coupling_loss_kW: {$ref: '#/$defs/nonnegative'}
+      torque_tolerance: {$ref: '#/$defs/nonnegative'}
+  pump_set_drive:
+    type: object
+    additionalProperties: false
+    required: [type, pump_set, motor_rpm, rated_motor_rpm, speed_ceiling_rpm, standby_bar, line_limit_L_min,
+      main_shaft_limit_kW, combined_shaft_limit_kW, coupling_loss_kW, torque_tolerance]
+    properties:
+      type: {const: pump_set}
+      motor_rpm: {$ref: '#/$defs/positive'}
+      rated_motor_rpm: {$ref: '#/$defs/positive'}
+      speed_ceiling_rpm: {$ref: '#/$defs/positive'}
+      standby_bar: {$ref: '#/$defs/positive'}
+      line_limit_L_min: {$ref: '#/$defs/positive'}
+      main_shaft_limit_kW: {$ref: '#/$defs/positive'}
+      combined_shaft_limit_kW: {$ref: '#/$defs/positive'}
+      coupling_loss_kW: {$ref: '#/$defs/nonnegative'}
+      torque_tolerance: {$ref: '#/$defs/nonnegative'}
+      pump_set:
+        type: array
+        minItems: 1
+        maxItems: 3
+        items: {$ref: '#/$defs/pump_section'}
+  pump_section:
+    type: object
+    additionalProperties: false
+    required: [name, control, displacement_cm3_rev, max_pressure_bar, standby_bar, zero_stroke_loss_kW, efficiency_maps]
+    properties:
+      name: {$ref: '#/$defs/sourced_string'}
+      control: {enum: [fixed, pressure, power]}
+      displacement_cm3_rev: {$ref: '#/$defs/positive'}
+      max_pressure_bar: {$ref: '#/$defs/positive'}
+      continuous_pressure_bar: {$ref: '#/$defs/positive'}
+      standby_bar: {$ref: '#/$defs/nonnegative'}
+      zero_stroke_loss_kW: {$ref: '#/$defs/nonnegative'}
+      pressure_cutoff_bar: {$ref: '#/$defs/positive'}
+      power_limit_kW: {$ref: '#/$defs/positive'}
+      onstroke_s: {$ref: '#/$defs/positive'}
+      destroke_s: {$ref: '#/$defs/positive'}
+      unloader:
+        type: object
+        additionalProperties: false
+        required: [unload_bar, reload_bar, unload_delay_s, reload_delay_s]
+        properties:
+          unload_bar: {$ref: '#/$defs/positive'}
+          reload_bar: {$ref: '#/$defs/nonnegative'}
+          unload_delay_s: {$ref: '#/$defs/nonnegative'}
+          reload_delay_s: {$ref: '#/$defs/nonnegative'}
+      efficiency_maps:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [points]
+          properties:
+            viscosity_mm2_s: {$ref: '#/$defs/positive'}
+            points:
+              description: 'Rows: differential pressure [bar], volumetric efficiency, hydromechanical efficiency.'
+              type: array
+              minItems: 2
+              items:
+                type: array
+                minItems: 3
+                maxItems: 3
+                prefixItems:
+                - {$ref: '#/$defs/nonnegative'}
+                - {$ref: '#/$defs/efficiency'}
+                - {$ref: '#/$defs/efficiency'}
+    if:
+      properties:
+        control: {const: fixed}
+    then:
+      properties:
+        onstroke_s: false
+        destroke_s: false
+        pressure_cutoff_bar: false
+        power_limit_kW: false
+    else:
+      required: [onstroke_s, destroke_s]
+      if:
+        properties:
+          control: {const: pressure}
+      then:
+        required: [pressure_cutoff_bar]
+        properties:
+          power_limit_kW: false
+      else:
+        required: [power_limit_kW]

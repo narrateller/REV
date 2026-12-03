@@ -128,6 +128,8 @@ def unload_violation(release):
 
 def input_violations(params):
     cfg = params["cycle_model"]
+    if "pilot" not in cfg:
+        return [required_input("pilot", TRANSIENT_SOURCE)]
     definitions = params_schema()["$defs"]
     try:
         validate(cfg, definitions["cycle_transient_qualification"], definitions, "cycle_model")
@@ -136,6 +138,7 @@ def input_violations(params):
         return [dict(field=field, reason=reason, source=TRANSIENT_SOURCE)]
     pump, mech, valves = (cfg[name] for name in ("pump", "mechanics", "valves"))
     violations = []
+    pump_set = pump.get("type") == "pump_set"
 
     def check(field, actual, compare, limit, source, quantity=None):
         if compare(actual, limit) or isclose(actual, limit, rel_tol=1e-12):
@@ -146,11 +149,14 @@ def input_violations(params):
     for rules, compare in ((MINIMUMS, ge), (MAXIMUMS, le)):
         for field, limit, source in rules:
             section, key = field.split(".")
+            if (section == "pump" and pump_set) or (section == "lp" and not cfg.get("lp")):
+                continue
             check(field, cfg[section][key], compare, limit, source)
     check("pump.motor_rpm", pump["motor_rpm"], le, pump["rated_motor_rpm"],
           "cycle_model.pump.rated_motor_rpm (MEC OMT3-IE3)")
-    check("pump.main_shaft_limit_kW", pump["main_shaft_limit_kW"], le, pump["nominal_regulator_kW"],
-          f"cycle_model.pump.nominal_regulator_kW ({REGULATOR})")
+    if not pump_set:
+        check("pump.main_shaft_limit_kW", pump["main_shaft_limit_kW"], le, pump["nominal_regulator_kW"],
+              f"cycle_model.pump.nominal_regulator_kW ({REGULATOR})")
 
     main = cylinder_from(params["main_cylinder"], mech["main_rod_mm"])
     pre = cylinder_from(params["precompaction"]["cylinder"])
@@ -170,21 +176,22 @@ def input_violations(params):
         check(f"valves.line_loss_bar[{index}]", valves["line_loss_bar"][index], ge, limit,
               f"{ENGINEERING}.line_drop_inlet_tank_regen_bar")
 
-    curve = pump["curve"]
-    low_bar, high_bar = CATALOG_CURVE[0][0], CATALOG_CURVE[-1][0]
-    check("pump.curve[0][0]", curve[0][0], le, low_bar, CATALOG_SOURCE, "bar")
-    check("pump.curve[-1][0]", curve[-1][0], ge, high_bar, CATALOG_SOURCE, "bar")
-    # Both curves are piecewise linear. Checking the union of in-range knots
-    # also detects optimistic peaks inserted between catalogue pressures.
-    pressures_bar = sorted({row[0] for row in (*curve, *CATALOG_CURVE) if low_bar <= row[0] <= high_bar})
-    rpm_ratio = CATALOG_RPM / pump["map_rpm"]
-    for column, (quantity, compare) in enumerate(CURVE_BOUNDS, 1):
-        series = [(row[0], row[column]) for row in curve]
-        catalog = [(row[0], row[column]) for row in CATALOG_CURVE]
-        for pressure_bar in pressures_bar:
-            check(f"pump.curve@{pressure_bar:g}bar.{quantity}",
-                  linear_value(pressure_bar, series) * rpm_ratio, compare,
-                  linear_value(pressure_bar, catalog), CATALOG_SOURCE)
+    if not pump_set:
+        curve = pump["curve"]
+        low_bar, high_bar = CATALOG_CURVE[0][0], CATALOG_CURVE[-1][0]
+        check("pump.curve[0][0]", curve[0][0], le, low_bar, CATALOG_SOURCE, "bar")
+        check("pump.curve[-1][0]", curve[-1][0], ge, high_bar, CATALOG_SOURCE, "bar")
+        # Both curves are piecewise linear. Checking the union of in-range knots
+        # also detects optimistic peaks inserted between catalogue pressures.
+        pressures_bar = sorted({row[0] for row in (*curve, *CATALOG_CURVE) if low_bar <= row[0] <= high_bar})
+        rpm_ratio = CATALOG_RPM / pump["map_rpm"]
+        for column, (quantity, compare) in enumerate(CURVE_BOUNDS, 1):
+            series = [(row[0], row[column]) for row in curve]
+            catalog = [(row[0], row[column]) for row in CATALOG_CURVE]
+            for pressure_bar in pressures_bar:
+                check(f"pump.curve@{pressure_bar:g}bar.{quantity}",
+                      linear_value(pressure_bar, series) * rpm_ratio, compare,
+                      linear_value(pressure_bar, catalog), CATALOG_SOURCE)
     decompression = cfg.get("decompression")
     if decompression is None:
         violations.append(required_input("decompression", RELEASE_SOURCE))

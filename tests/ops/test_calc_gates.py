@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 import pytest
+import yaml
 
 from ops.gates import calc_gates as calc
 from ops.gates import scope_gate as scope
@@ -39,6 +40,34 @@ def run_calc(tmp_path, path, *args, cwd=ROOT):
         cwd=cwd, check=False, capture_output=True, text=True,
     )
     return process.returncode, json.loads(out.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("defect", ["low_pressure", "no_x150"])
+def test_pump_only_cli_mutations_fail_for_expected_reason(tmp_path, defect):
+    demo = ROOT / "calc/T-0.4d/params/params.pumponly_vane.yaml"
+    params = load_yaml(demo.read_bytes(), demo)
+    cfg = params["cycle_model"]
+    if defect == "low_pressure":
+        cfg["pump"]["pump_set"][1].update(max_pressure_bar=200, continuous_pressure_bar=200)
+    else:
+        del cfg["pilot"]
+    input_path = tmp_path / "params.yaml"
+    input_path.write_text(yaml.safe_dump(params, allow_unicode=True), encoding="utf-8")
+    exit_code, report = run_calc(tmp_path, input_path)
+    assert exit_code == 1
+    face, dose, cycle = report["gates"]
+    assert face["status"] == dose["status"] == "PASS"
+    assert cycle["status"] == "FAIL"
+    details = cycle["details"]
+    if defect == "low_pressure":
+        assert details["reason"] == "pump_insufficient_pressure_or_shaft_power"
+        assert not details["checks"]["pump_pressure_available"]
+        assert details["phase"] == "press"
+        assert details["required_pump_pressure_bar"] > 200
+    else:
+        assert not details["checks"]["pilot_x150_replay"]
+        violation, = details["cycle_model_input_violations"]
+        assert violation["field"] == "cycle_model.pilot"
 
 
 @pytest.mark.parametrize("path, expected, code", [(EXAMPLE, "PASS", 0), (LEGACY, "FAIL", 1)])

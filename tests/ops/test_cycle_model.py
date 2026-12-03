@@ -708,3 +708,25 @@ def test_moc_instantaneous_closure_matches_joukowsky():
         row = flooded_line(line, oil, model["tank"]["ambient_bar"], cells, lambda t: 0. * t,
                            line["length_m"] / wave_m_s / 2, initial_Q_m3_s=-area_m2 * velocity_m_s)
         assert row["P1_peak_gauge_bar"] - line["outlet_gauge_bar"] == pytest.approx(expected_rise_bar, rel=.02)
+
+
+def test_main_accumulator_rails_can_be_omitted_independently():
+    params = read_params(RELEASED_COVER)
+    model = params["cycle_model"]
+    lp = model.pop("lp")
+    model.pop("mp")
+    calc.validate_params(params)
+    _, _, settings, _ = configure(params, 300)
+    assert not settings["accumulator"]
+    assert "mp_accumulator_kwargs" not in settings
+    assert "hp_accumulator_kwargs" not in settings
+    model["mp"] = (lp | dict(routes=["return"], cycle_budget_L=.5,
+                            changeover_allowance_s=.05, pilot_shift_L=.01))
+    del model["mp"]["charge_drop_bar"]
+    model["hp"] = {name: lp[name] for name in
+                   ("shell_L", "precharge_bar", "low_bar", "high_bar", "delivery_L_min", "exponent")}
+    calc.validate_params(params)
+    _, _, settings, _ = configure(params, 300)
+    assert not settings["accumulator"]
+    assert settings["mp_accumulator_kwargs"]["shell_L"] == lp["shell_L"]
+    assert settings["hp_accumulator_kwargs"]["shell_L"] == lp["shell_L"]

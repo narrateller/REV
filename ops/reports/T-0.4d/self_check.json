@@ -1,0 +1,207 @@
+{
+  "task": "T-0.4d",
+  "python_executable": "E:\\Tools\\Python313\\python.exe",
+  "python_version": "3.13.17",
+  "pytest": {
+    "command": "python -B -m pytest -q -p no:cacheprovider --basetemp <TEMP>/rev-t04d-pytest-<guid> tests/ops",
+    "exit_code": 0,
+    "passed": 227,
+    "failed": 0,
+    "skipped": 1,
+    "subtests_passed": 10,
+    "runtime_s": 628.25,
+    "skip_reason": "test_freecad_geometry: FreeCAD Python module unavailable in Python 3.13",
+    "basetemp_outside_tests": true
+  },
+  "freecad_geometry": {
+    "engine_version": "1.1.4",
+    "test": "tests/ops/test_geom_gates.py::check_freecad",
+    "executable": "E:/Tools/FreeCAD-1.1/bin/python.exe",
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "mutation_results": {
+    "low_pressure": {
+      "exit_code": 1,
+      "status": "FAIL",
+      "reason": "pump_insufficient_pressure_or_shaft_power",
+      "phase": "press",
+      "insufficient_pump_bar": 200,
+      "required_pump_pressure_bar": 268.0784992397757
+    },
+    "no_x150": {
+      "exit_code": 1,
+      "status": "FAIL",
+      "reason": "Входы cycle_model вне квалифицированных диапазонов",
+      "missing_field": "cycle_model.pilot"
+    }
+  },
+  "focused_tests": {
+    "command": "python -B -m pytest -q -p no:cacheprovider --basetemp <TEMP>/rev-t04d-focused-<guid> tests/ops -k 'test_pump_set or pump_only_cli_mutations or accumulator_rails_can_be_omitted'",
+    "exit_code": 0,
+    "passed": 8,
+    "failed": 0
+  },
+  "gates": {
+    "command": "python -B calc/T-0.4d/verify.py",
+    "report": "calc/T-0.4d/gate_replay.json",
+    "all_repeat_bytes_equal": true,
+    "cases": {
+      "t29g_cover": {
+        "params": "calc/T-2.9g/params/params.t29g_cover.yaml",
+        "report": "gates.t04d.t29g_cover.json",
+        "gate_statuses": {
+          "G-PFACE": "PASS",
+          "G-DOSE": "PASS",
+          "G-CYCLE": "PASS"
+        },
+        "byte_identical": true,
+        "runs": [
+          {
+            "exit_code": 0,
+            "sha256": "6629ef36fd90074785e83ec0ac2240948f8c767b641329c10ddef84e514ef453"
+          },
+          {
+            "exit_code": 0,
+            "sha256": "6629ef36fd90074785e83ec0ac2240948f8c767b641329c10ddef84e514ef453"
+          }
+        ]
+      },
+      "t29g_budget": {
+        "params": "calc/T-2.9g/params/params.t29g_budget.yaml",
+        "report": "gates.t04d.t29g_budget.json",
+        "gate_statuses": {
+          "G-PFACE": "PASS",
+          "G-DOSE": "PASS",
+          "G-CYCLE": "PASS"
+        },
+        "byte_identical": true,
+        "runs": [
+          {
+            "exit_code": 0,
+            "sha256": "b288d780313fe5949503c6c0ba8c9878d6072579e193b8187a2f348811cfaae5"
+          },
+          {
+            "exit_code": 0,
+            "sha256": "b288d780313fe5949503c6c0ba8c9878d6072579e193b8187a2f348811cfaae5"
+          }
+        ]
+      },
+      "pumponly_vane": {
+        "params": "calc/T-0.4d/params/params.pumponly_vane.yaml",
+        "report": "gates.t04d.pumponly_vane.json",
+        "gate_statuses": {
+          "G-PFACE": "PASS",
+          "G-DOSE": "PASS",
+          "G-CYCLE": "FAIL"
+        },
+        "byte_identical": true,
+        "runs": [
+          {
+            "exit_code": 1,
+            "sha256": "5c26bd0fc410b711f5de9b1381db6f5fc3e779c473d1b3ef2115bf6df5aec3fe"
+          },
+          {
+            "exit_code": 1,
+            "sha256": "5c26bd0fc410b711f5de9b1381db6f5fc3e779c473d1b3ef2115bf6df5aec3fe"
+          }
+        ]
+      },
+      "pumponly_axial": {
+        "params": "calc/T-0.4d/params/params.pumponly_axial.yaml",
+        "report": "gates.t04d.pumponly_axial.json",
+        "gate_statuses": {
+          "G-PFACE": "PASS",
+          "G-DOSE": "PASS",
+          "G-CYCLE": "FAIL"
+        },
+        "byte_identical": true,
+        "runs": [
+          {
+            "exit_code": 1,
+            "sha256": "3b6ad69c8f05ada2c919d9a8f09ad88e70da1e3463e934baa917faa96900e621"
+          },
+          {
+            "exit_code": 1,
+            "sha256": "3b6ad69c8f05ada2c919d9a8f09ad88e70da1e3463e934baa917faa96900e621"
+          }
+        ]
+      }
+    }
+  },
+  "regression": {
+    "command": "python -B calc/T-0.4d/regression.py --jobs 4",
+    "baseline_commit": "8992cde76717cb5b8d53f892b207ff70bfb9ef80",
+    "case_count": 79,
+    "byte_identical_count": 79,
+    "report": "calc/T-0.4d/regression.json"
+  },
+  "generation": {
+    "command": "python -B calc/T-0.4d/make_params.py",
+    "repeat_bytes_equal": true,
+    "params_sha256": {
+      "calc/T-0.4d/params/params.pumponly_axial.yaml": "8333de433a6ca3b7df765db8decc6b3c3b4d4dc5ea950cec70690ced748cd142",
+      "calc/T-0.4d/params/params.pumponly_vane.yaml": "d336e4294903e89e9eb583fe3ee0ae210623dea49189329981846478b606ea06"
+    }
+  },
+  "round_2": {
+    "gates": {
+      "command": "python -B ops/gates/calc_gates.py --gates G-PFACE,G-DOSE,G-CYCLE --params <case> --criteria ops/criteria/design_criteria.yaml --out <temporary-file>",
+      "runs_per_case": 2,
+      "exit_codes_and_sha256_match_round_1": true,
+      "all_reports_match_saved_bytes": true
+    },
+    "utf8": {
+      "status": "PASS",
+      "script": "import json\nfrom pathlib import Path\nimport re\n\ncounts = {}\nfor name in (\"report.md\", \"metrics.json\", \"self_check.json\"):\n    body = Path(name).read_bytes().decode(\"utf-8\", errors=\"strict\")\n    counts[name] = {\n        \"repeated_question_marks\": body.count(chr(63) * 2),\n        \"replacement_characters\": body.count(chr(0xfffd)),\n        \"has_cyrillic\": bool(re.search(r\"[\\u0400-\\u04ff]\", body)),\n    }\n    assert counts[name] == {\n        \"repeated_question_marks\": 0, \"replacement_characters\": 0, \"has_cyrillic\": True,\n    }, (name, counts[name])\n    if name.endswith(\".json\"):\n        json.loads(body)\nprint(json.dumps(counts, indent=2))\n",
+      "files": {
+        "report.md": {
+          "repeated_question_marks": 0,
+          "replacement_characters": 0,
+          "has_cyrillic": true
+        },
+        "metrics.json": {
+          "repeated_question_marks": 0,
+          "replacement_characters": 0,
+          "has_cyrillic": true
+        },
+        "self_check.json": {
+          "repeated_question_marks": 0,
+          "replacement_characters": 0,
+          "has_cyrillic": true
+        }
+      }
+    },
+    "freecad_geometry": {
+      "engine_version": "1.1.4",
+      "test": "tests/ops/test_geom_gates.py::check_freecad",
+      "executable": "E:/Tools/FreeCAD-1.1/bin/python.exe",
+      "exit_code": 0,
+      "status": "PASS",
+      "scratch_outside_tests": true
+    },
+    "pytest": {
+      "command": "python -B -m pytest -q -p no:cacheprovider --basetemp <TEMP>/rev-t04d-pytest-<guid> tests/ops",
+      "exit_code": 0,
+      "passed": 227,
+      "failed": 0,
+      "skipped": 1,
+      "subtests_passed": 10,
+      "runtime_s": 574.36,
+      "skip_reason": "test_freecad_geometry: FreeCAD Python module unavailable in Python 3.13",
+      "basetemp_outside_tests": true
+    },
+    "scope_check": {
+      "files_checked": 39,
+      "paths": [
+        "ops/gates/**",
+        "tests/ops/**",
+        "calc/T-0.4d/**",
+        "ops/calibration/cycle_t04d/**",
+        "design/params.schema.yaml",
+        "gates.t04d.*.json"
+      ],
+      "aggregate_sha256_before_and_after": "b6dc9ae96a435bf89721d03caaa84657b58c801dbe09c350ad30c963edaba668"
+    }
+  }
+}

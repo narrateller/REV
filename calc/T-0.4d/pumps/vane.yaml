@@ -1,0 +1,40 @@
+manufacturer: Parker Hannifin, Denison
+model: T7DB B42/B10
+catalog: HY29-0001/UK
+url: https://www.parker.com/content/dam/Parker-com/Literature/PMDE/Catalogs/Vane_Pumps/T6-T67-T7/HY29-0001-UK.pdf
+accessed: 2026-12-03
+references:
+  - {page: 7, item: 'Double & triple pumps, HF-0/HF-2 speeds and pressure ratings'}
+  - {page: 10, item: 'Main calculation and intermittent pressure rating'}
+  - {page: 36, item: 'T7DB / T7DBS ordering code and P1/P2 loss curves'}
+  - {page: 37, item: 'Operating characteristics at 24 cSt and shaft torque limits'}
+reference_rpm: 1500
+reference_viscosity_mm2_s: 24
+efficiency_status: 'Таблица, без оцифровки. До подтверждения на горячем масле потери подачи относительно геометрической увеличены на 10% от табличного дефицита.'
+flow_deficit_multiplier: 1.10
+shaft_code: 5
+shaft_limit_bar_cm3_rev: 42500
+to_confirm:
+  - 'Динамика клапана разгрузки и подтверждение изоляции P1 до допуска давления. 55/48 бар и 70/70 мс приняты для расчётной пробы.'
+  - 'Защита P2 при аварийном открытии общего клапана 315 бар. Каталожный предел P2 в рабочем цикле 300 бар.'
+  - 'Фактические потери при 1480 об/мин, вязкость, входное давление и совместимость жидкости HF-0.'
+sections:
+  - name: T7DB-P1-B42
+    control: fixed
+    displacement_cm3_rev: 137.5
+    max_pressure_bar: 260
+    continuous_pressure_bar: 230
+    standby_bar: 7
+    zero_stroke_loss_kW: 0
+    unloader: {unload_bar: 55, reload_bar: 48, unload_delay_s: 0.070, reload_delay_s: 0.070}
+    catalog_flow_bar_L_min: [[0, 206.3], [140, 199.6], [250, 194.5]]
+    catalog_input_bar_kW: [[7, 3.2], [140, 49.3], [250, 87.4]]
+  - name: T7DB-P2-B10
+    control: fixed
+    displacement_cm3_rev: 31.8
+    max_pressure_bar: 300
+    continuous_pressure_bar: 275
+    standby_bar: 7
+    zero_stroke_loss_kW: 0
+    catalog_flow_bar_L_min: [[0, 47.7], [140, 46.0], [300, 44.1]]
+    catalog_input_bar_kW: [[7, 0.9], [140, 11.7], [300, 26.2]]

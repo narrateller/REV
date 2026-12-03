@@ -415,6 +415,8 @@ class Cycle:
     flow_m3_s: float = 0.0
     power_steps: list = field(default_factory=list)
     phase_loss_kJ: dict = field(default_factory=dict)
+    section_peaks: dict = field(default_factory=dict)
+    section_pressure_bar_s: dict = field(default_factory=dict)
     shaft_kJ: float = 0.
     shaft_square_kW2_s: float = 0.0
     pump_oil_L: float = 0.0
@@ -449,7 +451,7 @@ class Cycle:
 
     def __post_init__(self):
         if self.pump and not self.actual:
-            self.actual = (0.,) * len(self.pump.names)
+            self.actual = self.pump.initial_state
 
     def steady_capacity_m3_s(self, pressure_bar):
         if self.pump:
@@ -500,47 +502,24 @@ class Cycle:
 
     def step_pump(self, step_s, header_bar, demand_m3_s, stage, envelope=None):
         requested_L_min = min(self.max_L_min, demand_m3_s * M3_S_TO_L_MIN)
-        goals = self.pump.fractions(header_bar, requested_L_min, self.actual) if header_bar else (0.,) * len(self.actual)
-        if envelope is not None:
-            goals = tuple(min(goal, ceiling) for goal, ceiling in zip(goals, envelope))
-        connected = self.pump.connected(header_bar, self.actual, goals)
-        _, start_kW, _ = self.pump.instant(header_bar, self.actual, connected)
-        resulting = self.pump.update(header_bar, self.actual, goals, step_s)
-        _, end_kW, _ = self.pump.instant(header_bar, resulting, connected)
-        peak_kW = max(start_kW, end_kW)
-        if self.pump.anticipation and peak_kW > self.pump.limit_kW + 1e-7:
-            # Hold the consumer with its check closed and unload. Recheck the
-            # measured swash angles before admitting load on the next scan.
+        row = self.pump.step(self.actual, header_bar, requested_L_min, step_s, envelope)
+        self.actual = row.state
+        if row.interlocked:
             self.guard_block_s += step_s
-            return self.step_pump(step_s, 0., 0., stage + "/interlock")
-        mean = tuple(
-            y + (x - y) * abs(x - y) / (2 * step_s * self.pump.slew(header_bar, y >= x))
-            for x, y in zip(self.actual, resulting)
-        )
-        previous = self.actual
-        self.actual = resulting
-        raw_L_min, shaft_kW, bypass_kW = self.pump.instant(header_bar, mean, connected)
-        # Single PV180: affine shaft demand until the swash target, then constant.
-        assert len(mean) == 1
-        ramp_fraction = min(1., abs(resulting[0] - previous[0])
-                            / (step_s * self.pump.slew(header_bar, resulting[0] >= previous[0])))
-        mean_square_kW2 = (ramp_fraction * (start_kW**2 + start_kW * end_kW + end_kW**2) / 3
-                           + (1 - ramp_fraction) * end_kW**2)
-        useful_L_min = min(raw_L_min, requested_L_min)
-        bypass_kW += (raw_L_min - useful_L_min) * header_bar / 600
-        self.energy["bypass_kJ"] += bypass_kW * step_s
-        if getattr(self.pump, "record_power_steps", False):
-            self.power_steps.append((self.time_s, step_s, stage, header_bar, shaft_kW, peak_kW,
-                                     mean_square_kW2, bypass_kW, useful_L_min, max(previous + resulting)))
-        raw_bypass_L_min = raw_L_min - useful_L_min + sum(
-            x * self.pump.section(name, standby).flow_L_min
-            for x, name, standby, active in zip(mean, self.pump.names, self.pump.standby_pressures_bar, connected)
-            if not active
-        )
-        self.peak_bypass_L_min = max(self.peak_bypass_L_min, raw_bypass_L_min)
-        self.advance(step_s, header_bar, useful_L_min / M3_S_TO_L_MIN, shaft_kW, peak_kW, stage,
-                     mean_square_kW2)
-        return useful_L_min / M3_S_TO_L_MIN
+            stage += "/interlock"
+        self.energy["bypass_kJ"] += row.bypass_kW * step_s
+        if self.pump.record_power_steps:
+            self.power_steps.append((self.time_s, step_s, stage, row.header_bar, row.shaft_kW, row.peak_kW,
+                                     row.mean_square_kW2, row.bypass_kW, row.useful_L_min, row.peak_fraction))
+        self.peak_bypass_L_min = max(self.peak_bypass_L_min, row.bypass_L_min)
+        for dt_s, points in row.sections:
+            for name, point in zip(self.pump.names, points):
+                peaks = self.section_peaks.setdefault(name, [0., 0., 0., 0.])
+                peaks[:] = map(max, peaks, point)
+                self.section_pressure_bar_s[name] = self.section_pressure_bar_s.get(name, 0.) + dt_s * point[0]
+        self.advance(step_s, row.header_bar, row.useful_L_min / M3_S_TO_L_MIN, row.shaft_kW, row.peak_kW,
+                     stage, row.mean_square_kW2)
+        return row.useful_L_min / M3_S_TO_L_MIN
 
     def advance(self, step_s, header_bar, pump_m3_s, shaft_kW=None, peak_kW=None, stage="idle",
                 mean_square_kW2=None):
@@ -698,6 +677,10 @@ class Cycle:
             mp_boosts = self.discharge_mp_m3_s(demands, header_bar, step_s, boosts)
             demand_m3_s = sum(item[3] for item in demands) - sum(boosts.values()) - sum(mp_boosts.values())
             limiting_motion = max(demands, key=lambda item: item[2])[0]
+            if (self.pump and not self.pump.anticipation and demand_m3_s > 0.
+                    and not self.pump.capacity_L_min(header_bar)
+                    and not (any(boosts.values()) or any(mp_boosts.values()))):
+                raise PumpSupplyError(limiting_motion.name, header_bar)
             envelope = None
             if self.pump and self.pump.anticipation:
                 # Pre-limit during the valve-confirmation time for another
@@ -768,6 +751,8 @@ class Cycle:
             # Reserve enough torque for the full load before pressurizing
             # the two closed ports.
             ceiling = self.pump.fractions(final_bar, self.max_L_min) if self.pump.anticipation else None
+            if not self.pump.anticipation and not self.pump.capacity_L_min(pressure_bar):
+                raise PumpSupplyError(motion.name + "_ports", pressure_bar)
             volume_m3 = self.move_pump(self.dt_s, pressure_bar, remaining_m3_s,
                                        "close_prefill_and_compress", ceiling) * self.dt_s
             delivered_m3 += volume_m3
@@ -885,6 +870,10 @@ class Cycle:
         return {}
 
 
+class PumpSupplyError(RuntimeError):
+    pass
+
+
 def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0.50,
              bulk_kg_m3=90, dt_s=DT_S, cylinder, accumulator_shell_L=5.0,
              pump=None, switch_s=SWITCH_S, hold_s=.30, unload_s=.25, unlock_x_m=None,
@@ -912,6 +901,12 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
             "feasible": False, "reason": "working_pressure_limit",
             "required_peak_working_bar": required_peak_bar, "limit_working_bar": max_working_bar,
         }
+    if pump and not pump.anticipation:
+        press = sequence["press"]
+        press_bar = max(press.pressure_bar(press.stroke_m),
+                        supply_bar(cylinder, model.nominal_N, "extend", model.losses_bar))
+        if not pump.capacity_L_min(press_bar):
+            raise PumpSupplyError("press", press_bar)
     charge = Accumulator(shell_L=accumulator_shell_L, **(accumulator_kwargs or {})) if accumulator else None
     hp_charge = Accumulator(**hp_accumulator_kwargs) if hp_accumulator_kwargs else None
     cycle = Cycle(max_L_min, dt_s, charge, pump, switch_s, boost_branches, deficit_only,
@@ -1033,6 +1028,8 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
         "loaded_density_kg_m3": model.in_die_kg_m3,
         "unlock_x_mm": unlock_x_m * 1000 if early_unlock else None,
         "energy": cycle.energy,
+        "pump_section_peaks": cycle.section_peaks,
+        "pump_section_pressure_bar_s": cycle.section_pressure_bar_s,
         "power_steps": cycle.power_steps,
         "motion_steps": cycle.motion_steps,
         "phase_loss_kJ": cycle.phase_loss_kJ,
@@ -1045,9 +1042,8 @@ def simulate(model, *, max_L_min=360, overlap=False, accumulator=False, feed_s=0
 
 def periodic_run(model, cylinder, bulk_kg_m3, feed_s, settings, dt_s):
     pump = settings.get("pump")
-    initial_swash = (0.,) * len(pump.names) if pump else ()
+    initial_swash = pump.initial_state if pump else ()
     history = []
-    displacement_tick = dt_s * pump.slew(350., True) if pump else 0.
     for turn in range(16):
         run = simulate(model, dt_s=dt_s, cylinder=cylinder, bulk_kg_m3=bulk_kg_m3,
                        feed_s=feed_s, initial_swash=initial_swash, **settings)
@@ -1058,7 +1054,7 @@ def periodic_run(model, cylinder, bulk_kg_m3, feed_s, settings, dt_s):
         final_swash = run["final_swash"]
         for start in range(len(history) - 1, -1, -1):
             prior = history[start]["initial_swash"]
-            delta = max(abs(a - b) for a, b in zip(prior, final_swash))
+            delta, displacement_tick = pump.closure(prior, final_swash, dt_s)
             if delta <= displacement_tick:
                 # Retain the slowest member of a possible discrete cycle.
                 repeated = history[start:]

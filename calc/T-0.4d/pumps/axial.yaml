@@ -1,0 +1,39 @@
+manufacturer: Bosch Rexroth AG
+model: A4VSO 71 LR2D + A4VSO 40 DR
+catalog: RE 92050/10.2018
+url: https://boschrexroth-russia.ru/image/catalog/docs/re92050_2018-10.pdf
+accessed: 2026-12-03
+references:
+  - {page: 8, item: 'Technical data, 40 and 71 cm³/rev, geometric flow at 1500 rpm 60 and 107 L/min'}
+  - {page: 11, item: 'Characteristic curves at ISO VG46 and 50 °C, no numerical hot part-stroke map used'}
+  - {page: 14, item: 'DR pressure controller'}
+  - {page: 16, item: 'LR2 hyperbolic control with LR2D pressure cutoff option'}
+  - {page: 71, item: 'Combination pumps table, NG71 + NG40 DR, length 582 mm'}
+pressure_catalog_bar: {nominal: 350, peak: 400}
+to_confirm:
+  - 'До подтверждения. Карта ηv/ηhm и мощность при нулевой подаче на горячем масле, включая частичный ход. Ниже приняты консервативные параметры для пробы, без оцифровки графиков.'
+  - 'До подтверждения. Время перекладки 160/160 мс и модель согласованного управления двумя секциями. Уставки и монтаж LR2D/DR, проходной вал, разгрузка и допуск давления проверяются при проектировании.'
+sections:
+  - name: A4VSO71-LR2D
+    control: power
+    displacement_cm3_rev: 71
+    max_pressure_bar: 350
+    standby_bar: 14
+    zero_stroke_loss_kW: 2.0
+    power_limit_kW: 30
+    pressure_cutoff_bar: 315
+    onstroke_s: 0.160
+    destroke_s: 0.160
+    efficiency_maps:
+      - points: [[0, 0.98, 0.85], [100, 0.95, 0.87], [200, 0.92, 0.86], [315, 0.88, 0.85]]
+  - name: A4VSO40-DR
+    control: pressure
+    displacement_cm3_rev: 40
+    max_pressure_bar: 350
+    standby_bar: 14
+    zero_stroke_loss_kW: 1.5
+    pressure_cutoff_bar: 315
+    onstroke_s: 0.160
+    destroke_s: 0.160
+    efficiency_maps:
+      - points: [[0, 0.98, 0.85], [100, 0.95, 0.87], [200, 0.92, 0.86], [315, 0.88, 0.85]]

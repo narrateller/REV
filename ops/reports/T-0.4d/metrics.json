@@ -1,0 +1,1480 @@
+{
+  "task": "T-0.4d",
+  "acceptance": {
+    "все действующие params и калибровки — побайтно тот же JSON G-CYCLE (сравнение с main 8992cde приложено)": {
+      "value": "79 из 79 JSON, включая 22 калибровочных входа",
+      "limit": "Полное совпадение",
+      "pass": true
+    },
+    "аналитические тесты (а)–(в) ±0,5 %; мутации (д) FAIL по ожидаемой проверке": {
+      "value": "Погрешность <0,001 %. Обе мутации дали ожидаемый FAIL",
+      "limit": "±0,5 % и 2 из 2 FAIL",
+      "pass": true
+    },
+    "оба демонстрационных params считаются без ERROR; цикл, RMS, пик, тепло и разложение по фазам в отчёте": {
+      "value": "14,819 / 9,443 с. 0 ERROR",
+      "limit": "2 из 2 рассчитаны",
+      "pass": true
+    },
+    "каталожные числа насосов с источником; оцифровка и «до подтверждения» отмечены": {
+      "value": "2 исполнения, страницы и статус исходных данных в YAML",
+      "limit": "2 исполнения с источниками",
+      "pass": true
+    },
+    "pytest -q -p no:cacheprovider tests/ops — зелёный (basetemp вне tests/); self_check: двойной прогон — те же JSON": {
+      "value": "227 прошли, 1 пропущен. Для 4 из 4 входов два JSON совпали",
+      "limit": "0 падений тестов, 0 расхождений JSON",
+      "pass": true
+    },
+    "report.md, metrics.json, self_check.json: UTF-8, 0 последовательностей двойного знака вопроса, кириллица читается; проверка скриптом приложена в self_check.json": {
+      "value": "3 из 3 читаются, 0 повторов знака вопроса",
+      "limit": "UTF-8, кириллица, 0 повторов знака вопроса",
+      "pass": true
+    }
+  },
+  "params": {
+    "calc/T-1.8/params/baseline.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-1.8/params/rho461_no_lp.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.747500000001154,
+        "rms_kW": 26.57583781837617,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.747500000001154,
+        "rms_kW": 26.57583781837617,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-1.8/params/rho461_two_pump.yaml": {
+      "before": {
+        "status": "ERROR",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "ERROR",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-1.8/params/rho600.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.527500000001042,
+        "rms_kW": 28.685699411553433,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.527500000001042,
+        "rms_kW": 28.685699411553433,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-1.8/params/rho600_no_lp.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 7.458125000001468,
+        "rms_kW": 25.296046010741872,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 7.458125000001468,
+        "rms_kW": 25.296046010741872,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-1.8/params/rho600_two_pump.yaml": {
+      "before": {
+        "status": "ERROR",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "ERROR",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-1.8/params/rho700.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 7.976875000001684,
+        "rms_kW": 26.922131862848154,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 7.976875000001684,
+        "rms_kW": 26.922131862848154,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-1.8/params/rho700_no_lp.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 8.92687500000088,
+        "rms_kW": 24.03477712114086,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 8.92687500000088,
+        "rms_kW": 24.03477712114086,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-1.8/params/rho700_two_pump.yaml": {
+      "before": {
+        "status": "ERROR",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "ERROR",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.2j/params/params.t22j.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.2k/params/params.t22k.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.6/params/params.t26_base.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 7.821874140480384,
+        "rms_kW": 30.47750670949479,
+        "peak_kW": 38.31081081081082
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 7.821874140480384,
+        "rms_kW": 30.47750670949479,
+        "peak_kW": 38.31081081081082
+      }
+    },
+    "calc/T-2.6/params/params.t26a.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.905000000000723,
+        "rms_kW": 29.98674972258111,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.905000000000723,
+        "rms_kW": 29.98674972258111,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-2.9/params/params.t29.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9b/params/params.t29.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9b/params/params.t29b.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9c/params/params.t29c.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.910000000000726,
+        "rms_kW": 29.79027552527177,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.910000000000726,
+        "rms_kW": 29.79027552527177,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-2.9e/diagnostics/T-2.9c_reference_cap_0p8.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/T-2.9c_reference_cap_3p816.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/T-2.9c_reference_cap_4p5.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/T-2.9c_reference_cap_5p0.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/adverse_budget_b.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/adverse_cover.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/adverse_t29c.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/adverse_t29c_matched_cover.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/budget_t29c_ref_a_TF55.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/budget_t29c_ref_b_TF_raised.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/budget_t29e_a_TF55.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/budget_t29e_b_TF_raised.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/instant_diagnostic_cap_0p8.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/instant_diagnostic_cap_3p816.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/instant_diagnostic_cap_4p5.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/instant_diagnostic_cap_5p0.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/instant_diagnostic_cap_base_plus_channel.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/instant_diagnostic_cap_cover_plus_channel.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/t29e_candidate.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9e/diagnostics/t29e_candidate_cover.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9f/diagnostics/4.01_DN125_2m_82ms.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9f/diagnostics/5p50_DN125_0p5m_22ms.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9f/diagnostics/5p50_DN125_2m_82ms.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9f/diagnostics/cover_DN125_0p5m_22ms.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9f/diagnostics/cover_DN125_2m_82ms.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9f/diagnostics/round2_trial_budget.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9f/diagnostics/round2_trial_cover.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "calc/T-2.9g/params/params.t29g_budget.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.979750000000806,
+        "rms_kW": 29.786861430294387,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.979750000000806,
+        "rms_kW": 29.786861430294387,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/T-2.9g/params/params.t29g_cover.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "calc/X-1/params.x1.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.349033197647526,
+        "rms_kW": 17.39070300993274,
+        "peak_kW": 30.000000000000007
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.349033197647526,
+        "rms_kW": 17.39070300993274,
+        "peak_kW": 30.000000000000007
+      }
+    },
+    "design/params.example.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.914204125072937,
+        "rms_kW": 20.173177249684038,
+        "peak_kW": 30.0
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.914204125072937,
+        "rms_kW": 20.173177249684038,
+        "peak_kW": 30.0
+      }
+    },
+    "design/params.m1.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.872055963129407,
+        "rms_kW": 20.12564131483946,
+        "peak_kW": 30.0
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.872055963129407,
+        "rms_kW": 20.12564131483946,
+        "peak_kW": 30.0
+      }
+    },
+    "design/params.t12.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 7.724224421093544,
+        "rms_kW": 19.298853348610077,
+        "peak_kW": 30.000000000000007
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 7.724224421093544,
+        "rms_kW": 19.298853348610077,
+        "peak_kW": 30.000000000000007
+      }
+    },
+    "design/params.t12b.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 7.969673072562054,
+        "rms_kW": 19.468183435460716,
+        "peak_kW": 30.000000000000007
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 7.969673072562054,
+        "rms_kW": 19.468183435460716,
+        "peak_kW": 30.000000000000007
+      }
+    },
+    "design/params.t14b.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.752529205651751,
+        "rms_kW": 29.7750682789237,
+        "peak_kW": 37.50000000000001
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.752529205651751,
+        "rms_kW": 29.7750682789237,
+        "peak_kW": 37.50000000000001
+      }
+    },
+    "design/params.t17c.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.921206623953539,
+        "rms_kW": 29.459003900797345,
+        "peak_kW": 36.00000000000001
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.921206623953539,
+        "rms_kW": 29.459003900797345,
+        "peak_kW": 36.00000000000001
+      }
+    },
+    "design/params.t17d.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.936300932881372,
+        "rms_kW": 29.876016127698243,
+        "peak_kW": 36.00000000000001
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.936300932881372,
+        "rms_kW": 29.876016127698243,
+        "peak_kW": 36.00000000000001
+      }
+    },
+    "design/params.t21.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.823772630624717,
+        "rms_kW": 28.770010221165496,
+        "peak_kW": 36.00000000000001
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.823772630624717,
+        "rms_kW": 28.770010221165496,
+        "peak_kW": 36.00000000000001
+      }
+    },
+    "design/params.t22d.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.623750000000579,
+        "rms_kW": 28.670054409886177,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.623750000000579,
+        "rms_kW": 28.670054409886177,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "design/params.t22e.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.888629160188189,
+        "rms_kW": 28.75782081285009,
+        "peak_kW": 36.00000000000001
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.888629160188189,
+        "rms_kW": 28.75782081285009,
+        "peak_kW": 36.00000000000001
+      }
+    },
+    "ops/calibration/cycle_t04/A_combined_NG50_33_kW.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.978750000000761,
+        "rms_kW": 29.762071147808438,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.978750000000761,
+        "rms_kW": 29.762071147808438,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/A_combined_NG63.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.875000000000677,
+        "rms_kW": 29.94470601692311,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.875000000000677,
+        "rms_kW": 29.94470601692311,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/A_combined_and_MP.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.951875000000716,
+        "rms_kW": 29.936135493093705,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.951875000000716,
+        "rms_kW": 29.936135493093705,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/A_combined_no_pilot_reserve.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.824375000000682,
+        "rms_kW": 30.171766991553437,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.824375000000682,
+        "rms_kW": 30.171766991553437,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/A_existing.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.1812500000008646,
+        "rms_kW": 29.24483565770541,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.1812500000008646,
+        "rms_kW": 29.24483565770541,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/A_prefill_and_LP.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.949375000000746,
+        "rms_kW": 29.463402562936484,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.949375000000746,
+        "rms_kW": 29.463402562936484,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/DFE1_minus_5_percent.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.017500000000781,
+        "rms_kW": 29.902160922839855,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.017500000000781,
+        "rms_kW": 29.902160922839855,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/combined.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.196875000000853,
+        "rms_kW": 29.372565943813104,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.196875000000853,
+        "rms_kW": 29.372565943813104,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/legacy_0p45_bar_derated.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.458125000001006,
+        "rms_kW": 27.696876226772105,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.458125000001006,
+        "rms_kW": 27.696876226772105,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04/valves_85_ms.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "ops/calibration/cycle_t04b/t22k_unload_physical.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": null,
+        "rms_kW": null,
+        "peak_kW": null
+      }
+    },
+    "ops/calibration/cycle_t04c/mutation_cap_dead_3L_long_D1.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.935000000000739,
+        "rms_kW": 29.853417265984294,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.935000000000739,
+        "rms_kW": 29.853417265984294,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04c/mutation_coupled_pilot.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04c/mutation_diffuser_0p31.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04c/mutation_low_BD.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04c/mutation_no_BD.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04c/mutation_or8_9p7.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/cycle_t04c/t29f_D1.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 5.945000000000744,
+        "rms_kW": 29.92481704640402,
+        "peak_kW": 38.310810810810814
+      }
+    },
+    "ops/calibration/t12b_overlap.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.789299365856619,
+        "rms_kW": 21.331372052730092,
+        "peak_kW": 30.000000000000007
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.789299365856619,
+        "rms_kW": 21.331372052730092,
+        "peak_kW": 30.000000000000007
+      }
+    },
+    "ops/calibration/t12b_overlap_feed064.params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 6.929299365856619,
+        "rms_kW": 21.114782281071946,
+        "peak_kW": 30.000000000000007
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 6.929299365856619,
+        "rms_kW": 21.114782281071946,
+        "peak_kW": 30.000000000000007
+      }
+    },
+    "ops/calibration/w02_04_params.yaml": {
+      "before": {
+        "status": "FAIL",
+        "cycle_s": 59.87518077346884,
+        "rms_kW": 29.949853856545083,
+        "peak_kW": 30.0
+      },
+      "after": {
+        "status": "FAIL",
+        "cycle_s": 59.87518077346884,
+        "rms_kW": 29.949853856545083,
+        "peak_kW": 30.0
+      }
+    },
+    "ops/calibration/x1_overlap.params.yaml": {
+      "before": {
+        "status": "PASS",
+        "cycle_s": 5.8537710841880894,
+        "rms_kW": 21.578778704675827,
+        "peak_kW": 30.000000000000007
+      },
+      "after": {
+        "status": "PASS",
+        "cycle_s": 5.8537710841880894,
+        "rms_kW": 21.578778704675827,
+        "peak_kW": 30.000000000000007
+      }
+    },
+    "calc/T-0.4d/params/params.pumponly_vane.yaml": {
+      "before": null,
+      "after": {
+        "cycle_s": 14.81937499999552,
+        "rms_kW": 18.468817324628624,
+        "peak_kW": 38.310810810810814,
+        "status": "FAIL"
+      }
+    },
+    "calc/T-0.4d/params/params.pumponly_axial.yaml": {
+      "before": null,
+      "after": {
+        "cycle_s": 9.44312500000041,
+        "rms_kW": 25.374126422449237,
+        "peak_kW": 38.310810810810814,
+        "status": "FAIL"
+      }
+    }
+  },
+  "benchmark": {
+    "t29g_cover": {
+      "params": "calc/T-2.9g/params/params.t29g_cover.yaml",
+      "report": "gates.t04d.t29g_cover.json",
+      "checks": {
+        "working_pressure_limit": true,
+        "relief_pressure_limit": true,
+        "motor_rating_limit": true,
+        "peak_rating_limit": true,
+        "cycle_model_inputs_qualified": true,
+        "pilot_x150_replay": true,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": true,
+        "installed_power_limit": true,
+        "model_feasible": true,
+        "cycle_time_limit": true,
+        "average_power_limit": true,
+        "peak_drive_power_limit": true,
+        "press_phase_present": true,
+        "press_configuration_valid": true,
+        "press_force_minimum": true,
+        "actuator_travel_limits": true,
+        "actuators_return_to_start": true,
+        "fill_routes_admissible": true,
+        "accumulator_pressure_covered": true,
+        "sequence_interlocks": true,
+        "pilot_pressure_available": true,
+        "integration_converged": true,
+        "rms_power_limit": true
+      },
+      "cycle_s": 5.945000000000744,
+      "rms_kW": 29.92481704640402,
+      "peak_kW": 38.310810810810814,
+      "status": "PASS",
+      "average_kW": 27.919410967193762,
+      "pilot_X150_min_bar": 130.43565008572017,
+      "dp_dt_HP_bar_ms": 4.306998929973804,
+      "peak_working_bar": 268.239332673846,
+      "pump_sections": null,
+      "hydraulics": {
+        "oil_heat_kW": 18.040238693297447,
+        "heat_terms_kJ": {
+          "pump_and_coupling": 21.965285770366116,
+          "bypass": 2.5723679648197404,
+          "metering_and_backpressure": 11.597518725037851,
+          "sharing": 5.310757096396589,
+          "cylinder_friction": 5.250452298570106,
+          "accumulator": 12.109519555959574,
+          "decompression": 9.098729348395235,
+          "prefill_and_float": 5.664098963852867,
+          "ramp_damping": 0.1619687945795879,
+          "pilot_charging_handover_and_shaft_tolerance": 33.518520513689054
+        },
+        "stage_durations_s": {
+          "pre_down": 0.6056249999999899,
+          "prefill": 0.5343750000000134,
+          "regen": 0.5156250000000806,
+          "press": 1.2724999999998692,
+          "hold": 0.2999999999999501,
+          "unload": 0.19999999999996998,
+          "gate_open": 0.2256249999999551,
+          "eject+return+gate_close+pre_up": 1.581250000000563,
+          "feed": 0.6400000000003274,
+          "pilot_reserve": 0.05000000000002558,
+          "recharge_after_feed": 0.0,
+          "handover_interlock": 0.02
+        },
+        "press_oil_L": 2.189097682977723,
+        "high_pressure_threshold_bar": 180.0,
+        "press_high_pressure_oil_L": 0.5465192448423432,
+        "pump_oil_during_high_pressure_press_L": 0.5465192448423432,
+        "supply_at_300_bar_L_min": 46.17348589465377,
+        "supply_at_300_bar_over_6_s_L": 4.617348589465378,
+        "press_high_pressure_time_s": 0.513125,
+        "peak_base_shaft_kW": 33.250000000000014
+      }
+    },
+    "t29g_budget": {
+      "params": "calc/T-2.9g/params/params.t29g_budget.yaml",
+      "report": "gates.t04d.t29g_budget.json",
+      "checks": {
+        "working_pressure_limit": true,
+        "relief_pressure_limit": true,
+        "motor_rating_limit": true,
+        "peak_rating_limit": true,
+        "cycle_model_inputs_qualified": true,
+        "pilot_x150_replay": true,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": true,
+        "installed_power_limit": true,
+        "model_feasible": true,
+        "cycle_time_limit": true,
+        "average_power_limit": true,
+        "peak_drive_power_limit": true,
+        "press_phase_present": true,
+        "press_configuration_valid": true,
+        "press_force_minimum": true,
+        "actuator_travel_limits": true,
+        "actuators_return_to_start": true,
+        "fill_routes_admissible": true,
+        "accumulator_pressure_covered": true,
+        "sequence_interlocks": true,
+        "pilot_pressure_available": true,
+        "integration_converged": true,
+        "rms_power_limit": true
+      },
+      "cycle_s": 5.979750000000806,
+      "rms_kW": 29.786861430294387,
+      "peak_kW": 38.310810810810814,
+      "status": "PASS",
+      "average_kW": 27.862437686204924,
+      "pilot_X150_min_bar": 131.12008125455773,
+      "dp_dt_HP_bar_ms": 3.857821413487941,
+      "peak_working_bar": 268.2008628985454,
+      "pump_sections": null,
+      "hydraulics": null
+    },
+    "pumponly_vane": {
+      "params": "calc/T-0.4d/params/params.pumponly_vane.yaml",
+      "report": "gates.t04d.pumponly_vane.json",
+      "checks": {
+        "working_pressure_limit": true,
+        "relief_pressure_limit": true,
+        "motor_rating_limit": true,
+        "peak_rating_limit": true,
+        "cycle_model_inputs_qualified": true,
+        "pilot_x150_replay": true,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": true,
+        "installed_power_limit": true,
+        "model_feasible": true,
+        "cycle_time_limit": false,
+        "average_power_limit": true,
+        "peak_drive_power_limit": true,
+        "press_phase_present": true,
+        "press_configuration_valid": true,
+        "press_force_minimum": true,
+        "actuator_travel_limits": true,
+        "actuators_return_to_start": true,
+        "fill_routes_admissible": true,
+        "accumulator_pressure_covered": true,
+        "sequence_interlocks": true,
+        "pilot_pressure_available": true,
+        "integration_converged": true,
+        "rms_power_limit": true,
+        "pump_pressure_available": true,
+        "pump_continuous_pressure_covered": true
+      },
+      "cycle_s": 14.81937499999552,
+      "rms_kW": 18.468817324628624,
+      "peak_kW": 38.310810810810814,
+      "status": "FAIL",
+      "average_kW": 17.012635343510812,
+      "pilot_X150_min_bar": 132.864491876153,
+      "dp_dt_HP_bar_ms": 4.306857373350784,
+      "peak_working_bar": 268.2218965728474,
+      "pump_sections": {
+        "T7DB-P1-B42": {
+          "peak_pressure_bar": 55,
+          "peak_delivery_L_min": 203.19068000000001,
+          "peak_torque_Nm": 144.51308279063898,
+          "peak_shaft_kW": 22.397394469305794,
+          "mean_pressure_bar": 10.745873585906132,
+          "continuous_limit_bar": 230
+        },
+        "T7DB-P2-B10": {
+          "peak_pressure_bar": 268.2218965728474,
+          "peak_delivery_L_min": 46.97174666666667,
+          "peak_torque_Nm": 147.80491201143928,
+          "peak_shaft_kW": 22.907579403154756,
+          "mean_pressure_bar": 74.96929929816537,
+          "continuous_limit_bar": 275
+        }
+      },
+      "hydraulics": {
+        "oil_heat_kW": 12.965693848051759,
+        "heat_terms_kJ": {
+          "pump_and_coupling": 44.240622473351294,
+          "bypass": 43.937817618413675,
+          "metering_and_backpressure": 11.597518725038007,
+          "sharing": 2.2276063778715898,
+          "cylinder_friction": 5.361906705218491,
+          "accumulator": 0.0,
+          "decompression": 9.10135618846837,
+          "prefill_and_float": 5.664098963853509,
+          "ramp_damping": 0.08351782037877012,
+          "pilot_charging_handover_and_shaft_tolerance": 69.92903439682024
+        },
+        "stage_durations_s": {
+          "pre_down": 1.0893749999999953,
+          "prefill": 1.0093750000001227,
+          "regen": 1.3631249999997288,
+          "press": 3.043750000001175,
+          "hold": 0.3000000000001135,
+          "unload": 0.20000000000006235,
+          "gate_open": 0.5325000000002724,
+          "eject+return+gate_close+pre_up": 6.571249999994679,
+          "feed": 0.6399999999994179,
+          "pilot_reserve": 0.049999999999954525,
+          "recharge_after_feed": 0.0,
+          "handover_interlock": 0.02
+        },
+        "press_oil_L": 2.189180531738398,
+        "high_pressure_threshold_bar": 180.0,
+        "press_high_pressure_oil_L": 0.5469373054062118,
+        "pump_oil_during_high_pressure_press_L": 0.5469373054062118,
+        "supply_at_300_bar_L_min": 43.156800000000004,
+        "supply_at_300_bar_over_6_s_L": 4.31568,
+        "press_high_pressure_time_s": 0.744375,
+        "peak_base_shaft_kW": 28.76927340393049
+      }
+    },
+    "pumponly_axial": {
+      "params": "calc/T-0.4d/params/params.pumponly_axial.yaml",
+      "report": "gates.t04d.pumponly_axial.json",
+      "checks": {
+        "working_pressure_limit": true,
+        "relief_pressure_limit": true,
+        "motor_rating_limit": true,
+        "peak_rating_limit": true,
+        "cycle_model_inputs_qualified": true,
+        "pilot_x150_replay": true,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": true,
+        "installed_power_limit": true,
+        "model_feasible": true,
+        "cycle_time_limit": false,
+        "average_power_limit": true,
+        "peak_drive_power_limit": true,
+        "press_phase_present": true,
+        "press_configuration_valid": true,
+        "press_force_minimum": true,
+        "actuator_travel_limits": true,
+        "actuators_return_to_start": true,
+        "fill_routes_admissible": true,
+        "accumulator_pressure_covered": true,
+        "sequence_interlocks": true,
+        "pilot_pressure_available": true,
+        "integration_converged": true,
+        "rms_power_limit": true,
+        "pump_pressure_available": true,
+        "pump_continuous_pressure_covered": true
+      },
+      "cycle_s": 9.44312500000041,
+      "rms_kW": 25.374126422449237,
+      "peak_kW": 38.310810810810814,
+      "status": "FAIL",
+      "average_kW": 22.68926520231087,
+      "pilot_X150_min_bar": 132.32626276970564,
+      "dp_dt_HP_bar_ms": 4.307107812689804,
+      "peak_working_bar": 268.25274458242154,
+      "pump_sections": {
+        "A4VSO71-LR2D": {
+          "peak_pressure_bar": 268.25274458242154,
+          "peak_delivery_L_min": 102.537064,
+          "peak_torque_Nm": 196.45546278235253,
+          "peak_shaft_kW": 30.447696572641338,
+          "mean_pressure_bar": 64.16305242511513,
+          "continuous_limit_bar": 350
+        },
+        "A4VSO40-DR": {
+          "peak_pressure_bar": 268.25274458242154,
+          "peak_delivery_L_min": 57.767360000000004,
+          "peak_torque_Nm": 77.60572671801745,
+          "peak_shaft_kW": 12.027741992735157,
+          "mean_pressure_bar": 64.16305242511513,
+          "continuous_limit_bar": 350
+        }
+      },
+      "hydraulics": {
+        "oil_heat_kW": 16.274481646249598,
+        "heat_terms_kJ": {
+          "pump_and_coupling": 63.09180302620844,
+          "bypass": 7.603026264881211,
+          "metering_and_backpressure": 11.597518725037194,
+          "sharing": 3.9754307423842485,
+          "cylinder_friction": 5.3443580689543175,
+          "accumulator": 0.0,
+          "decompression": 9.10275651034072,
+          "prefill_and_float": 5.664098963853059,
+          "ramp_damping": 0.08716375543583729,
+          "pilot_charging_handover_and_shaft_tolerance": 47.2158084386524
+        },
+        "stage_durations_s": {
+          "pre_down": 1.413125000000046,
+          "prefill": 0.5881250000000915,
+          "regen": 0.8212499999998366,
+          "press": 1.7437500000000554,
+          "hold": 0.3000000000001135,
+          "unload": 0.20000000000006235,
+          "gate_open": 0.3506250000001794,
+          "eject+return+gate_close+pre_up": 3.316250000000654,
+          "feed": 0.6399999999994179,
+          "pilot_reserve": 0.049999999999954525,
+          "recharge_after_feed": 0.0,
+          "handover_interlock": 0.02
+        },
+        "press_oil_L": 2.189133035148378,
+        "high_pressure_threshold_bar": 180.0,
+        "press_high_pressure_oil_L": 0.5472156909168164,
+        "pump_oil_during_high_pressure_press_L": 0.5472156909168164,
+        "supply_at_300_bar_L_min": 35.61168695652174,
+        "supply_at_300_bar_over_6_s_L": 3.5611686956521735,
+        "press_high_pressure_time_s": 0.5925,
+        "peak_base_shaft_kW": 33.25
+      }
+    }
+  },
+  "analytic": {
+    "phase_s": 0.9999999999999815,
+    "shaft_kW": 12.5,
+    "unload_crossing_L_min": 13.500000000000004,
+    "reload_crossing_L_min": 54,
+    "max_relative_error_pct": 1.8540724511240114e-12
+  }
+}

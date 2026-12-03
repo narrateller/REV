@@ -100,6 +100,6 @@ def shaft_balance(run, cfg, switch_s, handover_s, combined_limit_kW, tolerance, 
 
 def extra_shift_volume_L(model):
     return (model["rapid_pair"]["regen_pilot_shift_L"]
-            + (model["mp"]["pilot_shift_L"] if model["mp"] else 0.)
+            + (model["mp"]["pilot_shift_L"] if model.get("mp") else 0.)
             + model["valves"]["mf_extra_pilot_shift_L"])
 

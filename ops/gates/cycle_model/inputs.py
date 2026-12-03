@@ -3,7 +3,7 @@
 from dataclasses import replace
 from math import expm1, prod
 
-from .drive import A4VSO180Drive, linear_value
+from .drive import build_drive, linear_value
 from .hydraulics import BAR_PA, Cylinder, Model, area_m2
 
 
@@ -177,7 +177,8 @@ def configure(params, max_working_bar):
     cfg = params["cycle_model"]
     mech, process, oil = (cfg[name] for name in ("mechanics", "process", "oil"))
     rapid, valves, tank = (cfg[name] for name in ("rapid_pair", "valves", "tank"))
-    lp, mp, pilot, pump_cfg = (cfg[name] for name in ("lp", "mp", "pilot", "pump"))
+    lp, mp, hp = (cfg.get(name) for name in ("lp", "mp", "hp"))
+    pilot, pump_cfg = (cfg[name] for name in ("pilot", "pump"))
     main = cylinder_from(params["main_cylinder"], mech["main_rod_mm"])
     pre = cylinder_from(params["precompaction"]["cylinder"])
     gate = cylinder_from(params["drive"]["slide_gate_cylinder"])
@@ -201,8 +202,10 @@ def configure(params, max_working_bar):
                   + mech["transfer_edge_N"])
     areas_m2 = metering_areas_m2(main, pre, gate, rapid)
     limits_m_s = {key: valves[key] / (FLOW * area) for key, area in areas_m2.items()}
-    pump = A4VSO180Drive(pump_cfg, oil, pilot["standby_kW"])
-    max_L_min = min(pump_cfg["line_limit_L_min"], pump.capacity_L_min(pump.standby_bar))
+    pump = build_drive(pump_cfg, oil, pilot["standby_kW"])
+    line_L_min = pump_cfg["line_limit_L_min"]
+    max_L_min = (min(line_L_min, pump.capacity_L_min(pump.standby_bar))
+                 if pump.anticipation else line_L_min)
     model = Model(
         material, "base", dose_kg, width_mm / 1000, height_mm / 1000, feed_mm / 1000,
         in_die_kg_m3, mech["pre_guide_N"], nominal_N, overtravel_mm / 1000, approach_mm / 1000,
@@ -237,18 +240,24 @@ def configure(params, max_working_bar):
     prefill = {name: rapid[name] for name in ("count", "bore_mm", "rod_mm", "eta", "switch_force_N", "rapid_regeneration")}
     prefill.update(float_gauge_bar=tank["gauge_bar"], main_float_drag_kN=rapid["float_drag_N"] / 1000,
                    return_float_drag_kN=return_drag_N / 1000)
-    lp_settings = accumulator_kwargs(lp)
-    settings = dict(overlap=True, accumulator=True, deficit_only=True, lp_window_guard=True, pump=pump,
+    charge_drop_bar = lp["charge_drop_bar"] if lp else 3.
+    settings = dict(overlap=True, accumulator=lp is not None, deficit_only=True, pump=pump,
                     max_L_min=max_L_min, max_working_bar=max_working_bar, unlock_x_m=(approach_mm + feed_mm + roof_mm) / 1000,
                     switch_s=process["valve_switch_s"], hold_s=process["hold_s"], unload_s=process["unload_s"],
-                    accumulator_shell_L=lp_settings.pop("shell_L"), accumulator_kwargs=lp_settings,
-                    boost_branches=tuple(lp["routes"]), charge_drop_bar=lp["charge_drop_bar"],
+                    charge_drop_bar=charge_drop_bar,
                     prefill=prefill, pilot_idle_s=pilot["idle_charge_reserve_s"])
+    if lp:
+        lp_settings = accumulator_kwargs(lp)
+        settings.update(lp_window_guard=pump.anticipation, accumulator_shell_L=lp_settings.pop("shell_L"),
+                        accumulator_kwargs=lp_settings, boost_branches=tuple(lp["routes"]))
     if "decompression" in cfg:
         settings.update(decompression=cfg["decompression"], oil_density_kg_m3=oil["density_kg_m3"])
-    if mp is not None:
-        recharge_s = 60 * mp["cycle_budget_L"] / pump.capacity_L_min(mp["high_bar"] + lp["charge_drop_bar"])
+    if mp:
+        charge_flow_L_min = pump.capacity_L_min(mp["high_bar"] + charge_drop_bar)
+        recharge_s = 60 * mp["cycle_budget_L"] / charge_flow_L_min if charge_flow_L_min else float("inf")
         settings.update(mp_accumulator_kwargs=accumulator_kwargs(mp), mp_branches=tuple(mp["routes"]),
                         mp_cycle_budget_L=mp["cycle_budget_L"], lp_tail_reserve_s=mp["changeover_allowance_s"] + recharge_s)
+    if hp:
+        settings.update(hp_accumulator_kwargs=accumulator_kwargs(hp), hp_threshold_bar=hp.get("activation_bar", 180.))
     return model, main, settings, fill
 

@@ -1,0 +1,645 @@
+{
+  "schema": "rev.gate_report/1",
+  "tool": "calc_gates",
+  "tool_version": "1.1.0",
+  "input": "calc\\T-0.4d\\params\\params.pumponly_vane.yaml",
+  "criteria_version": 5,
+  "criteria_sha256": "7450951936de29f68d9fbbac41614ffe90dbd65e5c419ba2986dbf2b40865620",
+  "overall": "FAIL",
+  "gates": [
+    {
+      "id": "G-PFACE",
+      "status": "PASS",
+      "value": 168.88888888888889,
+      "threshold": {
+        "min_MPa": 166.7,
+        "nominal_force_min_N": 1500000.0,
+        "section_mm": [
+          150,
+          60
+        ],
+        "tol_mm": 1.0,
+        "max_working_bar": 300,
+        "max_relief_bar": 315
+      },
+      "unit": "MPa",
+      "criteria_ids": [
+        "C-PFACE-01",
+        "C-PROD-01",
+        "C-HYD-01"
+      ],
+      "details": {
+        "checks": {
+          "product_section_matches_criterion": true,
+          "chamber_section_matches_criterion": true,
+          "chamber_section_matches_product": true,
+          "minimum_force_at_work_pressure": true,
+          "nominal_force_available": true,
+          "minimum_face_pressure": true,
+          "working_pressure_limit": true,
+          "relief_pressure_limit": true,
+          "working_pressure_at_or_below_relief": true
+        },
+        "chamber_pressure_MPa": 168.88888888888889,
+        "punch_pressure_MPa": 170.47697663568172,
+        "chamber_pressure_at_p_relief_MPa": 202.58246067408422,
+        "punch_pressure_at_p_relief_MPa": 204.4873741685611,
+        "nominal_force_N": 1520000,
+        "force_at_p_work_N": 1551657.2008516965,
+        "force_at_p_relief_N": 1823242.1460667579,
+        "p_work_bar": 268.0784992397757,
+        "p_relief_bar": 315,
+        "product_section_mm": [
+          150,
+          60
+        ],
+        "chamber_section_mm": [
+          150,
+          60
+        ],
+        "punch_section_mm": [
+          149.6,
+          59.6
+        ],
+        "chamber_area_mm2": 9000,
+        "punch_area_mm2": 8916.16
+      }
+    },
+    {
+      "id": "G-DOSE",
+      "status": "PASS",
+      "value": 396,
+      "threshold": {
+        "min_stroke_mm": 371.0,
+        "max_stroke_mm": 482.3,
+        "stroke_overshoot_max": 1.3,
+        "bulk_density_kg_m3": [
+          90,
+          160
+        ],
+        "min_dose_kg": 0.83
+      },
+      "unit": "mm",
+      "criteria_ids": [
+        "C-DOSE-01",
+        "C-RAW-01",
+        "C-PERF-01"
+      ],
+      "details": {
+        "checks": {
+          "precompaction_present": true,
+          "bulk_density_covers_reference": true,
+          "minimum_dose": true,
+          "loose_dose_fits": true,
+          "main_chamber_fits_transferred_dose": true,
+          "stroke_at_least_required": true,
+          "working_range_at_least_required": true,
+          "stroke_overshoot_limit": true
+        },
+        "warnings": [],
+        "dose_kg": 0.83,
+        "capacity_check_dose_kg": 0.83,
+        "loose_dose_samples": [
+          {
+            "density_kg_m3": 90,
+            "loose_volume_L": 9.222222222222221,
+            "fits": true
+          },
+          {
+            "density_kg_m3": 160,
+            "loose_volume_L": 5.1875,
+            "fits": true
+          }
+        ],
+        "intake_volume_L": 12.84,
+        "intake_chamber": "precompaction",
+        "main_fill_density_kg_m3": 461.1111111111111,
+        "main_fill_length_mm": 200.0,
+        "ejection_overtravel_mm": 166,
+        "ejection_overtravel_source": "chamber.ejection_overtravel_mm",
+        "ejection_stroke_mm": 234.6819894237912,
+        "required_stroke_mm": 371.0,
+        "stroke_ratio": 1.0673854447439353,
+        "working_range_mm": 381,
+        "approach_stroke_mm": 5,
+        "approach_stroke_source": "chamber.approach_stroke_mm",
+        "in_die_density_kg_m3": 1342.7424423188993,
+        "in_die_density_source": "chamber.in_die_density_kg_m3",
+        "compacted_length_mm": 68.68198942379122,
+        "compression_stroke_mm": 131.3180105762088,
+        "minimum_stroke_mm": 371.0,
+        "minimum_stroke_ratio": 1.0673854447439353
+      }
+    },
+    {
+      "id": "G-CYCLE",
+      "status": "FAIL",
+      "value": 14.81937499999552,
+      "threshold": {
+        "max_cycle_s": 6.0,
+        "max_average_power_kW": 30.0,
+        "max_peak_drive_power_kW": 40.0,
+        "max_installed_kW": 34.2,
+        "max_pressure_bar": 300,
+        "max_relief_bar": 315,
+        "min_press_force_N": 1500000.0,
+        "max_rms_power_kW": 30.0
+      },
+      "unit": "s",
+      "criteria_ids": [
+        "C-PERF-01",
+        "C-PWR-01",
+        "C-HYD-01",
+        "C-PFACE-01"
+      ],
+      "details": {
+        "method": "reference_model",
+        "legacy_cycle_ignored": false,
+        "cycle_model_input_violations": [],
+        "checks": {
+          "working_pressure_limit": true,
+          "relief_pressure_limit": true,
+          "motor_rating_limit": true,
+          "peak_rating_limit": true,
+          "cycle_model_inputs_qualified": true,
+          "pilot_x150_replay": true,
+          "decompression_hp_dp_dt": true,
+          "decompression_hp_flow": true,
+          "decompression_lp_column": true,
+          "installed_power_limit": true,
+          "model_feasible": true,
+          "cycle_time_limit": false,
+          "average_power_limit": true,
+          "peak_drive_power_limit": true,
+          "press_phase_present": true,
+          "press_configuration_valid": true,
+          "press_force_minimum": true,
+          "actuator_travel_limits": true,
+          "actuators_return_to_start": true,
+          "fill_routes_admissible": true,
+          "accumulator_pressure_covered": true,
+          "sequence_interlocks": true,
+          "pilot_pressure_available": true,
+          "integration_converged": true,
+          "rms_power_limit": true,
+          "pump_pressure_available": true,
+          "pump_continuous_pressure_covered": true
+        },
+        "warnings": [],
+        "motor_kW": 30.0,
+        "installed_kW": 34.068000000000005,
+        "decompression_hp": {
+          "dp_dt_bar_ms": 4.306857373350784,
+          "Q_L_min_by_element": {
+            "MD": 655.3109786222769,
+            "D1": 655.3109786222769,
+            "OR8": 653.0568082399185,
+            "diffuser": 653.0568082399185
+          },
+          "gate_window_ms": 1.0,
+          "dp_dt_limit_bar_ms": 4.4,
+          "Q_max_L_min_by_element": {
+            "MD": 1100
+          },
+          "windows_ms": {
+            "0.5": {
+              "dp_dt_bar_ms": 4.337441571318879,
+              "Q_L_min_by_element": {
+                "MD": 659.9645250398734,
+                "D1": 659.9645250398734,
+                "OR8": 655.4193779728304,
+                "diffuser": 655.4193779728304
+              }
+            },
+            "1.0": {
+              "dp_dt_bar_ms": 4.306857373350784,
+              "Q_L_min_by_element": {
+                "MD": 655.3109786222769,
+                "D1": 655.3109786222769,
+                "OR8": 653.0568082399185,
+                "diffuser": 653.0568082399185
+              }
+            },
+            "2.0": {
+              "dp_dt_bar_ms": 4.278615588903297,
+              "Q_L_min_by_element": {
+                "MD": 651.0138427294526,
+                "D1": 651.0138427294526,
+                "OR8": 649.9048905342813,
+                "diffuser": 649.9048905342813
+              }
+            }
+          },
+          "instantaneous": {
+            "dp_dt_bar_ms": 6.49822309047205,
+            "Q_L_min_by_element": {
+              "MD": 988.738786446077,
+              "D1": 988.738786446077,
+              "OR8": 759.445471256354,
+              "diffuser": 759.445471256354
+            }
+          },
+          "charge_step_bar": 0.04951064463836573,
+          "convergence_fraction": 4.6048245232515006e-10,
+          "convergence_limit_fraction": 0.005,
+          "dp_dt_pass": true,
+          "flow_pass": true
+        },
+        "decompression_lp": {
+          "topology": "open_tank",
+          "passed": true,
+          "checks": {
+            "diffuser_length_m": true,
+            "vented": true,
+            "diffuser_submergence_mm": true,
+            "BD_clearance_over_T0_max_mm": true
+          },
+          "failed_fields": [],
+          "geometry": {
+            "topology": "open_tank",
+            "diffuser_length_m": 0.05,
+            "vented": true,
+            "diffuser_submergence_mm": 10.0,
+            "BD_clearance_over_T0_max_mm": 300.0,
+            "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+          },
+          "limits": {
+            "diffuser_length_m": 0.3,
+            "vented": true,
+            "diffuser_submergence_mm": 10.0,
+            "BD_clearance_over_T0_max_mm": 300.0
+          }
+        },
+        "feasible": true,
+        "cycle_s": 14.81937499999552,
+        "average_power_kW": 17.012635343510812,
+        "rms_power_kW": 18.468817324628624,
+        "total_motor_energy_kJ": 252.11662289366433,
+        "squared_power_time_kW2_s": 5054.847516390962,
+        "peak_drive_power_kW": 38.310810810810814,
+        "max_pressure_bar": 268.2218965728474,
+        "peak_hydraulic_power_kW": 22.64000156756143,
+        "minimum_pilot_bar": 135.6264442903468,
+        "minimum_pilot_setpoint_bar": 120,
+        "nominal_press_supply_bar": 268.07849923977517,
+        "press_force_N": 1520000.000000003,
+        "press_configuration_valid": true,
+        "fill": {
+          "cap_intake_min_abs_bar": 1.0400577672618536,
+          "cap_intake_max_L_min": 1551.695443461071,
+          "annulus_intake_min_abs_bar": 1.1005999969091917,
+          "cap_exhaust_bar": 1.5193647183066048,
+          "admissible": true,
+          "buffer_min_L": 54.74018412816215
+        },
+        "interlocks_met": true,
+        "accumulator_pressure_covered": true,
+        "lp_assist_L": 0.0,
+        "mp_assist_L": 0.0,
+        "switch_count": 11,
+        "total_pump_oil_L": 16.126583357551702,
+        "phases": {
+          "pre_down": {
+            "start_s": 0.07000000000000005,
+            "peak_supply_bar": 68.30057838098053,
+            "end_s": 1.0893749999999953,
+            "peak_speed_m_s": 0.33941271717276444,
+            "marker_s": 0.8274999999999851,
+            "travel_mm": 269.0
+          },
+          "prefill": {
+            "start_s": 1.1593750000000063,
+            "peak_supply_bar": 242.69658915264125,
+            "end_s": 2.098750000000118,
+            "peak_speed_m_s": 0.22343749999999962,
+            "travel_mm": 155.67155599337823
+          },
+          "regen": {
+            "start_s": 2.1818750000001015,
+            "peak_supply_bar": 116.4319531521083,
+            "end_s": 3.461874999999847,
+            "peak_speed_m_s": 0.12651638243698668,
+            "travel_mm": 39.232202409942104
+          },
+          "press": {
+            "start_s": 3.601874999999819,
+            "peak_supply_bar": 268.1171651937705,
+            "end_s": 6.505625000001022,
+            "peak_speed_m_s": 0.012021546095255827,
+            "travel_mm": 31.414252172888485
+          },
+          "gate_open": {
+            "start_s": 7.145625000001269,
+            "peak_supply_bar": 106.95962054400162,
+            "end_s": 7.53812500000147,
+            "peak_speed_m_s": 1.0,
+            "travel_mm": 100.0
+          },
+          "eject": {
+            "start_s": 7.6781250000015415,
+            "peak_supply_bar": 109.2514633689171,
+            "end_s": 8.965625000000827,
+            "peak_speed_m_s": 0.3266624886397293,
+            "unlock_clear_s": 8.69937500000107,
+            "travel_mm": 144.68198942379124
+          },
+          "pre_up": {
+            "start_s": 8.900625000000886,
+            "peak_supply_bar": 49.70214110643551,
+            "end_s": 14.109374999996149,
+            "peak_speed_m_s": 0.42422153945480107,
+            "marker_s": 8.992500000000803,
+            "travel_mm": 269.0
+          },
+          "return": {
+            "start_s": 9.1056250000007,
+            "peak_supply_bar": 71.81470322366916,
+            "end_s": 13.368749999996822,
+            "peak_speed_m_s": 0.0874200387633508,
+            "gate_clear_s": 10.098749999999797,
+            "travel_mm": 371.00000000000006
+          },
+          "gate_close": {
+            "start_s": 13.351249999996838,
+            "peak_supply_bar": 27.531559843418624,
+            "end_s": 13.564999999996644,
+            "peak_speed_m_s": 0.8050210379661442,
+            "travel_mm": 100.0
+          }
+        },
+        "stages": {
+          "pre_down": [
+            0.0,
+            1.0893749999999953
+          ],
+          "prefill": [
+            1.0893749999999953,
+            2.098750000000118
+          ],
+          "regen": [
+            2.098750000000118,
+            3.461874999999847
+          ],
+          "press": [
+            3.461874999999847,
+            6.505625000001022
+          ],
+          "hold": [
+            6.505625000001022,
+            6.805625000001135
+          ],
+          "unload": [
+            6.805625000001135,
+            7.0056250000011975
+          ],
+          "gate_open": [
+            7.0056250000011975,
+            7.53812500000147
+          ],
+          "eject+return+gate_close+pre_up": [
+            7.53812500000147,
+            14.109374999996149
+          ],
+          "feed": [
+            14.109374999996149,
+            14.749374999995567
+          ],
+          "pilot_reserve": [
+            14.749374999995567,
+            14.799374999995521
+          ]
+        },
+        "switches": [
+          {
+            "command": "pre_down",
+            "time_s": 0.0
+          },
+          {
+            "command": "prefill",
+            "time_s": 1.0893749999999953
+          },
+          {
+            "command": "regen",
+            "time_s": 2.098750000000118
+          },
+          {
+            "command": "press",
+            "time_s": 3.461874999999847
+          },
+          {
+            "command": "hold",
+            "time_s": 6.505625000001022
+          },
+          {
+            "command": "unload",
+            "time_s": 6.805625000001135
+          },
+          {
+            "command": "gate_open",
+            "time_s": 7.0056250000011975
+          },
+          {
+            "command": "eject",
+            "time_s": 7.53812500000147
+          },
+          {
+            "command": "pre_up",
+            "time_s": 8.69937500000107
+          },
+          {
+            "command": "return",
+            "time_s": 8.965625000000827
+          },
+          {
+            "command": "gate_close",
+            "time_s": 10.098749999999797
+          }
+        ],
+        "handover_interlock_s": 0.02,
+        "pilot_x150_replay": {
+          "X150_min_bar": 132.864491876153,
+          "minimum_bar": 120.0,
+          "worst_overlap_reserve_L": 0.42884,
+          "sections": {
+            "PX": "XV",
+            "PXA": "XVA"
+          },
+          "model_floor_reached": false,
+          "persistent_deficit": false,
+          "independent_unloaders": true,
+          "grids": [
+            {
+              "step_s": 0.000625,
+              "cycles_checked": 600,
+              "repeating_period_cycles": null,
+              "X150_min_bar": 132.865122786718,
+              "replay_min_bar": 144.1970913601886,
+              "replay_minimum_inventory_L": 2.1239506280806757,
+              "minimum_inventory_L": 1.6951106280806756,
+              "minimum_at": [
+                62,
+                3.549999999999839
+              ],
+              "model_floor_reached": false,
+              "persistent_deficit": false,
+              "late_trend_L_cycle": 0.000292718749877352
+            },
+            {
+              "step_s": 0.0003125,
+              "cycles_checked": 600,
+              "repeating_period_cycles": null,
+              "X150_min_bar": 132.864491876153,
+              "replay_min_bar": 144.19636614706639,
+              "replay_minimum_inventory_L": 2.1239250264882807,
+              "minimum_inventory_L": 1.6950850264882806,
+              "minimum_at": [
+                79,
+                3.550000000000637
+              ],
+              "model_floor_reached": false,
+              "persistent_deficit": false,
+              "late_trend_L_cycle": 0.0003462968745352457
+            }
+          ],
+          "passed": true
+        },
+        "decompression": {
+          "cap_volume_L": 17.75144632812682,
+          "compliance_mL_bar": 2.535920904018117,
+          "conductance": 2.098994229701021e-06,
+          "conductance_with_second_stage": null,
+          "p_start_bar": 268.2218965728474,
+          "discharge_backpressure_bar": 0.2,
+          "release_guard_bar": 3.0,
+          "eject_entry_bar": 0.5341388,
+          "t_to_release_guard_s": 0.11230893286025069,
+          "t_to_eject_entry_s": 0.12067799317521838,
+          "Q_peak_L_min": 652.0000560487291,
+          "rated_element_flows": [
+            {
+              "element": "path[0]",
+              "Q_peak_L_min": 652.0000560487291,
+              "Q_max_L_min": 1100,
+              "exceeds_Q_max": false
+            },
+            {
+              "element": "path[1]",
+              "Q_peak_L_min": 652.0000560487291,
+              "Q_max_L_min": null,
+              "exceeds_Q_max": null
+            },
+            {
+              "element": "path[3]",
+              "Q_peak_L_min": 652.0000560487291,
+              "Q_max_L_min": null,
+              "exceeds_Q_max": null
+            }
+          ],
+          "max_dp_dt_bar_ms": 4.285097214031451,
+          "physical_min_unload_s": 0.19067799317521839,
+          "unload_s_input": 0.2,
+          "binding": "allowance"
+        },
+        "actuator_travel_mm": {
+          "main_cylinder": 371.00000000000006,
+          "precompaction": 269.0,
+          "slide_gate": 100.0
+        },
+        "actuator_residual_mm": {
+          "main_cylinder": 0.0,
+          "precompaction": 0.0,
+          "slide_gate": 0.0
+        },
+        "integration": {
+          "adjacent_delta_s": 0.0003125000042043524,
+          "limit_s": 0.005,
+          "converged": true,
+          "grids": [
+            {
+              "step_s": 0.000625,
+              "cycle_s": 14.81937499999552,
+              "shaft_energy_kJ": 252.11662289366436,
+              "average_kW": 17.012635343510812,
+              "rms_kW": 18.432371233060053,
+              "peak_kW": 38.310810810810814,
+              "integral_P2_kW2_s": 5034.9168782360775,
+              "minimum_pilot_bar": 135.6264442903468
+            },
+            {
+              "step_s": 0.0003125,
+              "cycle_s": 14.819062499991317,
+              "shaft_energy_kJ": 252.1107426530593,
+              "average_kW": 17.012597298459806,
+              "rms_kW": 18.468817324628624,
+              "peak_kW": 38.310810810810814,
+              "integral_P2_kW2_s": 5054.740923510349,
+              "minimum_pilot_bar": 135.62837210889208
+            }
+          ]
+        },
+        "hydraulic_summary": {
+          "oil_heat_kW": 12.965693848051759,
+          "heat_terms_kJ": {
+            "pump_and_coupling": 44.240622473351294,
+            "bypass": 43.937817618413675,
+            "metering_and_backpressure": 11.597518725038007,
+            "sharing": 2.2276063778715898,
+            "cylinder_friction": 5.361906705218491,
+            "accumulator": 0.0,
+            "decompression": 9.10135618846837,
+            "prefill_and_float": 5.664098963853509,
+            "ramp_damping": 0.08351782037877012,
+            "pilot_charging_handover_and_shaft_tolerance": 69.92903439682024
+          },
+          "stage_durations_s": {
+            "pre_down": 1.0893749999999953,
+            "prefill": 1.0093750000001227,
+            "regen": 1.3631249999997288,
+            "press": 3.043750000001175,
+            "hold": 0.3000000000001135,
+            "unload": 0.20000000000006235,
+            "gate_open": 0.5325000000002724,
+            "eject+return+gate_close+pre_up": 6.571249999994679,
+            "feed": 0.6399999999994179,
+            "pilot_reserve": 0.049999999999954525,
+            "recharge_after_feed": 0.0,
+            "handover_interlock": 0.02
+          },
+          "press_oil_L": 2.189180531738398,
+          "high_pressure_threshold_bar": 180.0,
+          "press_high_pressure_oil_L": 0.5469373054062118,
+          "pump_oil_during_high_pressure_press_L": 0.5469373054062118,
+          "supply_at_300_bar_L_min": 43.156800000000004,
+          "supply_at_300_bar_over_6_s_L": 4.31568,
+          "press_high_pressure_time_s": 0.744375,
+          "peak_base_shaft_kW": 28.76927340393049
+        },
+        "pump_pressure_available": true,
+        "pump_sections": {
+          "T7DB-P1-B42": {
+            "peak_pressure_bar": 55,
+            "peak_delivery_L_min": 203.19068000000001,
+            "peak_torque_Nm": 144.51308279063898,
+            "peak_shaft_kW": 22.397394469305794,
+            "mean_pressure_bar": 10.745873585906132,
+            "continuous_limit_bar": 230
+          },
+          "T7DB-P2-B10": {
+            "peak_pressure_bar": 268.2218965728474,
+            "peak_delivery_L_min": 46.97174666666667,
+            "peak_torque_Nm": 147.80491201143928,
+            "peak_shaft_kW": 22.907579403154756,
+            "mean_pressure_bar": 74.96929929816537,
+            "continuous_limit_bar": 275
+          }
+        },
+        "pump_continuous_pressure_covered": true,
+        "actuator_limits_mm": {
+          "main_cylinder": 381,
+          "precompaction": 380.0,
+          "slide_gate": 105.0
+        }
+      }
+    }
+  ]
+}

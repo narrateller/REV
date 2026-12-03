@@ -1,4 +1,4 @@
-"""A4VSO180/DFE1Z map and shaft regulator from T-2.1 and T-2.6."""
+"""Common drive step and the A4VSO180/DFE1Z model from T-2.1 and T-2.6."""
 
 from bisect import bisect_right
 from dataclasses import dataclass
@@ -25,10 +25,36 @@ class PumpPoint:
     full_stroke_kW: float
 
 
+@dataclass(frozen=True)
+class DriveStep:
+    state: tuple
+    header_bar: float
+    useful_L_min: float
+    shaft_kW: float
+    peak_kW: float
+    mean_square_kW2: float
+    bypass_kW: float
+    bypass_L_min: float
+    peak_fraction: float
+    interlocked: bool = False
+    sections: tuple = ()
+
+
+def build_drive(cfg, oil, pilot_standby_kW):
+    if cfg.get("type") == "pump_set":
+        from .pump_set import PumpSetDrive
+        return PumpSetDrive(cfg, oil, pilot_standby_kW)
+    return A4VSO180Drive(cfg, oil, pilot_standby_kW)
+
+
 class A4VSO180Drive:
     names = ("A4VSO180",)
     anticipation = True
     record_power_steps = True
+    initial_state = (0.,)
+
+    def closure(self, prior, final, step_s):
+        return abs(prior[0] - final[0]), step_s * self.slew(350., True)
 
     def __init__(self, cfg, oil, pilot_standby_kW):
         self.limit_kW = cfg["main_shaft_limit_kW"] * cfg["regulator_fraction"]
@@ -93,4 +119,38 @@ class A4VSO180Drive:
         if goal < old:
             return (max(goal, old - self.slew(pressure_bar, False) * dt_s),)
         return (min(goal, old + self.slew(pressure_bar, True) * dt_s),)
+
+    def step(self, previous, header_bar, requested_L_min, step_s, envelope=None):
+        goals = self.fractions(header_bar, requested_L_min, previous) if header_bar else (0.,)
+        if envelope is not None:
+            goals = tuple(min(goal, ceiling) for goal, ceiling in zip(goals, envelope))
+        connected = self.connected(header_bar, previous, goals)
+        _, start_kW, _ = self.instant(header_bar, previous, connected)
+        resulting = self.update(header_bar, previous, goals, step_s)
+        _, end_kW, _ = self.instant(header_bar, resulting, connected)
+        peak_kW = max(start_kW, end_kW)
+        if peak_kW > self.limit_kW + 1e-7 and header_bar:
+            # Keep the consumer check closed until the swash can admit load.
+            unload = self.step(previous, 0., 0., step_s)
+            return DriveStep(unload.state, 0., 0., unload.shaft_kW, unload.peak_kW,
+                             unload.mean_square_kW2, unload.bypass_kW, unload.bypass_L_min,
+                             unload.peak_fraction, interlocked=True)
+        mean = tuple(
+            y + (x - y) * abs(x - y) / (2 * step_s * self.slew(header_bar, y >= x))
+            for x, y in zip(previous, resulting)
+        )
+        raw_L_min, shaft_kW, bypass_kW = self.instant(header_bar, mean, connected)
+        ramp_fraction = min(1., abs(resulting[0] - previous[0])
+                            / (step_s * self.slew(header_bar, resulting[0] >= previous[0])))
+        mean_square_kW2 = (ramp_fraction * (start_kW**2 + start_kW * end_kW + end_kW**2) / 3
+                           + (1 - ramp_fraction) * end_kW**2)
+        useful_L_min = min(raw_L_min, requested_L_min)
+        bypass_kW += (raw_L_min - useful_L_min) * header_bar / 600
+        bypass_L_min = raw_L_min - useful_L_min + sum(
+            x * self.section(name, standby).flow_L_min
+            for x, name, standby, active in zip(mean, self.names, self.standby_pressures_bar, connected)
+            if not active
+        )
+        return DriveStep(resulting, header_bar, useful_L_min, shaft_kW, peak_kW, mean_square_kW2,
+                         bypass_kW, bypass_L_min, max(previous + resulting))
 

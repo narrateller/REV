@@ -102,8 +102,8 @@ def validate_reference_inputs(params):
     rapid = cfg["rapid_pair"]
     if rapid["rod_mm"] >= rapid["bore_mm"]:
         raise InputError("cycle_model.rapid_pair.rod_mm must be smaller than bore_mm")
-    for name in ("lp", "mp", "pilot"):
-        rail = cfg[name]
+    for name in ("lp", "mp", "pilot", "hp"):
+        rail = cfg.get(name)
         if rail and not rail["precharge_bar"] < rail["low_bar"] < rail["high_bar"]:
             raise InputError(f"cycle_model.{name}: expected precharge_bar < low_bar < high_bar")
     process = cfg["process"]
@@ -114,9 +114,33 @@ def validate_reference_inputs(params):
     pump = cfg["pump"]
     if cfg["tank"]["band_bar"] > cfg["tank"]["gauge_bar"]:
         raise InputError("cycle_model.tank: pressure band exceeds nominal tank gauge pressure")
-    for field, points in (("pump.curve", pump["curve"]),
-                          ("oil.viscosity_C_mm2_s", cfg["oil"]["viscosity_C_mm2_s"]),
-                          ("valves.zsf_curve_L_min_bar", cfg["valves"]["zsf_curve_L_min_bar"])):
+    curves = [("oil.viscosity_C_mm2_s", cfg["oil"]["viscosity_C_mm2_s"]),
+              ("valves.zsf_curve_L_min_bar", cfg["valves"]["zsf_curve_L_min_bar"])]
+    if pump.get("type") == "pump_set":
+        sections = pump["pump_set"]
+        if len({section["name"] for section in sections}) != len(sections):
+            raise InputError("cycle_model.pump.pump_set: section names must be distinct")
+        if pump["speed_ceiling_rpm"] < pump["motor_rpm"]:
+            raise InputError("cycle_model.pump.speed_ceiling_rpm: below modeled motor speed")
+        for index, section in enumerate(sections):
+            field = f"pump.pump_set[{index}]"
+            max_bar = section["max_pressure_bar"]
+            for name in ("standby_bar", "continuous_pressure_bar", "pressure_cutoff_bar"):
+                if section.get(name, 0.) > max_bar:
+                    raise InputError(f"cycle_model.{field}.{name}: exceeds section pressure rating")
+            maps = section["efficiency_maps"]
+            if len(maps) > 1 and any("viscosity_mm2_s" not in row for row in maps):
+                raise InputError(f"cycle_model.{field}: multiple efficiency maps require a viscosity each")
+            curves.append((field + ".efficiency_maps.viscosity_mm2_s",
+                           [(row.get("viscosity_mm2_s", 0.),) for row in maps]))
+            curves.extend((f"{field}.efficiency_maps[{i}].points", row["points"])
+                          for i, row in enumerate(maps))
+            unload = section.get("unloader")
+            if unload and not section["standby_bar"] <= unload["reload_bar"] < unload["unload_bar"] <= max_bar:
+                raise InputError(f"cycle_model.{field}.unloader: expected standby_bar <= reload_bar < unload_bar <= max_pressure_bar")
+    else:
+        curves.insert(0, ("pump.curve", pump["curve"]))
+    for field, points in curves:
         if any(a[0] >= b[0] for a, b in zip(points, points[1:])):
             raise InputError(f"cycle_model.{field}: curve abscissas must be strictly ascending")
 
@@ -869,6 +893,10 @@ def evaluate_reference_cycle(params, criteria):
             checks["rms_power_limit"] = at_most(output["rms_power_kW"], power["max_rms_kW"])
     elif output["required_peak_working_bar"] is not None:
         checks["working_pressure_limit"] = False
+    if "pump_pressure_available" in output:
+        checks["pump_pressure_available"] = output["pump_pressure_available"]
+    if "pump_continuous_pressure_covered" in output:
+        checks["pump_continuous_pressure_covered"] = output["pump_continuous_pressure_covered"]
     status = "FAIL" if not all(checks.values()) else "WARN" if warnings else "PASS"
     return result("G-CYCLE", output.get("cycle_s"), threshold, "s", CRITERIA_IDS["G-CYCLE"], details, status=status)
 

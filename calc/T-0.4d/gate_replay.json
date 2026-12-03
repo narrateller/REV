@@ -1,0 +1,121 @@
+{
+  "gates": {
+    "t29g_cover": {
+      "params": "calc/T-2.9g/params/params.t29g_cover.yaml",
+      "report": "gates.t04d.t29g_cover.json",
+      "gate_statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "byte_identical": true,
+      "runs": [
+        {
+          "exit_code": 0,
+          "sha256": "6629ef36fd90074785e83ec0ac2240948f8c767b641329c10ddef84e514ef453"
+        },
+        {
+          "exit_code": 0,
+          "sha256": "6629ef36fd90074785e83ec0ac2240948f8c767b641329c10ddef84e514ef453"
+        }
+      ]
+    },
+    "t29g_budget": {
+      "params": "calc/T-2.9g/params/params.t29g_budget.yaml",
+      "report": "gates.t04d.t29g_budget.json",
+      "gate_statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "byte_identical": true,
+      "runs": [
+        {
+          "exit_code": 0,
+          "sha256": "b288d780313fe5949503c6c0ba8c9878d6072579e193b8187a2f348811cfaae5"
+        },
+        {
+          "exit_code": 0,
+          "sha256": "b288d780313fe5949503c6c0ba8c9878d6072579e193b8187a2f348811cfaae5"
+        }
+      ]
+    },
+    "pumponly_vane": {
+      "params": "calc/T-0.4d/params/params.pumponly_vane.yaml",
+      "report": "gates.t04d.pumponly_vane.json",
+      "gate_statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "FAIL"
+      },
+      "byte_identical": true,
+      "runs": [
+        {
+          "exit_code": 1,
+          "sha256": "5c26bd0fc410b711f5de9b1381db6f5fc3e779c473d1b3ef2115bf6df5aec3fe"
+        },
+        {
+          "exit_code": 1,
+          "sha256": "5c26bd0fc410b711f5de9b1381db6f5fc3e779c473d1b3ef2115bf6df5aec3fe"
+        }
+      ]
+    },
+    "pumponly_axial": {
+      "params": "calc/T-0.4d/params/params.pumponly_axial.yaml",
+      "report": "gates.t04d.pumponly_axial.json",
+      "gate_statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "FAIL"
+      },
+      "byte_identical": true,
+      "runs": [
+        {
+          "exit_code": 1,
+          "sha256": "3b6ad69c8f05ada2c919d9a8f09ad88e70da1e3463e934baa917faa96900e621"
+        },
+        {
+          "exit_code": 1,
+          "sha256": "3b6ad69c8f05ada2c919d9a8f09ad88e70da1e3463e934baa917faa96900e621"
+        }
+      ]
+    }
+  },
+  "t29g_cover_hydraulic_summary": {
+    "oil_heat_kW": 18.040238693297447,
+    "heat_terms_kJ": {
+      "pump_and_coupling": 21.965285770366116,
+      "bypass": 2.5723679648197404,
+      "metering_and_backpressure": 11.597518725037851,
+      "sharing": 5.310757096396589,
+      "cylinder_friction": 5.250452298570106,
+      "accumulator": 12.109519555959574,
+      "decompression": 9.098729348395235,
+      "prefill_and_float": 5.664098963852867,
+      "ramp_damping": 0.1619687945795879,
+      "pilot_charging_handover_and_shaft_tolerance": 33.518520513689054
+    },
+    "stage_durations_s": {
+      "pre_down": 0.6056249999999899,
+      "prefill": 0.5343750000000134,
+      "regen": 0.5156250000000806,
+      "press": 1.2724999999998692,
+      "hold": 0.2999999999999501,
+      "unload": 0.19999999999996998,
+      "gate_open": 0.2256249999999551,
+      "eject+return+gate_close+pre_up": 1.581250000000563,
+      "feed": 0.6400000000003274,
+      "pilot_reserve": 0.05000000000002558,
+      "recharge_after_feed": 0.0,
+      "handover_interlock": 0.02
+    },
+    "press_oil_L": 2.189097682977723,
+    "high_pressure_threshold_bar": 180.0,
+    "press_high_pressure_oil_L": 0.5465192448423432,
+    "pump_oil_during_high_pressure_press_L": 0.5465192448423432,
+    "supply_at_300_bar_L_min": 46.17348589465377,
+    "supply_at_300_bar_over_6_s_L": 4.617348589465378,
+    "press_high_pressure_time_s": 0.513125,
+    "peak_base_shaft_kW": 33.250000000000014
+  }
+}
