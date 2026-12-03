@@ -114,6 +114,36 @@ def test_reference_cli_without_decompression_inputs_fails_only_cycle(tmp_path, m
     assert violation["field"] == f"cycle_model.{missing}"
 
 
+@pytest.mark.parametrize("section, field, value", [
+    ("decompression", "topology", "unknown"),
+    ("decompression", "kind", "unspecified"),
+    ("pilot", "source", "  "),
+    ("decompression", "K_after", None),
+    ("decompression", "Q_max_L_min", None),
+])
+def test_transient_input_errors_are_cycle_qualification_failures(tmp_path, section, field, value):
+    source = ROOT / "calc/T-2.9g/params/params.t29g_cover.yaml"
+    params = load_yaml(source.read_bytes(), source)
+    model = params["cycle_model"]
+    if section == "pilot":
+        target, field_path = model[section]["consumers"][0], "pilot.consumers[0]"
+    elif field == "topology":
+        target, field_path = model[section]["discharge"], "decompression.discharge"
+    else:
+        target, field_path = model[section]["path"][0], "decompression.path[0]"
+    target[field] = value
+    path = tmp_path / "transient.params.yaml"
+    path.write_text(json.dumps(params), encoding="utf-8")
+    code, report = run_calc(tmp_path, path)
+    assert code == 1
+    pface, dose, cycle = report["gates"]
+    assert pface["status"] == dose["status"] == "PASS"
+    assert cycle["status"] == "FAIL" and cycle["value"] is None
+    assert not cycle["details"]["checks"]["cycle_model_inputs_qualified"]
+    violation, = cycle["details"]["cycle_model_input_violations"]
+    assert violation["field"] == f"cycle_model.{field_path}.{field}"
+
+
 @pytest.mark.parametrize("key, limit, check", [
     ("p_work_bar", 300, "working_pressure_limit"), ("p_relief_bar", 315, "relief_pressure_limit"),
 ])

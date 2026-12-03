@@ -1,11 +1,13 @@
 """Source-qualified input bounds for the T-2.6 G-CYCLE model."""
 
-from math import isclose
+from math import fsum, isclose
 from operator import ge, le
 
+from ..gate_report import InputError, params_schema, validate
 from .drive import linear_value
 from .hydraulics import BAR_PA
 from .inputs import FLOW, GRAVITY_M_S2, cylinder_from, metering_areas_m2
+from .pilot import extra_shift_volume_L
 
 
 ENGINEERING = "calc/T-2.6/cycle/sources.yaml engineering_inputs"
@@ -23,6 +25,8 @@ T29C_INPUTS = "calc/T-2.9c/sources.yaml engineering_screen"
 GUARD_SOURCE = "design/hydraulics/T-2.9c_interlocks.yaml gate_cap_pressure.true_pressure_max_bar"
 EJECT_PROOF_MARGIN_BAR = .05
 EJECT_SOURCE = f"T-2.9c cycle_checks.check_early_opening / {T29C_INPUTS}.decompression_proof_margin_bar"
+TRANSIENT_SOURCE = "design/params.schema.yaml $defs.cycle_transient_qualification / TASK T-0.4c"
+MD_MAX_L_MIN = 1100.  # D-GK-33, provisional until Rexroth confirms the MD rating.
 
 MINIMUMS = (
     ("process.valve_switch_s", .070, f"{ENGINEERING}.valve_allowance_s (24 + 20 + 26 ms)"),
@@ -124,6 +128,12 @@ def unload_violation(release):
 
 def input_violations(params):
     cfg = params["cycle_model"]
+    definitions = params_schema()["$defs"]
+    try:
+        validate(cfg, definitions["cycle_transient_qualification"], definitions, "cycle_model")
+    except InputError as exc:
+        field, _, reason = str(exc).partition(": ")
+        return [dict(field=field, reason=reason, source=TRANSIENT_SOURCE)]
     pump, mech, valves = (cfg[name] for name in ("pump", "mechanics", "valves"))
     violations = []
 
@@ -180,7 +190,25 @@ def input_violations(params):
         violations.append(required_input("decompression", RELEASE_SOURCE))
     else:
         check_decompression(cfg, check, violations)
+    check_pilot_inputs(cfg, check, violations)
     return violations
+
+
+def check_pilot_inputs(model, check, violations):
+    cfg = model["pilot"]
+    consumers = cfg["consumers"]
+    reserve_L = fsum((cfg["valve_shift_budget_L"], cfg["dfe1z_shift_budget_L"], extra_shift_volume_L(model)))
+    # XZV is additional to the original shift budgets.
+    shift_L = fsum(row["volume_L"] for row in consumers if row["name"] != "XZV")
+    check("pilot.consumers.volume_L", shift_L, ge, reserve_L, "TASK T-0.4c method 1, legacy pilot.shaft_balance", "L")
+    if not any(row["name"] == "XZV" and row["command"] == "gate_open" and row["volume_L"] > 0
+               for row in consumers):
+        violations.append(required_input("pilot.consumers.XZV", "T-2.9c / T-2.9g interlocks zsf_sequence"))
+    if not any(row["name"] == "XZV" and row["leak_L_min_at_100_bar"] > 0 for row in cfg["continuous_leaks"]):
+        violations.append(required_input("pilot.continuous_leaks.XZV", f"{T29C_INPUTS}.extra_pilot_leak_L_min_at_100_bar"))
+    if len(set(cfg["charge_priority"])) != len(cfg["charge_priority"]):
+        violations.append(dict(field="cycle_model.pilot.charge_priority",
+                               reason="repeated charging group", source=TRANSIENT_SOURCE))
 
 
 def check_decompression(model, check, violations):
@@ -204,8 +232,35 @@ def check_decompression(model, check, violations):
     paths = {"path": cfg["path"]}
     if "second_stage" in cfg:
         paths["second_stage.path"] = cfg["second_stage"]["path"]
+    names = set()
     for field, path in paths.items():
+        md_count = sum(element["name"] == "MD" for element in path)
+        if md_count != 1:
+            violations.append(dict(field=f"cycle_model.decompression.{field}", actual=md_count,
+                                   reason="path requires exactly one element named MD", source="D-GK-33"))
         for index, element in enumerate(path):
+            prefix = f"decompression.{field}[{index}]"
             if element["kind"] == "orifice":
-                check(f"decompression.{field}[{index}].cd", element["cd"], le, .62,
+                check(f"{prefix}.cd", element["cd"], le, .62,
                       f"{T29C_INPUTS}.decompression_orifice_cd")
+            if element["length_m"] > 0 and element["ID_mm"] is None:
+                violations.append(required_input(f"{prefix}.ID_mm", TRANSIENT_SOURCE))
+            name = element["name"]
+            if name != "MD" and name in names:
+                violations.append(dict(field=f"cycle_model.{prefix}.name",
+                                       reason="duplicate path element", source=TRANSIENT_SOURCE))
+            names.add(name)
+            if name == "MD":
+                if element["component"] != "valve":
+                    violations.append(dict(field=f"cycle_model.{prefix}.component",
+                                           reason="MD requires a purchased valve rating", source="D-GK-33"))
+                elif element["Q_max_L_min"] > MD_MAX_L_MIN:
+                    violations.append(bound_violation(f"{prefix}.Q_max_L_min", element["Q_max_L_min"], "<=",
+                                                      MD_MAX_L_MIN, "D-GK-33", "L/min"))
+        ordered = sorted(row["flow_index"] for row in path)
+        if ordered != list(range(len(path))):
+            violations.append(dict(field=f"cycle_model.decompression.{field}.flow_index",
+                                   reason="flow indices must be consecutive and unique", source=TRANSIENT_SOURCE))
+        terminal = max(path, key=lambda row: row["flow_index"])
+        check(f"decompression.{field}[{path.index(terminal)}].volume_L_after", terminal["volume_L_after"],
+              le, 0., "TASK T-0.4c method 2, terminal boundary at discharge", "L")

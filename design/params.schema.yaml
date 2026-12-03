@@ -200,30 +200,133 @@ $defs:
       rod_mm: {$ref: '#/$defs/positive'}
       stroke_mm: {$ref: '#/$defs/positive'}
       eta: {$ref: '#/$defs/efficiency'}
+  sourced_string: {type: string, pattern: '\S'}
   decompression_path:
     type: array
     minItems: 1
     items:
-      anyOf:
-        - type: object
-          additionalProperties: false
-          required: [kind, d_mm, cd]
-          properties:
-            kind: {const: orifice}
-            d_mm: {$ref: '#/$defs/positive'}
-            cd: {$ref: '#/$defs/positive'}
-        - type: object
-          additionalProperties: false
-          required: [kind, Q_L_min, dp_bar]
-          properties:
-            kind: {const: rated}
-            Q_L_min: {$ref: '#/$defs/positive'}
-            dp_bar: {$ref: '#/$defs/positive'}
-            Q_max_L_min:
-              $ref: '#/$defs/positive'
-              description: Maximum catalogue flow for reporting peak-flow exceedance.
+      type: object
+      additionalProperties: false
+      required: [kind, component, name, flow_index, volume_L_after, K_after, length_m, ID_mm, Q_max_L_min, source]
+      properties:
+        kind: {enum: [orifice, rated]}
+        component: {enum: [orifice, valve, line]}
+        name: {$ref: '#/$defs/sourced_string'}
+        flow_index: {type: integer, minimum: 0}
+        volume_L_after: {$ref: '#/$defs/nonnegative'}
+        K_after: {$ref: '#/$defs/positive'}
+        length_m: {$ref: '#/$defs/nonnegative'}
+        ID_mm: {type: [number, 'null'], exclusiveMinimum: 0}
+        source: {$ref: '#/$defs/sourced_string'}
+        d_mm: {$ref: '#/$defs/positive'}
+        cd: {$ref: '#/$defs/positive'}
+        d_tol_plus_mm: {$ref: '#/$defs/nonnegative'}
+        Q_L_min: {$ref: '#/$defs/positive'}
+        dp_bar: {$ref: '#/$defs/positive'}
+        Q_max_L_min: {type: [number, 'null'], exclusiveMinimum: 0}
+      if: {properties: {kind: {const: orifice}}}
+      then:
+        required: [d_mm, cd, d_tol_plus_mm]
+        properties: {component: {const: orifice}, Q_L_min: false, dp_bar: false}
+      else:
+        required: [Q_L_min, dp_bar]
+        properties:
+          component: {enum: [valve, line]}
+          d_mm: false
+          cd: false
+          d_tol_plus_mm: false
+        if: {properties: {component: {const: valve}}}
+        then: {properties: {Q_max_L_min: {$ref: '#/$defs/positive'}}}
+  decompression_discharge:
+    type: object
+    required: [topology, source]
+    properties:
+      topology: {enum: [open_tank, lp_line]}
+      source: {$ref: '#/$defs/sourced_string'}
+    if: {properties: {topology: {const: open_tank}}}
+    then:
+      additionalProperties: false
+      required: [diffuser_length_m, vented, diffuser_submergence_mm, BD_clearance_over_T0_max_mm]
+      properties:
+        topology: {}
+        source: {}
+        diffuser_length_m: {$ref: '#/$defs/positive'}
+        vented: {type: boolean}
+        diffuser_submergence_mm: {type: number}
+        BD_clearance_over_T0_max_mm: {type: number}
+    else:
+      additionalProperties: false
+      required: [length_m, ID_mm, wall_mm, wall_modulus_Pa, darcy_factor, outlet_gauge_bar, vapour_abs_bar,
+        local_loss_dp_bar, local_loss_Q_L_min, opening_s, closing_s, post_close_transits]
+      properties:
+        topology: {}
+        source: {}
+        length_m: {$ref: '#/$defs/positive'}
+        ID_mm: {$ref: '#/$defs/positive'}
+        wall_mm: {$ref: '#/$defs/positive'}
+        wall_modulus_Pa: {$ref: '#/$defs/positive'}
+        darcy_factor: {$ref: '#/$defs/nonnegative'}
+        outlet_gauge_bar: {type: number}
+        vapour_abs_bar: {$ref: '#/$defs/positive'}
+        local_loss_dp_bar: {$ref: '#/$defs/nonnegative'}
+        local_loss_Q_L_min: {$ref: '#/$defs/positive'}
+        opening_s: {$ref: '#/$defs/positive'}
+        closing_s: {$ref: '#/$defs/positive'}
+        post_close_transits: {type: integer, minimum: 1}
+  cycle_transient_qualification:
+    type: object
+    properties:
+      decompression:
+        required: [discharge]
+        properties:
+          path: {$ref: '#/$defs/decompression_path'}
+          second_stage:
+            properties:
+              path: {$ref: '#/$defs/decompression_path'}
+          discharge: {$ref: '#/$defs/decompression_discharge'}
+      pilot:
+        required: [sections, independent_unloaders, charge_priority, control_source, consumers, continuous_leaks]
+        properties:
+          sections:
+            type: object
+            additionalProperties: false
+            required: [PX, PXA]
+            properties:
+              PX: {const: XV}
+              PXA: {const: XVA}
+          independent_unloaders: {type: boolean}
+          charge_priority:
+            type: array
+            minItems: 3
+            maxItems: 3
+            items: {enum: [PX+PXA, PXA, PX]}
+          control_source: {$ref: '#/$defs/sourced_string'}
+          consumers:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [name, command, volume_L, source]
+              properties:
+                name: {$ref: '#/$defs/sourced_string'}
+                command: {enum: [pre_down, prefill, regen, press, hold, unload, gate_open, eject, return, gate_close, pre_up, feed]}
+                volume_L: {$ref: '#/$defs/nonnegative'}
+                source: {$ref: '#/$defs/sourced_string'}
+          continuous_leaks:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required: [name, leak_L_min_at_100_bar, source]
+              properties:
+                name: {$ref: '#/$defs/sourced_string'}
+                leak_L_min_at_100_bar: {$ref: '#/$defs/nonnegative'}
+                source: {$ref: '#/$defs/sourced_string'}
   # The reference solver accepts hardware, material laws and controller interlocks only.
   physical_cycle_model:
+    # The CLI delegates this subschema to G-CYCLE input qualification.
+    allOf: [{$ref: '#/$defs/cycle_transient_qualification'}]
     type: object
     additionalProperties: false
     required: [mechanics, material, outlet, process, pump, oil, rapid_pair, valves, tank, lp, mp, pilot]
@@ -310,7 +413,8 @@ $defs:
           eject_entry_bar:
             $ref: '#/$defs/nonnegative'
             description: Required by G-CYCLE qualification. Pressure must be reached before unload ends.
-          path: {$ref: '#/$defs/decompression_path'}
+          path: {type: array, minItems: 1}
+          discharge: {}
           second_stage:
             type: object
             additionalProperties: false
@@ -318,7 +422,8 @@ $defs:
             properties:
               activate_at_bar: {$ref: '#/$defs/nonnegative'}
               path:
-                $ref: '#/$defs/decompression_path'
+                type: array
+                minItems: 1
                 description: Branch opened in parallel with the first path at or below activate_at_bar.
       pump:
         type: object
@@ -493,6 +598,12 @@ $defs:
           valve_response_s, hot_leak_factor, charge_headroom_L, reserved_shaft_margin_kW, idle_charge_reserve_s, leak_L_min_at_100_bar,
           rail_connections]
         properties:
+          sections: {}
+          independent_unloaders: {}
+          charge_priority: {}
+          control_source: {}
+          consumers: {}
+          continuous_leaks: {}
           precharge_bar: {$ref: '#/$defs/positive'}
           low_bar: {$ref: '#/$defs/positive'}
           high_bar: {$ref: '#/$defs/positive'}

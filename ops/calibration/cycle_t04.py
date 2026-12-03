@@ -125,6 +125,18 @@ def physical_holdouts():
         eject_entry_limit_bar(legacy_model),
         "T-0.4b round 2 D3: tank gauge - band + static oil head - T-2.9c proof margin.",
     )
+    for changes in cases.values():
+        build = apply_changes(origin, changes)["cycle_model"]
+        rows = build["pilot"]["consumers"]
+        for row in rows:
+            scope = {"MF": "valves.mf_extra_pilot_shift_L", "regeneration": "rapid_pair.regen_pilot_shift_L"}
+            if scope.get(row["name"]) in changes:
+                row["volume_L"], row["source"] = changes[scope[row["name"]]]
+        if "mp" in changes:
+            rows.append(dict(name="MP", command="return", volume_L=build["mp"]["pilot_shift_L"],
+                             source="calc/T-2.6/sources.yaml catalogs.regen, four LC25 pilots"))
+        if rows != origin["cycle_model"]["pilot"]["consumers"]:
+            changes["pilot.consumers"] = (rows, "T-0.4c explicit consumers for the holdout hardware")
     return cases
 
 
@@ -146,19 +158,26 @@ def render_variants():
     model_lines = {}
     for key, node in model.value:
         if isinstance(node, yaml.MappingNode):
-            model_lines.update({f"{key.value}.{field.value}": field.start_mark.line for field, _ in node.value})
+            model_lines.update({f"{key.value}.{field.value}": (field.start_mark.line, value)
+                                for field, value in node.value})
         else:
-            model_lines[key.value] = key.start_mark.line
+            model_lines[key.value] = (key.start_mark.line, node)
     original = load_yaml(A_PATH.read_bytes(), A_PATH)
     HOLDOUT_DIR.mkdir(exist_ok=True)
     for name, changes in physical_holdouts().items():
         lines = source.splitlines()
-        for field, (value, note) in changes.items():
+        for field in sorted(changes, key=lambda field: model_lines[field][0], reverse=True):
+            value, note = changes[field]
             key = field.rsplit(".", 1)[-1]
-            i = model_lines[field]
+            i, node = model_lines[field]
             indent = len(lines[i]) - len(lines[i].lstrip())
-            text = yaml.safe_dump(value, default_flow_style=True, width=1000, sort_keys=False).splitlines()[0]
-            lines[i] = f"{' ' * indent}{key}: {text}  # {note}"
+            prefix = " " * indent
+            if field == "pilot.consumers":
+                rows = yaml.safe_dump(value, width=110, sort_keys=False).splitlines()
+                lines[i:node.end_mark.line] = [f"{prefix}{key}:  # {note}", *(prefix + row for row in rows)]
+            else:
+                text = yaml.safe_dump(value, default_flow_style=True, width=1000, sort_keys=False).splitlines()[0]
+                lines[i] = f"{prefix}{key}: {text}  # {note}"
         content = ("\n".join(lines) + "\n").encode("utf-8")
         output = HOLDOUT_DIR / f"{name}.params.yaml"
         assert load_yaml(content, output) == apply_changes(original, changes)

@@ -10,6 +10,8 @@ import pytest
 
 from ops.gates import calc_gates as calc
 from ops.gates.cycle_model.decompression import pressure_decay
+from ops.gates.cycle_model.decompression_hp import check_high_pressure, integrate_release, summarize_release
+from ops.gates.cycle_model.decompression_lp import check_low_pressure, flooded_line, line_properties
 from ops.gates.cycle_model.inputs import configure
 from ops.gates.cycle_model.qualification import input_violations
 from ops.gates.gate_report import InputError, load_yaml, read_criteria
@@ -22,12 +24,15 @@ PARAMS = {
 }
 COVER_PARAMS = ROOT / "calc/T-2.2k/params/params.t22k.yaml"
 RELEASED_PARAMS = ROOT / "calc/T-2.9c/params/params.t29c.yaml"
+RELEASED_COVER = ROOT / "calc/T-2.9g/params/params.t29g_cover.yaml"
+T04C = ROOT / "ops/calibration/cycle_t04c"
 GLOBAL_TIMES = {
     ("process", "feed_s"), ("process", "hold_s"), ("process", "unload_s"),
     ("process", "valve_switch_s"), ("process", "handover_interlock_s"),
     ("pump", "destroke_s"), ("pump", "onstroke_s"), ("pump", "control_delay_s"),
     ("mp", "changeover_allowance_s"), ("pilot", "reservation_window_s"),
     ("pilot", "valve_response_s"), ("pilot", "idle_charge_reserve_s"),
+    ("decompression", "discharge", "opening_s"), ("decompression", "discharge", "closing_s"),
 }
 
 
@@ -255,7 +260,15 @@ def cover(criteria):
 def test_released_unload_matches_both_pressure_targets(cover, criteria):
     _, cover_gate = cover
     released = calc.evaluate_cycle(read_params(RELEASED_PARAMS), criteria)
-    assert released["status"] == "PASS"
+    assert released["status"] == "FAIL"
+    lp = released["details"]["decompression_lp"]
+    assert not released["details"]["checks"]["decompression_lp_column"]
+    power_loss = lp["scenarios"]["power_loss"]
+    assert power_loss["converged"]
+    assert [row["cells"] for row in power_loss["grids"]] == [64, 128, 256]
+    for row in power_loss["grids"]:
+        assert not row["p3_pass"]
+        assert 10 <= row["P3_collapse_peak_gauge_bar"] <= 20
     assert released["value"] == pytest.approx(5.910, abs=.005)
     assert released["details"]["rms_power_kW"] == pytest.approx(29.790, abs=.01)
     saved = json.loads((ROOT / "calc/T-2.2k/results.json").read_bytes())
@@ -324,8 +337,9 @@ def test_decompression_path_and_volume_sensitivity(cover, criteria, change):
         decay["path"][1]["Q_max_L_min"] = 400.
         decay["path"][2]["Q_max_L_min"] = 1100.
         decay["second_stage"] = {"activate_at_bar": 20., "path": [
-            {"kind": "orifice", "d_mm": 25., "cd": .62},
-            {"kind": "rated", "Q_L_min": 1100., "dp_bar": 5.},
+            decay["path"][0] | dict(name="auxiliary_orifice", flow_index=0, d_mm=25.),
+            decay["path"][1] | dict(flow_index=1, Q_max_L_min=1100.,
+                                   length_m=0., ID_mm=None, volume_L_after=0.),
         ]}
     calc.validate_params(params)
     gate = calc.evaluate_cycle(params, criteria)
@@ -341,18 +355,23 @@ def test_decompression_path_and_volume_sensitivity(cover, criteria, change):
         assert primary["Q_peak_L_min"] == line["Q_peak_L_min"] == baseline["Q_peak_L_min"]
         assert second["Q_peak_L_min"] == pytest.approx(
             (mutated["conductance_with_second_stage"] - mutated["conductance"]) * sqrt((20 - .20) * 1e5) * 60_000)
-        assert [row["exceeds_Q_max"] for row in (primary, line, second)] == [True, False, None]
+        assert [row["exceeds_Q_max"] for row in (primary, line, second)] == [True, False, False]
         assert gate["details"]["checks"]["cycle_model_inputs_qualified"]
-        assert gate["status"] == "PASS"
+        hp = gate["details"]["decompression_hp"]
+        assert hp["Q_max_L_min_by_element"]["path[0].MD"] == 400.
+        assert hp["Q_max_L_min_by_element"]["second_stage.path[1].MD"] == 1100.
+        assert hp["Q_L_min_by_element"]["path[0].MD"] > 400.
+        assert hp["Q_L_min_by_element"]["second_stage.path[1].MD"] < 1100.
+        assert not gate["details"]["checks"]["decompression_hp_flow"]
+        assert gate["status"] == "FAIL"
     else:
         assert mutated["physical_min_unload_s"] > baseline["physical_min_unload_s"]
 
 
 @pytest.mark.parametrize("field, value, expected", [
     ("compliance_multiplier", 1.9, "decompression.compliance_multiplier"),
-    ("path", [{"kind": "orifice", "d_mm": 8.5, "cd": .70}], "decompression.path[0].cd"),
-    ("second_stage", {"activate_at_bar": 20., "path": [{"kind": "orifice", "d_mm": 8.5, "cd": .70}]},
-     "decompression.second_stage.path[0].cd"),
+    ("path", None, "decompression.path[0].cd"),
+    ("second_stage", None, "decompression.second_stage.path[0].cd"),
     ("discharge_backpressure_bar", .19, "decompression.discharge_backpressure_bar"),
     ("release_guard_bar", 3.1, "decompression.release_guard_bar"),
     ("eject_entry_bar", .1, "decompression.eject_entry_bar"),
@@ -361,13 +380,57 @@ def test_decompression_path_and_volume_sensitivity(cover, criteria, change):
 ])
 def test_decompression_input_qualification(criteria, monkeypatch, field, value, expected):
     params = read_params(RELEASED_PARAMS)
-    params["cycle_model"]["decompression"][field] = value
+    discharge = params["cycle_model"]["decompression"]
+    if field == "path":
+        discharge["path"][0]["cd"] = .70
+    elif field == "second_stage":
+        second_orifice = discharge["path"][0] | dict(name="auxiliary", flow_index=0, cd=.70)
+        second_md = discharge["path"][1] | dict(flow_index=1, volume_L_after=0.)
+        discharge[field] = {"activate_at_bar": 20., "path": [second_orifice, second_md]}
+    else:
+        discharge[field] = value
     calc.validate_params(params)
     monkeypatch.setattr(calc, "run_reference_cycle", lambda *_: pytest.fail("unqualified model was simulated"))
     gate = calc.evaluate_cycle(params, criteria)
     assert gate["status"] == "FAIL"
     assert not gate["details"]["checks"]["cycle_model_inputs_qualified"]
     assert [row["field"] for row in gate["details"]["cycle_model_input_violations"]] == ["cycle_model." + expected]
+
+
+@pytest.mark.parametrize("stage", ["path", "second_stage.path"])
+@pytest.mark.parametrize("defect", ["renamed", "missing_limit", "null_limit", "line", "over_limit", "duplicate"])
+def test_each_decompression_path_requires_one_rated_md(criteria, monkeypatch, stage, defect):
+    params = read_params(RELEASED_COVER)
+    decay = params["cycle_model"]["decompression"]
+    path = decay["path"]
+    md = next(row for row in path if row["name"] == "MD")
+    if stage == "second_stage.path":
+        md = md | dict(flow_index=0, volume_L_after=0.)
+        path = [md]
+        decay["second_stage"] = {"activate_at_bar": 20., "path": path}
+    field = f"cycle_model.decompression.{stage}"
+    md_field = f"{field}[{path.index(md)}]"
+    if defect == "renamed":
+        md["name"] = "other_valve"
+    elif defect == "duplicate":
+        path.append(md | dict(flow_index=len(path), volume_L_after=0.))
+    elif defect == "line":
+        md["component"] = "line"
+        field = f"{md_field}.component"
+    else:
+        field = f"{md_field}.Q_max_L_min"
+        if defect == "missing_limit":
+            del md["Q_max_L_min"]
+        elif defect == "null_limit":
+            md["Q_max_L_min"] = None
+        else:
+            md["Q_max_L_min"] = 1101.
+    calc.validate_params(params)
+    monkeypatch.setattr(calc, "run_reference_cycle", lambda *_: pytest.fail("unqualified model was simulated"))
+    gate = calc.evaluate_cycle(params, criteria)
+    assert gate["status"] == "FAIL"
+    assert not gate["details"]["checks"]["cycle_model_inputs_qualified"]
+    assert [row["field"] for row in gate["details"]["cycle_model_input_violations"]] == [field]
 
 
 def test_reference_label_cannot_relax_limits(criteria):
@@ -449,3 +512,199 @@ def test_a_tighter_gate_guard_is_also_required_at_unload_end(criteria, cover):
     assert gate["status"] == "FAIL" and not details["checks"]["cycle_model_inputs_qualified"]
     assert .070 + decay["t_to_eject_entry_s"] < .221 < decay["physical_min_unload_s"]
     assert decay["physical_min_unload_s"] == pytest.approx(.070 + decay["t_to_release_guard_s"])
+
+
+@pytest.mark.parametrize("filename, group, fields", [
+    (RELEASED_COVER, "pilot", "sections independent_unloaders charge_priority control_source consumers continuous_leaks"),
+    (RELEASED_COVER, "pilot.sections", "PX PXA"),
+    (RELEASED_COVER, "pilot.consumers.0", "name command volume_L source"),
+    (RELEASED_COVER, "pilot.continuous_leaks.0", "name leak_L_min_at_100_bar source"),
+    (RELEASED_COVER, "decompression", "discharge"),
+    (RELEASED_COVER, "decompression.path.0", "kind name component flow_index length_m ID_mm volume_L_after K_after Q_max_L_min source"),
+    (RELEASED_COVER, "decompression.path.2", "d_tol_plus_mm"),
+    (RELEASED_COVER, "decompression.discharge",
+     "topology source diffuser_length_m vented diffuser_submergence_mm BD_clearance_over_T0_max_mm"),
+    (RELEASED_PARAMS, "decompression.discharge",
+     "length_m ID_mm wall_mm wall_modulus_Pa darcy_factor outlet_gauge_bar vapour_abs_bar local_loss_dp_bar local_loss_Q_L_min opening_s closing_s post_close_transits"),
+])
+def test_missing_transient_fields_fail_qualification(criteria, monkeypatch, filename, group, fields):
+    source = read_params(filename)
+    monkeypatch.setattr(calc, "run_reference_cycle", lambda *_: pytest.fail("unqualified model was simulated"))
+    for field in fields.split():
+        params = deepcopy(source)
+        row = params["cycle_model"]
+        qualified_path = "cycle_model"
+        for key in group.split("."):
+            if key.isdigit():
+                row = row[int(key)]
+                qualified_path += f"[{key}]"
+            else:
+                row = row[key]
+                qualified_path += f".{key}"
+        del row[field]
+        calc.validate_params(params)
+        gate = calc.evaluate_cycle(params, criteria)
+        assert gate["status"] == "FAIL"
+        assert not gate["details"]["checks"]["cycle_model_inputs_qualified"]
+        violation, = gate["details"]["cycle_model_input_violations"]
+        assert violation["field"] == f"{qualified_path}.{field}"
+
+
+@pytest.fixture(scope="module")
+def t29g_cover(criteria):
+    params = read_params(RELEASED_COVER)
+    return params, calc.evaluate_cycle(params, criteria)
+
+
+def test_cover_with_new_checks_keeps_cycle_and_power(t29g_cover):
+    _, gate = t29g_cover
+    details = gate["details"]
+    assert gate["status"] == "PASS"
+    assert gate["value"] == pytest.approx(5.945)
+    assert details["rms_power_kW"] == pytest.approx(29.925, abs=.005)
+    pilot = details["pilot_x150_replay"]
+    assert 128 <= pilot["X150_min_bar"] <= 133
+    assert pilot["X150_min_bar"] < min(row["replay_min_bar"] for row in pilot["grids"])
+    assert [row["step_s"] for row in pilot["grids"]] == [.000625, .0003125]
+    assert all(row["cycles_checked"] >= 600 or row["repeating_period_cycles"] for row in pilot["grids"])
+
+
+@pytest.mark.parametrize("mutation", ["coupled_pilot", "XZV_exhaustion"])
+def test_pilot_replay_fails_on_exhausted_inventory(t29g_cover, criteria, mutation):
+    baseline, _ = t29g_cover
+    if mutation == "coupled_pilot":
+        params = read_params(T04C / "mutation_coupled_pilot.params.yaml")
+    else:
+        params = deepcopy(baseline)
+        pilot = params["cycle_model"]["pilot"]
+        next(row for row in pilot["consumers"] if row["name"] == "XZV")["volume_L"] = pilot["gas_volume_L"]
+    gate = calc.evaluate_cycle(params, criteria)
+    assert gate["status"] == "FAIL"
+    assert not gate["details"]["checks"]["pilot_x150_replay"]
+    pilot = gate["details"]["pilot_x150_replay"]
+    assert pilot["model_floor_reached"] and pilot["X150_min_bar"] is None
+    assert min(row["replay_minimum_inventory_L"] for row in pilot["grids"]) < 0
+
+
+def test_hp_pressure_rate_increases_with_tolerance_and_decreases_with_cap_volume(t29g_cover, criteria):
+    params, gate = t29g_cover
+    model = params["cycle_model"]
+    cfg, oil = model["decompression"], model["oil"]
+    release = gate["details"]["decompression"]
+    rates = []
+    for tolerance_mm in (0., .02, .04):
+        trial = deepcopy(cfg)
+        next(row for row in trial["path"] if row["name"] == "OR8")["d_tol_plus_mm"] = tolerance_mm
+        hp, _ = check_high_pressure(trial, oil, release)
+        rates.append(hp["dp_dt_bar_ms"])
+    assert rates[0] < rates[1] < rates[2]
+    enlarged = deepcopy(params)
+    enlarged["cycle_model"]["oil"]["cap_dead_L"] += 1
+    details = calc.evaluate_cycle(enlarged, criteria)["details"]
+    assert details["decompression"]["cap_volume_L"] == pytest.approx(release["cap_volume_L"] + 1)
+    assert details["decompression_hp"]["dp_dt_bar_ms"] < rates[1]
+
+
+def test_hp_flow_check_fails_without_flow_limits(t29g_cover):
+    params, gate = t29g_cover
+    model = params["cycle_model"]
+    cfg = deepcopy(model["decompression"])
+    for row in cfg["path"]:
+        row.pop("Q_max_L_min", None)
+    hp, _ = check_high_pressure(cfg, model["oil"], gate["details"]["decompression"])
+    assert hp["Q_max_L_min_by_element"] == {}
+    assert hp["dp_dt_pass"]
+    assert hp["flow_pass"] is False
+
+
+def test_hp_matches_analytic_spill_without_line_storage_or_inertia(t29g_cover):
+    params, gate = t29g_cover
+    cfg = deepcopy(params["cycle_model"]["decompression"])
+    for element in cfg["path"]:
+        element.update(volume_L_after=0., length_m=0.)
+        if element["kind"] == "orifice":
+            element["d_mm"] += element["d_tol_plus_mm"]
+            element["d_tol_plus_mm"] = 0.
+    oil = params["cycle_model"]["oil"]
+    release = gate["details"]["decompression"]
+    analytical = pressure_decay(cfg, density_kg_m3=oil["density_kg_m3"], cap_volume_m3=release["cap_volume_L"] / 1000,
+                                bulk_modulus_Pa=oil["bulk_modulus_Pa"], p_start_bar=release["p_start_bar"])
+    trace = integrate_release(cfg, oil, release)
+    instantaneous = summarize_release(trace, 0)
+    assert instantaneous["Q_L_min_by_element"]["MD"] == pytest.approx(analytical["Q_peak_L_min"], rel=.005)
+    assert instantaneous["dp_dt_bar_ms"] == pytest.approx(analytical["max_dp_dt_bar_ms"], rel=.005)
+    for target in ("release_guard", "eject_entry"):
+        expected = analytical[f"t_to_{target}_s"]
+        first = next(t for t, p in zip(trace["time_s"], trace["pressure_Pa"][0], strict=True)
+                     if p <= cfg[f"{target}_bar"] * 1e5)
+        assert first == pytest.approx(expected, rel=.005)
+
+
+def test_hp_interstage_charge_increases_rate_and_md_flow(t29g_cover):
+    params, gate = t29g_cover
+    model = params["cycle_model"]
+    cfg = deepcopy(model["decompression"])
+    d1 = next(element for element in cfg["path"] if element["name"] == "D1")
+    design_L = d1["volume_L_after"]
+    ordered = []
+    for volume_L in (0, design_L, .02, .08):
+        d1["volume_L_after"] = volume_L
+        hp, _ = check_high_pressure(cfg, model["oil"], gate["details"]["decompression"])
+        ordered.append((hp["dp_dt_bar_ms"], hp["Q_L_min_by_element"]["MD"]))
+    rates, flows = zip(*ordered, strict=True)
+    assert rates == tuple(sorted(rates))
+    assert flows == tuple(sorted(flows))
+    assert ordered[0][0] < ordered[-1][0] and ordered[0][1] < ordered[-1][1]
+
+
+def test_hp_long_d1_keeps_both_failures_when_inertia_is_varied(t29g_cover):
+    _, gate = t29g_cover
+    model = read_params(T04C / "t29f_D1.params.yaml")["cycle_model"]
+    cfg = model["decompression"]
+    d1 = next(element for element in cfg["path"] if element["name"] == "D1")
+    nominal_length_m = d1["length_m"]
+    rates = []
+    for multiple in (.5, 1, 2):
+        d1["length_m"] = nominal_length_m * multiple
+        hp, _ = check_high_pressure(cfg, model["oil"], gate["details"]["decompression"])
+        assert not hp["dp_dt_pass"] and not hp["flow_pass"]
+        rates.append(hp["dp_dt_bar_ms"])
+    assert rates[0] > rates[1] > rates[2]
+
+
+@pytest.mark.parametrize("field, value", [
+    ("diffuser_length_m", .31), ("vented", False),
+    ("diffuser_submergence_mm", 9.9), ("BD_clearance_over_T0_max_mm", 299.),
+])
+def test_open_tank_fails_each_geometry_limit(t29g_cover, field, value):
+    params, _ = t29g_cover
+    cfg = params["cycle_model"]["decompression"]["discharge"] | {field: value}
+    result = check_low_pressure(cfg, None, None, None, None)
+    assert not result["passed"] and result["failed_fields"] == [field]
+
+
+def test_short_wide_lp_line_reduces_the_peak(t29g_cover):
+    _, gate = t29g_cover
+    model = read_params(RELEASED_PARAMS)["cycle_model"]
+    cfg = model["decompression"]
+    oil, process = model["oil"], model["process"]
+    _, trace = check_high_pressure(cfg, oil, gate["details"]["decompression"])
+    line = cfg["discharge"]
+    args = oil, model["tank"]["ambient_bar"], trace, process["unload_s"] - process["valve_switch_s"]
+    baseline = check_low_pressure(line, *args, grids=(16, 32, 64))
+    short_wide = check_low_pressure(line | {"length_m": .3, "ID_mm": 2 * line["ID_mm"]}, *args, grids=(16, 32, 64))
+    assert short_wide["P1_peak_gauge_bar"] < baseline["P1_peak_gauge_bar"]
+    assert (short_wide["P3_collapse_peak_gauge_bar"] or 0.) < baseline["P3_collapse_peak_gauge_bar"]
+
+
+def test_moc_instantaneous_closure_matches_joukowsky():
+    model = read_params(RELEASED_PARAMS)["cycle_model"]
+    line = model["decompression"]["discharge"] | {"darcy_factor": 0., "local_loss_dp_bar": 0.}
+    oil = model["oil"]
+    area_m2, wave_m_s = line_properties(line, oil)
+    velocity_m_s = 1.
+    expected_rise_bar = oil["density_kg_m3"] * wave_m_s * velocity_m_s / 1e5
+    for cells in (16, 32, 64):
+        row = flooded_line(line, oil, model["tank"]["ambient_bar"], cells, lambda t: 0. * t,
+                           line["length_m"] / wave_m_s / 2, initial_Q_m3_s=-area_m2 * velocity_m_s)
+        assert row["P1_peak_gauge_bar"] - line["outlet_gauge_bar"] == pytest.approx(expected_rise_bar, rel=.02)

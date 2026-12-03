@@ -1370,15 +1370,58 @@ cycle_model:
       Q_L_min: 1100
       dp_bar: 5.0
       Q_max_L_min: 1100
+      name: MD
+      flow_index: 0
+      component: valve
+      volume_L_after: 0.0
+      K_after: 1.0
+      length_m: 0.0
+      ID_mm: null
+      source: calc/T-2.9f/sources.yaml:md / RE 29406 / D-GK-33
     - kind: rated
       Q_L_min: 653
       dp_bar: 0.02993652296682277
+      name: D1
+      flow_index: 1
+      component: line
+      volume_L_after: 0.0049087385212340535
+      K_after: 1.0
+      length_m: 0.01
+      ID_mm: 25
+      Q_max_L_min: null
+      source: design/hydraulics/T-2.9g_circuit.yaml:lines.D1 and TASK round 2 D2 (rigid steel)
     - kind: orifice
       d_mm: 9.5
       cd: 0.62
+      name: OR8
+      flow_index: 2
+      component: orifice
+      volume_L_after: 0.0
+      K_after: 1.0
+      length_m: 0.0
+      ID_mm: null
+      Q_max_L_min: null
+      source: design/hydraulics/T-2.9g_circuit.yaml:elements.OR8; upper tolerance calc/T-2.9g/sources.yaml:assumptions.OR8_min_mm/OR8_max_mm
+      d_tol_plus_mm: 0.02
     - kind: rated
       Q_L_min: 653
       dp_bar: 0.2712714472004301
+      name: diffuser
+      flow_index: 3
+      component: line
+      volume_L_after: 0.0
+      K_after: 1.0
+      length_m: 0.05
+      ID_mm: 200.0
+      Q_max_L_min: null
+      source: design/hydraulics/T-2.9g_circuit.yaml:elements.DFBD
+    discharge:
+      topology: open_tank
+      diffuser_length_m: 0.05
+      vented: true
+      diffuser_submergence_mm: 10.0
+      BD_clearance_over_T0_max_mm: 300.0
+      source: design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3
   pump:
     curve:
     - - 0
@@ -1609,3 +1652,73 @@ cycle_model:
       - XMR
       - XMT
       - XRF
+    sections:
+      PX: XV
+      PXA: XVA
+    independent_unloaders: true
+    charge_priority:
+    - PX+PXA
+    - PXA
+    - PX
+    control_source: design/hydraulics/T-2.9g_circuit.yaml:pilot_control
+    consumers:
+    - name: spools
+      command: pre_down
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: prefill
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: regen
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: press
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: unload
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: gate_open
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: eject
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: return
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: gate_close
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: pre_up
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: DFE1Z
+      command: press
+      volume_L: 0.1
+      source: params cycle_model.pilot.dfe1z_shift_budget_L
+    - name: regeneration
+      command: prefill
+      volume_L: 0.02884
+      source: params cycle_model.rapid_pair.regen_pilot_shift_L
+    - name: MF
+      command: return
+      volume_L: 0.0
+      source: params cycle_model.valves.mf_extra_pilot_shift_L
+    - name: XZV
+      command: gate_open
+      volume_L: 0.02575
+      source: calc/T-2.9c/sources.yaml:catalogs.zsf_2020.pilot_volume_cm3, engineering_screen.opening_extra_volume_cm3
+    continuous_leaks:
+    - name: XZV
+      leak_L_min_at_100_bar: 0.17
+      source: calc/T-2.9c/sources.yaml:engineering_screen.extra_pilot_leak_L_min_at_100_bar

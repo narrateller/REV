@@ -1355,12 +1355,60 @@ cycle_model:
     - kind: orifice  # design/hydraulics/T-2.9c_circuit.yaml elements.OR8
       d_mm: 8.5  # elements.OR8.DN_mm
       cd: 0.62  # calc/T-2.9c/sources.yaml engineering_screen.decompression_orifice_cd
+      name: OR8
+      flow_index: 1
+      component: orifice
+      volume_L_after: 0.0
+      K_after: 1.0
+      length_m: 0.0
+      ID_mm: null
+      Q_max_L_min: null
+      source: design/hydraulics/T-2.9c_circuit.yaml:elements.OR8; upper tolerance calc/T-2.9g/sources.yaml:assumptions.OR8_min_mm/OR8_max_mm
+      d_tol_plus_mm: 0.02
     - kind: rated  # design/hydraulics/T-2.9c_circuit.yaml elements.MD
       Q_L_min: 1100  # elements.MD.catalog_flow_at_5bar_L_min
       dp_bar: 5.0  # elements.MD.catalog_flow_at_5bar_L_min
+      name: MD
+      flow_index: 0
+      component: valve
+      volume_L_after: 0.0049087385212340535
+      K_after: 1.0
+      length_m: 0.01
+      ID_mm: 25
+      Q_max_L_min: 1100
+      source: calc/T-2.9f/sources.yaml:md / RE 29406 / D-GK-33; design/hydraulics/T-2.9c_circuit.yaml:lines.D1, assumed
+        10 mm per TASK round 3 R2
     - kind: rated  # design/hydraulics/T-2.9c_circuit.yaml lines.TRF
       Q_L_min: 1100  # lines.TRF.Q_L_min
       dp_bar: 5.0  # lines.TRF.p_design_bar
+      name: TRF
+      flow_index: 2
+      component: line
+      volume_L_after: 0.0
+      K_after: 1.0
+      length_m: 0.0
+      ID_mm: null
+      Q_max_L_min: null
+      source: design/hydraulics/T-2.9c_circuit.yaml:lines.TRF and calc/T-2.9f/sources.yaml:trf geometry; calc/T-2.9f/sources.yaml:trf,
+        md and calc/T-2.9g/sources.yaml:assumptions.normal_close_ms; local loss and backpressure from params; 32 transits
+        from T-0.4c round 2
+    discharge:
+      topology: lp_line
+      length_m: 2.0
+      ID_mm: 100
+      wall_mm: 4
+      wall_modulus_Pa: 210000000000
+      darcy_factor: 0.035
+      outlet_gauge_bar: 0.2
+      vapour_abs_bar: 0.02
+      local_loss_dp_bar: 5.0
+      local_loss_Q_L_min: 1100
+      opening_s: 0.011
+      closing_s: 0.011
+      post_close_transits: 32
+      source: design/hydraulics/T-2.9c_circuit.yaml:lines.TRF and calc/T-2.9f/sources.yaml:trf geometry; calc/T-2.9f/sources.yaml:trf,
+        md and calc/T-2.9g/sources.yaml:assumptions.normal_close_ms; local loss and backpressure from params; 32 transits
+        from T-0.4c round 2
   pump:  # T-2.1/sources.yaml, Rexroth RE 92050/92088, MEC OMT3-IE3 and T-2.6 regulator settings.
     curve: [[0, 270, 2, 2], [50, 267, 24, 3], [100, 265, 48, 4], [150, 263, 72, 5], [200, 260, 96, 6], [250, 258, 121, 7], [300, 255, 145, 8], [350, 253, 170, 9]]  # [bar, full-flow L/min, full-swash kW, zero-swash kW] from RE 92050
     map_rpm: 1500
@@ -1474,3 +1522,73 @@ cycle_model:
       pre_up: [XPU]
       feed: []
       handover_regen_press: [XF, XFR, XM, XMR, XMT, XRF]
+    sections:
+      PX: XV
+      PXA: XVA
+    independent_unloaders: false
+    charge_priority:
+    - PX+PXA
+    - PXA
+    - PX
+    control_source: D-GK-34/35 and T-2.9c, common mode before T-2.9f; section labels from T-2.9g
+    consumers:
+    - name: spools
+      command: pre_down
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: prefill
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: regen
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: press
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: unload
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: gate_open
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: eject
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: return
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: gate_close
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: spools
+      command: pre_up
+      volume_L: 0.03
+      source: params cycle_model.pilot.valve_shift_budget_L, equal allocation across ten commands
+    - name: DFE1Z
+      command: press
+      volume_L: 0.1
+      source: params cycle_model.pilot.dfe1z_shift_budget_L
+    - name: regeneration
+      command: prefill
+      volume_L: 0.0
+      source: params cycle_model.rapid_pair.regen_pilot_shift_L
+    - name: MF
+      command: return
+      volume_L: 0.0
+      source: params cycle_model.valves.mf_extra_pilot_shift_L
+    - name: XZV
+      command: gate_open
+      volume_L: 0.02575
+      source: calc/T-2.9c/sources.yaml:catalogs.zsf_2020.pilot_volume_cm3, engineering_screen.opening_extra_volume_cm3
+    continuous_leaks:
+    - name: XZV
+      leak_L_min_at_100_bar: 0.17
+      source: calc/T-2.9c/sources.yaml:engineering_screen.extra_pilot_leak_L_min_at_100_bar

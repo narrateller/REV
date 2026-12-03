@@ -4,7 +4,8 @@ from math import fsum
 
 from .hydraulics import motions, periodic_run
 from .inputs import configure
-from .pilot import shaft_balance
+from .pilot import extra_shift_volume_L, shaft_balance
+from .pilot_replay import check_pilot
 
 
 # Common X-1 meshes. Compare adjacent halvings and retain the upper envelope
@@ -55,9 +56,7 @@ def evaluate(params, max_working_bar):
     # budget. With a slower valve the same interlock overhead still applies.
     handover_s = process["handover_interlock_s"]
     tolerance = (1 + pump["torque_tolerance"]) * pump["speed_ceiling_rpm"] / pump["rated_motor_rpm"]
-    extra_shift_L = (cfg["rapid_pair"]["regen_pilot_shift_L"]
-                    + (cfg["mp"]["pilot_shift_L"] if cfg["mp"] else 0.)
-                    + cfg["valves"]["mf_extra_pilot_shift_L"])
+    extra_shift_L = extra_shift_volume_L(cfg)
     runs, power = [], []
     unload_rejected = False
     delta_s = None
@@ -124,6 +123,8 @@ def evaluate(params, max_working_bar):
         lp_assist_L=slowest["boost_L"], mp_assist_L=slowest["mp_boost_L"],
         switch_count=slowest["switch_count"], total_pump_oil_L=slowest["pump_oil_L"],
         phases=phases, stages=slowest["stage_events"], switches=slowest["switches"], handover_interlock_s=handover_s,
+        pilot_x150_replay=check_pilot(runs[:2], pilot, settings["switch_s"], handover_s,
+                                    pump["combined_shaft_limit_kW"], extra_shift_L),
         decompression=release,
         actuator_travel_mm=travel_mm, actuator_residual_mm=residual_mm,
         integration=dict(adjacent_delta_s=delta_s, limit_s=CONVERGENCE_S, converged=delta_s <= CONVERGENCE_S,

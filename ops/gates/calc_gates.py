@@ -8,17 +8,14 @@ import math
 from pathlib import Path
 import sys
 
-if __package__:
-    from .cycle_model import evaluate as run_reference_cycle
-    from .cycle_model.qualification import input_violations, unload_violation
-    from .gate_report import InputError, error_result, finite_number, load_yaml, read_criteria, result, write_report
-else:
-    from cycle_model import evaluate as run_reference_cycle
-    from cycle_model.qualification import input_violations, unload_violation
-    from gate_report import InputError, error_result, finite_number, load_yaml, read_criteria, result, write_report
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from ops.gates.cycle_model import evaluate as run_reference_cycle
+from ops.gates.cycle_model.qualification import input_violations, unload_violation
+from ops.gates.gate_report import InputError, error_result, load_yaml, params_schema, read_criteria, result, validate, write_report
 
 
-PARAMS_SCHEMA = Path(__file__).resolve().parents[2] / "design/params.schema.yaml"
 CRITERIA_IDS = {
     "G-PFACE": ("C-PFACE-01", "C-PROD-01", "C-HYD-01"),
     "G-DOSE": ("C-DOSE-01", "C-RAW-01", "C-PERF-01"),
@@ -26,66 +23,6 @@ CRITERIA_IDS = {
 }
 SWITCH_S = 0.1  # TASK T-0.2
 GROUP_STEP_S = 0.005
-TYPE_CHECKS = {
-    "object": lambda value: isinstance(value, dict),
-    "array": lambda value: isinstance(value, list),
-    "number": finite_number,
-    "integer": lambda value: type(value) is int and finite_number(value),
-    "string": lambda value: isinstance(value, str),
-    "boolean": lambda value: type(value) is bool,
-    "null": lambda value: value is None,
-}
-
-
-def validate(value, rule, definitions, path="params"):
-    """Apply the JSON Schema keywords used by params.schema.yaml."""
-    if rule is False:
-        raise InputError(f"{path}: field is not allowed")
-    if "$ref" in rule:
-        validate(value, definitions[rule["$ref"].removeprefix("#/$defs/")], definitions, path)
-    if "anyOf" in rule:
-        for alternative in rule["anyOf"]:
-            try:
-                validate(value, alternative, definitions, path)
-            except InputError:
-                continue
-            break
-        else:
-            raise InputError(f"{path}: expected a value matching one of {rule['anyOf']}")
-    if "type" in rule:
-        kinds = rule["type"] if isinstance(rule["type"], list) else [rule["type"]]
-        if not any(TYPE_CHECKS[kind](value) for kind in kinds):
-            raise InputError(f"{path}: expected {' or '.join(kinds)}")
-    if "const" in rule and value != rule["const"]:
-        raise InputError(f"{path}: expected {rule['const']!r}")
-    if "enum" in rule and value not in rule["enum"]:
-        raise InputError(f"{path}: expected one of {rule['enum']}")
-    if isinstance(value, dict):
-        properties = rule.get("properties", {})
-        for key in rule.get("required", []):
-            if key not in value:
-                raise InputError(f"{path}.{key}: required field missing")
-        for key, child in value.items():
-            if key in properties:
-                validate(child, properties[key], definitions, f"{path}.{key}")
-            elif rule.get("additionalProperties") is False:
-                raise InputError(f"{path}.{key}: unexpected field (check units in the field name)")
-    if isinstance(value, list):
-        if not rule.get("minItems", 0) <= len(value) <= rule.get("maxItems", math.inf):
-            raise InputError(f"{path}: invalid number of entries")
-        for index, (child, item_rule) in enumerate(zip(value, rule.get("prefixItems", ()))):
-            validate(child, item_rule, definitions, f"{path}[{index}]")
-        if "items" in rule:
-            for index, child in enumerate(value):
-                validate(child, rule["items"], definitions, f"{path}[{index}]")
-    if isinstance(value, str) and len(value) < rule.get("minLength", 0):
-        raise InputError(f"{path}: string is too short")
-    if finite_number(value) and (
-        value < rule.get("minimum", -math.inf)
-        or value <= rule.get("exclusiveMinimum", -math.inf)
-        or value > rule.get("maximum", math.inf)
-    ):
-        raise InputError(f"{path}: numeric value outside its schema bounds")
 
 
 def actuators(params):
@@ -98,7 +35,7 @@ def actuators(params):
 
 
 def validate_params(params):
-    schema = load_yaml(PARAMS_SCHEMA.read_bytes(), PARAMS_SCHEMA)
+    schema = params_schema()
     validate(params, schema, schema["$defs"])
     for bounds in (params["raw"]["bulk_density_kg_m3"], params["product"]["length_range_mm"]):
         if bounds[0] > bounds[1]:
@@ -848,6 +785,10 @@ def evaluate_reference_cycle(params, criteria):
         "motor_rating_limit": at_most(drive["motor_kW"], power["max_main_kW"]),
         "peak_rating_limit": at_most(model["pump"]["combined_shaft_limit_kW"], max_peak_kW),
         "cycle_model_inputs_qualified": not violations,
+        "pilot_x150_replay": False,
+        "decompression_hp_dp_dt": False,
+        "decompression_hp_flow": False,
+        "decompression_lp_column": False,
     }
     warnings = []
     if installed_kW is not None:
@@ -873,6 +814,17 @@ def evaluate_reference_cycle(params, criteria):
     output = run_reference_cycle(params, hyd["max_working_bar"])
     release = output.get("decompression")
     if release is not None:
+        from ops.gates.cycle_model.decompression_hp import check_high_pressure
+        from ops.gates.cycle_model.decompression_lp import check_low_pressure
+
+        cfg = model["decompression"]
+        oil = model["oil"]
+        hp, trace = check_high_pressure(cfg, oil, release)
+        lp = check_low_pressure(cfg["discharge"], oil, model["tank"]["ambient_bar"], trace,
+                                process["unload_s"] - process["valve_switch_s"])
+        details.update(decompression_hp=hp, decompression_lp=lp)
+        checks.update(decompression_hp_dp_dt=hp["dp_dt_pass"], decompression_hp_flow=hp["flow_pass"],
+                      decompression_lp_column=lp["passed"])
         violation = unload_violation(release)
         if violation and (not violations or violation["limit"] > violations[0]["limit"]):
             violations[:] = [violation]
@@ -883,11 +835,13 @@ def evaluate_reference_cycle(params, criteria):
             details["decompression"] = release
             if output.get("reason") == "unload_below_physical_minimum":
                 reason = "unload_below_physical_minimum"
+        details["pilot_x150_replay"] = dict(passed=False, evaluated=False, reason=reason)
         details.update(feasible=False, reason=reason)
         return result("G-CYCLE", None, threshold, "s", CRITERIA_IDS["G-CYCLE"], details, status="FAIL")
     details.update(output)
     checks["model_feasible"] = output["feasible"]
     if output["feasible"]:
+        checks["pilot_x150_replay"] = output["pilot_x150_replay"]["passed"]
         cylinders = actuators(params)
         limits = {name: row.get("working_range_mm", row["stroke_mm"]) for name, row in cylinders.items()}
         limits["precompaction"] = min(limits["precompaction"], params["precompaction"]["stroke_mm"])
@@ -947,7 +901,7 @@ def main(argv=None):
             try:
                 evaluation = GATES[gate](params, criteria["criteria"])
                 json.dumps(evaluation, allow_nan=False)
-            except (KeyError, TypeError, ValueError, ArithmeticError) as exc:
+            except (ImportError, KeyError, TypeError, ValueError, ArithmeticError) as exc:
                 evaluation = error_result(gate, CRITERIA_IDS[gate], exc)
             results.append(evaluation)
     try:

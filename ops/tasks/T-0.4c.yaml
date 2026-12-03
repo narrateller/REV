@@ -121,3 +121,7 @@ round_3:   # решения ГК после круга 2 (voh, STOP по дву�
     - "T-2.9f D1 — FAIL hp_dp_dt и hp_flow; T-2.9c — FAIL lp_column; coupled_pilot — FAIL pilot_x150_replay; no_BD / low_BD / diffuser 0,31 м — FAIL"
     - "pytest tests/ops зелёный; калибровки как в main; гейт ≤ 120 с на params"
     - "остальные пункты acceptance кругов 1–2 в силе"
+round_4:   # VER Opus ACCEPT_WITH_NOTES (03.12); одно обязательное замечание по коду — узкий круг, больше ничего не менять
+  defects:
+    - "V1 (обязательно): decompression_hp.py — при пустом списке пределов расхода (в пути нет элемента с Q_max_L_min, MD переименован или описан как line) flow_pass = all([]) = True — ложный PASS. Правка: (а) qualification.py — в каждом пути декомпрессии (path и second_stage.path) ровно один элемент name MD с component valve и Q_max_L_min ≤ 1100 (D-GK-33), иначе FAIL cycle_model_inputs_qualified; (б) decompression_hp.py — flow_pass = False, если список пределов пуст (защита в глубину). Тесты: MD переименован → FAIL квалификации; MD без Q_max → FAIL; пустые пределы при прямом вызове check_high_pressure → flow_pass False."
+  constraints: "Других изменений нет: числа гейтов T-2.9g cover/budget и всех семи gates.t04c.*.json не меняются (кроме случаев, где новый FAIL обоснован V1 — перечислить). Пересчитать gates.t04c.*.json, self_check.json, metrics.json; в report.md добавить раздел «Круг 4» (≤ 10 строк) и обновить «## Итог». pytest tests/ops — basetemp <worktree>/.pytest_tmp."
