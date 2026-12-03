@@ -1,0 +1,326 @@
+{
+  "status": "STOP",
+  "checks_scope": "diagnostic outside the unchanged G-CYCLE",
+  "acceptance": {
+    "T-2.9g cover / budget": {
+      "value": "4,307 бар/мс, 655,3 л/мин / 3,858 бар/мс, 655,6 л/мин, X150 141,4 / 142,2 бар",
+      "limit": "≤ 4,40 бар/мс, ≤ 1100 л/мин, 128–133 бар и новый G-CYCLE PASS",
+      "pass": false
+    },
+    "T-2.9f D1 и T-2.9c TRF": {
+      "value": "D1 11,619 бар/мс, 1767,8 л/мин, TRF P3 FAIL, расхождение 57,6%",
+      "limit": "Два FAIL для D1, FAIL схлопывания для TRF, сходимость ≤ 2%",
+      "pass": false
+    },
+    "Мутации (а)–(и)": {
+      "value": "Связанные секции, исчерпание XZV и геометрия БД дают FAIL в диагностике. Серия неполная",
+      "limit": "Все мутации и задача Жуковского",
+      "pass": false
+    },
+    "Цикл T-2.2d и A, прежние проверки": {
+      "value": "5,62375 / 5,905 с, G-PFACE и G-DOSE PASS на семи входах, прежний код совпадает с main",
+      "limit": "Исходные значения, критерии и границы",
+      "pass": true
+    },
+    "Калибровки, pytest и время": {
+      "value": "cycle_t04 побайтно совпал. Полный pytest остановился на импорте verify_output. Базовый CLI ≤ 5,3 с",
+      "limit": "Калибровки как в main, pytest tests зелёный, новый CLI ≤ 120 с",
+      "pass": false
+    },
+    "Семь итоговых CLI, повторяемость и UTF-8": {
+      "value": "Двойной прогон семи базовых CLI и таблицы совпал побайтно. Отчёт UTF-8. Интеграция остановлена",
+      "limit": "Семь отчётов нового гейта, побайтовый повтор, UTF-8",
+      "pass": false
+    }
+  },
+  "cases": {
+    "t29g_cover": {
+      "params": "calc/T-2.9g/params/params.t29g_cover.yaml",
+      "cycle_s_before": 5.945000000000744,
+      "cycle_s_after": 5.945000000000744,
+      "rms_kW_before": 29.92481704640402,
+      "rms_kW_after": 29.92481704640402,
+      "baseline_G_CYCLE": "PASS",
+      "baseline_G_PFACE": "PASS",
+      "baseline_G_DOSE": "PASS",
+      "X150_min_bar": 141.40708163804211,
+      "dp_dt_bar_ms": 4.306998929974288,
+      "Q_L_min_by_element": {
+        "MD": 655.332517206278,
+        "D1": 655.332517206278,
+        "OR8": 653.0781524592497,
+        "diffuser": 653.0781524592497
+      },
+      "P1_peak_gauge_bar": null,
+      "P3_min_abs_bar": null,
+      "P3_collapse_peak_gauge_bar": null,
+      "checks": {
+        "pilot_x150_replay": true,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": true
+      }
+    },
+    "t29g_budget": {
+      "params": "calc/T-2.9g/params/params.t29g_budget.yaml",
+      "cycle_s_before": 5.979750000000806,
+      "cycle_s_after": 5.979750000000806,
+      "rms_kW_before": 29.786861430294387,
+      "rms_kW_after": 29.786861430294387,
+      "baseline_G_CYCLE": "PASS",
+      "baseline_G_PFACE": "PASS",
+      "baseline_G_DOSE": "PASS",
+      "X150_min_bar": 142.19255721144256,
+      "dp_dt_bar_ms": 3.8578214134880526,
+      "Q_L_min_by_element": {
+        "MD": 655.5732733429289,
+        "D1": 655.5732733429289,
+        "OR8": 653.3154846271344,
+        "diffuser": 653.3154846271344
+      },
+      "P1_peak_gauge_bar": null,
+      "P3_min_abs_bar": null,
+      "P3_collapse_peak_gauge_bar": null,
+      "checks": {
+        "pilot_x150_replay": true,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": true
+      }
+    },
+    "t29c": {
+      "params": "calc/T-2.9c/params/params.t29c.yaml",
+      "cycle_s_before": 5.910000000000726,
+      "cycle_s_after": 5.910000000000726,
+      "rms_kW_before": 29.79027552527177,
+      "rms_kW_after": 29.79027552527177,
+      "baseline_G_CYCLE": "PASS",
+      "baseline_G_PFACE": "PASS",
+      "baseline_G_DOSE": "PASS",
+      "X150_min_bar": null,
+      "dp_dt_bar_ms": 4.165189596734196,
+      "Q_L_min_by_element": {
+        "MD": 526.0841668718431,
+        "OR8": 523.0306133462038,
+        "TRF": 523.0306133462038
+      },
+      "P1_peak_gauge_bar": 36.3081474124089,
+      "P3_min_abs_bar": 0.02,
+      "P3_collapse_peak_gauge_bar": 16.637087393641846,
+      "checks": {
+        "pilot_x150_replay": null,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": false
+      }
+    },
+    "t22k": {
+      "params": "calc/T-2.2k/params/params.t22k.yaml",
+      "cycle_s_before": null,
+      "cycle_s_after": null,
+      "rms_kW_before": null,
+      "rms_kW_after": null,
+      "baseline_G_CYCLE": "FAIL",
+      "baseline_G_PFACE": "PASS",
+      "baseline_G_DOSE": "PASS",
+      "X150_min_bar": null,
+      "dp_dt_bar_ms": 3.4601857611496376,
+      "Q_L_min_by_element": {
+        "MD": 526.485444209104,
+        "OR8": 523.4235051463626,
+        "TRF": 523.4235051463626
+      },
+      "P1_peak_gauge_bar": 15.405793829362093,
+      "P3_min_abs_bar": 0.02,
+      "P3_collapse_peak_gauge_bar": 11.031532169444494,
+      "checks": {
+        "pilot_x150_replay": null,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": false
+      }
+    },
+    "t22d": {
+      "params": "design/params.t22d.yaml",
+      "cycle_s_before": 5.623750000000579,
+      "cycle_s_after": 5.623750000000579,
+      "rms_kW_before": 28.670054409886177,
+      "rms_kW_after": 28.670054409886177,
+      "baseline_G_CYCLE": "PASS",
+      "baseline_G_PFACE": "PASS",
+      "baseline_G_DOSE": "PASS",
+      "X150_min_bar": null,
+      "dp_dt_bar_ms": 6.055063377952799,
+      "Q_L_min_by_element": {
+        "MD": 525.1005900241954,
+        "OR8": 522.0679725356637,
+        "TRF": 522.0679725356637
+      },
+      "P1_peak_gauge_bar": 15.402780841815286,
+      "P3_min_abs_bar": 0.02,
+      "P3_collapse_peak_gauge_bar": 10.22890956058173,
+      "checks": {
+        "pilot_x150_replay": null,
+        "decompression_hp_dp_dt": false,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": false
+      }
+    },
+    "A": {
+      "params": "calc/T-2.6/params/params.t26a.yaml",
+      "cycle_s_before": 5.905000000000723,
+      "cycle_s_after": 5.905000000000723,
+      "rms_kW_before": 29.98674972258111,
+      "rms_kW_after": 29.98674972258111,
+      "baseline_G_CYCLE": "PASS",
+      "baseline_G_PFACE": "PASS",
+      "baseline_G_DOSE": "PASS",
+      "X150_min_bar": null,
+      "dp_dt_bar_ms": 4.165189596734196,
+      "Q_L_min_by_element": {
+        "MD": 526.0841668718431,
+        "OR8": 523.0306133462038,
+        "TRF": 523.0306133462038
+      },
+      "P1_peak_gauge_bar": 15.40405844117979,
+      "P3_min_abs_bar": 0.02,
+      "P3_collapse_peak_gauge_bar": 10.32065779638626,
+      "checks": {
+        "pilot_x150_replay": null,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": false
+      }
+    },
+    "t29f_D1": {
+      "params": "calc/T-2.9f/diagnostics/round2_trial_cover.yaml",
+      "cycle_s_before": 5.945000000000744,
+      "cycle_s_after": 5.945000000000744,
+      "rms_kW_before": 29.92481704640402,
+      "rms_kW_after": 29.92481704640402,
+      "baseline_G_CYCLE": "PASS",
+      "baseline_G_PFACE": "PASS",
+      "baseline_G_DOSE": "PASS",
+      "X150_min_bar": null,
+      "dp_dt_bar_ms": 11.618687503799983,
+      "Q_L_min_by_element": {
+        "MD": 1767.8443510884292,
+        "D1": 1767.8443510884292,
+        "OR8": 788.3736807311002,
+        "diffuser": 788.3736807311002
+      },
+      "P1_peak_gauge_bar": null,
+      "P3_min_abs_bar": null,
+      "P3_collapse_peak_gauge_bar": null,
+      "checks": {
+        "pilot_x150_replay": null,
+        "decompression_hp_dp_dt": false,
+        "decompression_hp_flow": false,
+        "decompression_lp_column": null
+      }
+    }
+  },
+  "TRF_mesh": {
+    "cells": [
+      64,
+      128,
+      256
+    ],
+    "instant_open": {
+      "opening_s": 0.0,
+      "close_at_s": 0.13,
+      "closing_s": 0.011,
+      "grids": [
+        {
+          "cells": 64,
+          "dt_s": 2.6608416196760005e-05,
+          "wave_m_s": 1174.440439029407,
+          "P1_peak_gauge_bar": 15.40405844117979,
+          "P3_min_abs_bar": 0.02,
+          "cavity_peak_mL": 79.75139712587516,
+          "cavity_at_end_mL": 26.650337401817406,
+          "collapse_count": 5458,
+          "P3_collapse_peak_gauge_bar": 9.97809277999701
+        },
+        {
+          "cells": 128,
+          "dt_s": 1.3304208098380003e-05,
+          "wave_m_s": 1174.440439029407,
+          "P1_peak_gauge_bar": 15.40405844117979,
+          "P3_min_abs_bar": 0.02,
+          "cavity_peak_mL": 79.49009465776815,
+          "cavity_at_end_mL": 28.277996222143482,
+          "collapse_count": 14867,
+          "P3_collapse_peak_gauge_bar": 9.969803827317316
+        },
+        {
+          "cells": 256,
+          "dt_s": 6.652104049190001e-06,
+          "wave_m_s": 1174.440439029407,
+          "P1_peak_gauge_bar": 36.3081474124089,
+          "P3_min_abs_bar": 0.02,
+          "cavity_peak_mL": 79.47311807142232,
+          "cavity_at_end_mL": 37.46877448685156,
+          "collapse_count": 46495,
+          "P3_collapse_peak_gauge_bar": 16.637087393641846
+        }
+      ],
+      "adjacent_changes": [
+        0.0008307151338891575,
+        0.575740996470803
+      ],
+      "converged": false
+    },
+    "power_loss": {
+      "opening_s": 0.011,
+      "close_at_s": 0.011000000000000001,
+      "closing_s": 0.0,
+      "grids": [
+        {
+          "cells": 64,
+          "dt_s": 2.6608416196760005e-05,
+          "wave_m_s": 1174.440439029407,
+          "P1_peak_gauge_bar": 12.672914708476938,
+          "P3_min_abs_bar": 0.02,
+          "cavity_peak_mL": 68.82600774188447,
+          "cavity_at_end_mL": 62.48280834234724,
+          "collapse_count": 2363,
+          "P3_collapse_peak_gauge_bar": 10.27926887243869
+        },
+        {
+          "cells": 128,
+          "dt_s": 1.3304208098380003e-05,
+          "wave_m_s": 1174.440439029407,
+          "P1_peak_gauge_bar": 12.655252272410907,
+          "P3_min_abs_bar": 0.02,
+          "cavity_peak_mL": 68.4448229558003,
+          "cavity_at_end_mL": 61.97302786085205,
+          "collapse_count": 8383,
+          "P3_collapse_peak_gauge_bar": 10.297655043848803
+        },
+        {
+          "cells": 256,
+          "dt_s": 6.652104049190001e-06,
+          "wave_m_s": 1174.440439029407,
+          "P1_peak_gauge_bar": 12.668547673271398,
+          "P3_min_abs_bar": 0.02,
+          "cavity_peak_mL": 68.50768831639178,
+          "cavity_at_end_mL": 62.12257084399738,
+          "collapse_count": 31052,
+          "P3_collapse_peak_gauge_bar": 10.27696428052687
+        }
+      ],
+      "adjacent_changes": [
+        0.0017854716760098823,
+        0.002009269414621865
+      ],
+      "converged": true
+    },
+    "Joukowsky": {
+      "expected_rise_bar": 10.217631819555839,
+      "measured_rise_bar": 10.217625816555838,
+      "relative_error": 5.875138296973503e-07
+    },
+    "zero_upstream_volume_relative_mesh_error": 0.4861693879084431
+  }
+}
