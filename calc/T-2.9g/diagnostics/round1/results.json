@@ -1,0 +1,2418 @@
+{
+  "status": "STOP",
+  "trial_only": true,
+  "mounting": {
+    "verified_relative_geometry": {
+      "frame_upper_height_mm": 850,
+      "rear_cover_projection_from_mount_mm": 542.0,
+      "cover_OD_mm": 520.0,
+      "T0_outer_dimensions_mm": [
+        900,
+        700,
+        400
+      ],
+      "T0_nominal_level_flat_mm": 301.58730158730157,
+      "T0_high_trip_level_flat_mm": 325.3968253968254,
+      "T0_min_level_lower_bound_mm": 206.34920634920636,
+      "T0_max_level_upper_bound_mm": 400
+    },
+    "assumed_floor_datum": {
+      "GC_axis_z_mm": 450.0,
+      "cover_crown_z_mm": 710.0,
+      "T0_bottom_z_mm": 120.0,
+      "T0_max_z_mm": 520.0,
+      "BD_bottom_z_mm": 820.0,
+      "BD_clearance_over_T0_max_mm": 300.0,
+      "BD_top_z_mm": 980.0,
+      "required_OR8_outlet_z_mm": 938.0,
+      "T0_delivery_top_z_mm": 270.0,
+      "T0_delivery_submergence_min_mm": 56.34920634920638,
+      "drain_sloping_drop_mm": 238.29044123686128,
+      "drain_vented_tail_m": 0.3117095587631387
+    },
+    "confirmed": false,
+    "missing_mounting_data": [
+      "Floor datum and rear-cover/MD block location, elevation and installation clearances",
+      "Station skid and T0 3D location, bottom elevation, baffles and inlet envelope",
+      "BD support envelope, common datum, RV0 and gravity line routed lengths"
+    ]
+  },
+  "storage": {
+    "discharge_L": {
+      "cover": 0.680233731007476,
+      "budget": 0.7596053953710211
+    },
+    "gross_box_L": 9.984,
+    "usable_active_capacity_L": 7.987110937895106,
+    "mirror_max_m2": 0.0624,
+    "retained_cup_L": 0.6234490621048944,
+    "blocked_cycles": 2,
+    "blocked_oil_L": 1.5192107907420422,
+    "standby_low_threshold_L": 0.1,
+    "blocked_oil_level_mm": 39.94632677471222,
+    "foam_reserved_L": 1.5192107907420422,
+    "oil_foam_and_internals_envelope_mm": 80.69408082674644,
+    "freeboard_mm": 79.30591917325356,
+    "drain_ID_mm": 53.9,
+    "drain_pitch_pct": 12.0,
+    "HLP46_nu_at_30C_mm2_s": 74.9959639356007,
+    "drain_half_full_L_min": 51.45204700253859,
+    "ideal_free_outlet_empty_s": 1.8867898146908126,
+    "discharge_duration_allowance_s": 0.15,
+    "drain_screen_s": 2.0367898146908128,
+    "drain_verified_on_route": false,
+    "minimum_vent_air_L_min": 653.0,
+    "minimum_clean_vent_equivalent_ID_mm": 20.000493569199467
+  },
+  "station": {
+    "task": "T-2.9g",
+    "status": "STOP_DIAGNOSTICS",
+    "base": "design/hydraulics/station.t29c.yaml",
+    "base_mass_kg": 1651.0017123970388,
+    "mass_kg": 1686.8616125421008,
+    "added_mass_kg": 35.85990014506194,
+    "baseline_reconciliation_kg": 0.0,
+    "TF_oil_L": 58.26,
+    "TF_gross_L": 83.26,
+    "no_credit_for_TRF": true,
+    "TF_and_TRF_tube_only_kg": 13.353114796339039,
+    "TRF_max_length_with_TF_and_filled_tube_only_m": 0.8718148024056049,
+    "TRF_velocity_at_265_L_min_m_s": 1.9356516933074153,
+    "TRF_straight_pipe_drop_at_265_L_min_bar": 0.02116669029668417
+  },
+  "mass_delta_kg_by_row": {
+    "T25-TF_dry": 1.5046153846153913,
+    "T25-TF_oil": 2.836199999999998,
+    "T29G-BD-shell": 3.35352,
+    "T29G-BD-cup": 0.7172303130085733,
+    "T29G-BD-oil": 0.5424006840312582,
+    "T29G-BD-mounts": 0.6,
+    "T29G-diffuser": 1.0102060372838484,
+    "T29G-gravity": 10.416909348258487,
+    "T29G-gravity-oil": 0.49627988512674837,
+    "T29G-gravity-mount": 0.5,
+    "T29G-vent": 0.4,
+    "T29G-TRF-tube": 9.01229941172365,
+    "T29G-TRF-oil": 3.970239081013987,
+    "T29G-TRF-mount": 0.5
+  },
+  "gate_commands": {
+    "gates_cover": {
+      "command": [
+        "ops/gates/calc_gates.py",
+        "--params",
+        "calc/T-2.9g/params/params.t29g_cover.yaml",
+        "--criteria",
+        "ops/criteria/design_criteria.yaml",
+        "--out",
+        "gates.t29g_cover.json"
+      ],
+      "returncode": 0
+    },
+    "pilot_cover": {
+      "command": [
+        "calc/T-2.9g/checks/pilot_check.py",
+        "--params",
+        "calc/T-2.9g/params/params.t29g_cover.yaml",
+        "--circuit",
+        "calc/T-2.9g/diagnostics/circuit_trial.yaml",
+        "--out",
+        "checks.pilot.cover.json"
+      ],
+      "returncode": 0
+    },
+    "gates_budget": {
+      "command": [
+        "ops/gates/calc_gates.py",
+        "--params",
+        "calc/T-2.9g/params/params.t29g_budget.yaml",
+        "--criteria",
+        "ops/criteria/design_criteria.yaml",
+        "--out",
+        "gates.t29g_budget.json"
+      ],
+      "returncode": 0
+    },
+    "pilot_budget": {
+      "command": [
+        "calc/T-2.9g/checks/pilot_check.py",
+        "--params",
+        "calc/T-2.9g/params/params.t29g_budget.yaml",
+        "--circuit",
+        "calc/T-2.9g/diagnostics/circuit_trial.yaml",
+        "--out",
+        "checks.pilot.budget.json"
+      ],
+      "returncode": 0
+    },
+    "mutation_pilot": {
+      "command": [
+        "calc/T-2.9g/checks/pilot_check.py",
+        "--params",
+        "calc/T-2.9g/params/params.t29g_cover.yaml",
+        "--circuit",
+        "calc/T-2.9g/diagnostics/mutation_coupled_pilot.yaml",
+        "--out",
+        "calc/T-2.9g/diagnostics/checks.pilot.mutation.json"
+      ],
+      "returncode": 1
+    },
+    "trf": {
+      "command": [
+        "calc/T-2.9g/checks/trf_check.py",
+        "--params",
+        "calc/T-2.9g/diagnostics/trf_cases.yaml",
+        "--circuit",
+        "calc/T-2.9g/diagnostics/circuit_trial.yaml",
+        "--out",
+        "checks.trf.json"
+      ],
+      "returncode": 1
+    }
+  },
+  "gates": {
+    "cover": {
+      "cap_dead_L": 3.8158659398618378,
+      "cycle_s": 5.945000000000744,
+      "rms_kW": 29.92481704640402,
+      "physical_min_unload_s": 0.19062127929005807,
+      "unload_s": 0.2,
+      "binding": "allowance",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 54.74018412816215,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 502.60723296881855,
+      "gate_status": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "t_entry_max_ms": 126.0303570404911,
+      "MOC_qualified_unload_s": 0.197
+    },
+    "budget": {
+      "cap_dead_L": 5.89,
+      "cycle_s": 5.979750000000806,
+      "rms_kW": 29.786861430294387,
+      "physical_min_unload_s": 0.204705022246738,
+      "unload_s": 0.211,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.851385218369394,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 499.6864417408081,
+      "gate_status": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "t_entry_max_ms": 140.11419508038568,
+      "MOC_qualified_unload_s": 0.211
+    }
+  },
+  "cap_dead_budget_L": 5.89,
+  "cap_dead_next_L": 5.9,
+  "budget_scan": {
+    "3.8158659398618378": {
+      "cap_dead_L": 3.8158659398618378,
+      "cycle_s": 5.945000000000744,
+      "rms_kW": 29.92481704640402,
+      "physical_min_unload_s": 0.19062127929005807,
+      "unload_s": 0.2,
+      "binding": "allowance",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 54.74018412816215,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 502.60723296881855
+    },
+    "5.5": {
+      "cap_dead_L": 5.5,
+      "cycle_s": 5.9730000000008125,
+      "rms_kW": 29.817351045756542,
+      "physical_min_unload_s": 0.20206358726056603,
+      "unload_s": 0.208,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.26638521836939,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 500.25113008531616
+    },
+    "5.7": {
+      "cap_dead_L": 5.7,
+      "cycle_s": 5.97587500000081,
+      "rms_kW": 29.790340425369642,
+      "physical_min_unload_s": 0.20342280751653966,
+      "unload_s": 0.209,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.56638521836939,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 500.01045871936657
+    },
+    "5.8": {
+      "cap_dead_L": 5.8,
+      "cycle_s": 5.978125000000761,
+      "rms_kW": 29.788602284792336,
+      "physical_min_unload_s": 0.20410358399232986,
+      "unload_s": 0.21,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.71638521836939,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 499.82226868786114
+    },
+    "5.85": {
+      "cap_dead_L": 5.85,
+      "cycle_s": 5.978750000000761,
+      "rms_kW": 29.789192475100393,
+      "physical_min_unload_s": 0.2044358926171734,
+      "unload_s": 0.21,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.79138521836939,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 499.77001881657867
+    },
+    "5.87": {
+      "cap_dead_L": 5.87,
+      "cycle_s": 5.979750000000806,
+      "rms_kW": 29.78648585385895,
+      "physical_min_unload_s": 0.20457750896563368,
+      "unload_s": 0.211,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.82138521836939,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 499.6864417408081
+    },
+    "5.88": {
+      "cap_dead_L": 5.88,
+      "cycle_s": 5.979750000000806,
+      "rms_kW": 29.786766053960143,
+      "physical_min_unload_s": 0.20464193330453237,
+      "unload_s": 0.211,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.836385218369394,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 499.6864417408081
+    },
+    "5.89": {
+      "cap_dead_L": 5.89,
+      "cycle_s": 5.979750000000806,
+      "rms_kW": 29.786861430294387,
+      "physical_min_unload_s": 0.204705022246738,
+      "unload_s": 0.211,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.851385218369394,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 499.6864417408081
+    },
+    "5.9": {
+      "cap_dead_L": 5.9,
+      "cycle_s": 5.980375000000806,
+      "rms_kW": 29.786862476341067,
+      "physical_min_unload_s": 0.2047820213202677,
+      "unload_s": 0.211,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.866385218369395,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 499.63422026203995
+    },
+    "6.3": {
+      "cap_dead_L": 6.3,
+      "cycle_s": 5.988375000000772,
+      "rms_kW": 29.784806449329583,
+      "physical_min_unload_s": 0.2075026526599018,
+      "unload_s": 0.214,
+      "binding": "physics",
+      "fill_routes_admissible": false,
+      "TF_min_oil_L": 58.46638521836939,
+      "status": "FAIL",
+      "failed_checks": [
+        "fill_routes_admissible"
+      ],
+      "throughput_kg_h": 498.9667480743298
+    }
+  },
+  "q_MD_worst_L_min": 629.8945440549719,
+  "cover_dp_dt_worst_bar_ms": 4.120051323813652,
+  "D1_max_gauge_bar": 245.8623642629642,
+  "q_OR8_worst_L_min": 629.5252200379027,
+  "timing": {
+    "cover": [
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 30,
+          "dx_m": 0.025,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "edge_area",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 243.00085900409061,
+          "peak_ms": 4.557880081061078,
+          "min_abs_bar": 1.196687900364398,
+          "minimum_ms": 125.88468446492342,
+          "velocity_max_m_s": 21.150238622042323,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 2,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.430324508407675,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2120240972916805,
+          "minimum_ms": 11.097447153887842,
+          "velocity_max_m_s": 0.3304746160280813,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 622.9259463438683,
+        "Q_OR8_peak_L_min": 622.925612802898,
+        "t_Q_MD_peak_ms": 4.549953333094015,
+        "t_Q_OR8_peak_ms": 4.565806829028141,
+        "targets_ms": {
+          "guard": 113.05613950424778,
+          "entry": 121.3529133499168
+        },
+        "dp_dt_bar_ms": 4.094015349327695,
+        "jouwkowsky_D1_bar": 232.13438446176815,
+        "opening_hand_delta_bar": 0.6528999592145306
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 30,
+          "dx_m": 0.00625,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "edge_area",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 3.9633739835313717,
+        "D1": {
+          "cells": 2,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 243.00085161702867,
+          "peak_ms": 4.561843455044609,
+          "min_abs_bar": 1.196687793720637,
+          "minimum_ms": 125.88468446492342,
+          "velocity_max_m_s": 21.150229541540494,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 8,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.4940711708760826,
+          "peak_ms": 0.0990843495882843,
+          "min_abs_bar": 1.207708748833924,
+          "minimum_ms": 1.2207191869276626,
+          "velocity_max_m_s": 0.3305265596084695,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 622.9256789010135,
+        "Q_OR8_peak_L_min": 622.9250864416912,
+        "t_Q_MD_peak_ms": 4.542026585126952,
+        "t_Q_OR8_peak_ms": 4.561843455044609,
+        "targets_ms": {
+          "guard": 113.05811460251846,
+          "entry": 121.35488794565161
+        },
+        "dp_dt_bar_ms": 4.094013591630558,
+        "jouwkowsky_D1_bar": 232.13428479874588,
+        "opening_hand_delta_bar": 0.6601785918990146
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.025,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "edge_area",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 243.00085864366207,
+          "peak_ms": 4.557880081061078,
+          "min_abs_bar": 1.1966533077862707,
+          "minimum_ms": 125.87675771695636,
+          "velocity_max_m_s": 21.150238800952604,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 2,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.4303250392667885,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2120196475459883,
+          "minimum_ms": 11.097447153887842,
+          "velocity_max_m_s": 0.33047461882366774,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 622.9259516132109,
+        "Q_OR8_peak_L_min": 622.9256180722011,
+        "t_Q_MD_peak_ms": 4.549953333094015,
+        "t_Q_OR8_peak_ms": 4.565806829028141,
+        "targets_ms": {
+          "guard": 113.05562580131334,
+          "entry": 121.35119849623813
+        },
+        "dp_dt_bar_ms": 4.094015383959051,
+        "jouwkowsky_D1_bar": 232.13438642539742,
+        "opening_hand_delta_bar": 0.6529064836008719
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.00625,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "edge_area",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 3.9633739835313717,
+        "D1": {
+          "cells": 2,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 243.00085125856967,
+          "peak_ms": 4.561843455044609,
+          "min_abs_bar": 1.19665317205519,
+          "minimum_ms": 125.8807210909399,
+          "velocity_max_m_s": 21.150229720229785,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 8,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.4940706600314344,
+          "peak_ms": 0.0990843495882843,
+          "min_abs_bar": 1.2077060183404948,
+          "minimum_ms": 1.2207191869276626,
+          "velocity_max_m_s": 0.33052656457648694,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 622.9256841638476,
+        "Q_OR8_peak_L_min": 622.9250916958732,
+        "t_Q_MD_peak_ms": 4.542026585126952,
+        "t_Q_OR8_peak_ms": 4.561843455044609,
+        "targets_ms": {
+          "guard": 113.0576008539433,
+          "entry": 121.35317455325072
+        },
+        "dp_dt_bar_ms": 4.094013626219137,
+        "jouwkowsky_D1_bar": 232.1342867599497,
+        "opening_hand_delta_bar": 0.6601852474468362
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 30,
+          "dx_m": 0.025,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "linear_flow",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 243.6520011319145,
+          "peak_ms": 11.010252926250152,
+          "min_abs_bar": 1.1966880097581498,
+          "minimum_ms": 130.56146576549045,
+          "velocity_max_m_s": 21.191141693840937,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 2,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.22034419667871305,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.207248772835929,
+          "minimum_ms": 11.097447153887842,
+          "velocity_max_m_s": 0.3316158449582616,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 624.1306412489162,
+        "Q_OR8_peak_L_min": 623.781030010438,
+        "t_Q_MD_peak_ms": 11.002326178283088,
+        "t_Q_OR8_peak_ms": 11.010252926250152,
+        "targets_ms": {
+          "guard": 117.73160320736261,
+          "entry": 126.02837636008462
+        },
+        "dp_dt_bar_ms": 4.1019328866553195,
+        "jouwkowsky_D1_bar": 232.5833160111584,
+        "opening_hand_delta_bar": 0.053987257315990335
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 30,
+          "dx_m": 0.00625,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "linear_flow",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 3.9633739835313717,
+        "D1": {
+          "cells": 2,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 243.65198845027223,
+          "peak_ms": 11.010252926250152,
+          "min_abs_bar": 1.196687753778898,
+          "minimum_ms": 130.55750239150694,
+          "velocity_max_m_s": 21.19351800981495,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 8,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.22481856974404887,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2019036582046196,
+          "minimum_ms": 11.105373901854906,
+          "velocity_max_m_s": 0.3320443325242204,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 624.2006295314778,
+        "Q_OR8_peak_L_min": 623.7810169314865,
+        "t_Q_MD_peak_ms": 10.998362804299557,
+        "t_Q_OR8_peak_ms": 11.010252926250152,
+        "targets_ms": {
+          "guard": 117.73358353599853,
+          "entry": 126.0303570404911
+        },
+        "dp_dt_bar_ms": 4.102392866055379,
+        "jouwkowsky_D1_bar": 232.60939726044225,
+        "opening_hand_delta_bar": 0.05403752097284308
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.025,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "linear_flow",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 243.65200016351034,
+          "peak_ms": 11.010252926250152,
+          "min_abs_bar": 1.1966532149470386,
+          "minimum_ms": 130.5535390175234,
+          "velocity_max_m_s": 21.1911418463221,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 2,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.22034436758611584,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.207244303918436,
+          "minimum_ms": 11.097447153887842,
+          "velocity_max_m_s": 0.33161584740872574,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 624.1306457398572,
+        "Q_OR8_peak_L_min": 623.7810344941889,
+        "t_Q_MD_peak_ms": 11.002326178283088,
+        "t_Q_OR8_peak_ms": 11.010252926250152,
+        "targets_ms": {
+          "guard": 117.73108928472266,
+          "entry": 126.02666207374702
+        },
+        "dp_dt_bar_ms": 4.101932916170836,
+        "jouwkowsky_D1_bar": 232.58331768471498,
+        "opening_hand_delta_bar": 0.05398780581585106
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.00625,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "linear_flow",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 3.9633739835313717,
+        "D1": {
+          "cells": 2,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 243.65198748315095,
+          "peak_ms": 11.010252926250152,
+          "min_abs_bar": 1.1966531793566193,
+          "minimum_ms": 130.5535390175234,
+          "velocity_max_m_s": 21.193518162433485,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 8,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.22481875941768348,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2018991888884092,
+          "minimum_ms": 11.105373901854906,
+          "velocity_max_m_s": 0.3320443349811971,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 624.2006340264646,
+        "Q_OR8_peak_L_min": 623.7810214171179,
+        "t_Q_MD_peak_ms": 10.998362804299557,
+        "t_Q_OR8_peak_ms": 11.010252926250152,
+        "targets_ms": {
+          "guard": 117.7330695679005,
+          "entry": 126.02864328194066
+        },
+        "dp_dt_bar_ms": 4.102392895597485,
+        "jouwkowsky_D1_bar": 232.60939893550653,
+        "opening_hand_delta_bar": 0.054038070401079816
+      }
+    ],
+    "budget": [
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 30,
+          "dx_m": 0.025,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "edge_area",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 244.58180594916743,
+          "peak_ms": 4.732268536336458,
+          "min_abs_bar": 1.1983322675960737,
+          "minimum_ms": 186.00114104712728,
+          "velocity_max_m_s": 21.218983569919157,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 2,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.43030944291162565,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2121498160020934,
+          "minimum_ms": 11.097447153887842,
+          "velocity_max_m_s": 0.33154846456472836,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 624.9506521865676,
+        "Q_OR8_peak_L_min": 624.9503573639075,
+        "t_Q_MD_peak_ms": 4.7243417883693954,
+        "t_Q_OR8_peak_ms": 4.740195284303521,
+        "targets_ms": {
+          "guard": 126.1625582960085,
+          "entry": 135.43673429620887
+        },
+        "dp_dt_bar_ms": 3.677617905447203,
+        "jouwkowsky_D1_bar": 232.88889444368456,
+        "opening_hand_delta_bar": 0.6528537779077072
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 30,
+          "dx_m": 0.00625,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "edge_area",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 3.9633739835313717,
+        "D1": {
+          "cells": 2,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 244.5818021214354,
+          "peak_ms": 4.736231910319989,
+          "min_abs_bar": 1.1982507596144498,
+          "minimum_ms": 186.00114104712728,
+          "velocity_max_m_s": 21.21898999417718,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 8,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.49405155185732846,
+          "peak_ms": 0.0990843495882843,
+          "min_abs_bar": 1.2077593038660133,
+          "minimum_ms": 1.2207191869276626,
+          "velocity_max_m_s": 0.331592520647469,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 624.9508413965846,
+        "Q_OR8_peak_L_min": 624.9502831342159,
+        "t_Q_MD_peak_ms": 4.716415040402333,
+        "t_Q_OR8_peak_ms": 4.736231910319989,
+        "targets_ms": {
+          "guard": 126.16453382824974,
+          "entry": 135.43871020761748
+        },
+        "dp_dt_bar_ms": 3.67761901888255,
+        "jouwkowsky_D1_bar": 232.88896495311036,
+        "opening_hand_delta_bar": 0.6601315622147901
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.025,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "edge_area",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 244.581805614726,
+          "peak_ms": 4.732268536336458,
+          "min_abs_bar": 1.1982808387901231,
+          "minimum_ms": 186.00114104712728,
+          "velocity_max_m_s": 21.21898374941939,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 2,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.4303099739429739,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2121453609500414,
+          "minimum_ms": 11.097447153887842,
+          "velocity_max_m_s": 0.33154846736951377,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 624.950657473286,
+        "Q_OR8_peak_L_min": 624.9503626505874,
+        "t_Q_MD_peak_ms": 4.7243417883693954,
+        "t_Q_OR8_peak_ms": 4.740195284303521,
+        "targets_ms": {
+          "guard": 126.16198407998974,
+          "entry": 135.4348189519217
+        },
+        "dp_dt_bar_ms": 3.677617936557707,
+        "jouwkowsky_D1_bar": 232.8888964137889,
+        "opening_hand_delta_bar": 0.6528603018406857
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.00625,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "edge_area",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 3.9633739835313717,
+        "D1": {
+          "cells": 2,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 244.58180178835784,
+          "peak_ms": 4.736231910319989,
+          "min_abs_bar": 1.1981995502755733,
+          "minimum_ms": 186.00114104712728,
+          "velocity_max_m_s": 21.218990173990388,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 8,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.49405104101085073,
+          "peak_ms": 0.0990843495882843,
+          "min_abs_bar": 1.20775657317977,
+          "minimum_ms": 1.2207191869276626,
+          "velocity_max_m_s": 0.3315925251480471,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 624.9508466925207,
+        "Q_OR8_peak_L_min": 624.9502884203037,
+        "t_Q_MD_peak_ms": 4.716415040402333,
+        "t_Q_OR8_peak_ms": 4.736231910319989,
+        "targets_ms": {
+          "guard": 126.1639596500059,
+          "entry": 135.43679411654543
+        },
+        "dp_dt_bar_ms": 3.6776190500472983,
+        "jouwkowsky_D1_bar": 232.88896692664977,
+        "opening_hand_delta_bar": 0.6601382172928199
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 30,
+          "dx_m": 0.025,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "linear_flow",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 245.96893294760153,
+          "peak_ms": 11.010252926250152,
+          "min_abs_bar": 1.1984230902851098,
+          "minimum_ms": 145.15460877285295,
+          "velocity_max_m_s": 21.292011230465334,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 2,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.22034275364304645,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2073511018477123,
+          "minimum_ms": 11.097447153887842,
+          "velocity_max_m_s": 0.3331993989587996,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 627.1014943291995,
+        "Q_OR8_peak_L_min": 626.7421627049152,
+        "t_Q_MD_peak_ms": 11.002326178283088,
+        "t_Q_OR8_peak_ms": 11.010252926250152,
+        "targets_ms": {
+          "guard": 130.83803812409383,
+          "entry": 140.11221446220642
+        },
+        "dp_dt_bar_ms": 3.6902748657173587,
+        "jouwkowsky_D1_bar": 233.69040932644825,
+        "opening_hand_delta_bar": 0.05398338777818234
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 30,
+          "dx_m": 0.00625,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "linear_flow",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 3.9633739835313717,
+        "D1": {
+          "cells": 2,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 245.96892050383005,
+          "peak_ms": 11.010252926250152,
+          "min_abs_bar": 1.1984227808619548,
+          "minimum_ms": 145.1585721468365,
+          "velocity_max_m_s": 21.29436535382609,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 8,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.22481680615310004,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2019795459666627,
+          "minimum_ms": 11.105373901854906,
+          "velocity_max_m_s": 0.33363370497519507,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 627.1708289853475,
+        "Q_OR8_peak_L_min": 626.742149652146,
+        "t_Q_MD_peak_ms": 10.998362804299557,
+        "t_Q_OR8_peak_ms": 11.010252926250152,
+        "targets_ms": {
+          "guard": 130.84001876769133,
+          "entry": 140.11419508038568
+        },
+        "dp_dt_bar_ms": 3.690682876129103,
+        "jouwkowsky_D1_bar": 233.71624700076777,
+        "opening_hand_delta_bar": 0.05403364540262427
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.025,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "linear_flow",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 245.96893207467627,
+          "peak_ms": 11.010252926250152,
+          "min_abs_bar": 1.1983900826766973,
+          "minimum_ms": 145.15460877285295,
+          "velocity_max_m_s": 21.292011386430435,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 2,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.2203429245392044,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2073466316453791,
+          "minimum_ms": 11.097447153887842,
+          "velocity_max_m_s": 0.33319940145554605,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 627.1014989227508,
+        "Q_OR8_peak_L_min": 626.7421672909603,
+        "t_Q_MD_peak_ms": 11.002326178283088,
+        "t_Q_OR8_peak_ms": 11.010252926250152,
+        "targets_ms": {
+          "guard": 130.8374639313851,
+          "entry": 140.11029895761496
+        },
+        "dp_dt_bar_ms": 3.6902748927488154,
+        "jouwkowsky_D1_bar": 233.69041103824276,
+        "opening_hand_delta_bar": 0.05398393623878949
+      },
+      {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.00625,
+          "floor_abs_bar": 0.02,
+          "outlet_gauge_bar": 0.2,
+          "or8_mm": 9.5,
+          "open_ms": 11.0,
+          "close_ms": 175.0,
+          "fall_ms": 11.0,
+          "profile": "linear_flow",
+          "scenario": "opening_and_normal_close"
+        },
+        "step_us": 3.9633739835313717,
+        "D1": {
+          "cells": 2,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 245.96891963205394,
+          "peak_ms": 11.010252926250152,
+          "min_abs_bar": 1.1983900508767915,
+          "minimum_ms": 145.15460877285295,
+          "velocity_max_m_s": 21.294365509924898,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "LP": {
+          "cells": 8,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 0.22481699581421577,
+          "peak_ms": 0.08719422763769018,
+          "min_abs_bar": 1.2019750754259724,
+          "minimum_ms": 11.105373901854906,
+          "velocity_max_m_s": 0.33363370747605503,
+          "cavity_max_mL": 0.0,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 0,
+          "collapse_peak_bar": null
+        },
+        "Q_MD_peak_L_min": 627.170833582837,
+        "Q_OR8_peak_L_min": 626.7421542398906,
+        "t_Q_MD_peak_ms": 10.998362804299557,
+        "t_Q_OR8_peak_ms": 11.010252926250152,
+        "targets_ms": {
+          "guard": 130.83944437054868,
+          "entry": 140.1122790515522
+        },
+        "dp_dt_bar_ms": 3.6906829031837334,
+        "jouwkowsky_D1_bar": 233.7162487140298,
+        "opening_hand_delta_bar": 0.05403419479148618
+      }
+    ]
+  },
+  "pilot": {
+    "cover": {
+      "status": "PASS",
+      "X150_min_bar": 130.82757577553807,
+      "RMS_with_pilot_kW": 29.924817046404016,
+      "limits": {
+        "X150_min_bar": 120.0,
+        "RMS_max_kW": 30.0
+      },
+      "minimum_oil_margin_to_120_L": 0.4853849899092548,
+      "independent_unloaders": true,
+      "scope": "STOP_DIAGNOSTICS"
+    },
+    "budget": {
+      "status": "PASS",
+      "X150_min_bar": 131.36900274912472,
+      "RMS_with_pilot_kW": 29.84517782354686,
+      "limits": {
+        "X150_min_bar": 120.0,
+        "RMS_max_kW": 30.0
+      },
+      "minimum_oil_margin_to_120_L": 0.5078615879925295,
+      "independent_unloaders": true,
+      "scope": "STOP_DIAGNOSTICS"
+    }
+  },
+  "trf": {
+    "status": "FAIL",
+    "scope": "STOP_DIAGNOSTICS",
+    "P1_peak_gauge_bar": 2.6851279455942447,
+    "P3_min_abs_bar": 0.02,
+    "P3_collapse_peak_gauge_bar": 1.9477541467417474,
+    "limits": {
+      "P1_peak_gauge_bar": 4.65,
+      "P3_abs_bar": 0.3,
+      "BD_clearance_mm": 300.0,
+      "emptying_s": 5.5
+    },
+    "BD_clearance_mm": 300.0,
+    "criteria": {
+      "p1": true,
+      "p3": true,
+      "BD_present": true,
+      "BD_clearance": true,
+      "freeboard": true,
+      "emptying_screen": true,
+      "mounting_evidence": false,
+      "gravity_route_verified": false
+    },
+    "storage": {
+      "discharge_L": {
+        "cover": 0.680233731007476,
+        "budget": 0.7596053953710211
+      },
+      "gross_box_L": 9.984,
+      "usable_active_capacity_L": 7.987110937895106,
+      "mirror_max_m2": 0.0624,
+      "retained_cup_L": 0.6234490621048944,
+      "blocked_cycles": 2,
+      "blocked_oil_L": 1.5192107907420422,
+      "standby_low_threshold_L": 0.1,
+      "blocked_oil_level_mm": 39.94632677471222,
+      "foam_reserved_L": 1.5192107907420422,
+      "oil_foam_and_internals_envelope_mm": 80.69408082674644,
+      "freeboard_mm": 79.30591917325356,
+      "drain_ID_mm": 53.9,
+      "drain_pitch_pct": 12.0,
+      "HLP46_nu_at_30C_mm2_s": 74.9959639356007,
+      "drain_half_full_L_min": 51.45204700253859,
+      "ideal_free_outlet_empty_s": 1.8867898146908126,
+      "discharge_duration_allowance_s": 0.15,
+      "drain_screen_s": 2.0367898146908128,
+      "drain_verified_on_route": false,
+      "minimum_vent_air_L_min": 653.0,
+      "minimum_clean_vent_equivalent_ID_mm": 20.000493569199467
+    }
+  },
+  "convergence": [
+    {
+      "label": "budget",
+      "medium_grid": {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.0125,
+          "floor_abs_bar": 0.3,
+          "outlet_gauge_bar": 0.027740467716320327,
+          "or8_mm": 9.52,
+          "open_ms": 11.0,
+          "close_ms": 11.002326178283088,
+          "fall_ms": 0.0,
+          "profile": "linear_flow",
+          "scenario": "loss_on_MD_peak"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 245.67681884165637,
+          "peak_ms": 11.002326178283088,
+          "min_abs_bar": 0.3,
+          "minimum_ms": 11.018179674217215,
+          "velocity_max_m_s": 21.379755744223214,
+          "cavity_max_mL": 0.09613018485644685,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 12,
+          "collapse_peak_bar": 19.642151474107767
+        },
+        "LP": {
+          "cells": 4,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 2.5797644900869763,
+          "peak_ms": 11.43829731647154,
+          "min_abs_bar": 0.3,
+          "minimum_ms": 11.010252926250152,
+          "velocity_max_m_s": 0.35213879982655016,
+          "cavity_max_mL": 0.8950919562962578,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 7,
+          "collapse_peak_bar": 1.9450102995252725
+        },
+        "Q_MD_peak_L_min": 629.6857835774609,
+        "Q_OR8_peak_L_min": 629.2292725428354,
+        "t_Q_MD_peak_ms": 10.994399430316026,
+        "t_Q_OR8_peak_ms": 11.002326178283088,
+        "targets_ms": {},
+        "dp_dt_bar_ms": 3.705482511919517,
+        "jouwkowsky_D1_bar": 234.65344899021142,
+        "opening_hand_delta_bar": 0.05422764930454654
+      },
+      "other_grids": [
+        {
+          "case": {
+            "D1": [
+              0.01,
+              25.0,
+              15.0
+            ],
+            "diffuser": [
+              0.05,
+              200.0,
+              2.0
+            ],
+            "temperature_C": 55,
+            "dx_m": 0.025,
+            "floor_abs_bar": 0.3,
+            "outlet_gauge_bar": 0.027740467716320327,
+            "or8_mm": 9.52,
+            "open_ms": 11.0,
+            "close_ms": 11.002326178283088,
+            "fall_ms": 0.0,
+            "profile": "linear_flow",
+            "scenario": "loss_on_MD_peak"
+          },
+          "step_us": 7.926747967062743,
+          "D1": {
+            "cells": 1,
+            "wave_m_s": 1261.55140059354,
+            "peak_bar": 245.67681890162336,
+            "peak_ms": 11.002326178283088,
+            "min_abs_bar": 0.3,
+            "minimum_ms": 11.018179674217215,
+            "velocity_max_m_s": 21.379755666968254,
+            "cavity_max_mL": 0.09372293501854843,
+            "cavity_at_end_mL": 0.0,
+            "collapses": 11,
+            "collapse_peak_bar": 15.84324257277394
+          },
+          "LP": {
+            "cells": 2,
+            "wave_m_s": 982.607368881035,
+            "peak_bar": 2.1152895289673657,
+            "peak_ms": 11.398663576636226,
+            "min_abs_bar": 0.3,
+            "minimum_ms": 11.010252926250152,
+            "velocity_max_m_s": 0.33425990332101063,
+            "cavity_max_mL": 0.8291158331612273,
+            "cavity_at_end_mL": 0.0,
+            "collapses": 1,
+            "collapse_peak_bar": 1.8261953503246424
+          },
+          "Q_MD_peak_L_min": 629.6857813021146,
+          "Q_OR8_peak_L_min": 629.2292702706579,
+          "t_Q_MD_peak_ms": 10.994399430316026,
+          "t_Q_OR8_peak_ms": 11.002326178283088,
+          "targets_ms": {},
+          "dp_dt_bar_ms": 3.705482498529892,
+          "jouwkowsky_D1_bar": 234.65344814229985,
+          "opening_hand_delta_bar": 0.05422764930454656
+        },
+        {
+          "case": {
+            "D1": [
+              0.01,
+              25.0,
+              15.0
+            ],
+            "diffuser": [
+              0.05,
+              200.0,
+              2.0
+            ],
+            "temperature_C": 55,
+            "dx_m": 0.00625,
+            "floor_abs_bar": 0.3,
+            "outlet_gauge_bar": 0.027740467716320327,
+            "or8_mm": 9.52,
+            "open_ms": 11.0,
+            "close_ms": 11.002326178283088,
+            "fall_ms": 0.0,
+            "profile": "linear_flow",
+            "scenario": "loss_on_MD_peak"
+          },
+          "step_us": 3.9633739835313717,
+          "D1": {
+            "cells": 2,
+            "wave_m_s": 1261.55140059354,
+            "peak_bar": 245.8396829251219,
+            "peak_ms": 11.00628955226662,
+            "min_abs_bar": 0.3,
+            "minimum_ms": 11.018179674217215,
+            "velocity_max_m_s": 21.386843800099076,
+            "cavity_max_mL": 0.11295433516689665,
+            "cavity_at_end_mL": 0.0,
+            "collapses": 53,
+            "collapse_peak_bar": 21.50139250261249
+          },
+          "LP": {
+            "cells": 8,
+            "wave_m_s": 982.607368881035,
+            "peak_bar": 2.6851279455942447,
+            "peak_ms": 11.450187438422134,
+            "min_abs_bar": 0.3,
+            "minimum_ms": 11.010252926250152,
+            "velocity_max_m_s": 0.3548370851248924,
+            "cavity_max_mL": 0.9127685414991964,
+            "cavity_at_end_mL": 0.0,
+            "collapses": 16,
+            "collapse_peak_bar": 1.8319231190408725
+          },
+          "Q_MD_peak_L_min": 629.8945440549719,
+          "Q_OR8_peak_L_min": 629.4378381268239,
+          "t_Q_MD_peak_ms": 10.998362804299557,
+          "t_Q_OR8_peak_ms": 11.00628955226662,
+          "targets_ms": {},
+          "dp_dt_bar_ms": 3.7067109949483092,
+          "jouwkowsky_D1_bar": 234.7312439275252,
+          "opening_hand_delta_bar": 0.05427800687909209
+        }
+      ]
+    },
+    {
+      "label": "cover",
+      "medium_grid": {
+        "case": {
+          "D1": [
+            0.01,
+            25.0,
+            15.0
+          ],
+          "diffuser": [
+            0.05,
+            200.0,
+            2.0
+          ],
+          "temperature_C": 55,
+          "dx_m": 0.0125,
+          "floor_abs_bar": 0.3,
+          "outlet_gauge_bar": -0.019146530000000002,
+          "or8_mm": 9.52,
+          "open_ms": 11.0,
+          "close_ms": 4.557880081061078,
+          "fall_ms": 0.0,
+          "profile": "edge_area",
+          "scenario": "loss_on_MD_peak"
+        },
+        "step_us": 7.926747967062743,
+        "D1": {
+          "cells": 1,
+          "wave_m_s": 1261.55140059354,
+          "peak_bar": 242.85892937065975,
+          "peak_ms": 4.549953333094015,
+          "min_abs_bar": 0.3,
+          "minimum_ms": 4.573733576995203,
+          "velocity_max_m_s": 21.242768137286667,
+          "cavity_max_mL": 0.09620854712060818,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 13,
+          "collapse_peak_bar": 20.382008549069695
+        },
+        "LP": {
+          "cells": 4,
+          "wave_m_s": 982.607368881035,
+          "peak_bar": 2.510592386579845,
+          "peak_ms": 5.0176314631507175,
+          "min_abs_bar": 0.3,
+          "minimum_ms": 4.565806829028141,
+          "velocity_max_m_s": 0.3475424891078711,
+          "cavity_max_mL": 0.9587184283584279,
+          "cavity_at_end_mL": 0.0,
+          "collapses": 6,
+          "collapse_peak_bar": 1.9477541467417474
+        },
+        "Q_MD_peak_L_min": 625.6511655188544,
+        "Q_OR8_peak_L_min": 625.650582571764,
+        "t_Q_MD_peak_ms": 4.549953333094015,
+        "t_Q_OR8_peak_ms": 4.557880081061078,
+        "targets_ms": {},
+        "dp_dt_bar_ms": 4.111926128607576,
+        "jouwkowsky_D1_bar": 233.14994189587705,
+        "opening_hand_delta_bar": 0.6532677898235603
+      },
+      "other_grids": [
+        {
+          "case": {
+            "D1": [
+              0.01,
+              25.0,
+              15.0
+            ],
+            "diffuser": [
+              0.05,
+              200.0,
+              2.0
+            ],
+            "temperature_C": 55,
+            "dx_m": 0.025,
+            "floor_abs_bar": 0.3,
+            "outlet_gauge_bar": -0.019146530000000002,
+            "or8_mm": 9.52,
+            "open_ms": 11.0,
+            "close_ms": 4.557880081061078,
+            "fall_ms": 0.0,
+            "profile": "edge_area",
+            "scenario": "loss_on_MD_peak"
+          },
+          "step_us": 7.926747967062743,
+          "D1": {
+            "cells": 1,
+            "wave_m_s": 1261.55140059354,
+            "peak_bar": 242.8589342203619,
+            "peak_ms": 4.549953333094015,
+            "min_abs_bar": 0.3,
+            "minimum_ms": 4.573733576995203,
+            "velocity_max_m_s": 21.242768214323405,
+            "cavity_max_mL": 0.09060966812979615,
+            "cavity_at_end_mL": 0.0,
+            "collapses": 11,
+            "collapse_peak_bar": 16.4748565461438
+          },
+          "LP": {
+            "cells": 2,
+            "wave_m_s": 982.607368881035,
+            "peak_bar": 2.082584263927671,
+            "peak_ms": 4.9779977233154025,
+            "min_abs_bar": 0.3,
+            "minimum_ms": 4.565806829028141,
+            "velocity_max_m_s": 0.3319204112133603,
+            "cavity_max_mL": 0.8932842862728592,
+            "cavity_at_end_mL": 0.0,
+            "collapses": 1,
+            "collapse_peak_bar": 1.8211526342644355
+          },
+          "Q_MD_peak_L_min": 625.6511677877736,
+          "Q_OR8_peak_L_min": 625.6505852663892,
+          "t_Q_MD_peak_ms": 4.549953333094015,
+          "t_Q_OR8_peak_ms": 4.557880081061078,
+          "targets_ms": {},
+          "dp_dt_bar_ms": 4.111926143519445,
+          "jouwkowsky_D1_bar": 233.14994274139352,
+          "opening_hand_delta_bar": 0.6532677898235603
+        },
+        {
+          "case": {
+            "D1": [
+              0.01,
+              25.0,
+              15.0
+            ],
+            "diffuser": [
+              0.05,
+              200.0,
+              2.0
+            ],
+            "temperature_C": 55,
+            "dx_m": 0.00625,
+            "floor_abs_bar": 0.3,
+            "outlet_gauge_bar": -0.019146530000000002,
+            "or8_mm": 9.52,
+            "open_ms": 11.0,
+            "close_ms": 4.557880081061078,
+            "fall_ms": 0.0,
+            "profile": "edge_area",
+            "scenario": "loss_on_MD_peak"
+          },
+          "step_us": 3.9633739835313717,
+          "D1": {
+            "cells": 2,
+            "wave_m_s": 1261.55140059354,
+            "peak_bar": 242.8590750175789,
+            "peak_ms": 4.553916707077547,
+            "min_abs_bar": 0.3,
+            "minimum_ms": 4.573733576995203,
+            "velocity_max_m_s": 21.242755541688275,
+            "cavity_max_mL": 0.11399900105693858,
+            "cavity_at_end_mL": 0.0,
+            "collapses": 54,
+            "collapse_peak_bar": 21.4634532564181
+          },
+          "LP": {
+            "cells": 8,
+            "wave_m_s": 982.607368881035,
+            "peak_bar": 2.545350111541342,
+            "peak_ms": 5.0255582111177795,
+            "min_abs_bar": 0.3,
+            "minimum_ms": 4.565806829028141,
+            "velocity_max_m_s": 0.3426834698706712,
+            "cavity_max_mL": 0.9768805146276751,
+            "cavity_at_end_mL": 0.0,
+            "collapses": 16,
+            "collapse_peak_bar": 1.8769815808915318
+          },
+          "Q_MD_peak_L_min": 625.6507945478603,
+          "Q_OR8_peak_L_min": 625.6502020574378,
+          "t_Q_MD_peak_ms": 4.549953333094015,
+          "t_Q_OR8_peak_ms": 4.561843455044609,
+          "targets_ms": {},
+          "dp_dt_bar_ms": 4.1119236904992365,
+          "jouwkowsky_D1_bar": 233.14980365292232,
+          "opening_hand_delta_bar": 0.6605042136730662
+        }
+      ]
+    }
+  ],
+  "adverse": {
+    "t29c": {
+      "result": {
+        "cap_dead_L": 0.8,
+        "cycle_s": 6.21062500000086,
+        "rms_kW": 29.194587871550617,
+        "physical_min_unload_s": 0.21017350253600947,
+        "unload_s": 0.25,
+        "binding": "physics",
+        "fill_routes_admissible": true,
+        "TF_min_oil_L": 50.21638521836939,
+        "status": "FAIL",
+        "failed_checks": [
+          "cycle_time_limit"
+        ],
+        "throughput_kg_h": 481.1109992954954
+      },
+      "phases_s": {
+        "prefill": 0.4675000000000211,
+        "regen": 0.4050000000000633,
+        "press": 1.2537499999998225,
+        "gate_open": 0.1562499999999689,
+        "eject": 0.49000000000019917,
+        "return": 0.9487500000004854,
+        "hold": 0.2999999999999403,
+        "unload": 0.24999999999995026,
+        "feed": 0.6400000000003274
+      },
+      "delta_cycle_s": 0.0,
+      "delta_phases_s": {
+        "prefill": 0.0,
+        "regen": 0.0,
+        "press": 0.0,
+        "gate_open": 0.0,
+        "eject": 0.0,
+        "return": 0.0,
+        "hold": 0.0,
+        "unload": 0.0,
+        "feed": 0.0
+      }
+    },
+    "t29e_budget": {
+      "result": {
+        "cap_dead_L": 6.162827941240543,
+        "cycle_s": 6.278125000000895,
+        "rms_kW": 29.45454065897965,
+        "physical_min_unload_s": 0.2220026597367728,
+        "unload_s": 0.25,
+        "binding": "physics",
+        "fill_routes_admissible": true,
+        "TF_min_oil_L": 58.260627130230205,
+        "status": "FAIL",
+        "failed_checks": [
+          "cycle_time_limit"
+        ],
+        "throughput_kg_h": 475.9382777500566
+      },
+      "phases_s": {
+        "prefill": 0.4675000000000211,
+        "regen": 0.4112500000000643,
+        "press": 1.308124999999807,
+        "gate_open": 0.1562499999999689,
+        "eject": 0.4900000000002471,
+        "return": 0.9487500000004854,
+        "hold": 0.2999999999999403,
+        "unload": 0.24999999999995026,
+        "feed": 0.6400000000003274
+      },
+      "delta_cycle_s": 0.06750000000003453,
+      "delta_phases_s": {
+        "prefill": 0.0,
+        "regen": 0.006250000000000977,
+        "press": 0.05437499999998452,
+        "gate_open": 0.0,
+        "eject": 4.796163466380676e-14,
+        "return": 0.0,
+        "hold": 0.0,
+        "unload": 0.0,
+        "feed": 0.0
+      }
+    },
+    "cover": {
+      "result": {
+        "cap_dead_L": 3.8158659398618378,
+        "cycle_s": 6.247500000000879,
+        "rms_kW": 29.386277530703943,
+        "physical_min_unload_s": 0.20561974558755197,
+        "unload_s": 0.25,
+        "binding": "physics",
+        "fill_routes_admissible": true,
+        "TF_min_oil_L": 54.74018412816215,
+        "status": "FAIL",
+        "failed_checks": [
+          "cycle_time_limit"
+        ],
+        "throughput_kg_h": 478.2713085233421
+      },
+      "phases_s": {
+        "prefill": 0.4675000000000211,
+        "regen": 0.4087500000000639,
+        "press": 1.283124999999814,
+        "gate_open": 0.1562499999999689,
+        "eject": 0.49000000000022537,
+        "return": 0.9487500000004854,
+        "hold": 0.2999999999999403,
+        "unload": 0.24999999999995026,
+        "feed": 0.6400000000003274
+      },
+      "delta_cycle_s": 0.036875000000018865,
+      "delta_phases_s": {
+        "prefill": 0.0,
+        "regen": 0.003750000000000586,
+        "press": 0.02937499999999149,
+        "gate_open": 0.0,
+        "eject": 2.6201263381153694e-14,
+        "return": 0.0,
+        "hold": 0.0,
+        "unload": 0.0,
+        "feed": 0.0
+      }
+    },
+    "budget": {
+      "result": {
+        "cap_dead_L": 5.89,
+        "cycle_s": 6.273125000000892,
+        "rms_kW": 29.450243101537676,
+        "physical_min_unload_s": 0.21970743554723976,
+        "unload_s": 0.25,
+        "binding": "physics",
+        "fill_routes_admissible": true,
+        "TF_min_oil_L": 57.851385218369394,
+        "status": "FAIL",
+        "failed_checks": [
+          "cycle_time_limit"
+        ],
+        "throughput_kg_h": 476.3176247882156
+      },
+      "phases_s": {
+        "prefill": 0.4675000000000211,
+        "regen": 0.4112500000000643,
+        "press": 1.3037499999998081,
+        "gate_open": 0.1562499999999689,
+        "eject": 0.4900000000002436,
+        "return": 0.9487500000004854,
+        "hold": 0.2999999999999403,
+        "unload": 0.24999999999995026,
+        "feed": 0.6400000000003274
+      },
+      "delta_cycle_s": 0.06250000000003197,
+      "delta_phases_s": {
+        "prefill": 0.0,
+        "regen": 0.006250000000000977,
+        "press": 0.04999999999998561,
+        "gate_open": 0.0,
+        "eject": 4.440892098500626e-14,
+        "return": 0.0,
+        "hold": 0.0,
+        "unload": 0.0,
+        "feed": 0.0
+      }
+    }
+  },
+  "inherited_ZSF": {
+    "cover": {
+      "opening": {
+        "unload_end_s": 3.428124999999873,
+        "return_motion_start_s": 4.281249999999903,
+        "opening_window_s": 0.8531250000000301,
+        "opening_budget_s": 0.42656250000001505,
+        "pilot_valve_and_feedback_response_s": 0.05,
+        "pilot_supply_floor_bar": 120,
+        "pilot_chamber_ceiling_bar": 21.001257861635217,
+        "d00_min_drop_bar": 93.99874213836478,
+        "d00_min_flow_L_min": 4.156318063552872,
+        "d00_min_cd_for_window": 0.5922893053292425,
+        "pilot_fill_volume_cm3": 25.75,
+        "t_open_s_lower": 0.17484342207767378,
+        "t_open_s_upper": 0.42172323589675303,
+        "latest_full_open_s": 3.849848235896626,
+        "half_window_margin_s": 0.00483926410326202,
+        "added_cycle_s": 0.0
+      },
+      "closure": {
+        "pilot_throttle_d_mm": 1.35,
+        "t_close_s_min": 0.08300810591905708,
+        "t_close_s_max": 0.9606161925654964,
+        "t_min_required_s": 0.0369,
+        "t_min_cavitation_for_profile_s": 0.023624981689453123,
+        "t_min_surge_for_profile_s": 0.001017510986328125,
+        "t_close_s_required_with_margin": 0.0738,
+        "t_close_s_min_at_diameter_tolerance": 0.08060220205524084,
+        "t_close_s_max_at_diameter_tolerance": 0.9897241285265516,
+        "piston_linear_decel_s": 0.086,
+        "normal_from_stop_to_seat_upper_s": 1.0106161925654964,
+        "normal_braking_before_pilot_release": {
+          "min_abs_portA_bar": 1.3800854957058781,
+          "surge_portA_bar": 1.0044666596772966,
+          "surge_TF_bar": 0.7621716361890352
+        },
+        "time_from_return_end_to_next_prefill_command_s": 1.320625000000345,
+        "time_from_return_end_to_next_press_command_s": 2.370625000000439,
+        "surge_portA_bar": 1.421949910866978,
+        "min_abs_portA_bar": 1.3711839957208012,
+        "surge_sideB_bar_fixed_chamber_screen": 2.4190463363803314,
+        "chamber_B_peak_bar": 2.469101551934842,
+        "coupled_return_stop": {
+          "hot": {
+            "brake_complete_s": 0.1360194573377625,
+            "t_close_s": 0.49765000000000004,
+            "peak_pilot_force_equivalent_bar": 10.209188841782023,
+            "chamber_B_peak_bar": 1.7104725724421908,
+            "min_abs_portA_bar": 1.4482802525134233,
+            "surge_portA_bar": 1.1532365150022619,
+            "surge_TF_bar": 0.9100173734715513
+          },
+          "cold": {
+            "brake_complete_s": 0.1360194573377625,
+            "t_close_s": 0.47935,
+            "peak_pilot_force_equivalent_bar": 14.134626914341878,
+            "chamber_B_peak_bar": 2.469101551934842,
+            "min_abs_portA_bar": 1.450458386293504,
+            "surge_portA_bar": 1.159255917509845,
+            "surge_TF_bar": 0.9100362865672995
+          }
+        },
+        "surge_sideB_bar_instantaneous_reference": 42.4,
+        "mesh_delta_bar": 1.654181138954769e-05,
+        "cases": {
+          "fastest_assumed_load": {
+            "t_close_s": 0.08300810591905708,
+            "initial_drive_bar": 202.21459119496856,
+            "final_drive_bar": 198.51647798742138,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.02075202647976427,
+                0.7491348175330036
+              ],
+              [
+                0.04150405295952854,
+                0.4988464233773384
+              ],
+              [
+                0.06225607943929281,
+                0.24913481753298708
+              ],
+              [
+                0.08300810591905708,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.3711839957208012,
+            "surge_portA_bar": 0.8831534340632888,
+            "surge_TF_bar": 0.7578744291008035
+          },
+          "hot_full_flow": {
+            "t_close_s": 0.4188366641575679,
+            "initial_drive_bar": 9.827498742138363,
+            "final_drive_bar": 6.129385534591194,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.10470916603939197,
+                0.7279729627956457
+              ],
+              [
+                0.20941833207878394,
+                0.4706306170608608
+              ],
+              [
+                0.3141274981181759,
+                0.2279729627956456
+              ],
+              [
+                0.4188366641575679,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.5483166005800304,
+            "surge_portA_bar": 1.421949910866978,
+            "surge_TF_bar": 1.3132367875559912
+          },
+          "cold_full_flow": {
+            "t_close_s": 0.3603005229168468,
+            "initial_drive_bar": 12.564124528301887,
+            "final_drive_bar": 8.866011320754717,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0900751307292117,
+                0.733699666642263
+              ],
+              [
+                0.1801502614584234,
+                0.478266222189683
+              ],
+              [
+                0.2702253921876351,
+                0.23369966664226263
+              ],
+              [
+                0.3603005229168468,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.5417698947330483,
+            "surge_portA_bar": 1.2945975048455813,
+            "surge_TF_bar": 1.2026805717767497
+          },
+          "zero_flow_slow": {
+            "t_close_s": 0.9606161925654964,
+            "initial_drive_bar": 5.787421383647799,
+            "final_drive_bar": 2.7937106918238994,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.2401540481413741,
+                0.7162325212808212
+              ],
+              [
+                0.4803080962827482,
+                0.45497669504109506
+              ],
+              [
+                0.7204621444241223,
+                0.2162325212808212
+              ],
+              [
+                0.9606161925654964,
+                0.0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "budget": {
+      "opening": {
+        "unload_end_s": 3.46287499999991,
+        "return_motion_start_s": 4.315999999999965,
+        "opening_window_s": 0.853125000000055,
+        "opening_budget_s": 0.4265625000000275,
+        "pilot_valve_and_feedback_response_s": 0.05,
+        "pilot_supply_floor_bar": 120,
+        "pilot_chamber_ceiling_bar": 21.001257861635217,
+        "d00_min_drop_bar": 93.99874213836478,
+        "d00_min_flow_L_min": 4.156318063552872,
+        "d00_min_cd_for_window": 0.592289305329223,
+        "pilot_fill_volume_cm3": 25.75,
+        "t_open_s_lower": 0.17484342207767378,
+        "t_open_s_upper": 0.42172323589675303,
+        "latest_full_open_s": 3.884598235896663,
+        "half_window_margin_s": 0.004839264103274454,
+        "added_cycle_s": 0.0
+      },
+      "closure": {
+        "pilot_throttle_d_mm": 1.35,
+        "t_close_s_min": 0.08300810591905708,
+        "t_close_s_max": 0.9606161925654964,
+        "t_min_required_s": 0.0369,
+        "t_min_cavitation_for_profile_s": 0.023624981689453123,
+        "t_min_surge_for_profile_s": 0.001017510986328125,
+        "t_close_s_required_with_margin": 0.0738,
+        "t_close_s_min_at_diameter_tolerance": 0.08060220205524084,
+        "t_close_s_max_at_diameter_tolerance": 0.9897241285265516,
+        "piston_linear_decel_s": 0.086,
+        "normal_from_stop_to_seat_upper_s": 1.0106161925654964,
+        "normal_braking_before_pilot_release": {
+          "min_abs_portA_bar": 1.3800854957058781,
+          "surge_portA_bar": 1.0044666596772966,
+          "surge_TF_bar": 0.7621716361890352
+        },
+        "time_from_return_end_to_next_prefill_command_s": 1.320625000000345,
+        "time_from_return_end_to_next_press_command_s": 2.37562500000044,
+        "surge_portA_bar": 1.421949910866978,
+        "min_abs_portA_bar": 1.3711839957208012,
+        "surge_sideB_bar_fixed_chamber_screen": 2.4190463363803314,
+        "chamber_B_peak_bar": 2.468943378392874,
+        "coupled_return_stop": {
+          "hot": {
+            "brake_complete_s": 0.1360194573377625,
+            "t_close_s": 0.49765000000000004,
+            "peak_pilot_force_equivalent_bar": 10.208997276972216,
+            "chamber_B_peak_bar": 1.7104302076493285,
+            "min_abs_portA_bar": 1.4492327217781835,
+            "surge_portA_bar": 1.1554863204532082,
+            "surge_TF_bar": 0.9100275058390035
+          },
+          "cold": {
+            "brake_complete_s": 0.1360194573377625,
+            "t_close_s": 0.47935,
+            "peak_pilot_force_equivalent_bar": 14.133833326659618,
+            "chamber_B_peak_bar": 2.468943378392874,
+            "min_abs_portA_bar": 1.4528400223880529,
+            "surge_portA_bar": 1.1625100526430687,
+            "surge_TF_bar": 0.9100569537002277
+          }
+        },
+        "surge_sideB_bar_instantaneous_reference": 42.4,
+        "mesh_delta_bar": 1.654181138954769e-05,
+        "cases": {
+          "fastest_assumed_load": {
+            "t_close_s": 0.08300810591905708,
+            "initial_drive_bar": 202.21459119496856,
+            "final_drive_bar": 198.51647798742138,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.02075202647976427,
+                0.7491348175330036
+              ],
+              [
+                0.04150405295952854,
+                0.4988464233773384
+              ],
+              [
+                0.06225607943929281,
+                0.24913481753298708
+              ],
+              [
+                0.08300810591905708,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.3711839957208012,
+            "surge_portA_bar": 0.8831534340632888,
+            "surge_TF_bar": 0.7578744291008035
+          },
+          "hot_full_flow": {
+            "t_close_s": 0.4188366641575679,
+            "initial_drive_bar": 9.827498742138363,
+            "final_drive_bar": 6.129385534591194,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.10470916603939197,
+                0.7279729627956457
+              ],
+              [
+                0.20941833207878394,
+                0.4706306170608608
+              ],
+              [
+                0.3141274981181759,
+                0.2279729627956456
+              ],
+              [
+                0.4188366641575679,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.5483166005800304,
+            "surge_portA_bar": 1.421949910866978,
+            "surge_TF_bar": 1.3132367875559912
+          },
+          "cold_full_flow": {
+            "t_close_s": 0.3603005229168468,
+            "initial_drive_bar": 12.564124528301887,
+            "final_drive_bar": 8.866011320754717,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0900751307292117,
+                0.733699666642263
+              ],
+              [
+                0.1801502614584234,
+                0.478266222189683
+              ],
+              [
+                0.2702253921876351,
+                0.23369966664226263
+              ],
+              [
+                0.3603005229168468,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.5417698947330483,
+            "surge_portA_bar": 1.2945975048455813,
+            "surge_TF_bar": 1.2026805717767497
+          },
+          "zero_flow_slow": {
+            "t_close_s": 0.9606161925654964,
+            "initial_drive_bar": 5.787421383647799,
+            "final_drive_bar": 2.7937106918238994,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.2401540481413741,
+                0.7162325212808212
+              ],
+              [
+                0.4803080962827482,
+                0.45497669504109506
+              ],
+              [
+                0.7204621444241223,
+                0.2162325212808212
+              ],
+              [
+                0.9606161925654964,
+                0.0
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "diagnostic_circuit_checks": {
+    "decompression_topology": true,
+    "RV0_separate": true,
+    "diffuser_length": true,
+    "BD_present": true,
+    "BD_relative_elevation": true,
+    "BD_geometry_confirmed": false,
+    "pilot": true
+  },
+  "mutations": {
+    "coupled_pilot": {
+      "status": "FAIL",
+      "X150_min_bar": null,
+      "RMS_with_pilot_kW": 29.924817046404016,
+      "limits": {
+        "X150_min_bar": 120.0,
+        "RMS_max_kW": 30.0
+      },
+      "minimum_oil_margin_to_120_L": -24.44490304134856,
+      "independent_unloaders": false,
+      "scope": "STOP_DIAGNOSTICS"
+    },
+    "no_BD": {
+      "status": "FAIL",
+      "scope": "STOP_DIAGNOSTICS",
+      "P1_peak_gauge_bar": 13.13936058860304,
+      "P3_min_abs_bar": 0.02,
+      "P3_collapse_peak_gauge_bar": 7.3560194203322675,
+      "limits": {
+        "P1_peak_gauge_bar": 4.65,
+        "P3_abs_bar": 0.3,
+        "BD_clearance_mm": 300.0,
+        "emptying_s": 5.5
+      },
+      "BD_clearance_mm": 300.0,
+      "criteria": {
+        "p1": false,
+        "p3": false,
+        "BD_present": false,
+        "BD_clearance": true,
+        "freeboard": true,
+        "emptying_screen": true,
+        "mounting_evidence": false,
+        "gravity_route_verified": false
+      },
+      "storage": {
+        "discharge_L": {
+          "cover": 0.680233731007476,
+          "budget": 0.7596053953710211
+        },
+        "gross_box_L": 9.984,
+        "usable_active_capacity_L": 7.987110937895106,
+        "mirror_max_m2": 0.0624,
+        "retained_cup_L": 0.6234490621048944,
+        "blocked_cycles": 2,
+        "blocked_oil_L": 1.5192107907420422,
+        "standby_low_threshold_L": 0.1,
+        "blocked_oil_level_mm": 39.94632677471222,
+        "foam_reserved_L": 1.5192107907420422,
+        "oil_foam_and_internals_envelope_mm": 80.69408082674644,
+        "freeboard_mm": 79.30591917325356,
+        "drain_ID_mm": 53.9,
+        "drain_pitch_pct": 12.0,
+        "HLP46_nu_at_30C_mm2_s": 74.9959639356007,
+        "drain_half_full_L_min": 51.45204700253859,
+        "ideal_free_outlet_empty_s": 1.8867898146908126,
+        "discharge_duration_allowance_s": 0.15,
+        "drain_screen_s": 2.0367898146908128,
+        "drain_verified_on_route": false,
+        "minimum_vent_air_L_min": 653.0,
+        "minimum_clean_vent_equivalent_ID_mm": 20.000493569199467
+      }
+    },
+    "low_BD": {
+      "status": "FAIL",
+      "criteria": {
+        "p1": true,
+        "p3": true,
+        "BD_present": true,
+        "BD_clearance": false,
+        "freeboard": true,
+        "emptying_screen": true,
+        "mounting_evidence": false,
+        "gravity_route_verified": false
+      },
+      "clearance_mm": 250.0
+    }
+  }
+}

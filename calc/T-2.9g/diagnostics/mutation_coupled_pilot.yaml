@@ -1,0 +1,95 @@
+task: T-2.9g
+status: STOP_DIAGNOSTICS
+references:
+  decisions: DECISIONS.md
+  circuit: design/hydraulics/T-2.9c_circuit.yaml
+  interlocks: design/hydraulics/T-2.9c_interlocks.yaml
+  station: design/hydraulics/station.t29c.yaml
+  baseline_params: calc/T-2.9c/params/params.t29c.yaml
+  frame: design/frame.t17d.yaml
+  cover: design/main_cylinder_rear.t22.yaml
+  cover_volume: calc/T-2.9e/diagnostics/t29e_candidate_cover.yaml
+  adverse: calc/T-2.6/sources.yaml
+  previous_review: ops/reports/T-2.9f/r2/GK_review.md
+  md: RE 29406, typical response at X = 150 bar, two flow laws pending confirmation
+  moc_code: calc/T-2.9f/round2_transient.py
+  pilot_code: calc/T-2.9f/diagnostics/pilot_replay.py
+  oil: HLP46 inherited from params.t29c; ASTM D341 interpolation
+  catalogue_confirmation: Parker independent load switching and Bosch Rexroth MD B
+    to A flow, power-loss closing, RV0 T pressure
+  breather: screen using air displacement and a provisional 0.02 bar bound; supplier
+    filter curve pending
+geometry:
+  D1_length_m: 0.01
+  D1_ID_mm: 25.0
+  D1_equivalent_wall_mm: 15.0
+  diffuser_length_m: 0.05
+  diffuser_ID_mm: 200.0
+  diffuser_wall_mm: 2.0
+  diffuser_min_head_mm: 10.0
+  vessel_inner_XYZ_mm:
+  - 260.0
+  - 240.0
+  - 160.0
+  vessel_wall_mm: 1.5
+  floor_slope: 0.12
+  cup_retained_depth_mm: 18.0
+  cup_inside_diameter_mm: 210.0
+  cup_bottom_above_floor_mm: 60.0
+  drain_pitch: 0.12
+  drain_OD_mm: 60.3
+  drain_ID_mm: 53.9
+  drain_sloping_length_m: 2.0
+  trf_length_m: 2.0
+  trf_OD_mm: 60.3
+  trf_ID_mm: 53.9
+  T0_assumed_bottom_z_mm: 120.0
+  BD_assumed_bottom_z_mm: 820.0
+  GC_axis_assumed_z_mm: 450.0
+  T0_delivery_top_above_bottom_mm: 150.0
+  source_of_lengths: inherited 2 m screening envelope, not routed lengths
+  mounting_status: no common assembly datum or verified route
+assumptions:
+  MD_open_ms: 11.0
+  OR8_min_mm: 9.5
+  OR8_max_mm: 9.52
+  design_inflow_L_min: 653
+  power_loss_close_ms: 0.0
+  normal_close_ms: 11.0
+  steel_density_kg_m3: 7850
+  oil_density_kg_m3: 870
+  breather_max_gauge_bar: 0.02
+  detected_blocked_cycles: 1
+  additional_cycle_during_fault_response: 1
+  foam_multiple: 2.0
+  low_level_threshold_cm3: 100.0
+  vent_and_filter_allowance_kg: 0.4
+  weld_and_mount_allowance_kg: 0.6
+  drain_entry_and_support_allowance_kg: 0.5
+  trf_connections_allowance_kg: 0.5
+  prototype_weir_coefficient: 0.55
+  inherited_gate_backpressure_bar: 0.2
+  peak_RV0_L_min: 265
+BD:
+  present: true
+  bottom_z_mm: 820.0
+  T0_max_z_mm: 520.0
+  mounting_confirmed: false
+pilot:
+  independent_unloaders: false
+  sections:
+    PX: XV
+    PXA: XVA
+  manufacturer_confirmation: Parker, independent switching under load
+decompression_path:
+- MD
+- D1
+- OR8
+- diffuser
+- BD
+- gravity
+- T0.deaeration
+RV0_return_path:
+- RV0
+- TRF
+- T0.E

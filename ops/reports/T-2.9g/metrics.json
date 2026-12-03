@@ -1,0 +1,985 @@
+{
+  "status": "DONE",
+  "acceptance": {
+    "dp/dt ≤ 4,40 бар/мс (3,816 л, Ø9,52), Q MD ≤ 1100 л/мин, спуск ≤ 130 мс (3,816 л, Ø9,50)": {
+      "value": {
+        "dp_dt_bar_ms": 4.120051323813652,
+        "Q_MD_L_min": 629.8833695126957,
+        "eject_entry_ms": 126.08981826766255
+      },
+      "limit": {
+        "dp_dt_bar_ms": 4.4,
+        "Q_MD_L_min": 1100,
+        "eject_entry_ms": 130
+      },
+      "pass": true
+    },
+    "P1 ≤ 4,65 бар изб. и P3 (≥ 0,3 бар абс. или схлопывание ≤ 4,65) на участке OR8 → БД во всех сценариях; БД без перелива, слив опорожняет БД ≤ 5,5 с": {
+      "value": {
+        "P1_peak_gauge_bar": 2.7598743571178592,
+        "P3_min_abs_bar": 0.02,
+        "P3_collapse_peak_gauge_bar": 1.9477541467417474,
+        "BD_gross_L": 9.984,
+        "BD_freeboard_mm": 53.357028295977216,
+        "drain_screen_s": 2.2309838348196798,
+        "mounting_confirmed": false
+      },
+      "limit": {
+        "P1_peak_gauge_bar": 4.65,
+        "P3_min_abs_bar": 0.3,
+        "P3_or_collapse_peak_gauge_bar": 4.65,
+        "BD_gross_L": 15,
+        "BD_freeboard_mm_min": 0,
+        "drain_max_s": 5.5
+      },
+      "pass": true
+    },
+    "P2: X150 ≥ 120 бар на всём цикле (крышка и бюджет); RMS с пилотом ≤ 30,0 кВт": {
+      "value": {
+        "X150_min_bar": [
+          130.82757577553807,
+          131.36900274912472
+        ],
+        "RMS_with_pilot_kW": [
+          29.924817046404016,
+          29.84517782354686
+        ]
+      },
+      "limit": {
+        "X150_min_bar": 120,
+        "RMS_max_kW": 30.0
+      },
+      "pass": true
+    },
+    "G-PFACE, G-DOSE, G-CYCLE PASS на обоих params; цикл ≤ 5,98 с; бюджет cap_dead ≥ 5,5 л": {
+      "value": {
+        "cycle_s": [
+          5.945000000000744,
+          5.979750000000806
+        ],
+        "cap_dead_budget_L": 5.89,
+        "cover_gates": {
+          "G-PFACE": "PASS",
+          "G-DOSE": "PASS",
+          "G-CYCLE": "PASS"
+        },
+        "budget_gates": {
+          "G-PFACE": "PASS",
+          "G-DOSE": "PASS",
+          "G-CYCLE": "PASS"
+        }
+      },
+      "limit": {
+        "cycle_s": 5.98,
+        "cap_dead_budget_L_min": 5.5,
+        "gate_status": "PASS"
+      },
+      "pass": true
+    },
+    "ведомость построчно, прирост ≤ 15,0 кг; check_circuit 0 дефектов, мутации пойманы; test_interlocks зелёный; checks PASS на выпуске и FAIL на мутациях": {
+      "value": {
+        "added_mass_kg": 14.947623012374859,
+        "check_circuit_defects": 0,
+        "circuit_mutations_rejected": 236,
+        "test_interlocks_passed": 238,
+        "hydraulic_mutations_rejected": 3
+      },
+      "limit": {
+        "added_mass_kg": 15.0,
+        "check_circuit_defects": 0,
+        "circuit_mutations_rejected": 236,
+        "test_interlocks_passed": 238,
+        "hydraulic_mutations_rejected": 3
+      },
+      "pass": true
+    },
+    "self_check: двойной прогон даёт одинаковые results.json, gates и checks; report.md UTF-8 без «?» и U+FFFD": {
+      "value": {
+        "identical_json_files": 6,
+        "report_utf8": true,
+        "forbidden_codepoints": 0
+      },
+      "limit": {
+        "identical_json_files": 6,
+        "report_utf8": true,
+        "forbidden_codepoints": 0
+      },
+      "pass": true
+    }
+  },
+  "cap_dead_budget_L": 5.89,
+  "station": {
+    "task": "T-2.9g",
+    "status": "ENGINEERING_RELEASE_T29G",
+    "base": "design/hydraulics/station.t29c.yaml",
+    "base_mass_kg": 1651.0017123970388,
+    "mass_kg": 1665.9493354094136,
+    "added_mass_kg": 14.947623012374859,
+    "baseline_reconciliation_kg": 0.0,
+    "TF_oil_L": 58.26,
+    "TF_gross_L": 83.26,
+    "no_credit_for_TRF": true,
+    "added_mass_limit_kg": 15.0,
+    "added_mass_reserve_kg": 0.052376987625141425,
+    "gravity_tube_length_m": 2.311709558763139,
+    "gravity_tube_mass_kg_per_m": 1.3070596235260334,
+    "TRF_velocity_at_265_L_min_m_s": 1.9356516933074153,
+    "TRF_straight_pipe_drop_at_265_L_min_bar": 0.02116669029668417
+  },
+  "gates": {
+    "cover": {
+      "cap_dead_L": 3.8158659398618378,
+      "cycle_s": 5.945000000000744,
+      "rms_kW": 29.92481704640402,
+      "physical_min_unload_s": 0.19068206211847952,
+      "unload_s": 0.2,
+      "binding": "allowance",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 54.74018412816215,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 502.60723296881855,
+      "gate_status": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "t_entry_max_ms": 126.08981826766255,
+      "MOC_qualified_unload_s": 0.197
+    },
+    "budget": {
+      "cap_dead_L": 5.89,
+      "cycle_s": 5.979750000000806,
+      "rms_kW": 29.786861430294387,
+      "physical_min_unload_s": 0.20477290207940868,
+      "unload_s": 0.211,
+      "binding": "physics",
+      "fill_routes_admissible": true,
+      "TF_min_oil_L": 57.851385218369394,
+      "status": "PASS",
+      "failed_checks": [],
+      "throughput_kg_h": 499.6864417408081,
+      "gate_status": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "t_entry_max_ms": 140.18075344494085,
+      "MOC_qualified_unload_s": 0.211
+    }
+  },
+  "pilot": {
+    "cover": {
+      "status": "PASS",
+      "X150_min_bar": 130.82757577553807,
+      "RMS_with_pilot_kW": 29.924817046404016,
+      "limits": {
+        "X150_min_bar": 120.0,
+        "RMS_max_kW": 30.0
+      },
+      "minimum_oil_margin_to_120_L": 0.4853849899092548,
+      "independent_unloaders": true,
+      "scope": "T-2.9g"
+    },
+    "budget": {
+      "status": "PASS",
+      "X150_min_bar": 131.36900274912472,
+      "RMS_with_pilot_kW": 29.84517782354686,
+      "limits": {
+        "X150_min_bar": 120.0,
+        "RMS_max_kW": 30.0
+      },
+      "minimum_oil_margin_to_120_L": 0.5078615879925295,
+      "independent_unloaders": true,
+      "scope": "T-2.9g"
+    }
+  },
+  "tank": {
+    "discharge_L": {
+      "cover": 0.680233731007476,
+      "budget": 0.7596053953710211
+    },
+    "gross_box_L": 9.984,
+    "usable_active_capacity_L": 7.987110937895106,
+    "mirror_max_m2": 0.0624,
+    "retained_cup_L": 0.6234490621048944,
+    "blocked_cycles": 2,
+    "blocked_oil_L": 1.619210790742042,
+    "standby_low_threshold_L": 0.1,
+    "blocked_oil_level_mm": 41.54889087727632,
+    "foam_reserved_L": 3.0384215814840845,
+    "oil_foam_and_internals_envelope_mm": 106.64297170402278,
+    "freeboard_mm": 53.357028295977216,
+    "drain_ID_mm": 52.0,
+    "drain_pitch_pct": 12.0,
+    "HLP46_nu_at_30C_mm2_s": 74.9959639356007,
+    "drain_half_full_L_min": 46.26326706175659,
+    "ideal_free_outlet_empty_s": 2.08098383481968,
+    "emptying_residual_L": 0.01,
+    "cold_film_drain_s": 1.543532229715398,
+    "discharge_duration_allowance_s": 0.15,
+    "drain_screen_s": 2.2309838348196798,
+    "submerged_tail_capacity_L_min": 68.06754359856745,
+    "tail_vent_above_T0_max_mm": 61.709558763138716,
+    "minimum_delivery_submergence_mm": 56.34920634920638,
+    "mounting_confirmed": false,
+    "minimum_vent_air_L_min": 653.0,
+    "minimum_clean_vent_equivalent_ID_mm": 20.000493569199467
+  },
+  "mounting": {
+    "verified_relative_geometry": {
+      "frame_upper_height_mm": 850,
+      "rear_cover_projection_from_mount_mm": 542.0,
+      "cover_OD_mm": 520.0,
+      "T0_outer_dimensions_mm": [
+        900,
+        700,
+        400
+      ],
+      "T0_nominal_level_flat_mm": 301.58730158730157,
+      "T0_high_trip_level_flat_mm": 325.3968253968254,
+      "T0_min_level_lower_bound_mm": 206.34920634920636,
+      "T0_max_level_upper_bound_mm": 400
+    },
+    "assumed_floor_datum": {
+      "GC_axis_z_mm": 450.0,
+      "cover_crown_z_mm": 710.0,
+      "T0_bottom_z_mm": 120.0,
+      "T0_max_z_mm": 520.0,
+      "BD_bottom_z_mm": 820.0,
+      "BD_clearance_over_T0_max_mm": 300.0,
+      "BD_top_z_mm": 980.0,
+      "required_OR8_outlet_z_mm": 938.0,
+      "T0_delivery_top_z_mm": 270.0,
+      "T0_delivery_submergence_min_mm": 56.34920634920638,
+      "drain_sloping_drop_mm": 238.29044123686128,
+      "drain_vented_tail_m": 0.3117095587631387,
+      "drain_tail_vent_z_mm": 581.7095587631387,
+      "drain_tail_vent_above_T0_max_mm": 61.709558763138716
+    },
+    "confirmed": false,
+    "missing_mounting_data": [
+      "Floor datum and rear-cover/MD block location, elevation and installation clearances",
+      "Station skid and T0 3D location, bottom elevation, baffles and inlet envelope",
+      "BD support envelope, common datum, RV0 and gravity line routed lengths"
+    ]
+  },
+  "trf": {
+    "status": "PASS",
+    "scope": "T-2.9g",
+    "P1_peak_gauge_bar": 2.7598743571178592,
+    "P3_min_abs_bar": 0.02,
+    "P3_collapse_peak_gauge_bar": 1.9477541467417474,
+    "limits": {
+      "P1_peak_gauge_bar": 4.65,
+      "P3_abs_bar": 0.3,
+      "P3_collapse_gauge_bar": 4.65,
+      "BD_clearance_mm": 300.0,
+      "emptying_s": 5.5
+    },
+    "BD_clearance_mm": 300.0,
+    "mounting_confirmed": false,
+    "diffuser_strength": {
+      "hoop_MPa": 23.25,
+      "inlet_face_MPa": 139.5,
+      "minimum_yield_MPa": 235.0,
+      "yield_factor": 1.6845878136200716
+    },
+    "criteria": {
+      "p1": true,
+      "p3": true,
+      "BD_present": true,
+      "LP_route": true,
+      "RV0_separate": true,
+      "diffuser_support": true,
+      "BD_clearance": true,
+      "freeboard": true,
+      "foam_reserve": true,
+      "breather_capacity": true,
+      "drain_geometry": true,
+      "tail_no_backwater": true,
+      "emptying_screen": true
+    },
+    "storage": {
+      "discharge_L": {
+        "cover": 0.680233731007476,
+        "budget": 0.7596053953710211
+      },
+      "gross_box_L": 9.984,
+      "usable_active_capacity_L": 7.987110937895106,
+      "mirror_max_m2": 0.0624,
+      "retained_cup_L": 0.6234490621048944,
+      "blocked_cycles": 2,
+      "blocked_oil_L": 1.619210790742042,
+      "standby_low_threshold_L": 0.1,
+      "blocked_oil_level_mm": 41.54889087727632,
+      "foam_reserved_L": 3.0384215814840845,
+      "oil_foam_and_internals_envelope_mm": 106.64297170402278,
+      "freeboard_mm": 53.357028295977216,
+      "drain_ID_mm": 52.0,
+      "drain_pitch_pct": 12.0,
+      "HLP46_nu_at_30C_mm2_s": 74.9959639356007,
+      "drain_half_full_L_min": 46.26326706175659,
+      "ideal_free_outlet_empty_s": 2.08098383481968,
+      "emptying_residual_L": 0.01,
+      "cold_film_drain_s": 1.543532229715398,
+      "discharge_duration_allowance_s": 0.15,
+      "drain_screen_s": 2.2309838348196798,
+      "submerged_tail_capacity_L_min": 68.06754359856745,
+      "tail_vent_above_T0_max_mm": 61.709558763138716,
+      "minimum_delivery_submergence_mm": 56.34920634920638,
+      "mounting_confirmed": false,
+      "minimum_vent_air_L_min": 653.0,
+      "minimum_clean_vent_equivalent_ID_mm": 20.000493569199467
+    }
+  },
+  "opening_comparison": {
+    "cap_case": "budget",
+    "profile": "linear_flow",
+    "temperature_C": 30,
+    "hand_delta_bar": 0.02748186076175742,
+    "MOC_delta_bar": 0.26294792767112823,
+    "difference_pct": 89.54855396459739
+  },
+  "adverse": {
+    "t29c": {
+      "result": {
+        "cap_dead_L": 0.8,
+        "cycle_s": 6.21062500000086,
+        "rms_kW": 29.194587871550617,
+        "physical_min_unload_s": 0.21017350253600947,
+        "unload_s": 0.25,
+        "binding": "physics",
+        "fill_routes_admissible": true,
+        "TF_min_oil_L": 50.21638521836939,
+        "status": "FAIL",
+        "failed_checks": [
+          "cycle_time_limit"
+        ],
+        "throughput_kg_h": 481.1109992954954
+      },
+      "phases_s": {
+        "prefill": 0.4675000000000211,
+        "regen": 0.4050000000000633,
+        "press": 1.2537499999998225,
+        "gate_open": 0.1562499999999689,
+        "eject": 0.49000000000019917,
+        "return": 0.9487500000004854,
+        "hold": 0.2999999999999403,
+        "unload": 0.24999999999995026,
+        "feed": 0.6400000000003274
+      },
+      "delta_cycle_s": 0.0,
+      "delta_phases_s": {
+        "prefill": 0.0,
+        "regen": 0.0,
+        "press": 0.0,
+        "gate_open": 0.0,
+        "eject": 0.0,
+        "return": 0.0,
+        "hold": 0.0,
+        "unload": 0.0,
+        "feed": 0.0
+      }
+    },
+    "t29e_budget": {
+      "result": {
+        "cap_dead_L": 6.162827941240543,
+        "cycle_s": 6.278125000000895,
+        "rms_kW": 29.45454065897965,
+        "physical_min_unload_s": 0.2220026597367728,
+        "unload_s": 0.25,
+        "binding": "physics",
+        "fill_routes_admissible": true,
+        "TF_min_oil_L": 58.260627130230205,
+        "status": "FAIL",
+        "failed_checks": [
+          "cycle_time_limit"
+        ],
+        "throughput_kg_h": 475.9382777500566
+      },
+      "phases_s": {
+        "prefill": 0.4675000000000211,
+        "regen": 0.4112500000000643,
+        "press": 1.308124999999807,
+        "gate_open": 0.1562499999999689,
+        "eject": 0.4900000000002471,
+        "return": 0.9487500000004854,
+        "hold": 0.2999999999999403,
+        "unload": 0.24999999999995026,
+        "feed": 0.6400000000003274
+      },
+      "delta_cycle_s": 0.06750000000003453,
+      "delta_phases_s": {
+        "prefill": 0.0,
+        "regen": 0.006250000000000977,
+        "press": 0.05437499999998452,
+        "gate_open": 0.0,
+        "eject": 4.796163466380676e-14,
+        "return": 0.0,
+        "hold": 0.0,
+        "unload": 0.0,
+        "feed": 0.0
+      }
+    },
+    "cover": {
+      "result": {
+        "cap_dead_L": 3.8158659398618378,
+        "cycle_s": 6.247500000000879,
+        "rms_kW": 29.386277530703943,
+        "physical_min_unload_s": 0.20568052764311828,
+        "unload_s": 0.25,
+        "binding": "physics",
+        "fill_routes_admissible": true,
+        "TF_min_oil_L": 54.74018412816215,
+        "status": "FAIL",
+        "failed_checks": [
+          "cycle_time_limit"
+        ],
+        "throughput_kg_h": 478.2713085233421
+      },
+      "phases_s": {
+        "prefill": 0.4675000000000211,
+        "regen": 0.4087500000000639,
+        "press": 1.283124999999814,
+        "gate_open": 0.1562499999999689,
+        "eject": 0.49000000000022537,
+        "return": 0.9487500000004854,
+        "hold": 0.2999999999999403,
+        "unload": 0.24999999999995026,
+        "feed": 0.6400000000003274
+      },
+      "delta_cycle_s": 0.036875000000018865,
+      "delta_phases_s": {
+        "prefill": 0.0,
+        "regen": 0.003750000000000586,
+        "press": 0.02937499999999149,
+        "gate_open": 0.0,
+        "eject": 2.6201263381153694e-14,
+        "return": 0.0,
+        "hold": 0.0,
+        "unload": 0.0,
+        "feed": 0.0
+      }
+    },
+    "budget": {
+      "result": {
+        "cap_dead_L": 5.89,
+        "cycle_s": 6.273125000000892,
+        "rms_kW": 29.450243101537676,
+        "physical_min_unload_s": 0.2197753165960079,
+        "unload_s": 0.25,
+        "binding": "physics",
+        "fill_routes_admissible": true,
+        "TF_min_oil_L": 57.851385218369394,
+        "status": "FAIL",
+        "failed_checks": [
+          "cycle_time_limit"
+        ],
+        "throughput_kg_h": 476.3176247882156
+      },
+      "phases_s": {
+        "prefill": 0.4675000000000211,
+        "regen": 0.4112500000000643,
+        "press": 1.3037499999998081,
+        "gate_open": 0.1562499999999689,
+        "eject": 0.4900000000002436,
+        "return": 0.9487500000004854,
+        "hold": 0.2999999999999403,
+        "unload": 0.24999999999995026,
+        "feed": 0.6400000000003274
+      },
+      "delta_cycle_s": 0.06250000000003197,
+      "delta_phases_s": {
+        "prefill": 0.0,
+        "regen": 0.006250000000000977,
+        "press": 0.04999999999998561,
+        "gate_open": 0.0,
+        "eject": 4.440892098500626e-14,
+        "return": 0.0,
+        "hold": 0.0,
+        "unload": 0.0,
+        "feed": 0.0
+      }
+    }
+  },
+  "mass_delta_kg_by_row": {
+    "T25-TF_dry": 1.5046153846153913,
+    "T25-TF_oil": 2.836199999999998,
+    "T29G-BD-shell": 3.35352,
+    "T29G-BD-cup": 0.7172303130085733,
+    "T29G-BD-oil": 0.5424006840312582,
+    "T29G-BD-mounts": 0.6,
+    "T29G-diffuser": 1.0102060372838484,
+    "T29G-gravity": 3.0215422255784814,
+    "T29G-gravity-oil": 0.4619083678573073,
+    "T29G-gravity-mount": 0.5,
+    "T29G-vent": 0.4,
+    "T29G-TRF-tube": 0.0,
+    "T29G-TRF-oil": 0.0,
+    "T29G-TRF-mount": 0.0,
+    "T29G-XV-XVA": 0.0,
+    "T29G-OR8-D1": 0.0
+  },
+  "mutations": {
+    "coupled_pilot": {
+      "status": "FAIL",
+      "X150_min_bar": null,
+      "RMS_with_pilot_kW": 29.924817046404016,
+      "limits": {
+        "X150_min_bar": 120.0,
+        "RMS_max_kW": 30.0
+      },
+      "minimum_oil_margin_to_120_L": -24.44490304134856,
+      "independent_unloaders": false,
+      "scope": "T-2.9g"
+    },
+    "no_BD": {
+      "status": "FAIL",
+      "scope": "T-2.9g",
+      "P1_peak_gauge_bar": 13.097712810290624,
+      "P3_min_abs_bar": 0.02,
+      "P3_collapse_peak_gauge_bar": 7.069352473700978,
+      "limits": {
+        "P1_peak_gauge_bar": 4.65,
+        "P3_abs_bar": 0.3,
+        "P3_collapse_gauge_bar": 4.65,
+        "BD_clearance_mm": 300.0,
+        "emptying_s": 5.5
+      },
+      "BD_clearance_mm": 300.0,
+      "mounting_confirmed": false,
+      "diffuser_strength": {
+        "hoop_MPa": 25.0,
+        "inlet_face_MPa": 150.0,
+        "minimum_yield_MPa": 235.0,
+        "yield_factor": 1.5666666666666667
+      },
+      "criteria": {
+        "p1": false,
+        "p3": false,
+        "BD_present": false,
+        "LP_route": false,
+        "RV0_separate": true,
+        "diffuser_support": true,
+        "BD_clearance": true,
+        "freeboard": true,
+        "foam_reserve": true,
+        "breather_capacity": true,
+        "drain_geometry": true,
+        "tail_no_backwater": true,
+        "emptying_screen": true
+      },
+      "storage": {
+        "discharge_L": {
+          "input": 0.680233731007476
+        },
+        "gross_box_L": 9.984,
+        "usable_active_capacity_L": 7.987110937895106,
+        "mirror_max_m2": 0.0624,
+        "retained_cup_L": 0.6234490621048944,
+        "blocked_cycles": 2,
+        "blocked_oil_L": 1.4604674620149518,
+        "standby_low_threshold_L": 0.1,
+        "blocked_oil_level_mm": 39.00492727588064,
+        "foam_reserved_L": 2.720934924029904,
+        "oil_foam_and_internals_envelope_mm": 99.01108089983573,
+        "freeboard_mm": 60.98891910016427,
+        "drain_ID_mm": 52.0,
+        "drain_pitch_pct": 12.0,
+        "HLP46_nu_at_30C_mm2_s": 74.9959639356007,
+        "drain_half_full_L_min": 46.26326706175659,
+        "ideal_free_outlet_empty_s": 1.9780447427178733,
+        "emptying_residual_L": 0.01,
+        "cold_film_drain_s": 1.4405931101928922,
+        "discharge_duration_allowance_s": 0.15,
+        "drain_screen_s": 2.1280447427178735,
+        "submerged_tail_capacity_L_min": 68.06754359856745,
+        "tail_vent_above_T0_max_mm": 61.709558763138716,
+        "minimum_delivery_submergence_mm": 56.34920634920638,
+        "mounting_confirmed": false,
+        "minimum_vent_air_L_min": 653.0,
+        "minimum_clean_vent_equivalent_ID_mm": 20.000493569199467
+      }
+    },
+    "low_BD": {
+      "status": "FAIL",
+      "criteria": {
+        "BD_clearance": false
+      },
+      "clearance_mm": 250.0
+    }
+  },
+  "inherited_ZSF": {
+    "cover": {
+      "opening": {
+        "unload_end_s": 3.428124999999873,
+        "return_motion_start_s": 4.281249999999903,
+        "opening_window_s": 0.8531250000000301,
+        "opening_budget_s": 0.42656250000001505,
+        "pilot_valve_and_feedback_response_s": 0.05,
+        "pilot_supply_floor_bar": 120,
+        "pilot_chamber_ceiling_bar": 21.001257861635217,
+        "d00_min_drop_bar": 93.99874213836478,
+        "d00_min_flow_L_min": 4.156318063552872,
+        "d00_min_cd_for_window": 0.5922893053292425,
+        "pilot_fill_volume_cm3": 25.75,
+        "t_open_s_lower": 0.17484342207767378,
+        "t_open_s_upper": 0.42172323589675303,
+        "latest_full_open_s": 3.849848235896626,
+        "half_window_margin_s": 0.00483926410326202,
+        "added_cycle_s": 0.0
+      },
+      "closure": {
+        "pilot_throttle_d_mm": 1.35,
+        "t_close_s_min": 0.08300810591905708,
+        "t_close_s_max": 0.9606161925654964,
+        "t_min_required_s": 0.0369,
+        "t_min_cavitation_for_profile_s": 0.023624981689453123,
+        "t_min_surge_for_profile_s": 0.001017510986328125,
+        "t_close_s_required_with_margin": 0.0738,
+        "t_close_s_min_at_diameter_tolerance": 0.08060220205524084,
+        "t_close_s_max_at_diameter_tolerance": 0.9897241285265516,
+        "piston_linear_decel_s": 0.086,
+        "normal_from_stop_to_seat_upper_s": 1.0106161925654964,
+        "normal_braking_before_pilot_release": {
+          "min_abs_portA_bar": 1.3800854957058781,
+          "surge_portA_bar": 1.0044666596772966,
+          "surge_TF_bar": 0.7621716361890352
+        },
+        "time_from_return_end_to_next_prefill_command_s": 1.320625000000345,
+        "time_from_return_end_to_next_press_command_s": 2.370625000000439,
+        "surge_portA_bar": 1.421949910866978,
+        "min_abs_portA_bar": 1.3711839957208012,
+        "surge_sideB_bar_fixed_chamber_screen": 2.4190463363803314,
+        "chamber_B_peak_bar": 2.469101551934842,
+        "coupled_return_stop": {
+          "hot": {
+            "brake_complete_s": 0.1360194573377625,
+            "t_close_s": 0.49765000000000004,
+            "peak_pilot_force_equivalent_bar": 10.209188841782023,
+            "chamber_B_peak_bar": 1.7104725724421908,
+            "min_abs_portA_bar": 1.4482802525134233,
+            "surge_portA_bar": 1.1532365150022619,
+            "surge_TF_bar": 0.9100173734715513
+          },
+          "cold": {
+            "brake_complete_s": 0.1360194573377625,
+            "t_close_s": 0.47935,
+            "peak_pilot_force_equivalent_bar": 14.134626914341878,
+            "chamber_B_peak_bar": 2.469101551934842,
+            "min_abs_portA_bar": 1.450458386293504,
+            "surge_portA_bar": 1.159255917509845,
+            "surge_TF_bar": 0.9100362865672995
+          }
+        },
+        "surge_sideB_bar_instantaneous_reference": 42.4,
+        "mesh_delta_bar": 1.654181138954769e-05,
+        "cases": {
+          "fastest_assumed_load": {
+            "t_close_s": 0.08300810591905708,
+            "initial_drive_bar": 202.21459119496856,
+            "final_drive_bar": 198.51647798742138,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.02075202647976427,
+                0.7491348175330036
+              ],
+              [
+                0.04150405295952854,
+                0.4988464233773384
+              ],
+              [
+                0.06225607943929281,
+                0.24913481753298708
+              ],
+              [
+                0.08300810591905708,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.3711839957208012,
+            "surge_portA_bar": 0.8831534340632888,
+            "surge_TF_bar": 0.7578744291008035
+          },
+          "hot_full_flow": {
+            "t_close_s": 0.4188366641575679,
+            "initial_drive_bar": 9.827498742138363,
+            "final_drive_bar": 6.129385534591194,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.10470916603939197,
+                0.7279729627956457
+              ],
+              [
+                0.20941833207878394,
+                0.4706306170608608
+              ],
+              [
+                0.3141274981181759,
+                0.2279729627956456
+              ],
+              [
+                0.4188366641575679,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.5483166005800304,
+            "surge_portA_bar": 1.421949910866978,
+            "surge_TF_bar": 1.3132367875559912
+          },
+          "cold_full_flow": {
+            "t_close_s": 0.3603005229168468,
+            "initial_drive_bar": 12.564124528301887,
+            "final_drive_bar": 8.866011320754717,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0900751307292117,
+                0.733699666642263
+              ],
+              [
+                0.1801502614584234,
+                0.478266222189683
+              ],
+              [
+                0.2702253921876351,
+                0.23369966664226263
+              ],
+              [
+                0.3603005229168468,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.5417698947330483,
+            "surge_portA_bar": 1.2945975048455813,
+            "surge_TF_bar": 1.2026805717767497
+          },
+          "zero_flow_slow": {
+            "t_close_s": 0.9606161925654964,
+            "initial_drive_bar": 5.787421383647799,
+            "final_drive_bar": 2.7937106918238994,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.2401540481413741,
+                0.7162325212808212
+              ],
+              [
+                0.4803080962827482,
+                0.45497669504109506
+              ],
+              [
+                0.7204621444241223,
+                0.2162325212808212
+              ],
+              [
+                0.9606161925654964,
+                0.0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "budget": {
+      "opening": {
+        "unload_end_s": 3.46287499999991,
+        "return_motion_start_s": 4.315999999999965,
+        "opening_window_s": 0.853125000000055,
+        "opening_budget_s": 0.4265625000000275,
+        "pilot_valve_and_feedback_response_s": 0.05,
+        "pilot_supply_floor_bar": 120,
+        "pilot_chamber_ceiling_bar": 21.001257861635217,
+        "d00_min_drop_bar": 93.99874213836478,
+        "d00_min_flow_L_min": 4.156318063552872,
+        "d00_min_cd_for_window": 0.592289305329223,
+        "pilot_fill_volume_cm3": 25.75,
+        "t_open_s_lower": 0.17484342207767378,
+        "t_open_s_upper": 0.42172323589675303,
+        "latest_full_open_s": 3.884598235896663,
+        "half_window_margin_s": 0.004839264103274454,
+        "added_cycle_s": 0.0
+      },
+      "closure": {
+        "pilot_throttle_d_mm": 1.35,
+        "t_close_s_min": 0.08300810591905708,
+        "t_close_s_max": 0.9606161925654964,
+        "t_min_required_s": 0.0369,
+        "t_min_cavitation_for_profile_s": 0.023624981689453123,
+        "t_min_surge_for_profile_s": 0.001017510986328125,
+        "t_close_s_required_with_margin": 0.0738,
+        "t_close_s_min_at_diameter_tolerance": 0.08060220205524084,
+        "t_close_s_max_at_diameter_tolerance": 0.9897241285265516,
+        "piston_linear_decel_s": 0.086,
+        "normal_from_stop_to_seat_upper_s": 1.0106161925654964,
+        "normal_braking_before_pilot_release": {
+          "min_abs_portA_bar": 1.3800854957058781,
+          "surge_portA_bar": 1.0044666596772966,
+          "surge_TF_bar": 0.7621716361890352
+        },
+        "time_from_return_end_to_next_prefill_command_s": 1.320625000000345,
+        "time_from_return_end_to_next_press_command_s": 2.37562500000044,
+        "surge_portA_bar": 1.421949910866978,
+        "min_abs_portA_bar": 1.3711839957208012,
+        "surge_sideB_bar_fixed_chamber_screen": 2.4190463363803314,
+        "chamber_B_peak_bar": 2.468943378392874,
+        "coupled_return_stop": {
+          "hot": {
+            "brake_complete_s": 0.1360194573377625,
+            "t_close_s": 0.49765000000000004,
+            "peak_pilot_force_equivalent_bar": 10.208997276972216,
+            "chamber_B_peak_bar": 1.7104302076493285,
+            "min_abs_portA_bar": 1.4492327217781835,
+            "surge_portA_bar": 1.1554863204532082,
+            "surge_TF_bar": 0.9100275058390035
+          },
+          "cold": {
+            "brake_complete_s": 0.1360194573377625,
+            "t_close_s": 0.47935,
+            "peak_pilot_force_equivalent_bar": 14.133833326659618,
+            "chamber_B_peak_bar": 2.468943378392874,
+            "min_abs_portA_bar": 1.4528400223880529,
+            "surge_portA_bar": 1.1625100526430687,
+            "surge_TF_bar": 0.9100569537002277
+          }
+        },
+        "surge_sideB_bar_instantaneous_reference": 42.4,
+        "mesh_delta_bar": 1.654181138954769e-05,
+        "cases": {
+          "fastest_assumed_load": {
+            "t_close_s": 0.08300810591905708,
+            "initial_drive_bar": 202.21459119496856,
+            "final_drive_bar": 198.51647798742138,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.02075202647976427,
+                0.7491348175330036
+              ],
+              [
+                0.04150405295952854,
+                0.4988464233773384
+              ],
+              [
+                0.06225607943929281,
+                0.24913481753298708
+              ],
+              [
+                0.08300810591905708,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.3711839957208012,
+            "surge_portA_bar": 0.8831534340632888,
+            "surge_TF_bar": 0.7578744291008035
+          },
+          "hot_full_flow": {
+            "t_close_s": 0.4188366641575679,
+            "initial_drive_bar": 9.827498742138363,
+            "final_drive_bar": 6.129385534591194,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.10470916603939197,
+                0.7279729627956457
+              ],
+              [
+                0.20941833207878394,
+                0.4706306170608608
+              ],
+              [
+                0.3141274981181759,
+                0.2279729627956456
+              ],
+              [
+                0.4188366641575679,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.5483166005800304,
+            "surge_portA_bar": 1.421949910866978,
+            "surge_TF_bar": 1.3132367875559912
+          },
+          "cold_full_flow": {
+            "t_close_s": 0.3603005229168468,
+            "initial_drive_bar": 12.564124528301887,
+            "final_drive_bar": 8.866011320754717,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0900751307292117,
+                0.733699666642263
+              ],
+              [
+                0.1801502614584234,
+                0.478266222189683
+              ],
+              [
+                0.2702253921876351,
+                0.23369966664226263
+              ],
+              [
+                0.3603005229168468,
+                0.0
+              ]
+            ],
+            "min_abs_portA_bar": 1.5417698947330483,
+            "surge_portA_bar": 1.2945975048455813,
+            "surge_TF_bar": 1.2026805717767497
+          },
+          "zero_flow_slow": {
+            "t_close_s": 0.9606161925654964,
+            "initial_drive_bar": 5.787421383647799,
+            "final_drive_bar": 2.7937106918238994,
+            "profile": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.2401540481413741,
+                0.7162325212808212
+              ],
+              [
+                0.4803080962827482,
+                0.45497669504109506
+              ],
+              [
+                0.7204621444241223,
+                0.2162325212808212
+              ],
+              [
+                0.9606161925654964,
+                0.0
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}
