@@ -1,0 +1,101 @@
+id: T-0.4c
+stage: S2-tool
+role: TOOL-CALC            # TOOLS: инструмент гейта, изменение ops/gates/** разрешено (allow_protected)
+backend: bos               # резерв: voh, alm; запуск строго по одному (песочница Windows, 1909)
+effort: high
+objective: >
+  G-CYCLE: перенести в гейт проверки, которые для T-2.9f/T-2.9g шли вне гейта скриптами исполнителя
+  (calc/T-2.9g/checks/pilot_check.py, trf_check.py; D-OP-30 п. 5, D-GK-37 «замечание к T-0.4c»), независимой
+  реализацией в ops/gates/cycle_model. Три новых проверки G-CYCLE: (1) давление пилота X150 ≥ pilot.low_bar на всём
+  периодическом цикле с потребителями (XZV и др.), утечками, сдвигами и режимом секций XV/XVA — без упора в нижний предел
+  модели; (2) тракт декомпрессии высокого давления: max dp/dt полости при фактическом объёме и верхнем допуске диаметра
+  ≤ 4,40 бар/мс (D-GK-33), Q через каждый элемент ≤ Q_max (MD 1100 л/мин при 5 бар до подтверждения изготовителя), с учётом
+  заряда пустых объёмов между элементами (урок T-2.9f, D-GK-35); (3) сторона низкого давления после OR8: пик P1 ≤ 4,65 бар изб.,
+  разрыв столба P3 — минимум ≥ 0,3 бар абс. или пик схлопывания ≤ 4,65 бар изб. Гейт не ослаблять, критерии не менять,
+  цикл и RMS действующих params не менять.
+inputs:
+  - DECISIONS.md                           # D-GK-29, D-GK-33, D-GK-34, D-GK-35, D-GK-36, D-GK-37, D-OP-29, D-OP-30, D-OP-32
+  - ops/reports/T-2.9g/VER_opus.md, ops/reports/T-2.9g/checks.pilot.cover.json, ops/reports/T-2.9g/checks.trf.json  # числа-эталоны, JSON читать скриптом по ключам
+  - ops/reports/T-2.9f/r2/GK_review.md     # почему OR8 у бака (линия D1) недопустим: заряд пустой D1
+  - ops/gates/calc_gates.py, ops/gates/cycle_model/*.py   # pilot.shaft_balance, decompression.pressure_decay, qualification.MINIMUMS
+  - calc/T-2.9g/checks/pilot_check.py, calc/T-2.9g/checks/trf_check.py, calc/T-2.9g/diagnostics/pilot_replay.py, calc/T-2.9g/hydraulics.py, calc/T-2.9g/plant.py, calc/T-2.9g/release.py  # только читать как описание методики; гейт их не импортирует и не копирует код
+  - calc/T-2.9g/sources.yaml, calc/T-2.9f/sources.yaml, calc/T-2.9c/sources.yaml   # источники чисел
+  - calc/T-2.9g/release_checks/*.yaml      # mutation_coupled_pilot, mutation_low_BD, mutation_no_BD, trf_cases
+  - calc/T-2.9f/diagnostics/*.yaml, calc/T-2.9f/diagnostics/circuit.t29c.json   # T-2.9f: OR8 у бака, линия D1
+  - design/hydraulics/T-2.9g_circuit.yaml  # только разделы elements MD/OR8/BD/диффузор/самотёк, lines тракта декомпрессии, pilot_control, requirements; читать скриптом по ключам (файл ~5000 строк)
+  - design/hydraulics/T-2.9g_interlocks.yaml, design/hydraulics/T-2.9c_interlocks.yaml   # XZV, pilot_reservation
+  - design/hydraulics/T-2.9c_circuit.yaml  # TRF T-2.9c (длинная линия низкого давления под напором)
+  - design/params.schema.yaml, design/params.t22d.yaml, calc/T-2.6/params/params.t26a.yaml
+  - calc/T-2.9g/params/params.t29g_cover.yaml, calc/T-2.9g/params/params.t29g_budget.yaml, calc/T-2.9c/params/params.t29c.yaml, calc/T-2.2k/params/params.t22k.yaml
+  - ops/calibration/**, tests/ops/test_calc_gates.py, tests/ops/test_cycle_model.py
+  - ops/criteria/design_criteria.yaml      # только читать
+reference_values:                          # регрессия и мутации, не входы гейта
+  T-2.9g_cover: {params: calc/T-2.9g/params/params.t29g_cover.yaml, cycle_s: 5.945, rms_kW: 29.925, X150_min_bar: 130.8, dp_dt_bar_ms_no_ramp: 4.30, Q_MD_L_min: [630, 653], P1_bar: 2.76, P3_collapse_bar: 1.95}
+  T-2.9g_budget: {params: calc/T-2.9g/params/params.t29g_budget.yaml, cycle_s: 5.97975, rms_kW: 29.787, X150_min_bar: 131.4}
+  T-2.9f_D1: {source: "calc/T-2.9f/diagnostics + ops/reports/T-2.9f/r2", expected: "FAIL dp/dt (8,58 > 4,40) и Q MD (1322 > 1100)"}
+  T-2.9c_TRF: {params: calc/T-2.9c/params/params.t29c.yaml, expected: "FAIL стороны низкого давления — схлопывание столба TRF (D-GK-35: 10,18 бар при потере питания, 19,96 при мгновенном открытии > 4,65)"}
+  T-2.9g_coupled_pilot: {params: calc/T-2.9g/release_checks/mutation_coupled_pilot.yaml, expected: "FAIL X150 (связанные разгрузчики, D-GK-34: ~100 бар — нижний предел модели)"}
+  T-2.2d: {params: design/params.t22d.yaml, cycle_s: 5.62375, expected: "честный результат новых проверок, в отчёте"}
+  A: {params: calc/T-2.6/params/params.t26a.yaml, cycle_s: 5.905, expected: "честный результат новых проверок, в отчёте"}
+methods:
+  - "Общее: новые проверки — отдельные ключи checks G-CYCLE (pilot_x150_replay, decompression_hp_dp_dt, decompression_hp_flow, decompression_lp_column) и раздел details; модель цикла, cycle_s и RMS не меняются. Каждый порог — именованная константа в коде с источником в комментарии (D-запись или файл:ключ). Входы — из params по design/params.schema.yaml; любое отсутствующее обязательное поле, неизвестный kind/topology или незаполненный источник → FAIL cycle_model_inputs_qualified с именем поля (не WARN, не значение по умолчанию). Импорт и копирование кода calc/** запрещены; методы описаны ниже и в report.md формулами."
+  - "(1) Пилот X150: replay баланса гидроаккумулятора пилота (политропа, n, газовый объём, precharge) на периодическом цикле, сетки 0,625 и 0,3125 мс, ≥ 600 циклов или до доказанной периодичности; потребители — явный список cycle_model.pilot.consumers [{name, command, volume_L, source}] (XZV, сдвиги золотников, DFE1Z, MF, регенерация — что сейчас свёрнуто в shift_L, разнести по командам; суммарный объём не меньше прежнего), утечки по рельсам как сейчас, горячий коэффициент; секции cycle_model.pilot.sections {PX: XV, PXA: XVA} и independent_unloaders (true — каждая секция заряжает независимо по приоритету charge_priority T-2.9g_circuit.pilot_control; false — связанные разгрузчики, общий режим). Проверка: min X150 ≥ pilot.low_bar (D-OP-30 п. 2: X150 ≥ 120); если запас масла в аккумуляторе доходит до нуля или давление до precharge (нижний предел модели) в любом цикле — FAIL с флагом model_floor_reached, число не обрезать; устойчивый дефицит (запас падает от цикла к циклу) — FAIL. RMS с пилотом — тот же, что в G-CYCLE (не новый расчёт мощности; если replay даёт другую RMS — stop_and_ask)."
+  - "(2) Тракт высокого давления: сосредоточенная модель (узлы — полость и каждый объём линии между элементами пути, объём узла V_i с податливостью V_i/E_oil·K_eff, начальное давление в промежуточных узлах — противодавление, в полости — p_start по модели press), элементы — квадратичные сопротивления (дроссель Cd·π/4·d²·√(2/ρ); покупной — паспортная точка Q_ном при Δp_ном). Интегрирование ODE (явный шаг ≤ 0,01 мс или неявный с контролем точности ≤ 0,5 %) от мгновенного открытия MD (рампа не засчитывается — консервативно). Диаметр дросселя — с верхним допуском d + d_tol_plus_mm (Ø9,50 +0,02). Фактический объём — cap_dead_L params + A_cap·x_press_end (как в T-0.4b). Проверки: max |dp/dt| полости ≤ 4,40 бар/мс (D-GK-33); max Q через каждый элемент ≤ его Q_max_L_min (обязательно для покупных; MD 1100 л/мин при 5 бар до подтверждения — D-GK-33). Для пути без промежуточных объёмов модель обязана совпасть с аналитикой T-0.4b (спуск, Q_peak) в пределах 0,5 %. Спуск до eject_entry — по-прежнему из T-0.4b (не трогать)."
+  - "(3) Сторона низкого давления после последнего элемента высокого давления: params cycle_model.decompression.discharge {topology: open_tank | lp_line, ...}. open_tank (открытый бак с сапуном, вход через диффузор): PASS при diffuser_length_m ≤ 0,3 (T-2.9g_circuit requirements.T-2.3.maximum_diffuser_length_m, D-GK-37), vented: true, diffuser_submergence_mm ≥ 10, BD_clearance_over_T0_max_mm ≥ 300; иначе FAIL с указанием поля. lp_line (линия под напором до бака): минимальная MOC-модель с DVCM (дискретные паровые полости; скорость волны по DN, стенке и E_oil; трение квазистационарное; граничные условия — расход из OR8 по модели (2), выход — уровень бака с подпором), сетка по длине не менее 2 сгущений с отчётом сходимости ≤ 2 %; сценарии — нормальное открытие и мгновенное (потеря питания, D-GK-35). Проверки: max P1 ≤ 4,65 бар изб.; P3 min ≥ 0,3 бар абс. или (если есть паровая полость) пик схлопывания ≤ 4,65 бар изб. (D-OP-30 п. 3, D-GK-35). Пороги 4,65 / 0,3 — с источником в коде."
+  - "Параметры: схема design/params.schema.yaml — новые поля (pilot.sections, pilot.independent_unloaders, pilot.consumers, decompression.path[].name, path[].volume_L_after, path[].d_tol_plus_mm, path[].Q_max_L_min, decompression.discharge) с обязательностью; заполнить в params.t29g_cover/budget (из T-2.9g_circuit и station.t29g, каждое число с источником в комментарии), params.t29c и params.t22k (тракт T-2.9c: OR8 Ø8,5 у MD + TRF lp_line), params.t22d и params.t26a (их фактический тракт по T-0.4b D4 — T-2.9c), ops/calibration/cycle_t04/*.params.yaml — регенерировать скриптом cycle_t04.py. Никакие другие ключи params не менять; process.*, cap_dead_L, valves.* не трогать."
+  - "Регрессионные фикстуры: ops/calibration/cycle_t04c/ — t29f_D1.params.yaml (OR8 у бака, линия D1 высокого давления до OR8 с её объёмом, из calc/T-2.9f/diagnostics и r2), копии мутаций T-2.9g (coupled_pilot, no_BD, low_BD, OR8 Ø9,7 и d_tol, cap_dead 3,0 л с длинной линией), таблица decompression_t04c.json (файл | X150 min | dp/dt | Q по элементам | P1 | P3/схлопывание | статус каждой проверки)."
+  - "Противоподгонка (tests/ops/test_cycle_model.py, test_calc_gates.py): (а) нет любого нового обязательного поля → FAIL квалификации; (б) independent_unloaders false на T-2.9g → FAIL X150; (в) d_tol_plus_mm растёт → dp/dt растёт монотонно; cap_dead растёт → dp/dt падает; (г) объём между MD и OR8 0 → совпадение с аналитикой ≤ 0,5 %, растёт → Q MD растёт; (д) open_tank с diffuser 0,31 м или vented false → FAIL; (е) lp_line T-2.9c → FAIL схлопывания; удвоение DN и укорочение до 0,3 м → снижение пика; (ж) MOC: сходимость по сетке и проверка на задаче Жуковского (мгновенное закрытие, пик ρ·a·Δv ± 2 %); (з) пилот: увеличение потребителя XZV до исчерпания → FAIL model_floor_reached, а не число 100 бар."
+deliverables:
+  - ops/gates/calc_gates.py
+  - ops/gates/cycle_model/**
+  - design/params.schema.yaml
+  - design/params.t22d.yaml               # + новые поля, больше ничего
+  - calc/T-2.6/params/params.t26a.yaml    # + новые поля
+  - calc/T-2.9c/params/params.t29c.yaml   # + новые поля
+  - calc/T-2.2k/params/params.t22k.yaml   # + новые поля
+  - calc/T-2.9g/params/params.t29g_cover.yaml   # + новые поля
+  - calc/T-2.9g/params/params.t29g_budget.yaml  # + новые поля
+  - ops/calibration/cycle_t04.py, ops/calibration/cycle_t04.json, ops/calibration/cycle_t04/*.params.yaml
+  - ops/calibration/cycle_t04c/**
+  - tests/ops/test_calc_gates.py, tests/ops/test_cycle_model.py
+  - report.md                             # «## Итог» по AGENTS.md (≤ 12 строк) первым разделом; формулы, источники каждого порога и входа, регрессия, мутации, что не учтено (знак и порядок)
+  - metrics.json                          # acceptance + по каждому params: cycle_s, rms_kW до/после, X150_min_bar, dp_dt_bar_ms, Q по элементам, P1, P3, статусы новых проверок
+  - self_check.json
+  - gates.t04c.t29g_cover.json, gates.t04c.t29g_budget.json, gates.t04c.t29c.json, gates.t04c.t22k.json, gates.t04c.t22d.json, gates.t04c.A.json, gates.t04c.t29f_D1.json
+acceptance:
+  - "T-2.9g cover: G-CYCLE PASS, cycle 5,945 с, RMS 29,925 ±0,005 кВт; budget: PASS, 5,97975 с, RMS 29,787 ±0,005; X150 min в пределах 128–133 бар (эталон 130,8 / 131,4), dp/dt без рампы при Ø9,52 ≤ 4,40 (ожидание ГК ≈ 4,3 на крышке, меньше на бюджете), Q MD ≤ 1100, сторона низкого давления — open_tank PASS"
+  - "T-2.9f D1: FAIL decompression_hp_dp_dt и decompression_hp_flow (порядок эталона: dp/dt > 8, Q MD > 1300 л/мин без рампы — писать фактическое)"
+  - "T-2.9c: FAIL decompression_lp_column по схлопыванию (порядок D-GK-35: 10–20 бар); прочие проверки — фактический результат"
+  - "mutation_coupled_pilot: FAIL pilot_x150_replay (model_floor_reached или min < 120); no_BD / low_BD / diffuser > 0,3 м: FAIL"
+  - "T-2.2d и A: cycle 5,62375 / 5,905 без изменений; статусы новых проверок — как получились, в отчёте с причиной"
+  - "гейт не ослаблен: границы qualification.py не снижены, прежние проверки G-CYCLE те же, ops/criteria/** без изменений; G-PFACE и G-DOSE на всех params — как в main"
+  - "калибровки: w02_04 MATCH, w02_A_V1/w02_B_V1, x1_overlap, t12b_overlap* — как в main; cycle_t04.json в прежних допусках"
+  - "мутации (а)–(з) зелёные; pytest tests зелёный (REV_PYTHON -m pytest -p no:cacheprovider --basetemp <внутри worktree>); время гейта ≤ 120 с на один params"
+  - "гейты: REV_PYTHON ops/gates/calc_gates.py --params <файл> --criteria ops/criteria/design_criteria.yaml --out <worktree>/gates.t04c.<имя>.json для семи файлов deliverables"
+  - "self_check: двойной прогон даёт побайтно одинаковые gates.t04c.*.json и decompression_t04c.json; report.md пишется из Python в UTF-8 и проверяется на отсутствие «?»"
+allowed_paths:
+  - ops/gates/**
+  - ops/calibration/**
+  - tests/**
+  - design/params.schema.yaml
+  - design/params.t22d.yaml
+  - calc/T-2.6/params/params.t26a.yaml
+  - calc/T-2.9c/params/params.t29c.yaml
+  - calc/T-2.2k/params/params.t22k.yaml
+  - calc/T-2.9g/params/params.t29g_cover.yaml
+  - calc/T-2.9g/params/params.t29g_budget.yaml
+  - report.md
+  - metrics.json
+  - self_check.json
+  - gates.t04c.*.json
+allow_protected: ["ops/gates/**"]
+forbidden: [git commit, git push, изменение ops/criteria/**, изменение calc/** кроме шести params из deliverables, изменение design/** кроме перечисленных, импорт или копирование кода calc/** в ops/gates, изменение process.* / cap_dead_L / valves.* в params, снижение любой существующей границы квалификации, изменение cycle_s или RMS действующих params, изменение ops/run_task.py и ops/lib/**, изменение .github/**, сеть, входы гейта из выходов эталона, коэффициенты под конкретную схему, запись в DECISIONS.md и PLAN.md]
+gates: [G-PFACE, G-DOSE, G-CYCLE]
+gate_inputs: {params: calc/T-2.9g/params/params.t29g_cover.yaml}
+timebox_min: 180
+stop_and_ask_if:
+  - "T-2.9g cover/budget по новым проверкам FAIL — дай разбор (какая проверка, число, источник порога); вход и порог не подгоняй"
+  - "cycle_s или RMS любого действующего params меняется — опиши причину, не исправляй модель цикла"
+  - "T-2.9f D1 или T-2.9c не дают FAIL по ожидаемой проверке — разбор по составляющим (объёмы, сопротивления, скорость волны), не подгоняй"
+  - "для потребителя пилота (XZV и др.) или элемента тракта нет числа с источником — перечисли, возьми консервативное (больший объём, больший Q) и отметь"
+  - "MOC-модель не сходится по сетке (> 2 %) или задача Жуковского вне ±2 %"
