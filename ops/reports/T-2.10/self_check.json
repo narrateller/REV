@@ -1,0 +1,166 @@
+{
+  "repeatability": {
+    "runs": [
+      {
+        "cad/T-2.10/bodies.json": "12e802872dedde554959d170f8fe8911b3e83c245871b3539967735407659356",
+        "calc/T-2.10/results.json": "5da1cfd5cf3cd6caa55b803fc78fc697b59b8197ca011e93194fa682dc03fcc0"
+      },
+      {
+        "cad/T-2.10/bodies.json": "12e802872dedde554959d170f8fe8911b3e83c245871b3539967735407659356",
+        "calc/T-2.10/results.json": "5da1cfd5cf3cd6caa55b803fc78fc697b59b8197ca011e93194fa682dc03fcc0"
+      }
+    ],
+    "byte_identical": true
+  },
+  "geometry": {
+    "exit_code": 1,
+    "args": {
+      "model": "cad/T-2.10/skeleton_A20.FCStd",
+      "roles": "cad/T-2.10/roles.yaml",
+      "poses": "cad/T-2.10/poses.yaml",
+      "criteria": "ops/criteria/design_criteria.yaml",
+      "out": "gates.t210.geom.json"
+    },
+    "freecad_version": "1.1.4",
+    "criteria_version": 7,
+    "statuses": {
+      "G-ENV": "PASS",
+      "G-MASS": "WARN",
+      "G-COLL": "FAIL",
+      "G-FEED": "PASS",
+      "G-CLEAR": "FAIL"
+    }
+  },
+  "hydraulics": {
+    "cap_dead_L": {
+      "base_L": 1.827318790368787,
+      "geometry_L": 4.130251951815257,
+      "with_compliance_L": 5.784875009283891
+    },
+    "by_density_kg_m3": {
+      "90": {
+        "base": {
+          "input": "calc/T-1.9d/params/params.a2-0_base.yaml",
+          "output": "gates.t210.base.90.json",
+          "exit_code": 0,
+          "criteria_version": 7,
+          "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+          "statuses": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          },
+          "cycle_s": 5.924447430382681,
+          "physical_min_unload_s": 0.21151659272823373,
+          "unload_s_input": 0.23,
+          "cycle_reason": null,
+          "provenance": "round_1",
+          "sha256": "d5bd070b2567b9961742733a3103b82ff2ba5a44742ddf6968a10ac35b986593",
+          "matches_T19d_replay": true
+        },
+        "skeleton": {
+          "input": "calc/T-2.10/params/params.a20_skeleton.yaml",
+          "output": "gates.t210.skeleton.90.json",
+          "exit_code": 1,
+          "criteria_version": 7,
+          "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+          "statuses": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "FAIL"
+          },
+          "cycle_s": null,
+          "physical_min_unload_s": 0.2506272548371,
+          "unload_s_input": 0.23,
+          "cycle_reason": "unload_below_physical_minimum"
+        },
+        "cap_dead_copy": {
+          "base": "calc/T-1.9d/params/params.a2-0_base.yaml",
+          "only_changed": "cycle_model.oil.cap_dead_L",
+          "base_sha256": "f7212b5004624b7dc827992a1ff1cb1b34a4cb6ddf566e3d33477378e9bd2d99",
+          "params_sha256": "e72e9f6f308b847e9562b015fe110919f88c06af891779fdddbf6314e6a626c4"
+        }
+      },
+      "160": {
+        "base": {
+          "input": "calc/T-1.9d/params/params.a2-0_base.160.yaml",
+          "output": "gates.t210.base.160.json",
+          "exit_code": 0,
+          "criteria_version": 7,
+          "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+          "statuses": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          },
+          "cycle_s": 5.844785156287001,
+          "physical_min_unload_s": 0.21151659272823373,
+          "unload_s_input": 0.23,
+          "cycle_reason": null,
+          "provenance": "round_1",
+          "sha256": "a19d2be2d723c7abb04a75fe86c25f613897c07045e5f7ba7e9a79a6180ea3ba",
+          "matches_T19d_replay": true
+        },
+        "skeleton": {
+          "input": "calc/T-2.10/params/params.a20_skeleton.160.yaml",
+          "output": "gates.t210.skeleton.160.json",
+          "exit_code": 1,
+          "criteria_version": 7,
+          "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+          "statuses": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "FAIL"
+          },
+          "cycle_s": null,
+          "physical_min_unload_s": 0.2506272548371,
+          "unload_s_input": 0.23,
+          "cycle_reason": "unload_below_physical_minimum"
+        },
+        "cap_dead_copy": {
+          "base": "calc/T-1.9d/params/params.a2-0_base.160.yaml",
+          "only_changed": "cycle_model.oil.cap_dead_L",
+          "base_sha256": "6f8441c2a8343588c62646e589c98f1a79c2adbfeee44badbc78f79274cd4d2b",
+          "params_sha256": "fe721ea66cbaee21fa47ecbdb0d911621b5ebc1851193321fe79beab69b4d8a0"
+        }
+      }
+    },
+    "geometry_only_at_90": {
+      "exit_code": 1,
+      "criteria_version": 7,
+      "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+      "statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "FAIL"
+      },
+      "cycle_s": null,
+      "physical_min_unload_s": 0.2342692071544508,
+      "unload_s_input": 0.23,
+      "cycle_reason": "unload_below_physical_minimum"
+    }
+  },
+  "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+  "python_version": "3.13.17",
+  "fcstd_sizes_B": {
+    "oil_cores.FCStd": 9912,
+    "skeleton_A20.FCStd": 100942
+  },
+  "calc_size_B_excluding_caches": 164715,
+  "encoding": {
+    "report.md": {
+      "encoding": "utf-8",
+      "double_question_marks": 0,
+      "replacement_characters": 0,
+      "sha256": "b1979cd90352d6d150c344acadc702c7883030634e7ffd86d727ebafe654fb12"
+    },
+    "metrics.json": {
+      "encoding": "utf-8",
+      "double_question_marks": 0,
+      "replacement_characters": 0,
+      "sha256": "152e0277f733c24ecf896bdbb7a72909bcb472d13082f2ecfcd99a0f699bbab4"
+    }
+  },
+  "status": "STOP",
+  "mass_ledger_matches_gate": true
+}
