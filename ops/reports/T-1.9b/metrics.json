@@ -1,0 +1,296 @@
+{
+  "task": "T-1.9b",
+  "status": "STOP",
+  "variants": {
+    "ah180": {
+      "cycle_s_90": 6.4708536804387204,
+      "cycle_s_160": 6.452734375094139,
+      "rms_kW": 29.168433125591765,
+      "peak_kW": 38.310810810810814,
+      "mass_kg": 4250.923225489744,
+      "cost_RUB": 5933835.922466917,
+      "cost_range_RUB": [
+        4711179.422466917,
+        7156492.422466916
+      ],
+      "pumps": 1,
+      "working_accumulators": 0,
+      "valves_ge_NG25": 11,
+      "pilot_pump_sections": 2,
+      "circulation_pumps": 1,
+      "tanks": 2,
+      "sanctioned_items": 0,
+      "frame": "columns"
+    },
+    "hd250": {
+      "cycle_s_90": 6.756713055444629,
+      "cycle_s_160": 6.755361328225745,
+      "rms_kW": 29.669283637001058,
+      "peak_kW": 38.310810810810814,
+      "mass_kg": 4340.923225489744,
+      "cost_RUB": 6216103.922466917,
+      "cost_range_RUB": [
+        4900879.422466917,
+        7531328.422466916
+      ],
+      "pumps": 1,
+      "working_accumulators": 0,
+      "valves_ge_NG25": 11,
+      "pilot_pump_sections": 2,
+      "circulation_pumps": 1,
+      "tanks": 2,
+      "sanctioned_items": 0,
+      "frame": "columns"
+    },
+    "ah180_lp": {
+      "cycle_s_90": 6.525345867892448,
+      "cycle_s_160": 6.525332031298672,
+      "rms_kW": 29.302834305047156,
+      "peak_kW": 38.310810810810814,
+      "mass_kg": 4311.7242538660375,
+      "cost_RUB": 6096255.922466917,
+      "cost_range_RUB": [
+        4858599.422466917,
+        7333912.422466916
+      ],
+      "pumps": 1,
+      "working_accumulators": 1,
+      "valves_ge_NG25": 12,
+      "pilot_pump_sections": 2,
+      "circulation_pumps": 1,
+      "tanks": 2,
+      "sanctioned_items": 0,
+      "frame": "columns"
+    }
+  },
+  "best_without_work_accumulator_case": "ah180_eta_total",
+  "best_without_work_accumulator": {
+    "cycle_s_90": 6.256322430390352,
+    "cycle_s_160": 6.202871093794817,
+    "rms_kW": 28.891896496032274,
+    "peak_kW": 38.310810810810814,
+    "mass_kg": 4250.923225489744,
+    "cost_RUB": 5933835.922466917,
+    "cost_range_RUB": [
+      4711179.422466917,
+      7156492.422466916
+    ],
+    "pumps": 1,
+    "working_accumulators": 0,
+    "valves_ge_NG25": 11,
+    "pilot_pump_sections": 2,
+    "circulation_pumps": 1,
+    "tanks": 2,
+    "sanctioned_items": 0,
+    "frame": "columns"
+  },
+  "acceptance": {
+    "Цикл и мощность, G-PFACE / G-DOSE / G-CYCLE": {
+      "value": {
+        "cycle_s_90": 6.256322430390352,
+        "cycle_s_160": 6.202871093794817,
+        "aggregate_eta_sensitivity_s_90": 6.256322430390352,
+        "rms_kW": 28.891896496032274,
+        "peak_kW": 38.310810810810814,
+        "gate_90": "FAIL",
+        "gate_160": "FAIL",
+        "converged_90": true
+      },
+      "limit": {
+        "cycle_s_90": 5.95,
+        "cycle_s_160": 6.0,
+        "rms_kW": 30,
+        "peak_kW": 40,
+        "required_gates": "PASS",
+        "converged": true,
+        "pump_map": "каталог или замещение по карточке"
+      },
+      "pass": false
+    },
+    "Масса, дерево и разрыв до цели": {
+      "value": 4250.923225489744,
+      "limit": {
+        "max_kg": 4300,
+        "target_kg": 4000
+      },
+      "pass": true
+    },
+    "Спецификация C-SUP-01": {
+      "value": {
+        "sanctioned_items": 0,
+        "items_without_lead": 31,
+        "open_critical": [
+          "prefill",
+          "priority",
+          "decompression",
+          "main_cylinder"
+        ]
+      },
+      "limit": {
+        "sanctioned_items": 0,
+        "items_without_lead": 0,
+        "open_critical": 0
+      },
+      "pass": false
+    },
+    "Рамы C-MFG-01, масса, смета и подряд": {
+      "value": {
+        "columns": {
+          "mass_kg": 1420.2764371686915,
+          "total_RUB": 529937.6343682694
+        },
+        "welded": {
+          "mass_kg": 1814.0512016671905,
+          "total_RUB": 633186.9428619973
+        }
+      },
+      "limit": "2 рамы и перечень работ",
+      "pass": true
+    },
+    "Износ C-WEAR-01": {
+      "value": {
+        "parts": 4,
+        "change_h": 3.2666666666666666,
+        "crew": 2
+      },
+      "limit": {
+        "parts": 4,
+        "max_h": 4,
+        "crew": 2
+      },
+      "pass": true
+    },
+    "Смета и сравнение BP500": {
+      "value": {
+        "build_RUB": [
+          4711179.422466917,
+          7156492.422466916
+        ],
+        "imports": {
+          "used": {
+            "machine_EUR": 55000,
+            "machine_RUB": 4946089.5,
+            "scenarios": [
+              {
+                "customs_value_RUB": 5350769.55,
+                "freight_EUR": 4500,
+                "duty_RUB": 0.0,
+                "vat_RUB": 1177169.301,
+                "fees_RUB": 21344,
+                "broker_and_terminal_RUB": 35000,
+                "gross_RUB": 6584282.851,
+                "gross_EUR": 73216.5394105788,
+                "excluding_recoverable_vat_RUB": 5407113.55
+              },
+              {
+                "customs_value_RUB": 5530627.35,
+                "freight_EUR": 6500,
+                "duty_RUB": 0.0,
+                "vat_RUB": 1216738.017,
+                "fees_RUB": 49240,
+                "broker_and_terminal_RUB": 80000,
+                "gross_RUB": 6876605.367,
+                "gross_EUR": 76467.13533691617,
+                "excluding_recoverable_vat_RUB": 5659867.35
+              }
+            ],
+            "gross_RUB": [
+              6584282.851,
+              6876605.367
+            ],
+            "gross_EUR": [
+              73216.5394105788,
+              76467.13533691617
+            ]
+          },
+          "new": {
+            "machine_EUR": 65000,
+            "machine_RUB": 5845378.5,
+            "scenarios": [
+              {
+                "customs_value_RUB": 6250058.55,
+                "freight_EUR": 4500,
+                "duty_RUB": 0.0,
+                "vat_RUB": 1375012.881,
+                "fees_RUB": 49240,
+                "broker_and_terminal_RUB": 35000,
+                "gross_RUB": 7709311.431,
+                "gross_EUR": 85726.74002461944,
+                "excluding_recoverable_vat_RUB": 6334298.55
+              },
+              {
+                "customs_value_RUB": 6429916.35,
+                "freight_EUR": 6500,
+                "duty_RUB": 0.0,
+                "vat_RUB": 1414581.5969999998,
+                "fees_RUB": 49240,
+                "broker_and_terminal_RUB": 80000,
+                "gross_RUB": 7973737.947,
+                "gross_EUR": 88667.13533691617,
+                "excluding_recoverable_vat_RUB": 6559156.35
+              }
+            ],
+            "gross_RUB": [
+              7709311.431,
+              7973737.947
+            ],
+            "gross_EUR": [
+              85726.74002461944,
+              88667.13533691617
+            ]
+          }
+        }
+      },
+      "limit": "свой экземпляр, б/у и новый в ₽ и €",
+      "pass": true
+    },
+    "Двойной прогон и UTF-8": {
+      "value": {
+        "byte_identical": true,
+        "question_mark_pairs": 0
+      },
+      "limit": {
+        "byte_identical": true,
+        "question_mark_pairs": 0
+      },
+      "pass": true
+    }
+  },
+  "checked_parts_without_published_lead": [
+    "pump180",
+    "motor",
+    "spool",
+    "lc25",
+    "lc40",
+    "decompression",
+    "prefill",
+    "priority",
+    "pilot_small",
+    "pilot_pumps",
+    "circulation",
+    "pilot_acc",
+    "pilot_block",
+    "filters",
+    "cooler",
+    "main_cylinder",
+    "rapid_cylinders",
+    "shoe_cylinder",
+    "gate_cylinder",
+    "main_seals",
+    "rapid_seals",
+    "instrumentation",
+    "plc",
+    "starter",
+    "oil",
+    "rod_makeup",
+    "bellhousing_and_coupling",
+    "lines_and_fittings",
+    "hmi",
+    "cabinet_and_safety",
+    "feed_drive_and_bearings"
+  ],
+  "approach": {
+    "main_pump_selection": "AccessHydro AH-A4VSO180LR2G как расчётная база",
+    "reference_efficiency_sensitivity_only": true
+  }
+}

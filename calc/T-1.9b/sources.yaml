@@ -1,0 +1,224 @@
+accessed_on: '2026-12-04'
+sources:
+  class:
+    file: calc/T-1.9a/patterns.yaml
+    locator: профили RUF RB 440 и WEIMA TH 1500
+  baseline:
+    file: ops/reports/T-0.4e/GK_review.md
+    locator: таблица 90/160 кг/м³ и разбор досыпки
+  baseline_mass:
+    file: calc/T-1.9/mass_trees.json
+    locator: A2-0 и A2-1
+  ah180:
+    url: https://accesshydro.ru/catalog/aksialno-porshnevye-nasosy-i-motory/nasosy-ah4vso/nasos-ah-a4vso180lr2g-30r-ppb13n00/
+    locator: цена, технические характеристики и раздел Документы
+    note: 180 см³/об, 350 бар номинально, 400 бар максимум, 102 кг. Модельный PDF
+      поставщика указан, чтение PDF через доступные инструменты не удалось.
+  ah_origin:
+    url: https://accesshydro.ru/news/statya-o-kompanii-accesshydro-v-zhurnale-konstruktor-mashinostroitel/
+    locator: абзац о собственном бренде и производстве в Китае
+  awd180:
+    url: https://awd-plus.com/upload/iblock/bae/nmmhntu7xj7kd1wopkavz2m7ni0jljo3.pdf#page=1
+    locator: с. 1, технические данные и график двух частот
+    note: Другой бренд, график нельзя присваивать насосу AH.
+  huade_series:
+    url: https://huade.ru/wp-content/uploads/2019/03/%D0%9D%D0%B0%D1%81%D0%BE%D1%81%D1%8B-%D1%81%D0%B5%D1%80%D0%B8%D0%B8-HD-A4VSO.pdf#page=11
+    locator: HDBT2012WB, печатные с. 9–10 и 27, графики типоразмеров и регуляторы
+    note: Страница индексируется, получены подписи, численные ординаты графиков недоступны.
+      Кривые семейства не являются измерением точного исполнения LR2G.
+  hd250:
+    url: https://importtehsnab.ru/product/10600000002120/
+    locator: карточка HD-A4VSO250LR2G/30R-PPB13N00
+  hd250_price_proxy:
+    url: https://accesshydro.ru/catalog/aksialno-porshnevye-nasosy-i-motory/nasosy-ah4vso/nasos-ah-a4vso250drg-30r-ppb13n00/
+    locator: 567120 ₽ с НДС, AH размера 250, регулятор DRG, под заказ
+  reference_map:
+    file: ops/gates/cycle_model/qualification.py
+    locator: CATALOG_CURVE, RE 92050 и calc/T-2.1/sources.yaml
+  flow_guard:
+    file: ops/gates/cycle_model/qualification.py
+    locator: METERING_MAXIMUMS_M_S и MAXIMUMS
+  logic_spec:
+    url: https://www.huade-hyd.com/yyfcp/46.aspx
+    locator: DIN ISO 7368, типоразмеры LC/LFA
+  logic_price:
+    url: https://importtehsnab.ru/catalog/gidravlika/diskretnye-klapany/kartridzhnye-klapany
+    locator: цены группы HD-LC и HD-LFA от 13068 и 18076 ₽ с НДС на 21.11.2026
+  spool:
+    url: https://indust-group.ru/huade/
+    locator: серии 4WE, 4WEH и DBD
+  prefill:
+    url: https://www.hoyea.com/directional-control-valve-series/prefill-valve
+    locator: HOYEA Prefill Valve, типоразмеры 50 и 80, 31.5 МПа на B/C
+  prefill_strongman:
+    url: https://www.strong-man.com.cn/product/PF
+    locator: китайская серия PF, усиленное фланцевое исполнение F
+  prefill_rejected:
+    url: https://khaidong-geeway.com/vnt_upload/download/04_2025/latest_catalogue_for_valves_and_accessories.pdf#page=61
+    locator: ADIFFER PDF-125-20, 1600 л/мин, 250 бар, с. 57
+  prefill_reference:
+    url: https://boschrexroth-russia.ru/image/catalog/docs/RE20478_2020-12.pdf#page=16
+    locator: ориентир, случай 2 для всасывания, с. 8–10 и 16
+  priority:
+    url: https://dozatorplus.com/catalog/priority_valves/series_kpt_160/
+    locator: КПТ-160, 160 л/мин суммарно, порты P/EF 350 бар, CF/LS 210 бар, 4.5 кг
+  priority_candidate:
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/HVSP_EN.pdf#page=6
+    locator: с. 6, P 350 бар, секции с компенсацией расхода
+  motor:
+    url: https://www.elcomspb.ru/retail/electric_engines/general-purpose_engines/esq-pr-200-l4-sdn-b1-s12-ie3-imb3/
+    locator: артикул 01.05.02.000093, 30 кВт, 4 полюса
+  motor_price:
+    url: https://svetelektro.net/prajs-list/price/esq/300
+    locator: 235476.28 ₽ на 26.12.2025, артикул 01.05.02.000093
+  pilot:
+    url: https://www.kamchau.com/ru/product/casappa-plm-plp-gear-pump-motor/
+    locator: POOCCA, таблица 10•1,5 и 10•3,15
+  pilot_acc:
+    url: https://accesshydro.ru/catalog/gidravlicheskie-akkumulyatory/
+    locator: PED и AH-SAF, сопоставимый запорно-предохранительный блок 61230 ₽
+  filter:
+    url: https://accesshydro.ru/upload/iblock/6d0/5wx0e5di1dlifp8yv50ya2h2rxl112h7.pdf#page=11
+    locator: с. 11, серия фильтров 20–200 л/мин
+  cooler:
+    url: https://s22.ru/catalog/kozhukhotrubnye/maslookhladiteli/
+    locator: маслоохладители, подбираются по расходу, температуре и назначению
+  cooler_budget:
+    url: https://s22.ru/blog/kozhukhotrubnyy-okhladitel-maslookhladiteli-gidrosistemy-turbiny-kompressory/
+    locator: типоразмеры ХНГ 20–50 кВт, 45000–90000 ₽, запас 15–20%
+  tank:
+    url: https://www.donaldson.com/en/resources/technical-articles/rethinking-hydraulic-reservoirs/
+    locator: дегазация, перегородки, диффузор, тепловой баланс
+  cylinders:
+    url: https://gidrotema.ru/sfera-deyatelnosti/izgotovlenie-gidrocilindra/
+    locator: производство в РФ, тарифы от 35000 ₽ (201–300 мм), от 15000 ₽ (до 100
+      мм)
+  cylinders_400:
+    url: https://www.gidrolast.ru/produktsiya/gidrotsilindry/
+    locator: нестандартные ГЦ до 400 бар, иностранное происхождение части компонентов
+      требует отдельного исключения
+  seals:
+    url: https://sgpolimer.ru/catalog/uplotneniya-metodom-tocheniya/simmetrichnye-uplotneniya/
+    locator: российское точение профилей, полиуретан до 400 бар
+  seals_price:
+    url: https://siviz.ru/produkciya/uplotneniya-gidrocilindrov/
+    locator: минимальный заказ 9000 ₽ с НДС, аналоги исполнения
+  plc:
+    url: https://owen.ru/pricelist/plc
+    locator: ПЛК110, 43920–59353 ₽
+  starter:
+    url: https://owen.ru/pricelist/pchv
+    locator: УПП1-30К-В, 39162 ₽
+  oil:
+    url: https://www.autoopt.ru/catalog/478676-maslo_gidravlicheskoe_gidrotec_hlp_46_205l180kg_rosneft
+    locator: Gidrotec HLP46, фасовка 205 л
+  plate:
+    url: https://e-metall.ru/list/list-stalnoj/filter/thickness-160/mark-09%D0%932%D0%A1/standart-%D0%93%D0%9E%D0%A1%D0%A2%2019903/
+    locator: лист 160 мм 09Г2С-12, 95000 ₽/т на 09.11.2026
+  plate80:
+    url: https://www.vesta-metall.ru/catalog/nizkolegirovannaya-plita-80-mm-09g2s/
+    locator: лист 80 мм, от 80480 ₽/т
+  alloy:
+    url: https://e-metall.ru/product/krug-legirovannyj-80-mm-40h-u-069fe668/?variant=24129333
+    locator: круг 40Х Ø80, ГОСТ 4543 и 2590
+  material:
+    url: https://protect.gost.ru/gost/details/285c2ff3-99d2-4255-9ea6-6c9fb32c3c21
+    locator: ГОСТ 19281-2025 с 01.12.2026; таблица 10, класс 265 для листа до 160
+      мм
+    text_url: https://meganorm.ru/mega_doc/norm_update_01042026/gost_gosudarstvennyj-standart/0/gost_19281-2025_mezhgosudarstvennyj_standart_prokat.html
+    note: Свойства ряда 200 мм закладываются по отдельной спецификации и сертификату,
+      не переносятся из табличного класса 265.
+  wire:
+    url: https://arcus.ru/wp-content/uploads/2026.01.01-price-arcus.pdf#page=5
+    locator: прайс с 01.01.2026, 202520 ₽/т за 1.6 мм
+  shop:
+    url: https://detalmet.ru/ceny
+    locator: ставки от 950 ₽/ч токарные и от 1100 ₽/ч фрезерные
+  iiw:
+    url: https://doi.org/10.1007/978-3-319-23757-2
+    locator: Hobbacher, выбор FAT, поправка на толщину, S–N
+  vdi:
+    url: https://www.vdi.de/en/home/vdi-standards/details/vdi-2230-blatt-1-systematische-berechnung-hochbeanspruchter-schraubenverbindungen-zylindrische-einschraubenverbindungen
+    locator: VDI 2230 Blatt 1, расчёт преднатянутых соединений
+  wear_steel:
+    url: https://mmk.ru/ru/products/magstrong/
+    locator: MAGSTRONG Н450, заводская закалка и отпуск
+  wear_reference:
+    url: https://www.ssab.com/ru-kz/brands-and-products/hardox/product-program
+    locator: ориентир Hardox 450
+  wear_model:
+    url: https://link.springer.com/article/10.1007/s40544-018-0236-4
+    locator: Popov & Pohrt, Archard's law, абразивный коэффициент порядка 0.001–0.01
+      в лабораторных условиях
+  wear_test:
+    url: https://store.astm.org/standards/g65
+    locator: сравнительный сухой абразивный тест G65, калибровка выбора материала
+  used:
+    file: docs/PROJECT_CHARTER.md
+    locator: оценка заказчика 55000 EUR, возраст около 10 лет
+  new:
+    url: https://www.winter-holztechnik.de/winter-maschinen/pressen/hydraulische-brikettpresse/winter-hydraulische-brikettpresse-typ-bp-450.html
+    locator: WINTER BP 500, 65000 EUR нетто
+  currency:
+    url: https://cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&UniDbQuery.To=04%2F12%2F2026
+    locator: 04.12.2026, EUR 89.9289 ₽, CNY 12.4213 ₽
+    crosscheck_url: https://ru.myfin.by/currency/cb-rf/eur/04-12-2026
+    snapshot_url: https://www.cbr.ru/key-indicators/
+  freight:
+    url: https://tranzit3.ru/gruz/stanki
+    locator: опубликованные уровни ставок FTL от 4500 до 6500 EUR для сопоставимого
+      груза
+  duty:
+    url: https://eec.eaeunion.org/comission/department/catr/ett/ru.2022/ru.84_2022_27.04.2026.pdf#page=124
+    locator: с. 124, 8479 30 900 0, предположение для сметы
+  vat:
+    url: https://www.nalog.gov.ru/rn77/promo/new2026/
+    locator: основная ставка 22% с 01.01.2026
+  clearance:
+    url: https://storage.consultant.ru/site20/202510/27/pp_271025-1638.pdf#page=2
+    locator: постановление № 1637 в ред. от 23.10.2025
+  export:
+    url: https://eur-lex.europa.eu/eli/reg/2014/833/2026-07-17/eng
+    locator: статья 3k и приложение XXIII, CN 8479 30
+    annex_source: https://eur-lex.europa.eu/eli/reg/2023/1214/oj
+  working_acc:
+    url: https://accesshydro.ru/catalog/gidravlicheskie-akkumulyatory/gidroakkumulyator-ballonnyy-ped-10-34-5-sb330-10a/
+    locator: Цена 56190 ₽ с НДС; 10 л, 345 бар. BestHydro для этого размера указывает
+      37 кг.
+  instrumentation:
+    url: https://owen.ru/product/datchik_preobrazovatel_izbitochnogo_davleniya_PD100_dlya_nasosov_kotelnykh_vodosnabzheniya/price
+    locator: ПД100-ДИ40,0-171-0,5, 8296 ₽
+  prefill_taifeng:
+    url: https://en.taifenghydraulic.com/products_details/20.html
+    spec_url: https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=62
+    locator: каталог Taifeng, с. 122–125, CF, DG125, класс H 350 бар, исполнение B,
+      с предразгрузкой или без
+  md_taifeng:
+    url: https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=90
+    locator: 'I-1–I-3: TLCF 2WRCD DN40, 350 бар, 1100 л/мин при Δp 5 бар, 15 кг, 20
+      мс при пилоте 150 бар'
+  md_price:
+    url: https://qxb-pdf-osscache.qixin.com/AnBaseinfo/0ef749b9c8c5f707bcb52f49bd873c3a.pdf#page=85
+    locator: Taifeng, раскрытие эмитента, TLCF-2WRCD, 35000–90000 CNY за серию
+  rolling:
+    url: https://www.uscom-ekb.ru/services/nakatka-rezby/
+    locator: Компания ЮС, накатка М6–М100 по чертежу.
+  coupling:
+    url: https://rmp-s.ru/price
+    locator: Кировское РМП, муфты МУВП ГОСТ 21424-93 и нестандартное исполнение.
+  hose:
+    url: https://www.krpms.ru/catalog/rvd/gidravlicheskie-rukava/rvd4sp/
+    locator: КРПМС, РВД 4SP, 350 бар для Ø16 мм. Позиции по давлению и диаметру не
+      взаимозаменяемы.
+  electrical:
+    url: https://keaz.ru/catalog/kontaktor-pusk/ustroystva-podachi-komand-i-signalov/komponenti-obschie-i-aksessuari
+    locator: КЭАЗ, OptiRel D и устройства сигнализации.
+  feed_drive:
+    url: https://zavod-reduktor.ru/product/mch-63/
+    locator: Завод-Редуктор, МЧ-63, подбор момента и мощности.
+  component_duty:
+    url: https://eec.eaeunion.org/comission/department/catr/ett/ru.2022/ru.84_2022_27.04.2026.pdf#page=127
+    locator: с. 127, 8481 20 100 9, бюджетная пошлина 8% на регулирующий клапан
+  component_freight:
+    url: https://international-logistics-company.ru/uslugi/promyshlennaya-logistika
+    locator: тариф промышленного сборного груза от 3 USD/кг, минимум 100 кг
