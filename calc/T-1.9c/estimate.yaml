@@ -1,0 +1,1497 @@
+date: '2026-12-04'
+currency: RUB
+basis: Денежные затраты на один заправленный экземпляр. Публичные цены с НДС там,
+  где он указан. По остальным — бюджет с налогом, если применим. Суммы округляются
+  в отчёте. НИОКР, строительно-монтажные работы на площадке и закупка производственных
+  станков вне сметы.
+rates:
+  shop_RUB_h: 1400
+  shop_rate_method: 'оценка: метод — параметр цехового часа с оборудованием, основание
+    для чувствительности 950–1100 ₽/ч у IRONEX без операций тяжёлого монтажа'
+  contractor_RUB_h:
+    turn: 2500
+    mill: 3200
+    heat: 3100
+    test: 2300
+    hydraulic: 2500
+    install: 1800
+  contractor_rate_method: 'оценка: метод — 2–3× опубликованный нижний тариф IRONEX
+    на станкочас для тяжёлых и штучных операций; heat/test — расчётное время установки/контроля
+    и печи'
+  steel_RUB_kg:
+    plate: 95
+    alloy: 145
+    wear: 240
+    thin: 81
+  material_method: лист 09Г2С ГОСТ 19281-2025 и 19903 с 95 ₽/кг по плите 160 мм и
+    80.48 ₽/кг по 80 мм; 40Х ГОСТ 4543/2590 и H450 по аналогии 1.53 и 2.53 цены плиты
+    соответственно, рыночная цена этих двух позиций требует подтверждения
+  wire_RUB_kg: 202.52
+  shield_gas_RUB_arc_h: 180
+  stock_waste_fraction:
+    plate: 0.18
+    alloy: 0.2
+    wear: 0.25
+    thin: 0.15
+  source_ids:
+  - plate
+  - plate80
+  - material
+  - alloy
+  - wire
+  - shop
+  - wear_steel
+frame_shop:
+  columns:
+    cutting_h: 14
+    fit_up_h: 6
+    base_weld_length_mm: 6300
+    base_weld_leg_mm: 6
+    deposition_kg_h: 2.4
+    arc_on_fraction: 0.4
+    contractor:
+    - - &id015
+        - rear_plate
+      - Фрезерование баз, расточка кольца и отверстий
+      - 23
+      - mill
+    - - &id016
+        - front_plate
+      - Фрезерование баз, окно, отверстия и посадки
+      - 22
+      - mill
+    - - &id017
+        - columns
+      - Точение четырёх стержней и накатка восьми резьб М72×4 до ТО
+      - 28
+      - turn
+    - - &id018
+        - columns
+      - Закалка и отпуск 40Х
+      - 8
+      - heat
+    - - &id019
+        - sleeves
+        - nuts_and_washers
+      - Торцовка втулок, точение шайб и резьба гаек
+      - 25
+      - turn
+    - - &id020
+        - columns
+        - sleeves
+        - nuts_and_washers
+      - Контроль твёрдости, резьб и преднатяга
+      - 9
+      - test
+    thread_route_candidate: https://www.uscom-ekb.ru/services/nakatka-rezby/
+  welded:
+    cutting_h: 24
+    fit_up_h: 16
+    base_weld_length_mm: 7300
+    base_weld_leg_mm: 8
+    deposition_kg_h: 2.4
+    arc_on_fraction: 0.4
+    contractor:
+    - - - rear_plate
+        - front_plate
+        - side_window_plates
+        - local_corbels
+      - Снятие напряжений — отпуск перед фрезерованием баз
+      - 42
+      - heat
+    - - - rear_plate
+        - front_plate
+        - side_window_plates
+      - Базирование портала и совместная обработка опор ГЦ, матрицы и направляющих
+      - 50
+      - mill
+    - - - rear_plate
+        - front_plate
+        - side_window_plates
+      - Визуальный и УЗК контроль стыков с полным проваром
+      - 14
+      - test
+station:
+  vented_tank_outer_mm:
+  - 700
+  - 500
+  - 380
+  vented_tank_wall_mm: 4
+  baffles_feet_and_flange_kg: 12.0
+  vented_nominal_oil_L: 90
+  min_normal_submergence_mm: 150
+  oil_headspace_mm_min: 60
+  oil_hot_minus_fill_C: 30
+  volumetric_expansion_per_K: 0.0007
+  support_RHS_outer_mm:
+  - 60
+  - 40
+  support_RHS_wall_mm: 4
+  support_RHS_total_mm: 5200
+  support_plate_mm:
+  - 650
+  - 400
+  - 6
+  support_tabs_mm:
+  - 6
+  - 90
+  - 90
+  - 8
+  oil_specific_heat_kJ_kg_K: 1.9
+  water_specific_heat_kJ_kg_K: 4.18
+  oil_hot_C: 50
+  water_in_C: 25
+  water_out_C: 33
+  circulation_L_min: 60
+  water_kg_L: 1
+  duty_factor: 1.2
+  minimum_design_loss_kW: 16.5
+  oil_density_kg_L: 0.87
+  assumed_heat_exchanger_and_fittings_kg: 32
+  added_priority_assembly_kg: 8
+  main_motor_kg: 278
+  pump180_kg: 102
+  pump250_kg: 184
+  upgraded_pump_mount_kg: 8
+  upgraded_pump_mount_RUB:
+  - 15000
+  - 30000
+  proof: параметры теплообменника и бака — скрининг. Снижение массы теплообменника
+    засчитано условно, пока выбранного паспорта на рабочей точке нет. 0.6 бар и объём
+    подпиточного бака A2-0 сохранены.
+  working_acc_installation_kg: 58
+  wear_retention_hardware_RUB: 22000
+  wear_retention_hardware_method: 'оценка: метод — 6 кг крепежа из 40Х и 6 часов точения
+    посадок, такелажные проушины и страховочные планки'
+fabricated:
+- part: корпуса, бункер, ограждения и лотки
+  tree_items: &id001
+  - periphery.feed
+  - periphery.guards
+  - periphery.outlet_and_reserve
+  steel: thin
+  cut_h: 26
+  weld_h: 21
+  wire_kg: 8
+  other_RUB: &id002
+  - 12000
+  - 24000
+- part: баки и рама станции
+  tree_items: &id003
+  - station.prefill_vessel
+  - station.vented_tank
+  - station.base
+  steel: thin
+  cut_h: 14
+  weld_h: 17
+  wire_kg: 5
+  other_RUB: &id004
+  - 11000
+  - 22000
+- part: корпус предкамеры, каретка и тело шибера
+  tree_items: &id005
+  - tooling.chamber_roof_shoe
+  - tooling.punch_and_carriage
+  - tooling.gate_and_drive
+  steel: plate
+  cut_h: 22
+  weld_h: 24
+  wire_kg: 12
+  other_RUB: &id006
+  - 8000
+  - 16000
+contract:
+- part: сопряжения корпуса оснастки, базы траверсы и тела шибера
+  mass_ref: tooling_base
+  hours: 74
+  rate: mill
+  method: 7–9 ч на каждую установочную операцию плюс расточка и контроль
+- part: компенсаторный блок, OR8, распределение и жёсткие линии
+  mass_ref: station.headers_filter_and_tubes
+  hours: 36
+  rate: mill
+  method: расточка коллектора, метрология и нарезание резьб
+- part: сборка гидравлики, промывка, опрессовка
+  mass_ref: station
+  hours: 54
+  rate: hydraulic
+  method: 2 человека по 27 ч, включая 4 ч опрессовки
+- part: монтаж электрики и проверка блокировок
+  mass_ref: periphery.electrical
+  hours: 40
+  rate: install
+  method: комплектование шкафа, прозвонка и проверка сигналов
+- part: подготовка локальной наплавки на твёрдых упорах при ремонте
+  mass_ref: null
+  hours: 0
+  rate: heat
+  method: наплавка в первой сборке отсутствует, сменные рабочие поверхности из H450
+budget_extras:
+- &id007
+  part: местная доставка покупного
+  cost_RUB:
+  - 32000
+  - 60000
+  method: 'оценка: метод — 5–8 малых сборных партий с минимумом 5000–7500 ₽ или 500
+    кг по базовому тарифу; https://www.ts-tk.ru/uslugi/sbornye-gruzy'
+- &id008
+  part: пусковые расходники и заводские испытания
+  cost_RUB:
+  - 25000
+  - 55000
+  method: 'оценка: метод — 10–22 нормочаса подрядчика вместе с расходниками и контрольным
+    сырьём'
+- &id009
+  part: международная доставка, представитель и оформление комплектующих из КНР
+  cost_RUB:
+  - 50000
+  - 95000
+  method: 'оценка: метод — минимальная партия 100–180 кг × от 3 USD/кг × 82.838 ₽/USD.
+    Остаток диапазона — консолидация, оформление и налог на перевозку. Доставка по
+    РФ отдельно.'
+  source: component_freight
+import_comparison:
+  source_ids:
+  - used
+  - new
+  - freight
+  - duty
+  - vat
+  - clearance
+  - export
+  - currency_04
+  fx_RUB_EUR: 89.9289
+  price_EUR:
+    used: 55000
+    new: 65000
+  freight_to_border_EUR:
+  - 4500
+  - 6500
+  broker_and_terminal_RUB:
+  - 35000
+  - 80000
+  declaration_fee_brackets_RUB:
+  - - 5500000
+    - 21344
+  - - 10000000
+    - 49240
+  - - null
+    - 73860
+  declaration_fee_source: https://storage.consultant.ru/site20/202510/27/pp_271025-1638.pdf#page=2
+  duty_fraction: 0.0
+  vat_fraction: 0.22
+  assumed_CN: 8479 30 900 0
+  access: Контрфактический ориентир при допустимом ввозе. Для поставки из ЕС по CN
+    8479 30 действуют экспортные ограничения. Юридическая возможность покупки и ввоза
+    не установлена. Смета не предполагает обхода ограничений.
+  fx_as_of: '2026-12-04'
+calculated:
+  variants:
+    m30_180:
+      cost_range_RUB:
+      - 4370785.433189027
+      - 5995845.3184438525
+      cost_RUB: 5183315.37581644
+      delta_from_T19b_RUB:
+      - -340393.98927788995
+      - -1160647.1040230636
+      subtotals:
+        purchased_RUB:
+        - 2689825.11072211
+        - 4180884.9959769356
+        fabricated_RUB: &id010
+        - 318992.15109864715
+        - 349992.15109864715
+        contractor_RUB: 559000.0
+        extras_RUB: &id011
+        - 107000.0
+        - 210000.0
+        frame_RUB: 529937.6343682694
+        wear_RUB: 166030.537
+      purchased:
+      - position: pump180
+        qty: 1
+        total_RUB:
+        - 392420
+        - 392420
+      - position: motor
+        qty: 1
+        total_RUB:
+        - 205759.1
+        - 205759.1
+      - position: spool
+        qty: 4
+        total_RUB:
+        - 140000
+        - 260000
+      - position: lc25
+        qty: 2
+        total_RUB:
+        - 62288
+        - 85000
+      - position: lc40
+        qty: 1
+        total_RUB:
+        - 42000
+        - 65000
+      - position: decompression
+        qty: 1
+        total_RUB:
+        - 76760.0
+        - 137360.0
+      - position: prefill
+        qty: 1
+        total_RUB:
+        - 62500
+        - 125000
+      - position: priority
+        qty: 1
+        total_RUB:
+        - 65000
+        - 130000
+      - position: pilot_small
+        qty: 10
+        total_RUB:
+        - 80000
+        - 160000
+      - position: pilot_pumps
+        qty: 1
+        total_RUB:
+        - 30000
+        - 60000
+      - position: circulation
+        qty: 1
+        total_RUB:
+        - 41000
+        - 82000
+      - position: pilot_acc
+        qty: 1
+        total_RUB:
+        - 39140
+        - 39140
+      - position: pilot_block
+        qty: 1
+        total_RUB:
+        - 61230
+        - 61230
+      - position: filters
+        qty: 1
+        total_RUB:
+        - 44000
+        - 88000
+      - position: cooler
+        qty: 1
+        total_RUB:
+        - 45000
+        - 90000
+      - position: main_cylinder
+        qty: 1
+        total_RUB:
+        - 515666.01072211034
+        - 834960.8959769354
+      - position: rapid_cylinders
+        qty: 2
+        total_RUB:
+        - 104000
+        - 180000
+      - position: shoe_cylinder
+        qty: 1
+        total_RUB:
+        - 60000
+        - 105000
+      - position: gate_cylinder
+        qty: 1
+        total_RUB:
+        - 42000
+        - 75000
+      - position: main_seals
+        qty: 1
+        total_RUB:
+        - 27000
+        - 54000
+      - position: rapid_seals
+        qty: 2
+        total_RUB:
+        - 18000
+        - 36000
+      - position: instrumentation
+        qty: 5
+        total_RUB:
+        - 41480
+        - 68500
+      - position: plc
+        qty: 1
+        total_RUB:
+        - 43920
+        - 59353
+      - position: starter
+        qty: 1
+        total_RUB:
+        - 39162
+        - 39162
+      - position: oil
+        qty: 1
+        total_RUB:
+        - 35500
+        - 71000
+      - position: rod_makeup
+        qty: 1
+        total_RUB:
+        - 64000
+        - 115000
+      - position: bellhousing_and_coupling
+        qty: 1
+        total_RUB:
+        - 27000
+        - 54000
+      - position: lines_and_fittings
+        qty: 1
+        total_RUB:
+        - 70000
+        - 118000
+      - position: hmi
+        qty: 1
+        total_RUB:
+        - 32940
+        - 32940
+      - position: cabinet_and_safety
+        qty: 1
+        total_RUB:
+        - 122060
+        - 242060
+      - position: feed_drive_and_bearings
+        qty: 1
+        total_RUB:
+        - 60000
+        - 115000
+      fabricated: &id012
+      - part: корпуса, бункер, ограждения и лотки
+        tree_items: *id001
+        steel: thin
+        cut_h: 26
+        weld_h: 21
+        wire_kg: 8
+        other_RUB: *id002
+        finished_kg: 308.0
+        stock_kg: 354.2
+        cost_RUB:
+        - 108110.36
+        - 120110.36
+      - part: баки и рама станции
+        tree_items: *id003
+        steel: thin
+        cut_h: 14
+        weld_h: 17
+        wire_kg: 5
+        other_RUB: *id004
+        finished_kg: 168.90017282498323
+        stock_kg: 194.2351987487307
+        cost_RUB:
+        - 71145.65109864718
+        - 82145.65109864718
+      - part: корпус предкамеры, каретка и тело шибера
+        tree_items: *id005
+        steel: plate
+        cut_h: 22
+        weld_h: 24
+        wire_kg: 12
+        other_RUB: *id006
+        finished_kg: 579.0
+        stock_kg: 683.2199999999999
+        cost_RUB:
+        - 139736.13999999998
+        - 147736.13999999998
+      contractor: &id013
+      - part: сопряжения корпуса оснастки, базы траверсы и тела шибера
+        mass_ref: tooling_base
+        hours: 74
+        rate: mill
+        method: 7–9 ч на каждую установочную операцию плюс расточка и контроль
+        mass_kg: 579.0
+        cost_RUB: 236800
+      - part: компенсаторный блок, OR8, распределение и жёсткие линии
+        mass_ref: station.headers_filter_and_tubes
+        hours: 36
+        rate: mill
+        method: расточка коллектора, метрология и нарезание резьб
+        mass_kg: 118.0
+        cost_RUB: 115200
+      - part: сборка гидравлики, промывка, опрессовка
+        mass_ref: station
+        hours: 54
+        rate: hydraulic
+        method: 2 человека по 27 ч, включая 4 ч опрессовки
+        mass_kg: 1101.4101728249832
+        cost_RUB: 135000
+      - part: монтаж электрики и проверка блокировок
+        mass_ref: periphery.electrical
+        hours: 40
+        rate: install
+        method: комплектование шкафа, прозвонка и проверка сигналов
+        mass_kg: 75.0
+        cost_RUB: 72000
+      - part: подготовка локальной наплавки на твёрдых упорах при ремонте
+        mass_ref: null
+        hours: 0
+        rate: heat
+        method: наплавка в первой сборке отсутствует, сменные рабочие поверхности
+          из H450
+        mass_kg: 0
+        cost_RUB: 0
+      extras: &id014
+      - *id007
+      - *id008
+      - *id009
+      station:
+        heat_from_gates_kW: 16.912284118582875
+        design_heat_kW: 20.29474094229945
+        oil_flow_L_min: 60
+        water_flow_L_min: 36.41400886776217
+        oil_drop_K: 12.277520231276133
+        LMTD_K: 14.758066865657083
+        UA_min_kW_K: 1.3751625553023168
+        tank_kg: 61.827027199999996
+        support_kg: 45.3416
+        vented_tank_gross_L: 126.652608
+        vented_oil_L: 90
+        oil_thermal_expansion_L: 3.255
+        rod_sweep_L: 12.730381385830645
+        min_level_mm: 226.95385889306758
+        hot_min_headspace_mm: 60.703118726706364
+        assumed_level_geometry_ok: true
+        circulation_residence_s: 77.26961861416936
+        worst_suction_turnover_s: 17.49500798811382
+        pressurized_tank_oil_L: 65
+        pressurized_tank_gross_L: 85
+        pressurized_tank_gauge_bar: 0.6
+        other_oil_L: 37.03004855827746
+    m30_125:
+      cost_range_RUB:
+      - 4327965.433189027
+      - 5953025.3184438525
+      cost_RUB: 5140495.37581644
+      delta_from_T19b_RUB:
+      - -383213.98927788995
+      - -1203467.1040230636
+      subtotals:
+        purchased_RUB:
+        - 2647005.11072211
+        - 4138064.9959769356
+        fabricated_RUB: *id010
+        contractor_RUB: 559000.0
+        extras_RUB: *id011
+        frame_RUB: 529937.6343682694
+        wear_RUB: 166030.537
+      purchased:
+      - position: motor
+        qty: 1
+        total_RUB:
+        - 205759.1
+        - 205759.1
+      - position: spool
+        qty: 4
+        total_RUB:
+        - 140000
+        - 260000
+      - position: lc25
+        qty: 2
+        total_RUB:
+        - 62288
+        - 85000
+      - position: lc40
+        qty: 1
+        total_RUB:
+        - 42000
+        - 65000
+      - position: decompression
+        qty: 1
+        total_RUB:
+        - 76760.0
+        - 137360.0
+      - position: prefill
+        qty: 1
+        total_RUB:
+        - 62500
+        - 125000
+      - position: priority
+        qty: 1
+        total_RUB:
+        - 65000
+        - 130000
+      - position: pilot_small
+        qty: 10
+        total_RUB:
+        - 80000
+        - 160000
+      - position: pilot_pumps
+        qty: 1
+        total_RUB:
+        - 30000
+        - 60000
+      - position: circulation
+        qty: 1
+        total_RUB:
+        - 41000
+        - 82000
+      - position: pilot_acc
+        qty: 1
+        total_RUB:
+        - 39140
+        - 39140
+      - position: pilot_block
+        qty: 1
+        total_RUB:
+        - 61230
+        - 61230
+      - position: filters
+        qty: 1
+        total_RUB:
+        - 44000
+        - 88000
+      - position: cooler
+        qty: 1
+        total_RUB:
+        - 45000
+        - 90000
+      - position: main_cylinder
+        qty: 1
+        total_RUB:
+        - 515666.01072211034
+        - 834960.8959769354
+      - position: rapid_cylinders
+        qty: 2
+        total_RUB:
+        - 104000
+        - 180000
+      - position: shoe_cylinder
+        qty: 1
+        total_RUB:
+        - 60000
+        - 105000
+      - position: gate_cylinder
+        qty: 1
+        total_RUB:
+        - 42000
+        - 75000
+      - position: main_seals
+        qty: 1
+        total_RUB:
+        - 27000
+        - 54000
+      - position: rapid_seals
+        qty: 2
+        total_RUB:
+        - 18000
+        - 36000
+      - position: instrumentation
+        qty: 5
+        total_RUB:
+        - 41480
+        - 68500
+      - position: plc
+        qty: 1
+        total_RUB:
+        - 43920
+        - 59353
+      - position: starter
+        qty: 1
+        total_RUB:
+        - 39162
+        - 39162
+      - position: oil
+        qty: 1
+        total_RUB:
+        - 35500
+        - 71000
+      - position: rod_makeup
+        qty: 1
+        total_RUB:
+        - 64000
+        - 115000
+      - position: bellhousing_and_coupling
+        qty: 1
+        total_RUB:
+        - 27000
+        - 54000
+      - position: lines_and_fittings
+        qty: 1
+        total_RUB:
+        - 70000
+        - 118000
+      - position: hmi
+        qty: 1
+        total_RUB:
+        - 32940
+        - 32940
+      - position: cabinet_and_safety
+        qty: 1
+        total_RUB:
+        - 122060
+        - 242060
+      - position: feed_drive_and_bearings
+        qty: 1
+        total_RUB:
+        - 60000
+        - 115000
+      - position: pump125
+        qty: 1
+        total_RUB:
+        - 349600
+        - 349600
+      fabricated: *id012
+      contractor: *id013
+      extras: *id014
+      station:
+        heat_from_gates_kW: 13.766908977100162
+        design_heat_kW: 19.8
+        oil_flow_L_min: 60
+        water_flow_L_min: 35.526315789473685
+        oil_drop_K: 11.978221415607985
+        LMTD_K: 14.922614260101815
+        UA_min_kW_K: 1.3268452601457854
+        tank_kg: 61.827027199999996
+        support_kg: 45.3416
+        vented_tank_gross_L: 126.652608
+        vented_oil_L: 90
+        oil_thermal_expansion_L: 3.255
+        rod_sweep_L: 12.730381385830645
+        min_level_mm: 226.95385889306758
+        hot_min_headspace_mm: 60.703118726706364
+        assumed_level_geometry_ok: true
+        circulation_residence_s: 77.26961861416936
+        worst_suction_turnover_s: 17.49500798811382
+        pressurized_tank_oil_L: 65
+        pressurized_tank_gross_L: 85
+        pressurized_tank_gauge_bar: 0.6
+        other_oil_L: 37.03004855827746
+    m30_140:
+      cost_range_RUB:
+      - 4413365.433189027
+      - 6143079.387409369
+      cost_RUB: 5278222.410299199
+      delta_from_T19b_RUB:
+      - -297813.98927788995
+      - -1013413.0350575466
+      subtotals:
+        purchased_RUB:
+        - 2732405.11072211
+        - 4328119.064942453
+        fabricated_RUB: *id010
+        contractor_RUB: 559000.0
+        extras_RUB: *id011
+        frame_RUB: 529937.6343682694
+        wear_RUB: 166030.537
+      purchased:
+      - position: motor
+        qty: 1
+        total_RUB:
+        - 205759.1
+        - 205759.1
+      - position: spool
+        qty: 4
+        total_RUB:
+        - 140000
+        - 260000
+      - position: lc25
+        qty: 2
+        total_RUB:
+        - 62288
+        - 85000
+      - position: lc40
+        qty: 1
+        total_RUB:
+        - 42000
+        - 65000
+      - position: decompression
+        qty: 1
+        total_RUB:
+        - 76760.0
+        - 137360.0
+      - position: prefill
+        qty: 1
+        total_RUB:
+        - 62500
+        - 125000
+      - position: priority
+        qty: 1
+        total_RUB:
+        - 65000
+        - 130000
+      - position: pilot_small
+        qty: 10
+        total_RUB:
+        - 80000
+        - 160000
+      - position: pilot_pumps
+        qty: 1
+        total_RUB:
+        - 30000
+        - 60000
+      - position: circulation
+        qty: 1
+        total_RUB:
+        - 41000
+        - 82000
+      - position: pilot_acc
+        qty: 1
+        total_RUB:
+        - 39140
+        - 39140
+      - position: pilot_block
+        qty: 1
+        total_RUB:
+        - 61230
+        - 61230
+      - position: filters
+        qty: 1
+        total_RUB:
+        - 44000
+        - 88000
+      - position: cooler
+        qty: 1
+        total_RUB:
+        - 45000
+        - 90000
+      - position: main_cylinder
+        qty: 1
+        total_RUB:
+        - 515666.01072211034
+        - 834960.8959769354
+      - position: rapid_cylinders
+        qty: 2
+        total_RUB:
+        - 104000
+        - 180000
+      - position: shoe_cylinder
+        qty: 1
+        total_RUB:
+        - 60000
+        - 105000
+      - position: gate_cylinder
+        qty: 1
+        total_RUB:
+        - 42000
+        - 75000
+      - position: main_seals
+        qty: 1
+        total_RUB:
+        - 27000
+        - 54000
+      - position: rapid_seals
+        qty: 2
+        total_RUB:
+        - 18000
+        - 36000
+      - position: instrumentation
+        qty: 5
+        total_RUB:
+        - 41480
+        - 68500
+      - position: plc
+        qty: 1
+        total_RUB:
+        - 43920
+        - 59353
+      - position: starter
+        qty: 1
+        total_RUB:
+        - 39162
+        - 39162
+      - position: oil
+        qty: 1
+        total_RUB:
+        - 35500
+        - 71000
+      - position: rod_makeup
+        qty: 1
+        total_RUB:
+        - 64000
+        - 115000
+      - position: bellhousing_and_coupling
+        qty: 1
+        total_RUB:
+        - 46200.0
+        - 92400.0
+      - position: lines_and_fittings
+        qty: 1
+        total_RUB:
+        - 70000
+        - 118000
+      - position: hmi
+        qty: 1
+        total_RUB:
+        - 32940
+        - 32940
+      - position: cabinet_and_safety
+        qty: 1
+        total_RUB:
+        - 122060
+        - 242060
+      - position: feed_drive_and_bearings
+        qty: 1
+        total_RUB:
+        - 60000
+        - 115000
+      - position: pump140
+        qty: 1
+        total_RUB:
+        - 415800
+        - 501254.0689655172
+      fabricated: *id012
+      contractor: *id013
+      extras: *id014
+      station:
+        heat_from_gates_kW: 15.073893851006222
+        design_heat_kW: 19.8
+        oil_flow_L_min: 60
+        water_flow_L_min: 35.526315789473685
+        oil_drop_K: 11.978221415607985
+        LMTD_K: 14.922614260101815
+        UA_min_kW_K: 1.3268452601457854
+        tank_kg: 61.827027199999996
+        support_kg: 45.3416
+        vented_tank_gross_L: 126.652608
+        vented_oil_L: 90
+        oil_thermal_expansion_L: 3.255
+        rod_sweep_L: 12.730381385830645
+        min_level_mm: 226.95385889306758
+        hot_min_headspace_mm: 60.703118726706364
+        assumed_level_geometry_ok: true
+        circulation_residence_s: 77.26961861416936
+        worst_suction_turnover_s: 17.49500798811382
+        pressurized_tank_oil_L: 65
+        pressurized_tank_gross_L: 85
+        pressurized_tank_gauge_bar: 0.6
+        other_oil_L: 37.03004855827746
+    m37_180:
+      cost_range_RUB:
+      - 4622123.242876527
+      - 6261987.822506351
+      cost_RUB: 5442055.53269144
+      delta_from_T19b_RUB:
+      - -89056.17959039006
+      - -894504.5999605646
+      subtotals:
+        purchased_RUB:
+        - 2941162.9204096105
+        - 4447027.500039435
+        fabricated_RUB: *id010
+        contractor_RUB: 559000.0
+        extras_RUB: *id011
+        frame_RUB: 529937.6343682694
+        wear_RUB: 166030.537
+      purchased:
+      - position: pump180
+        qty: 1
+        total_RUB:
+        - 392420
+        - 392420
+      - position: motor
+        qty: 1
+        total_RUB:
+        - 436623.97
+        - 436623.97
+      - position: spool
+        qty: 4
+        total_RUB:
+        - 140000
+        - 260000
+      - position: lc25
+        qty: 2
+        total_RUB:
+        - 62288
+        - 85000
+      - position: lc40
+        qty: 1
+        total_RUB:
+        - 42000
+        - 65000
+      - position: decompression
+        qty: 1
+        total_RUB:
+        - 76760.0
+        - 137360.0
+      - position: prefill
+        qty: 1
+        total_RUB:
+        - 62500
+        - 125000
+      - position: priority
+        qty: 1
+        total_RUB:
+        - 65000
+        - 130000
+      - position: pilot_small
+        qty: 10
+        total_RUB:
+        - 80000
+        - 160000
+      - position: pilot_pumps
+        qty: 1
+        total_RUB:
+        - 30000
+        - 60000
+      - position: circulation
+        qty: 1
+        total_RUB:
+        - 41000
+        - 82000
+      - position: pilot_acc
+        qty: 1
+        total_RUB:
+        - 39140
+        - 39140
+      - position: pilot_block
+        qty: 1
+        total_RUB:
+        - 61230
+        - 61230
+      - position: filters
+        qty: 1
+        total_RUB:
+        - 44000
+        - 88000
+      - position: cooler
+        qty: 1
+        total_RUB:
+        - 45000
+        - 90000
+      - position: main_cylinder
+        qty: 1
+        total_RUB:
+        - 515666.01072211034
+        - 834960.8959769354
+      - position: rapid_cylinders
+        qty: 2
+        total_RUB:
+        - 104000
+        - 180000
+      - position: shoe_cylinder
+        qty: 1
+        total_RUB:
+        - 60000
+        - 105000
+      - position: gate_cylinder
+        qty: 1
+        total_RUB:
+        - 42000
+        - 75000
+      - position: main_seals
+        qty: 1
+        total_RUB:
+        - 27000
+        - 54000
+      - position: rapid_seals
+        qty: 2
+        total_RUB:
+        - 18000
+        - 36000
+      - position: instrumentation
+        qty: 5
+        total_RUB:
+        - 41480
+        - 68500
+      - position: plc
+        qty: 1
+        total_RUB:
+        - 43920
+        - 59353
+      - position: starter
+        qty: 1
+        total_RUB:
+        - 43493
+        - 43493
+      - position: oil
+        qty: 1
+        total_RUB:
+        - 35500
+        - 71000
+      - position: rod_makeup
+        qty: 1
+        total_RUB:
+        - 64000
+        - 115000
+      - position: bellhousing_and_coupling
+        qty: 1
+        total_RUB:
+        - 36600.0
+        - 73200.0
+      - position: lines_and_fittings
+        qty: 1
+        total_RUB:
+        - 70000
+        - 118000
+      - position: hmi
+        qty: 1
+        total_RUB:
+        - 32940
+        - 32940
+      - position: cabinet_and_safety
+        qty: 1
+        total_RUB:
+        - 122060
+        - 242060
+      - position: feed_drive_and_bearings
+        qty: 1
+        total_RUB:
+        - 60000
+        - 115000
+      - position: cable_upgrade
+        qty: 1
+        total_RUB:
+        - 2941.9396874999998
+        - 4546.634062499999
+      - position: network_upgrade
+        qty: 1
+        total_RUB:
+        - 3600.0
+        - 7200.0
+      fabricated: *id012
+      contractor: *id013
+      extras: *id014
+      station:
+        heat_from_gates_kW: 17.43995340609278
+        design_heat_kW: 20.927944087311335
+        oil_flow_L_min: 60
+        water_flow_L_min: 37.55013891263996
+        oil_drop_K: 12.660583234913087
+        LMTD_K: 14.545477558141208
+        UA_min_kW_K: 1.4387938796549045
+        tank_kg: 61.827027199999996
+        support_kg: 45.3416
+        vented_tank_gross_L: 126.652608
+        vented_oil_L: 90
+        oil_thermal_expansion_L: 3.255
+        rod_sweep_L: 12.730381385830645
+        min_level_mm: 226.95385889306758
+        hot_min_headspace_mm: 60.703118726706364
+        assumed_level_geometry_ok: true
+        circulation_residence_s: 77.26961861416936
+        worst_suction_turnover_s: 17.49500798811382
+        pressurized_tank_oil_L: 65
+        pressurized_tank_gross_L: 85
+        pressurized_tank_gauge_bar: 0.6
+        other_oil_L: 37.03004855827746
+  frame_columns:
+    parts_kg:
+      rear_plate: 469.2070920701648
+      front_plate: 491.33086654091886
+      columns: 135.18015075144461
+      sleeves: 124.0226952209891
+      nuts_and_washers: 23.227682585174147
+      base_and_mounts: 176.41776
+    mass_kg: 1420.2764371686915
+    old_mass_kg: 1469.071068105549
+    front_saving_kg: 47.54814837492762
+    cutting_h: 14
+    welding_h: 6.92728125
+    filler_wire_kg: 0.9890999999999999
+    weld_deposit_kg: 0.8901899999999999
+    metal:
+    - part: rear_plate
+      finished_kg: 469.2070920701648
+      stock_kg: 553.6643686427944
+      cost_RUB: 52598.115021065474
+    - part: front_plate
+      finished_kg: 491.33086654091886
+      stock_kg: 598.4726942124224
+      cost_RUB: 56854.90595018013
+    - part: columns
+      finished_kg: 135.18015075144461
+      stock_kg: 162.21618090173354
+      cost_RUB: 23521.346230751362
+    - part: sleeves
+      finished_kg: 124.0226952209891
+      stock_kg: 148.82723426518692
+      cost_RUB: 21579.948968452103
+    - part: nuts_and_washers
+      finished_kg: 23.227682585174147
+      stock_kg: 27.873219102208974
+      cost_RUB: 4041.616769820301
+    - part: base_and_mounts
+      finished_kg: 176.41776
+      stock_kg: 208.17295679999998
+      cost_RUB: 19776.430895999998
+    shop_cost_RUB: 29565.270532
+    contractor:
+    - parts: *id015
+      work: Фрезерование баз, расточка кольца и отверстий
+      mass_kg: 469.2070920701648
+      labor_h: 23
+      cost_RUB: 73600
+    - parts: *id016
+      work: Фрезерование баз, окно, отверстия и посадки
+      mass_kg: 491.33086654091886
+      labor_h: 22
+      cost_RUB: 70400
+    - parts: *id017
+      work: Точение четырёх стержней и накатка восьми резьб М72×4 до ТО
+      mass_kg: 135.18015075144461
+      labor_h: 28
+      cost_RUB: 70000
+    - parts: *id018
+      work: Закалка и отпуск 40Х
+      mass_kg: 135.18015075144461
+      labor_h: 8
+      cost_RUB: 24800
+    - parts: *id019
+      work: Торцовка втулок, точение шайб и резьба гаек
+      mass_kg: 147.25037780616324
+      labor_h: 25
+      cost_RUB: 62500
+    - parts: *id020
+      work: Контроль твёрдости, резьб и преднатяга
+      mass_kg: 282.4305285576079
+      labor_h: 9
+      cost_RUB: 20700
+    total_RUB: 529937.6343682694
+    total_RUB_kg: 373.12287981394337
+    min_yield_factor: 2.4758402717178747
+    min_fatigue_factor: 1.27624760592457
+    deflection_ok: true
+    note: Условие ресурса — накатанная М72×4 до ТО, подтверждение укладывается в маршрут
+      подрядчика.
+    checks:
+      rear:
+        thickness_mm: 200
+        strip_width_mm: 140
+        proof_MPa: 107.03436850396184
+        nominal_range_MPa: 93.64285714285715
+        yield_safety: 2.4758402717178747
+        bending_mm: 0.08987489037872351
+        shear_mm: 0.05300749678291443
+        axial_deflection_at_proof_mm: 0.14288238716163792
+        screening_axial_deflection_limit_mm: 0.15
+        goodman_screen_safety: 1.43142314620965
+      front:
+        thickness_mm: 155
+        strip_width_mm: 287.5
+        proof_MPa: 86.77807915626819
+        nominal_range_MPa: 75.92091571279916
+        yield_safety: 3.053766603001127
+        bending_mm: 0.09402069405768741
+        shear_mm: 0.03330625323807246
+        axial_deflection_at_proof_mm: 0.12732694729575988
+        screening_axial_deflection_limit_mm: 0.15
+        goodman_screen_safety: 1.7655550111982083
+      vertical_horizontal_pitch_mm: 460
+      clear_support_span_mm: 470
+      side_rapid_ports_min_ligament_mm: 30.0
+      VDI_2230_screen:
+        nonseparation_preload_at_assembly_N: 477316.5001575859
+        candidate_sizes:
+        - nominal_mm: 48
+          pitch_mm: 5.0
+          yield_safety: 1.2821592821800554
+          assembly_preload_stress_MPa: 388.28430433288753
+          stress_amplitude_MPa: 51.91266114310765
+          permissible_amplitude_MPa: 27.270833333333332
+          fatigue_screen_safety: 0.5253214289700121
+        - nominal_mm: 52
+          pitch_mm: 5.0
+          yield_safety: 1.5299357929342807
+          assembly_preload_stress_MPa: 325.4007960493688
+          stress_amplitude_MPa: 43.5052899962858
+          permissible_amplitude_MPa: 27.134615384615387
+          fatigue_screen_safety: 0.6237084130902693
+        - nominal_mm: 56
+          pitch_mm: 5.5
+          yield_safety: 1.7668311359382884
+          assembly_preload_stress_MPa: 281.77131068094656
+          stress_amplitude_MPa: 37.67213458798145
+          permissible_amplitude_MPa: 27.017857142857142
+          fatigue_screen_safety: 0.7171841319412957
+        - nominal_mm: 64
+          pitch_mm: 6.0
+          yield_safety: 2.3290400668895184
+          assembly_preload_stress_MPa: 213.75429817749594
+          stress_amplitude_MPa: 28.578426491475525
+          permissible_amplitude_MPa: 26.828125
+          fatigue_screen_safety: 0.9387544484998986
+        - nominal_mm: 72
+          pitch_mm: 4.0
+          yield_safety: 3.1838701331006596
+          assembly_preload_stress_MPa: 156.3638917773339
+          stress_amplitude_MPa: 20.905469621803512
+          permissible_amplitude_MPa: 26.680555555555557
+          fatigue_screen_safety: 1.27624760592457
+        thread_M72_pitch_mm: 4.0
+        thread_area_mm2: 3658.133559469998
+        preload_per_rod_N: 520000.0
+        load_fraction_range:
+        - 0.18
+        - 0.35
+        redistribution_factor: 1.15
+        residual_clamp_N: 38415.14985817269
+        thread_max_MPa: 204.15405554465494
+        yield_safety: 3.1838701331006596
+        sleeve_compression_at_max_preload_MPa: 68.06476818584233
+        thread_alternating_MPa: 20.905469621803512
+        thread_amplitude_allowance_MPa: 26.680555555555557
+        fatigue_screen_safety: 1.27624760592457
+        free_span_axial_extension_at_proof_mm: 0.21428594615650973
+  front_plate:
+    thickness_mm: 155
+    old_thickness_mm: 155
+    force_N: 1737000
+    max_deflection_mm: 0.0793383
+    limit_mm: 0.15
+    meshes:
+    - thickness_mm: 155
+      mesh_mm: 32
+      nodes: 20275
+      C3D10_elements: 12282
+      load_area_mm2: 58571.163299627115
+      contact_pressure_MPa: 29.656231874961897
+      deflection_mm: 0.077047
+      axial_reaction_N: 1737000.0
+      hotspot_xyz_mm:
+      - -0.1161538439279468
+      - -32.5
+      - 51.29404074718249
+    - thickness_mm: 155
+      mesh_mm: 22
+      nodes: 51735
+      C3D10_elements: 33021
+      load_area_mm2: 58571.08524625945
+      contact_pressure_MPa: 29.65627139563597
+      deflection_mm: 0.0783331
+      axial_reaction_N: 1737000.0
+      hotspot_xyz_mm:
+      - 0.09207240207689438
+      - 32.5
+      - 68.1244191273733
+    - thickness_mm: 155
+      mesh_mm: 15
+      nodes: 143271
+      C3D10_elements: 95880
+      load_area_mm2: 58571.07212239252
+      contact_pressure_MPa: 29.65627804063913
+      deflection_mm: 0.0793383
+      axial_reaction_N: 1737000.0
+      hotspot_xyz_mm:
+      - -0.4106966279594531
+      - 32.5
+      - 61.96834625436693
+    fine_delta_mm: 0.0010051999999999978
+    converged: true
+    plate_kg: 491.33086654091886
+    mass_delta_kg: 0.0
+    cost_delta_RUB: 0.0
+  drive_delta:
+    motor:
+      cost_RUB:
+      - 230864.86999999997
+      - 230864.86999999997
+      mass_kg: 28
+    starter:
+      cost_RUB:
+      - 4331
+      - 4331
+      mass_kg: 0
+    coupling:
+      cost_RUB:
+      - 9600
+      - 19200
+      mass_kg: 3
+    cable:
+      cost_RUB:
+      - 2941.9396874999998
+      - 4546.634062499999
+      mass_kg: 5.299
+    network:
+      cost_RUB:
+      - 3600.0
+      - 7200.0
+      mass_kg: 0
+    total:
+      cost_RUB:
+      - 251337.80968749998
+      - 266142.50406249997
+      mass_kg: 36.299
+      apparent_kVA: 45.81816380612725
+      torque_Nm_per_kW: 6.452227422644406
+  cylinder:
+    points:
+    - source: cylinder_220
+      mass_kg: 268
+      price_RUB: 79317
+      price_RUB_kg: 295.9589552238806
+    - source: cylinder_200t
+      mass_kg: 275
+      price_RUB: 218000
+      price_RUB_kg: 792.7272727272727
+    - source: cylinder_du200t
+      mass_kg: 224
+      price_RUB: 265974
+      price_RUB_kg: 1187.3839285714287
+    dry_kg: 549.5786832503685
+    comparable_force_RUB:
+    - 435666.01072211034
+    - 652560.8959769354
+    nonseries_RUB:
+    - 40000
+    - 102400
+    test_and_seals_RUB:
+    - 40000
+    - 80000
+    estimate_RUB:
+    - 515666.01072211034
+    - 834960.8959769354
+    note: Две точки на близком усилии и ходе дают основной диапазон. Цилиндр Ø220
+      для бульдозера — нижний контроль типовой серии при 160 атм. Надбавка за подготовку
+      единичного изготовления, ресурсные уплотнения и опрессовку — оценка по ставкам
+      T-1.9b.
+  decompression:
+    price_RUB:
+    - 76760.0
+    - 137360.0
+    former_price_RUB:
+    - 572820
+    - 1472968
+    delta_RUB:
+    - -496060.0
+    - -1335608.0
+    mass_delta_kg: -0.7999999999999989
+    mass_kg: 14.200000000000001
+  imports:
+    used:
+      machine_EUR: 55000
+      scenarios:
+      - customs_value_RUB: 5350769.55
+        duty_RUB: 0.0
+        vat_RUB: 1177169.301
+        fee_RUB: 21344
+        other_RUB: 35000
+        gross_RUB: 6584282.851
+        excluding_recoverable_vat_RUB: 5407113.55
+      - customs_value_RUB: 5530627.35
+        duty_RUB: 0.0
+        vat_RUB: 1216738.017
+        fee_RUB: 49240
+        other_RUB: 80000
+        gross_RUB: 6876605.367
+        excluding_recoverable_vat_RUB: 5659867.35
+      gross_RUB:
+      - 6584282.851
+      - 6876605.367
+    new:
+      machine_EUR: 65000
+      scenarios:
+      - customs_value_RUB: 6250058.55
+        duty_RUB: 0.0
+        vat_RUB: 1375012.881
+        fee_RUB: 49240
+        other_RUB: 35000
+        gross_RUB: 7709311.431
+        excluding_recoverable_vat_RUB: 6334298.55
+      - customs_value_RUB: 6429916.35
+        duty_RUB: 0.0
+        vat_RUB: 1414581.5969999998
+        fee_RUB: 49240
+        other_RUB: 80000
+        gross_RUB: 7973737.947
+        excluding_recoverable_vat_RUB: 6559156.35
+      gross_RUB:
+      - 7709311.431
+      - 7973737.947

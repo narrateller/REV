@@ -1,0 +1,461 @@
+schema_version: 1
+description: T-1.9 A2-0, неподвижная крыша, рабочий ГА 0 л газа
+product:
+  section_mm:
+  - 150
+  - 60
+  length_range_mm:
+  - 40
+  - 110
+  density_kg_m3: 1059.864584670376
+raw:
+  bulk_density_kg_m3:
+  - 90
+  - 160
+  dose_kg: 0.83
+main_cylinder:
+  n: 1
+  bore_mm: 265
+  rod_mm: 180
+  stroke_mm: 396
+  p_work_bar: 293.1798410879085
+  p_relief_bar: 315
+  eta: 0.94
+  nominal_force_N: 1520000
+  working_range_mm: 381
+chamber:
+  section_mm:
+  - 150
+  - 60
+  length_mm: 295
+  clearance_per_side_mm: 0.2
+  ejection_overtravel_mm: 166
+  approach_stroke_mm: 5
+  in_die_density_kg_m3: 1342.7424423188993
+precompaction:
+  section_mm:
+  - 200
+  - 150
+  loose_fill_length_mm: 428
+  stroke_mm: 392
+  post_precompaction_density_kg_m3: 461.1111111111111
+  cylinder:
+    n: 1
+    bore_mm: 90
+    rod_mm: 55
+    stroke_mm: 392
+    eta: 0.92
+drive:
+  motor_kW: 30
+  installed_kW: 34.068000000000005
+  pump_max_flow_L_min: 265
+  eta: 0.452
+  slide_gate_cylinder:
+    n: 1
+    bore_mm: 81
+    rod_mm: 45
+    stroke_mm: 105.0
+    eta: 0.92
+  peak_kW: 38.310810810810814
+  idle_kW: 1.5773536036036044
+cycle_model:
+  mechanics:
+    main_rod_mm: 180
+    feed_length_mm: 200
+    roof_mm: 90
+    main_cushion_mm: 25
+    shoe_travel_mm: 257.4074074074074
+    cam_stroke_mm: 0
+    cam_resistance_N: 31672.44772222222
+    crosshead_mass_kg: 350
+    crosshead_accel_m_s2: 5
+    gate_mass_kg: 54.311844808818925
+    gate_accel_m_s2: 40.0
+    gate_travel_mm: 100.0
+    gate_close_inset_mm: 10.0
+    gate_mu: 0.15
+    gate_residual_N: 100000
+    gate_breakaway_N: 10000
+    gate_close_N: 8000
+    rapid_return_resistance_N: 40000
+    main_guide_N: 8000
+    pre_guide_N: 5000
+    pre_return_resistance_N: 6182.73192948
+    die_ejection_N: 100000
+    transfer_edge_N: 12000
+  material:
+    scale_MPa: 56.89401598364152
+    exponent: 4.052507610637413
+    rho_ref_kg_m3: 90
+    rho_join_kg_m3: 400
+    density_max_kg_m3: 1457
+    lateral_K: 0.45
+    wall_mu: 0.25
+    axial_springback: 0.23
+  outlet:
+    section_mm:
+    - 158.0
+    - 65.0
+    length_mm: 205.0
+    transition_mm: 5.0
+    overhang_mm: 110
+    guide_mu: 0.5
+    crumbs_N: 5000
+    side_load_to_weight: 2.0
+  process:
+    bulk_density_kg_m3: 90
+    feed_s: 0.64
+    hold_s: 0.3
+    unload_s: 0.23
+    valve_switch_s: 0.07
+    handover_interlock_s: 0.02
+    gate_release_cap_bar: 5.0
+  decompression:
+    reference: T-2.9c
+    compliance_multiplier: 2.0
+    discharge_backpressure_bar: 0.2
+    release_guard_bar: 3.0
+    eject_entry_bar: 0.5341388
+    path:
+    - kind: rated
+      Q_L_min: 800
+      dp_bar: 5.0
+      Q_max_L_min: 1100
+      name: MD
+      flow_index: 0
+      component: valve
+      volume_L_after: 0.0
+      K_after: 1.0
+      length_m: 0.0
+      ID_mm: null
+      source: 'T-1.9c sources.yaml: Huade LC40/LFA40, conservative fully-open rating'
+    - kind: rated
+      Q_L_min: 653
+      dp_bar: 0.02993652296682277
+      name: D1
+      flow_index: 1
+      component: line
+      volume_L_after: 0.0049087385212340535
+      K_after: 1.0
+      length_m: 0.01
+      ID_mm: 25
+      Q_max_L_min: null
+      source: design/hydraulics/T-2.9g_circuit.yaml:lines.D1 and TASK round 2 D2 (rigid
+        steel)
+    - kind: orifice
+      d_mm: 8.1
+      cd: 0.62
+      name: OR8
+      flow_index: 2
+      component: orifice
+      volume_L_after: 0.0
+      K_after: 1.0
+      length_m: 0.0
+      ID_mm: null
+      Q_max_L_min: null
+      source: 'T-1.9: сменная шайба, оценка dp/dt'
+      d_tol_plus_mm: 0.02
+    - kind: rated
+      Q_L_min: 653
+      dp_bar: 0.2712714472004301
+      name: diffuser
+      flow_index: 3
+      component: line
+      volume_L_after: 0.0
+      K_after: 1.0
+      length_m: 0.05
+      ID_mm: 200.0
+      Q_max_L_min: null
+      source: design/hydraulics/T-2.9g_circuit.yaml:elements.DFBD
+    discharge:
+      topology: open_tank
+      diffuser_length_m: 0.05
+      vented: true
+      diffuser_submergence_mm: 10.0
+      BD_clearance_over_T0_max_mm: 300.0
+      source: design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3
+  pump:
+    motor_rpm: 1480
+    rated_motor_rpm: 1480
+    speed_ceiling_rpm: 1500
+    line_limit_L_min: 265
+    main_shaft_limit_kW: 33.4
+    combined_shaft_limit_kW: 36
+    coupling_loss_kW: 0.15
+    torque_tolerance: 0.05
+    type: pump_set
+    standby_bar: 14
+    pump_set:
+    - name: AccessHydro AH-A4VSO125LR2G/30R-PPB13N00
+      control: power
+      displacement_cm3_rev: 125
+      max_pressure_bar: 350
+      standby_bar: 14
+      zero_stroke_loss_kW: 1.5833333333333337
+      power_limit_kW: 33.4
+      pressure_cutoff_bar: 315
+      onstroke_s: 0.16
+      destroke_s: 0.16
+      efficiency_maps:
+      - points:
+        - - 0
+          - 1.0
+          - 1.0
+        - - 50
+          - 0.9888888888888889
+          - 1.0
+        - - 100
+          - 0.9814814814814815
+          - 0.984251968503937
+        - - 150
+          - 0.9740740740740741
+          - 0.96815834767642
+        - - 200
+          - 0.9629629629629629
+          - 0.9603072983354674
+        - - 250
+          - 0.9555555555555556
+          - 0.9476078167115903
+        - - 300
+          - 0.9444444444444444
+          - 0.9459080717488789
+        - - 350
+          - 0.937037037037037
+          - 0.9390651085141903
+  oil:
+    temperature_C: 50
+    map_temperature_C: 50
+    viscosity_C_mm2_s:
+    - - 40
+      - 46
+    - - 100
+      - 6.9
+    density_kg_m3: 870
+    bulk_modulus_Pa: 1400000000
+    cap_dead_L: 1.827318790368787
+    rod_dead_L: 0.4
+  rapid_pair:
+    count: 2
+    bore_mm: 80
+    rod_mm: 50
+    eta: 0.92
+    float_drag_N: 8000
+    switch_force_N: 75000
+    rapid_regeneration: true
+    vr_exhaust_curve: true
+    regen_pilot_shift_L: 0.0
+  valves:
+    line_loss_bar:
+    - 4
+    - 3
+    - 4
+    main_regen_changeover_bar: 116
+    cam_metering_L_min: 57.25552611167397
+    gate_metering_L_min: 309.1798410030395
+    rapid_feed_metering_L_min: 98.96016858807849
+    rapid_out_metering_L_min: 253.3380315854809
+    rapid_back_metering_L_min: 158.05352640210248
+    pre_metering_L_min: 248.1072798172539
+    main_metering_L_min: 794.2260387540357
+    mc_reference_L_min: 623.8613961406783
+    mc_drop_bar: 0.2
+    mf_rated_L_min: 1600
+    mf_rated_drop_bar: 0.3
+    mf_exhaust_budget_bar: 3.0
+    mf_extra_pilot_shift_L: 0.0
+    vr_rated_L_min: 400
+    vr_rated_drop_bar: 5
+    zsf_curve_L_min_bar:
+    - - 0
+      - 0.135
+    - - 1600
+      - 0.3
+    - - 2600
+      - 0.4
+    zsf_max_L_min: 1600
+    fill_pipe:
+      cap_ID_mm: 125
+      annulus_ID_mm: 100
+      length_m: 1.0
+      darcy_factor: 0.035
+      local_K: 2.0
+      static_head_m: 0.4
+  tank:
+    oil_L: 65
+    gross_L: 85
+    gauge_bar: 0.6
+    band_bar: 0.05
+    ambient_bar: 1.01325
+    minimum_abs_bar: 0.8
+    enforce_saturation_reserve: false
+    saturation_reserve_bar: 0.02
+  pilot:
+    precharge_bar: 105
+    low_bar: 120
+    high_bar: 145
+    gas_volume_L: 5.55
+    polytropic_exponent: 1.4
+    tandem_displacement_cm3_rev:
+    - 1.6
+    - 3.34
+    tandem_rpm: 1450
+    vol_efficiency: 0.85
+    mech_efficiency: 0.75
+    max_load_bar: 150
+    standby_kW: 0.17
+    valve_shift_budget_L: 0.176
+    dfe1z_shift_budget_L: 0.0
+    reservation_window_s: 0.1
+    valve_response_s: 0.05
+    hot_leak_factor: 1.1
+    charge_headroom_L: 0.012
+    reserved_shaft_margin_kW: 0.3
+    idle_charge_reserve_s: 0.0
+    leak_L_min_at_100_bar:
+    - - XP
+      - 1.131034482758621
+    rail_connections:
+      pre_down:
+      - XP
+      prefill:
+      - XP
+      closed_ports:
+      - XP
+      regen:
+      - XP
+      press:
+      - XP
+      hold:
+      - XP
+      unload:
+      - XP
+      gate_open:
+      - XP
+      eject:
+      - XP
+      return:
+      - XP
+      gate_close:
+      - XP
+      pre_up:
+      - XP
+      feed:
+      - XP
+      handover_regen_press:
+      - XP
+    sections:
+      PX: XV
+      PXA: XVA
+    independent_unloaders: true
+    charge_priority:
+    - PX+PXA
+    - PXA
+    - PX
+    control_source: 'T-1.9: compact Polaris PLP10/10, independent unloading, SV08-30
+      pilots'
+    consumers:
+    - name: NG6 pilot and control chamber
+      command: pre_down
+      volume_L: 0.014
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: prefill
+      volume_L: 0.014
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: regen
+      volume_L: 0.018
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: press
+      volume_L: 0.018
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: unload
+      volume_L: 0.018
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: gate_open
+      volume_L: 0.012
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: eject
+      volume_L: 0.028
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: gate_close
+      volume_L: 0.012
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: pre_up
+      volume_L: 0.014
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: NG6 pilot and control chamber
+      command: return
+      volume_L: 0.028
+      source: 'T-1.9: allowance per command, excluding ZSF'
+    - name: XZV
+      command: gate_open
+      volume_L: 0.0594
+      source: Bosch Rexroth RE 20478 (2020-12), p.15, Vst
+    - name: XZV
+      command: eject
+      volume_L: 0.0594
+      source: Bosch Rexroth RE 20478 (2020-12), p.15, Vst
+    - name: XZV
+      command: return
+      volume_L: 0.0594
+      source: Bosch Rexroth RE 20478 (2020-12), p.15, Vst
+    continuous_leaks:
+    - name: XZV
+      leak_L_min_at_100_bar: 0.008
+      source: 'T-1.9: sealed pilot assembly leakage allowance'
+  sequence:
+    feed_overlap:
+      enabled: true
+      feed_inlet_top_z_mm: 312.4074074074074
+      inlet_geometry_source: 'T-1.9 report, «Цикл и допущения»: прежний порог z=312,407
+        мм принят верхом проёма для демонстрации. Фактический размер проёма требует
+        чертежа.'
+      shoe_park_z_mm: 317.4074074074074
+      freeboard_mm: 5.0
+      punch_top_z_mm: 60
+      punch_geometry_source: 'T-1.9 report, «Цикл и допущения»: пуансон в сечении
+        150 × 60 мм под плоскостью окна z=60 мм. Окно x=5…205 мм, ход прямолинейный.'
+      interlocks:
+        shoe_parked: 'T-2.9g_interlocks.yaml: feed.conditions, shoe_mm <= 1, верхний
+          датчик башмака'
+        feed_complete: T-2.9g_interlocks.yaml, feed.conditions, doser_ready. Для A2
+          требуется подтверждение завершения выдачи дозы и закрытия отсечки от дозатора
+          в ПЛК
+        main_home: 'T-2.9g_interlocks.yaml: feed.conditions, ram_mm <= 1, датчик хода
+          ГЦ'
+        gate_closed: 'T-2.9g_interlocks.yaml: feed.conditions, gate_closed, концевик
+          закрытия шибера'
+      justification:
+      - url: https://weima.com/en/weimapedia/
+        accessed_on: '2026-12-03'
+        locator: HTML, Machine Portfolio – briquette presses, Matrix press, абзацы
+          2–3
+        paraphrase_ru: Когда главный цилиндр идёт вперёд и достигает заданной позиции,
+          цилиндр подпрессовки поднимается, и материал для следующего цикла ссыпается.
+          После достижения верхней позиции начинается новый цикл подпрессовки. Для
+          перехода к подпрессовке описан возврат главного цилиндра.
+      - url: https://horizon.yodify.com/Documentation/Document/mXyAvZ/etabriq-technical-datasheet-imperial-lr.pdf#page=2
+        accessed_on: '2026-12-03'
+        locator: PDF, с. 2, рисунки 1 Filling и 3 Compaction
+        paraphrase_ru: Подача в закрытую камеру идёт при возврате главного цилиндра
+          и движении встречного цилиндра. При прессовании подпрессовщик поднимается,
+          и поступает новый материал.
+    tail_oil_priority:
+      order:
+      - pre
+      - main
+      - gate
+      hardware:
+        kind: three_way_pressure_compensated_priority_valve
+        location: Приоритетный выход общей напорной линии питает подъём башмака, остаток
+          идёт к ГЦ и шиберу
+        pressure_drop_bar: 5.0
+        source: Расчётная уставка компенсатора 5 бар при рабочем расходе. Паспорт
+          и стенд требуются.
