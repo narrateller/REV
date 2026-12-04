@@ -1,0 +1,43 @@
+date_checked: '2026-12-04'
+sources:
+  layout: {url: design/layout.a20.yaml, locator: 'bodies, hydraulics.routes и габарит утверждённого скелета D-GK-49'}
+  ledger: {url: calc/T-2.10/results.json, locator: mass.rows и mass.additions}
+  kd: {url: docs/KD_requirements.md, locator: пп. 1–20}
+  criteria: {url: ops/criteria/design_criteria.yaml, locator: v7 и D-GK-49}
+  estimate_base: {url: calc/T-1.9e/estimate.yaml, locator: 'rates, station, frame_columns, cost_range_RUB'}
+  old_reserves: {url: calc/T-1.9e/mass_reserves.yaml, locator: rows; исходные кандидаты}
+  old_reserve_cost: {url: calc/T-1.9e/mass.py, locator: 'Сосуд с общей перегородкой, 16 нормочасов цеха отдельно от вычета по листовому металлу'}
+  frame_base: {url: calc/T-1.9/engineering.py, locator: 'frame_screen, щёки 1280×200×12'}
+  fem_method: {url: calc/T-1.9d/plate_fea/round2.py, locator: 'контакт и преднатяг, C3D10, SCL, FKM, принято D-GK-46'}
+  rear_fea: {url: calc/T-1.9f/plate/rear.json, locator: 'CAD задней плиты 185 мм без двух Ø110, сетки 8/6/5'}
+  washer: {url: calc/T-1.9e/volume/washer_sweep.json, locator: предыдущий ряд проверки шайбы OR8}
+  circulation_bom: {url: calc/T-1.9e/bom.yaml, locator: purchased.circulation и purchased.cooler}
+  filter_cost: {url: calc/T-1.9e/bom.yaml, locator: 'purchased.filters, 44–88 тыс. ₽ за три корпуса с элементами'}
+  historical_aux: {url: calc/T-2.9b/power_balance.py, locator: 'Построчный баланс PC/вода/PX-PXA и квота T-2.6. T-2.9g и T-0.4d сохраняли 34,068 кВт.'}
+  benchmark_cost: {url: ops/reports/T-1.9d/report.md, locator: 'смета, б/у BP500 с доставкой 6,58–6,88 млн ₽'}
+  oil: {url: 'https://www.autoopt.ru/catalog/478676-maslo_gidravlicheskoe_gidrotec_hlp_46_205l180kg_rosneft', locator: 'Gidrotec HLP46 205 л / 180 кг, цена в смете по T-1.9e/bom.yaml'}
+  lift: {url: 'https://www.elesa-ganter.com/en/www/machine-elements--lifting-eye-bolts-vrotatingv--gn581', locator: 'GN 581-M30-A 1650 г / 4,5 т, таблицы Items и Load Capacity'}
+  main_cable: {url: 'https://mk-e.ru/upload/etm-files/docs/vvgng_a_ls_-vvg_png_a_ls.pdf#page=1', locator: 'ТД, с. 1, массы 4×16 и 4×25; трасса 10 м по T-1.9d/sources.yaml'}
+  control_cable: {url: 'https://www.elec.ru/files/2019/01/30/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D0%B8_%D0%90%D0%9E_%D0%97%D0%B0%D0%B2%D0%BE%D0%B4_%D0%AD%D0%BD%D0%B5%D1%80%D0%B3%D0%BE%D0%BA%D0%B0%D0%B1%D0%B5%D0%BB%D1%8C.pdf#page=187', locator: 'каталог завода, с. 187 PDF, КВВГЭнг(А)-LS 4×1,5, 183 кг/км'}
+  dkc: {url: 'https://www.dkc.ru/ru/catalog/29/35260/', locator: 'лоток 35260, таблица арт. 50×50×3000, 0,80 кг/м'}
+  paint_film: {url: 'https://tikkurila.com/sites/default/files/pim/documents/Temacoat_RM_40_EN_PDS_Tikkurila.pdf#page=1', locator: 'TDS 20.08.2025, с. 1, масса плёнки и укрывистость. Массовый ориентир, выбранное покрытие требует КД.'}
+  paint_cost: {url: 'https://zlkz.ru/products/emali-ep140', locator: 'ЭП-140 от 380 ₽/кг, ориентир финишного слоя; сметная вилка по нормативному расходу и ставке цеха'}
+  paint_region: {url: 'https://www.mos.ru/upload/documents/files/6d6d626a676c5bb4b5a80422da6807d3/sn21_1.pdf#page=18', locator: 'с. 18 PDF, позиция 1-6-146, ЭП-140 по 443,06 ₽/кг, верхний сметный ориентир'}
+  paint_consumption: {url: 'https://files.stroyinf.ru/Data/790/79022.pdf#page=13', locator: 'ГОСТ 24709-2022, с. 11, 100–150 г/м² на слой, финиш ЭП-140'}
+  sensor: {url: 'https://www.ia.omron.com/products/family/3790/specification.html', locator: 'таблица DC 2-wire / M18, массы разъёмного исполнения, массовый ориентир'}
+  hose: {url: 'https://www.parker.com/content/dam/Parker-com/Literature/Hose-Products-Division/Websphere-Supporting-Literature/Hydraulic_Hose_Quick_Reference_Guide.pdf#page=10', locator: 'таблица 797, размер -12, ID 19 мм, 1,16 кг/м, 42 МПа, радиус 135 мм; массовый аналог'}
+  hose_fittings: {url: 'https://www.parker.com/content/dam/Parker-com/Literature/Quick-Coupling/Catalog-3920_Pioneer-Hose-Fittings-and-Equipment.pdf#page=60', locator: 'Parker 3920, с. 60 PDF, табл. 10177-12-12, A=87,1 мм, H=30 мм как сплошная массовая огибающая'}
+  fastener: {url: 'https://www.tme.eu/Document/bc86077d7c435be8b6276097212a1b64/BN_502_1_Bossard_1.pdf#page=1', locator: 'Паспорт Bossard, с. 1, длины и габариты головки ISO 4017. Масса по объёму сплошной детали'}
+  washer_standard: {url: 'https://nederland.bossard.com/en-us/standard-fastening-elements/washers/washers-flat-without-chamfer/125a003z', locator: 'табл. ISO 7089, M8 и M12'}
+  bracket: {url: 'https://www.elesa.com/siteassets/PDF/PDF_EN/GN%20970.pdf#page=3', locator: 'с. 3, GN 970-STB-30-30-60-B, масса 103 г, массовый аналог'}
+  nameplate: {url: 'https://www.labelsource.co.uk/label/labels-tags---nameplates/blank-metal-nameplates/blank-metal-nameplates--anodised-aluminium-', locator: 'Blank aluminium 38×77 мм, толщина 0,5 мм. Масса материала по объёму'}
+  reservoir_handbook: {url: 'https://www.stle.org/files/TLTArchives/2023/06_June/Lubrication_Fundamentals.aspx', locator: 'TLT June 2023, residence time, компактные баки и роль перегородки; справочное правило 3 минут'}
+  beam_method: {url: 'https://www.imperial.ac.uk/media/imperial-college/faculty-of-engineering/mechanical-engineering/public/DandF-A4-PRINT-TEXT.pdf#page=72', locator: 'Imperial College, с. 72 PDF, центр. сила и равномерная нагрузка в шарнирной балке'}
+  motor_esq: {url: 'https://kzn.elcomspb.ru/upload/iblock/d7e/xbisinqwq8dxtwht16yeqi041yurdrkd.pdf#page=31', locator: 'каталог Элком, с. 31 PDF, ESQ 90LA4 1,5 кВт 14 кг и 90S4 1,1 кВт 13 кг'}
+  motor_esq_price: {url: 'https://belgorod.kuvalda.ru/catalog/13773/page-3/', locator: 'ESQ 90 S4-SDN-IM B3, арт. 01.05.222439, 10 730 ₽; срок под исполнение не подтверждён'}
+  motor_pc_price: {url: 'https://samara.kuvalda.ru/catalog/13773/esq/page-5/', locator: 'ESQ 90 LA4-SDN-IM B3, арт. 01.05.221678, 12 133 ₽; срок под исполнение не подтверждён'}
+  cooler_reference: {url: 'https://ej-bowman.com/wp-content/uploads/2025/01/GL-Series-Product-Profile-4.pdf#page=2', locator: 'GL180, с. 2, 21 кг, Δp корпуса 6–16 кПа между 50 и 100 л/мин; сравнение, не закупка'}
+  filter_mass: {url: 'https://hobohydrauliek.nl/wp-content/uploads/2025/09/Hydraulic-Accessories-Adiffer-Hydraulics.pdf#page=47', locator: 'каталог производителя Adiffer, с. 47 PDF, RFA-100, 1,7 кг, начальный Δp ≤0,075 МПа; тепловой режим неизвестен'}
+  hose_cost: {url: 'https://promelast.ru/rvd-4sh.html', locator: 'RUBARG 4SH DN19, 506,24 ₽/м с НДС и ориентир сборки от 400 ₽'}
+  hose_cost_high: {url: 'https://tdrsg.ru/rukava/', locator: 'MOROZ Сварог 4SH DN19 420 бар, 1160 ₽/м с НДС'}
+  control_cable_cost: {url: 'https://e-kc.ru/cena/cable-kvvgeng-ls-4-1_5', locator: 'цены 77,21–148 ₽/м с датами 08–10.09.2026'}

@@ -1,0 +1,318 @@
+rows:
+- node: Станция
+  item: Две длинные стенки сливного бака 4→3 мм
+  delta_kg: -4.088279999999999
+  delta_RUB: -380.8232819999999
+  status: подтверждено
+  applied: true
+  kg_per_RUB: 0.010735373054213635
+  complexity: Тот же раскрой и швы, 0 новых деталей, без мехобработки и ТО. Сменить режим сварки тонкого листа.
+  verification: &id001
+    proof_uniform_MPa: 0.0047623626
+    saved_kg: 4.088279999999999
+    span_mm: 372
+    sides:
+      stress_MPa: 54.919565503200005
+      deflection_mm: 2.513223926122629
+    edge_weld_shear_MPa: 0.4176329295615277
+    kept:
+    - дно 4 мм
+    - крышка 4 мм
+    - торцы 4 мм
+    - перегородки
+    - узлы креплений
+  sources:
+  - layout
+  - estimate_base
+  - beam_method
+- node: Камера
+  item: Массовая квота башмака против его плиты
+  delta_kg: -52.279887200000005
+  delta_RUB: 0
+  status: оценка
+  applied: false
+  kg_per_RUB: null
+  complexity: Сначала разложить квоту, сопоставить узлы башмака и крепления.
+  verification:
+    stock_kg: 5.860056399999999
+    envelope_kg: 11.720112799999997
+    proof_cylinder_force_N: 200394.34139085893
+    strip:
+      stress_MPa: 180.23442969181863
+      deflection_mm: 0.16006648309570043
+    unresolved: Передача силы через пятно штока, направляющие и ресурс.
+  sources:
+  - layout
+  - kd
+- node: Камера
+  item: Опора цилиндра подпрессовки по габаритным телам CAD
+  delta_kg: -14.576167758452389
+  delta_RUB: 0
+  status: оценка
+  applied: false
+  kg_per_RUB: null
+  complexity: Две сварные заготовки. Действительная толщина и число косынок открыты. Ценовой кредит до деталировки
+    отсутствует.
+  verification:
+    baseline_allowance_kg: 32.0
+    drawing_stock_kg: 17.42383224154761
+    proof_cylinder_force_N: 200394.34139085893
+    limitation: Расхождение квоты с телами CAD. Нужны КЭ кронштейна, опорной плиты и зоны крепления крыши.
+  sources:
+  - layout
+  - kd
+- node: Рама
+  item: 'Рама: внешние углы обеих плит'
+  delta_kg: -35.670399999999994
+  delta_RUB: 2800
+  status: оценка
+  applied: false
+  kg_per_RUB: 0.01273942857142857
+  complexity: Четыре диагонали при существующем раскрое, без точной обработки.
+  verification: От среза до оси колонны 84,9 мм, от шайбы 18,9 мм. КЭ 8/6/5, FKM у опор.
+  sources:
+  - old_reserves
+  - layout
+- node: Станция
+  item: Плита под сливной бак 15→10 мм
+  delta_kg: -13.737499999999999
+  delta_RUB: -1539.9737499999999
+  status: оценка
+  applied: false
+  kg_per_RUB: 0.008920606601248885
+  complexity: Замена заготовки, прежние швы и число деталей. Подрамник мотора исключён.
+  verification: &id002
+    saved_kg: 13.737499999999999
+    stress_MPa: 28.867568873472003
+    deflection_mm: 1.1226276784128
+    loaded_frequency_Hz: 14.877733071347196
+    rotational_Hz: 24.666666666666668
+    mains_Hz: 50
+    support_geometry: Пролёт по полной огибающей, геометрия рёбер и опор не задана
+  sources:
+  - layout
+  - estimate_base
+  - beam_method
+- node: Станция
+  item: 'Станция: коллекторы и трубопровод'
+  delta_kg: -10.357830978885547
+  delta_RUB: -1161.1128527330698
+  status: оценка
+  applied: false
+  kg_per_RUB: 0.008920606601248885
+  complexity: Исключить 0,7 м линии при установке блока на крышку.
+  verification: Обмер добавленного блока, сверка оставшейся трассы и волны давления.
+  sources:
+  - old_reserves
+  - layout
+- node: ГЦ
+  item: 'ГЦ: передняя крышка 95 → 85 вне шейки'
+  delta_kg: -9.533944048682867
+  delta_RUB: -1658.9062644708188
+  status: оценка
+  applied: false
+  kg_per_RUB: 0.00574712643678161
+  complexity: Меньше заготовка, число токарных операций прежнее.
+  verification: Пластина σ=143,86×(95/85)²=179,8 МПа, общий запас 3,61. КЭ отверстий, уплотнений и FKM.
+  sources:
+  - old_reserves
+  - layout
+- node: Рама
+  item: Окна в двух продольных щеках основания
+  delta_kg: -12.245999999999999
+  delta_RUB: 2800
+  status: оценка
+  applied: false
+  kg_per_RUB: 0.004373571428571428
+  complexity: Вырезы при прежнем раскрое, сварка и число деталей прежние.
+  verification: &id006
+    saved_kg: 12.245999999999999
+    section_I_mm4: 15450750.0
+    span_mm: 1280
+    gravity_service:
+      stress_MPa: 85.33571186401133
+      deflection_mm: 0.5548175806269688
+      loaded_frequency_Hz: 21.163111897574584
+    lumped_acceleration_N: 3922.473792352757
+    gravity_CG_offset_limit_from_center_mm: 229.5948646128234
+    limitations: Нет сварных соединений, раскладки опор, эксцентриситета и мод системы. Локальная модальность и
+      передача изгиба от ГЦ открыты.
+  sources:
+  - layout
+  - frame_base
+- node: Станция
+  item: 'Станция: дозирование и предразгрузка, общая плита'
+  delta_kg: -4.29296875
+  delta_RUB: 32000
+  status: оценка
+  applied: false
+  kg_per_RUB: 0.0001341552734375
+  complexity: Одна обработанная плита вместо основания двух блоков, меньше соединений.
+  verification: Нынешняя квота 104.2 кг. CAD, расчёт каналов, повтор G-CYCLE и стендовое dp/dt.
+  sources:
+  - old_reserves
+  - layout
+- node: Масло
+  item: Слив 20 л из атмосферного бака
+  delta_kg: -17.4
+  delta_RUB: 0
+  status: требует D, инженерный
+  applied: false
+  kg_per_RUB: null
+  complexity: 0 деталей. Первая закупка остаётся одной бочкой.
+  verification:
+    cases: &id003
+    - drain_L: 0
+      working_min_L: 77.26961861416936
+      min_level_mm: 226.95385889306758
+      diffuser_submergence_mm: 10.953858893067576
+      residence_at_cooling_flow_s: 77.26961861416936
+      residence_at_peak_suction_s: 17.49500798811382
+      tank_only_no_cooling_K_min: 8.440388823275391
+      suction_port_height_mm: null
+      cp_kJ_kg_K: 1.9000000000000004
+      minimum_level_for_baseline_submerged_diffuser_mm: 226.0
+      max_suction_center_mm_if_required_head_mm:
+        50: 176.95385889306758
+        100: 126.95385889306758
+    - drain_L: 20
+      working_min_L: 57.26961861416935
+      min_level_mm: 168.21049689297357
+      diffuser_submergence_mm: -47.789503107026434
+      residence_at_cooling_flow_s: 57.26961861416935
+      residence_at_peak_suction_s: 12.966706101321364
+      tank_only_no_cooling_K_min: 10.85192848706836
+      suction_port_height_mm: null
+      cp_kJ_kg_K: 1.9000000000000004
+      minimum_level_for_baseline_submerged_diffuser_mm: 226.0
+      max_suction_center_mm_if_required_head_mm:
+        50: 118.21049689297357
+        100: 68.21049689297357
+    consumable_saving_RUB:
+    - 3427.7999999999997
+    - 6855.599999999999
+    risk: Диффузор открывается над уровнем, сокращается время отделения воздуха. Проверить перенос всаса, уровень
+      при цикле и холодный пуск.
+  sources:
+  - estimate_base
+  - layout
+  - reservoir_handbook
+  - oil
+- node: Рама
+  item: Задняя плита CAD 200→185 мм
+  delta_kg: -37.42856324177154
+  delta_RUB: -4868.255999999999
+  status: требует D, инженерный
+  applied: false
+  kg_per_RUB: 0.007688289860223362
+  complexity: Та же обработка плиты, перемещение накатанной резьбы четырёх колонн с тем же числом операций. Сертификат
+    Rp≥265 / Rm≥450 на 185 мм.
+  verification:
+    case_count: 12
+    all_FEA_limits_pass: true
+    existing_rear_thread_engagement_mm: 50
+    required_position_shift_mm: 15
+    remaining_full_engagement_on_existing_stem_mm: 35
+    nominal_thread_proof_MPa: 197.92055592283046
+    nominal_thread_amplitude_MPa: 20.778332072748288
+    thread_stress_area_mm2: 3658.133559469998
+    pressure_proof_bar: 315
+    fatigue_cycles: 10000000
+    min_stock_Rp_MPa: 265
+    min_stock_Rm_MPa: 450
+    design_surface_Rz_um: 25
+    limitation: Для полного зацепления 50 мм сместить границу М72 четырёх колонн. Нужен повторный расчёт резьбы
+      по VDI 2230/C-FAT-01 и проектное решение вместо D-GK-46.
+  sources:
+  - layout
+  - fem_method
+  - rear_fea
+- node: Станция
+  item: Сосуд наполнения с общей перегородкой
+  delta_kg: -31.542733125620476
+  delta_RUB: 18864.059616617946
+  status: требует D, инженерный
+  applied: false
+  kg_per_RUB: 0.0016721073706655108
+  complexity: Один общий сварной корпус, остаются две герметичные по отношению друг к другу камеры. Нужны газовая
+    арматура, проверка швов и доливки.
+  verification:
+    partition_mm: &id004
+    - 700
+    - 380
+    - 12
+    partition_kg: 25.057199999999998
+    removed_vessel_with_mounts_kg: 56.599933125620474
+    savings_upper_kg: 31.542733125620476
+    required_total_gross_L: 197.47891311804773
+    minimum_gauge_bar: 0.3642525286242247
+    control_min_gauge_bar: 0.45
+    atmospheric_suction_abs_bar: 0.43574747137577535
+    required_suction_abs_bar: 0.8
+    at_regulator_min_abs_bar: 0.8857474713757754
+    gas_headspace_L: 20
+    closed_gas_min_p_abs_bar: 0.5206124013511101
+    partition_screen: &id005
+      stress_MPa: 37.60416666666667
+      deflection_mm: 0.44891217482363316
+    integration_allowance_RUB: 22400
+    price_basis: Квота работ T-1.9e, отдельно вычтен металл. Открыта цена дополнительных наружных стенок.
+  sources:
+  - old_reserve_cost
+  - layout
+  - kd
+- node: Камера
+  item: 'Крыша: симметричная выборка запаса снаружи стенок'
+  delta_kg: -18.062849999999997
+  delta_RUB: 6400
+  status: отклонён C-MASS-01
+  applied: false
+  kg_per_RUB: 0.0028223203124999995
+  complexity: Два прохода фрезы, без новых сварных швов.
+  verification: КЭ окна/крыши при 315 бар, FKM и отвод башмака.
+  sources:
+  - old_reserves
+  - criteria
+- node: ГЦ
+  item: 'ГЦ: задняя крышка, периферия вне PCD365'
+  delta_kg: -4.550047180010438
+  delta_RUB: 12800
+  status: отклонён C-MASS-01
+  applied: false
+  kg_per_RUB: 0.00035547243593831546
+  complexity: Один проход по кольцу, дополнительная проверка опор M30.
+  verification: КЭ клапана, штока и шайб.
+  sources:
+  - old_reserves
+  - criteria
+counts:
+  подтверждено: 1
+  оценка: 8
+  требует D, инженерный: 3
+  отклонён C-MASS-01: 2
+totals_kg_by_status:
+  подтверждено: 4.088279999999999
+  оценка: 152.6946987360208
+  требует D, инженерный: 86.37129636739202
+  отклонён C-MASS-01: 22.612897180010435
+overlap: Оценки и инженерные D не складывать с бюджетом. Углы плит пересекаются с уменьшением толщины. Сосуд и слив
+  масла проверяются раздельно.
+tanks:
+  side_panels: *id001
+  mount: *id002
+  oil: *id003
+  common_divider:
+    partition_mm: *id004
+    partition_kg: 25.057199999999998
+    removed_vessel_with_mounts_kg: 56.599933125620474
+    savings_upper_kg: 31.542733125620476
+    required_total_gross_L: 197.47891311804773
+    minimum_gauge_bar: 0.3642525286242247
+    control_min_gauge_bar: 0.45
+    atmospheric_suction_abs_bar: 0.43574747137577535
+    required_suction_abs_bar: 0.8
+    at_regulator_min_abs_bar: 0.8857474713757754
+    gas_headspace_L: 20
+    closed_gas_min_p_abs_bar: 0.5206124013511101
+    partition_screen: *id005
+base: *id006

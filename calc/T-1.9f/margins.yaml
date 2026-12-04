@@ -1,0 +1,247 @@
+base:
+  90:
+    criteria_version: 7
+    status:
+      G-PFACE: PASS
+      G-DOSE: PASS
+      G-CYCLE: PASS
+    cycle_s: 5.906459149132289
+    conservative_cycle_s: 5.906459149132289
+    per_density_status: PASS
+    installed_kW: 41.068000000000005
+    rms_envelope_kW: 31.02334808233061
+    peak_envelope_kW: 43.20608108108109
+    X150_min_bar: 128.4179700721034
+    maximum_physical_unload_ms: 224.59176371317804
+    dp_dt_bar_ms: 3.768553131062649
+    heat_kW: 17.73989609457033
+    integration_delta_ms: 1.943359328251404
+  160:
+    criteria_version: 7
+    status:
+      G-PFACE: PASS
+      G-DOSE: PASS
+      G-CYCLE: PASS
+    cycle_s: 5.836679687536824
+    conservative_cycle_s: 5.906459149132289
+    per_density_status: PASS
+    installed_kW: 41.068000000000005
+    rms_envelope_kW: 31.02334808233061
+    peak_envelope_kW: 43.20608108108109
+    X150_min_bar: 128.4179700721034
+    maximum_physical_unload_ms: 224.59176371317804
+    dp_dt_bar_ms: 3.768553131062649
+    heat_kW: 17.73989609457033
+    integration_delta_ms: 1.943359328251404
+trial:
+  90:
+    criteria_version: 7
+    status:
+      G-PFACE: PASS
+      G-DOSE: PASS
+      G-CYCLE: PASS
+    cycle_s: 5.904459149133904
+    conservative_cycle_s: 5.904459149133904
+    per_density_status: PASS
+    installed_kW: 41.068000000000005
+    rms_envelope_kW: 31.027712778989816
+    peak_envelope_kW: 43.20608108108109
+    X150_min_bar: 128.41298806408608
+    maximum_physical_unload_ms: 220.7699240147711
+    dp_dt_bar_ms: 3.862424578042999
+    heat_kW: 17.743923644863468
+    integration_delta_ms: 1.9433593318440856
+  160:
+    criteria_version: 7
+    status:
+      G-PFACE: PASS
+      G-DOSE: PASS
+      G-CYCLE: PASS
+    cycle_s: 5.834679687538439
+    conservative_cycle_s: 5.904459149133904
+    per_density_status: PASS
+    installed_kW: 41.068000000000005
+    rms_envelope_kW: 31.027712778989816
+    peak_envelope_kW: 43.20608108108109
+    X150_min_bar: 128.41298806408608
+    maximum_physical_unload_ms: 220.7699240147711
+    dp_dt_bar_ms: 3.862424578042999
+    heat_kW: 17.743923644863468
+    integration_delta_ms: 1.9433593318440856
+options:
+- name: OR8 и выдержка
+  delta_cycle_ms:
+    90: -1.9999999983850714
+    160: -1.9999999983850714
+  delta_installed_kW: 0.0
+  delta_kg: 0.0
+  delta_RUB: 0.0
+  status: кандидат для ГК, гейты и проверка 315 бар PASS
+  schematic: Диаметр существующей сменной шайбы и время в ПЛК. Число клапанов, насосов и сосудов прежнее.
+  sources:
+  - kd
+  - criteria
+  - washer
+- name: PF_B короче на 10 мм
+  delta_cycle_ms: -2.2115624929602578
+  delta_installed_kW: 0.0
+  delta_kg: -2.101167081948581
+  delta_RUB: -193.11955696463528
+  status: чувствительность, проход не принят
+  schematic: Укорачивается вертикальный проход при Ø100 прежнем. Потери по длине падают, местные потери прежние.
+    Расчёт металла без кредита по мехобработке.
+  sources:
+  - layout
+  - kd
+  - estimate_base
+- name: Местные потери PF_B
+  delta_cycle_ms: 0.0
+  delta_installed_kW: 0.0
+  delta_kg: null
+  delta_RUB: null
+  status: чувствительность ΔK=−0,1. Фактический переход не выбран
+  schematic: Прирост давления всаса при прежнем ограничении скорости наполнения 0,42 м/с. Принято 0 мс зачётного
+    эффекта. Фиксированные 4/3/4 бар в G-CYCLE не снижались.
+  sources:
+  - layout
+  - criteria
+- name: PC 1,1 кВт вместо 1,5
+  delta_cycle_ms: 0.0
+  delta_installed_kW: -0.3999999999999999
+  delta_kg: -1
+  delta_RUB: -1403
+  gross_motor_RUB: 10730
+  comparison_motor_RUB: 12133
+  status: недостаточно при 9 бар и η=0,75
+  schematic: Прежний контур. Привод и защита требуют проверки при холодном масле. Δ₽ по двум аналогам ESQ.
+  sources:
+  - motor_esq
+  - motor_esq_price
+  - motor_pc_price
+  - circulation_bom
+- name: Меньший электропривод пилота
+  delta_cycle_ms: null
+  delta_installed_kW: 0.0
+  delta_kg: 0.0
+  delta_RUB: 0.0
+  status: в G-CYCLE уже общий вал, отдельного номинала нет
+  schematic: Рабочая гидросхема прежняя. Уменьшение секций потребовало бы повторного баланса X150.
+  sources:
+  - historical_aux
+  - criteria
+- name: PC на общем валу
+  delta_cycle_ms: null
+  delta_installed_kW: -1.5
+  delta_kg: null
+  delta_RUB: null
+  status: по валу не проходит при одновременной нагрузке
+  schematic: Потребовались бы сквозной привод, проверка соосности и холодного пуска. Ветвь не зачтена.
+  sources:
+  - circulation_bom
+  - criteria
+pf_block:
+  bore_mm: 100
+  original_leg_length_mm: 55
+  length_decrease_mm: 10
+  V_out_CAD_L: 3.039537345734914
+  PF_B_CAD_L: 2.378615576528185
+  V_out_delta_L: -0.07853981633974484
+  equivalent_dead_delta_L: -0.07853981633974484
+  oil_delta_kg: -0.06832964021557801
+  steel_delta_kg: -2.032837441733003
+  compression_time_delta_ms: -2.2115624929602578
+  physical_decompression_delta_ms: -0.6818262639059769
+  axial_loss_delta_bar: -0.00013244616198056255
+  local_loss_per_K_bar: 0.03784176056587501
+  K_reduction_sensitivity: 0.1
+  K_loss_delta_bar: -0.003784176056587501
+  unmodified_gate_minimum_line_losses_bar:
+  - 4
+  - 3
+  - 4
+  limitation: Перемычка к Ø70,71 уменьшается с 19,64 до 9,64 мм. Не проверены порт, крепёж, расточка и жёсткость;
+    геометрия только чувствительность.
+washer_trial:
+  d_mm: 8.76
+  tolerance_mm: 0.02
+  minimum_dia_proof_with_extra_compliance_ms: 226.3884100156648
+  available_unload_ms: 228.0
+  cap_compliance_extra_L: 0.09
+  proof_bar: 315
+  proof_dp_dt_bar_ms: 3.966171151786074
+  dp_dt_limit_bar_ms: 4.4
+  proof_flow_L_min:
+    MD: 605.3787452374577
+    D1: 605.3787452374577
+    OR8: 601.9644230562894
+    diffuser: 601.9644230562894
+  high_pressure_pass: true
+  low_pressure_pass: true
+  steel_removed_kg_per_mm_of_thickness: 1.1807310778371227e-05
+  independent_release_pass: true
+cycle_trial_selected: true
+baseline_cycle_margin_ms: 43.540850867711534
+cycle_margin_ms: 45.540850866096605
+installed_margin_kW: 0.1319999999999979
+installed_margin_increase_kW: 0.0
+power_balance:
+  auxiliary_kW: 4.068000000000005
+  rows:
+  - item: Циркуляционный привод PC
+    value_kW: 1.5
+    source: circulation_bom
+    basis: ТЗ 60 л/мин при ≤9 бар; паспорт ESQ, 14 кг у аналога.
+  - item: Дозатор
+    value_kW: 0.75
+    source: historical_aux
+    basis: Унаследованная проектная мощность. МЧ-63 в BOM задаёт редуктор, паспорт мотора открыт.
+  - item: Низковольтное управление и катушки
+    value_kW: 0.084
+    source: historical_aux
+    basis: Наследование как квота RG/RT 0,060 + сигнализация/датчики 0,024. Строки A2-0 по изделиям открыты.
+  - item: Водяной клапан и интерфейс
+    value_kW: 0.035
+    source: historical_aux
+    basis: Прокси 0,018 катушка BB024DS и 0,017 интерфейс. Отдельный насос воды не назначен.
+  - item: Гидравлика пилота PX/PXA
+    value_kW: 0
+    source: historical_aux
+    basis: Тандем связан с общим валом в G-CYCLE. Паспортная комплектация сквозного привода AH180 открыта.
+  - item: Унаследованный остаток
+    value_kW: 1.6990000000000047
+    source: historical_aux
+    basis: 1,184 кВт исторической квоты и 0,515 кВт разницы после перехода на воду. Соответствие потребителям сверить
+      по спецификации A2-0.
+  pc_shaft_screen_kW: 1.2
+  required_efficiency_at_9_bar: 0.8181818181818182
+  cold_drop_limit_bar_at_eta_075: 8.25
+  existing_screen_eta: 0.75
+  gross_pilot_L_min: 7.162999999999999
+  peak_pilot_shaft_kW: 2.387666666666666
+  residual_shaft_at_peak_pilot_kW: 0.21233333333333526
+  combined_shaft_excess_with_PC_kW: 0.9876666666666647
+  updated_design_heat_kW: 21.287875313484395
+  previous_design_heat_kW: 20.927944087311335
+  main_motor_kW: 37
+new_node:
+  item: Низкопотерный фильтр ветви PC и 1,1 кВт ESQ 90S4 взамен штатного мотора
+  filter_model_reference: RFA-100 (массовый аналог, КНР)
+  filter_mass_kg: 1.7
+  motor_mass_kg: 13
+  gross_dry_kg: 14.7
+  gross_parts_range_RUB:
+  - 25396.666666666664
+  - 40063.33333333333
+  conservative_delta_kg_before_plumbing: 0.7
+  delta_parts_range_RUB_before_plumbing:
+  - 13263.666666666664
+  - 27930.33333333333
+  delta_installed_if_qualified_kW: -0.4
+  delta_cycle_if_qualified_ms: 0
+  acceptance_needed: Проверить фильтр и весь тракт при загрязнении/холодном масле до ≤8,25 бар на 60 л/мин и теплопередачу.
+    Если старый фильтр снимается, нужно вычесть его массу/цену. Обвязка сверх вилки.
+  sources:
+  - filter_mass
+  - filter_cost
+  - motor_esq
+  - motor_esq_price
