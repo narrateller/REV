@@ -1,6 +1,7 @@
 """Build the A2-0 skeleton from the master YAML using freecadcmd."""
 
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -43,6 +44,20 @@ def make_shape(data):
         direction = AXES[data["axis"]]
         stock = Part.makeCylinder(outer/2, length, point, direction)
         return stock.cut(Part.makeCylinder(inner/2, length, point, direction)) if inner else stock
+    if "partial_cylinder_mm" in data:
+        x, y, z, diameter, length, fraction = data["partial_cylinder_mm"]
+        radius = diameter/2
+        low, high = -1.0, 1.0
+        for _ in range(56):
+            level = (low+high)/2
+            segment = .5+(math.asin(level)+level*math.sqrt(1-level**2))/math.pi
+            if segment < fraction:
+                low = level
+            else:
+                high = level
+        cylinder = Part.makeCylinder(radius, length, App.Vector(x,y,z), AXES["X"])
+        liquid = Part.makeBox(length, diameter, radius*(1+level), App.Vector(x,y-radius,z-radius))
+        return cylinder.common(liquid)
     if "rounded_x_mm" in data:
         x, y, z, length, width, height, radius = data["rounded_x_mm"]
         stock = Part.makeBox(length, width, height, App.Vector(x, y-width/2, z-height/2))
@@ -106,6 +121,24 @@ def moving_clearances(layout, shapes):
     return result
 
 
+def check_fill_passage(layout, shapes):
+    probe = make_shape(layout["geometry_checks"]["fill_passage_probe"])
+    measured = {}
+    for name, original in shapes.items():
+        spec = layout["bodies"][name]
+        if "feed_path" in spec["roles"]:
+            continue
+        shape = original.copy()
+        shift = layout["poses"]["fill"].get(spec["group"], [0,0,0])
+        shape.translate(App.Vector(*shift))
+        if probe.BoundBox.intersect(shape.BoundBox):
+            overlap = probe.common(shape).Volume
+            if overlap > 0:
+                measured[name] = overlap
+    return {"pose":"fill", "profile_area_mm2":probe.BoundBox.XLength*probe.BoundBox.YLength,
+            "intersections_mm3":measured}
+
+
 def build():
     layout = load_layout()
     doc = App.newDocument("Skeleton_A20")
@@ -166,7 +199,8 @@ def build():
         (HERE / f"{name}.yaml").write_text(
             yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8", newline="\n")
     if path := os.environ.get("REV_T210_MOVE_JSON"):
-        write_json(Path(path), moving_clearances(layout, shapes))
+        write_json(Path(path), {"clearances":moving_clearances(layout, shapes),
+                                "fill_passage":check_fill_passage(layout, shapes)})
     App.closeDocument(doc.Name)
 
 

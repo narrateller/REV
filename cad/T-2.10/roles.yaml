@@ -132,18 +132,23 @@ BaseFrame:
   role:
   - machine
   material: equiv:frame.base_and_mounts
-  density_kg_m3: 1241.9434740293452
+  density_kg_m3: 1245.1007149080508
 BaseWelds:
   role:
   - machine
   material: equiv:frame.wire_deposited
-  density_kg_m3: 25580.1724137931
+  density_kg_m3: 21357.725527831095
 MainTube:
   role:
   - machine
   material: steel
   density_kg_m3: 7850
 CylinderCollar:
+  role:
+  - machine
+  material: steel
+  density_kg_m3: 7850
+CompressionNeck:
   role:
   - machine
   material: steel
@@ -158,52 +163,47 @@ RodHead:
   - machine
   material: steel
   density_kg_m3: 7850
+HeadSmallParts:
+  role:
+  - machine
+  material: equiv:main_cylinder.fasteners_seals_and_small_parts
+  density_kg_m3: 33506.303808820056
 MainRodAndPiston:
   role:
   - moving
   material: steel
   density_kg_m3: 7850
-HeadSmallParts:
+RapidStemAndPiston:
   role:
   - machine
-  material: equiv:main_cylinder.fasteners_seals_and_small_parts
-  density_kg_m3: 83333.33333333333
+  material: steel
+  density_kg_m3: 7850
+RapidGland:
+  role:
+  - moving
+  material: steel
+  density_kg_m3: 7850
 MainOilAllowance:
   role:
   - machine
   material: equiv:main_cylinder.oil
-  density_kg_m3: 20011.80492748301
-FastCylinder1:
-  role:
-  - machine
-  material: equiv:tooling.rapid_cylinders
-  density_kg_m3: 18179.931324840563
-FastRod1:
-  role:
-  - moving
-  material: equiv:tooling.rapid_cylinders
-  density_kg_m3: 9554.774751231105
-FastCylinder2:
-  role:
-  - machine
-  material: equiv:tooling.rapid_cylinders
-  density_kg_m3: 18179.931324840552
-FastRod2:
-  role:
-  - moving
-  material: equiv:tooling.rapid_cylinders
-  density_kg_m3: 9554.774751231105
-Crosshead:
-  role:
-  - moving
-  material: equiv:tooling.punch_and_carriage
-  density_kg_m3: 52086.1116131656
+  density_kg_m3: 23741.340790779574
 Punch:
   role:
   - punch
   - moving
-  material: equiv:tooling.punch_and_carriage
-  density_kg_m3: 27504.15182865962
+  material: steel
+  density_kg_m3: 7850
+PunchGuide:
+  role:
+  - machine
+  material: steel
+  density_kg_m3: 7850
+FloatingCoupling:
+  role:
+  - moving
+  material: steel
+  density_kg_m3: 7850
 DieLiner:
   role:
   - chamber_liner
@@ -213,12 +213,12 @@ ChamberAndRoof:
   role:
   - machine
   material: equiv:tooling.chamber_roof_shoe
-  density_kg_m3: 27401.937723744588
+  density_kg_m3: 23976.695508276513
 PrechamberLiner:
   role:
   - chamber_liner
   material: equiv:wear.prechamber
-  density_kg_m3: 7491.9899106960265
+  density_kg_m3: 7483.062676607759
 WearRetainers:
   role:
   - machine
@@ -229,11 +229,16 @@ PrepressShoe:
   - moving
   material: equiv:tooling.chamber_roof_shoe
   density_kg_m3: 85732.96325270868
+ShoeMount:
+  role:
+  - machine
+  material: equiv:tooling.chamber_roof_shoe
+  density_kg_m3: 14417.035042440695
 ShoeCylinder:
   role:
   - machine
   material: equiv:tooling.precompaction_cylinder
-  density_kg_m3: 26692.652929458345
+  density_kg_m3: 26692.652929458334
 ShoeRod:
   role:
   - moving
@@ -273,12 +278,12 @@ HopperAndDoser:
   role:
   - hopper
   material: equiv:periphery.feed
-  density_kg_m3: 225601.6042780745
+  density_kg_m3: 214149.74619289345
 FeedChuteCasing:
   role:
   - machine
   material: equiv:periphery.feed
-  density_kg_m3: 59814.97235219072
+  density_kg_m3: 56680.77388149932
 MainMotor:
   role:
   - machine
@@ -302,8 +307,13 @@ VentedTank:
 PlantOil:
   role:
   - machine
+  material: hydraulic oil
+  density_kg_m3: 870
+PipeOil:
+  role:
+  - machine
   material: equiv:station.plant_oil
-  density_kg_m3: 1672.3333333333333
+  density_kg_m3: 6656.267312030033
 StationBase:
   role:
   - machine
@@ -312,18 +322,43 @@ StationBase:
 PrefillVessel:
   role:
   - machine
+  material: steel
+  density_kg_m3: 7850
+PrefillVesselMounts:
+  role:
+  - machine
   material: equiv:station.prefill_vessel
-  density_kg_m3: 670.693788482177
+  density_kg_m3: 3631.043145148845
+PrefillOil:
+  role:
+  - machine
+  material: hydraulic oil
+  density_kg_m3: 870
 PrefillValve:
   role:
   - machine
   material: equiv:station.prefill
-  density_kg_m3: 4218.040233614536
+  density_kg_m3: 27020.093858251385
+PrefillInlet:
+  role:
+  - machine
+  material: equiv:station.headers_filter_and_tubes
+  density_kg_m3: 22326.625211785442
+PrefillBlock:
+  role:
+  - machine
+  material: equiv:station.headers_filter_and_tubes
+  density_kg_m3: 13665.11282484665
+PressureBlock:
+  role:
+  - machine
+  material: equiv:station.headers_filter_and_tubes
+  density_kg_m3: 22782.23481187738
 DecompressionBlock:
   role:
   - machine
   material: equiv:station.metering_and_decompression
-  density_kg_m3: 5524.431995020231
+  density_kg_m3: 10149.901721589616
 MeteringBlock:
   role:
   - machine
@@ -353,7 +388,7 @@ HydraulicHeaders:
   role:
   - machine
   material: equiv:station.headers_filter_and_tubes
-  density_kg_m3: 10243.055555555555
+  density_kg_m3: 10487.451670600667
 PriorityValve:
   role:
   - machine
@@ -368,4 +403,4 @@ GuardsClosed:
   role:
   - machine
   material: equiv:periphery.guards
-  density_kg_m3: 659.4539018275372
+  density_kg_m3: 587.2405929929404

@@ -1,21 +1,30 @@
-mass_tree: calc/T-1.9d/mass_tree.json#total_kg
+mass_tree: calc/T-1.9e/mass_tree.json#total_kg
 mass_policy:
   - DECISIONS.md#D-OP-36
   - DECISIONS.md#D-GK-46
+  - DECISIONS.md#D-GK-48
   - ops/criteria/design_criteria.yaml#criteria.C-MASS-01
   - ops/gates/geom_gates.py#mass
 rear_plate_requirements:
   - docs/KD_requirements.md#пункт-1
-  - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
+  - calc/T-1.9e/a2-0_base.yaml#frame.rear.values
+punch_guidance:
+  - source: "docs/KD_requirements.md#14–15"
+    note: "Типовое решение класса по ГК: плавающая муфта и направляющие башмаки с опорой в камере."
+  - source: calc/T-1.9e/sources.yaml#assembly.recessed_ram_joint
+    url: https://patentimages.storage.googleapis.com/4a/2a/35/527edc0ff359ce/US2110972.pdf#page=4
+    note: "Аналог посадки сменного пуансона в гнезде поршня, поз. 20, 33–35. Радиальная свобода и кассета назначены T-2.10."
+  - source: design/cylinders.t16.yaml#arrangement
+    note: "Результат прежнего проектирования, только принцип прямого торцевого упора на сжатие и плавающего удержания на возврате."
 rear_plate_public:
   e_metall_200:
     url: https://tula.e-metall.ru/list/list-stalnoj/filter/thickness-200/mark-09%D0%932%D0%A1/
     checked_on: '2026-12-04'
     kind: карточки продавцов на площадке
-  nikasteel_plate:
-    url: https://www.nikasteel.com/plate
+  huaxia_s355j2n:
+    url: https://www.huaxia-steel.com/products/carbon-steel/s355j2-n-carbon-steel-plate.html
     checked_on: '2026-12-04'
-    kind: публичный сортамент поставщика
+    kind: публичный сортамент S355J2+N до 200 мм и предложение сертификата 3.1 при поставке
   s355j2_dop:
     url: https://www.quality.marcegaglia.com/wp-content/uploads/2025/11/1.0577_S355J2-EN-1.pdf#page=2
     checked_on: '2026-12-04'

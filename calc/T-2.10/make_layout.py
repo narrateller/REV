@@ -1,19 +1,26 @@
 """Resolve the released A2-0 dimensions and write the standalone CAD input."""
 
 import math
+import json
 from pathlib import Path
 
 import yaml
+from hydraulic_layout import make_hydraulics
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "calc/T-1.9d/a2-0_base.yaml"
+BASE = "calc/T-1.9e/a2-0_base.yaml"
+STACK = "calc/T-1.9e/stack.yaml"
+CHANNELS = "calc/T-1.9e/volume/channels.json"
 ENG = "calc/T-1.9/engineering.py"
 GEOM = "calc/T-1.9/calculate.py"
 KD = "docs/KD_requirements.md"
 base = yaml.safe_load((ROOT / BASE).read_text(encoding="utf-8"))
 plate = yaml.safe_load((ROOT / "calc/T-2.10/plate_sheet.yaml").read_text(encoding="utf-8"))
-params = base["gate_params"]["values"]
+params = yaml.safe_load((ROOT / base["gate_params"]["source"]).read_text(encoding="utf-8"))
+stack = yaml.safe_load((ROOT / STACK).read_text(encoding="utf-8"))
+channels = json.loads((ROOT / CHANNELS).read_text(encoding="utf-8"))
+fixed = stack["fixed"]
 cfg = params["cycle_model"]
 mass = base["mass"]["values"]["items"]
 rear, front, columns = (base["frame"][key]["values"] for key in ("rear", "front", "columns"))
@@ -72,7 +79,7 @@ def make_layout():
         if row:
             family, item = row.split(".")
             record.update(mass_row=row, base_share=fraction)
-            if equiv:
+            if equiv and row != "new.punch_guide":
                 record.update(material=f"equiv:{row}", equivalent_mass_kg=mass[family][item] * fraction)
                 record["sources"] = [*sources, f"{BASE}#mass.values.items.{row}"]
             else:
@@ -88,15 +95,14 @@ def make_layout():
 
     # X of chamber zero follows the frame stack with a pocket for the gate
     # ahead of the front plate. The fixed cylinder dimensions are left visible.
-    xr, yc, zc = 780, 470, 650
-    x_back = xr - rear["plate_mm"][2]
-    xf = xr + columns["clear_support_span_mm"]
-    x_exit = xf + front["plate_mm"][2]
-    gate_depth = 25
-    x_gate = xf - gate_depth
+    xr, yc, zc = 1025, 470, 650
+    x_back = xr + fixed["rear_plate_X_mm"][0]
+    xf, x_exit = (xr + x for x in fixed["front_plate_X_mm"])
+    x_gate = xr + fixed["gate_X_mm"][0]
+    gate_depth = xf - x_gate
     chamber = params["chamber"]
     w, h = chamber["section_mm"]
-    x_home = x_gate - chamber["length_mm"]
+    x_home = xr + fixed["chamber_X_mm"][0]
     x_window = x_home + chamber["approach_stroke_mm"]
     win = cfg["mechanics"]["feed_length_mm"]
     x_roof = x_window + win
@@ -105,11 +111,8 @@ def make_layout():
     gap = chamber["clearance_per_side_mm"]
     r_mm = 1.0
     z_top = zc + h / 2
-    dose_kg = params["raw"]["dose_kg"]
-    press_mm = chamber["length_mm"] - dose_kg * 1e9 / (chamber["in_die_density_kg_m3"] * w * h)
-    cushion_mm = cfg["mechanics"]["main_cushion_mm"]
-    install_mm = main["stroke_mm"]
-    eject_mm = install_mm - cushion_mm
+    axial = stack["poses"]
+    press_mm, eject_mm, install_mm = (axial[pose]["travel_mm"] for pose in ("press_end", "eject", "installed_end"))
     gw = front["opening_mm"][0]
     gh = front["opening_mm"][1]
     rear_src = refs("frame.rear.values")
@@ -118,7 +121,6 @@ def make_layout():
     chamber_src = refs("gate_params.values.chamber", "gate_params.values.cycle_model.mechanics")
     y_front = yc - front["plate_mm"][0] / 2
     z_front = zc - front["plate_mm"][1] / 2
-    r_yz = [(yc + yy, zc + zz) for yy, zz in rear["rapid_centers_xy_mm"]]
     pitch = columns["square_pitch_mm"]
     corners = [(yc + dy, zc + dz) for dy in (-pitch / 2, pitch / 2) for dz in (-pitch / 2, pitch / 2)]
     col_d = columns["plate_hole_mm"]
@@ -128,7 +130,6 @@ def make_layout():
         box(x_back, yc - rear["plate_mm"][0] / 2, zc - rear["plate_mm"][1] / 2,
             *[t_rear, *rear["plate_mm"][:2]]),
         tube(x_back, yc, zc, rear["bore_mm"], t_rear),
-        *(tube(x_back, y, z, rear["rapid_port_mm"], t_rear) for y, z in r_yz),
         *(tube(x_back, y, z, col_d, t_rear) for y, z in corners)),
         rear_src + col_src + [KD + "#1"], row="frame.rear_plate", material=plate["material"])
     body("FrontPlate", "Frame", cut(
@@ -145,9 +146,10 @@ def make_layout():
     span = columns["clear_support_span_mm"]
     x_col = x_back - nt - wt
     for i, (y, z) in enumerate(corners, 1):
-        body(f"Column{i}", "Frame", fuse(tube(x_col, y, z, mt, nt + wt),
-             tube(x_back, y, z, mid_d, cl - 2 * (nt + wt)),
-             tube(x_exit, y, z, mt, nt + wt)), col_src + [assigned("резьба гладкой огибающей по номинальному диаметру")],
+        body(f"Column{i}", "Frame", fuse(tube(x_col, y, z, mt, nt),
+             tube(x_col+nt, y, z, mid_d, cl-2*nt),
+             tube(x_exit+wt, y, z, mt, nt)), col_src + [assigned(
+                 "резьба по номинальному диаметру на длине гайки; под шайбой гладкая часть, сбег резьбы по КД")],
              row="frame.columns", material=columns["material"], fraction=.25)
         so, si = columns["sleeve_OD_ID_mm"]
         body(f"Sleeve{i}", "Frame", tube(xr, y, z, so, span, si), col_src,
@@ -163,91 +165,130 @@ def make_layout():
                  row="frame.nuts_and_washers", fraction=.125 * (1 - nt * (nd**2 - mt**2) /
                  (nt * (nd**2 - mt**2) + wt * (wd**2 - columns["washer_OD_ID_thickness_mm"][1]**2))))
 
-    component("BaseFrame", "Frame", compound(box(530, 95, 10, 1035, 850, 105),
+    base_start = x_back - 45
+    base_length = x_exit + 70 - base_start
+    component("BaseFrame", "Frame", compound(box(base_start, 95, 10, base_length, 850, 105),
               box(x_back, 150, 115, t_rear, 640, z_front - 115),
               box(xf, 150, 115, t_front, 640, z_front - 115),
-              box(530, 100, 0, 1035, 40, 10), box(530, 900, 0, 1035, 40, 10)),
+              box(base_start, 100, 0, base_length, 40, 10), box(base_start, 900, 0, base_length, 40, 10)),
               "frame.base_and_mounts", "огибающие сварной опоры и пятки на полу")
-    component("BaseWelds", "Frame", box(800, 155, 115, 435, 10, 8),
+    component("BaseWelds", "Frame", box(xr+20, 155, 115, xf-xr-40, 10, 8),
               "frame.wire_deposited", "припуск швов на открытой верхней кромке основания")
 
-    collar_id, collar_od = rear["main_collar_ID_OD_mm"]
-    collar_l = rear["main_collar_axial_mm"]
+    cyl_src = refs("cylinders.main_body.values", "cylinders.rapid.values") + [STACK + "#fixed"]
+    x_cap, x_bore = (xr+x for x in fixed["main_bottom_cover_X_mm"])
+    x_gland, x_gland_end = (xr+x for x in fixed["main_gland_X_mm"])
     bod, bore, barrel_l = main_body["barrel_dimensions_mm"]
-    rod_d, rod_l = main_body["rod_dimensions_mm"]
     head_d, head_l, cap_pcd = main_body["head_OD_depth_PCD_mm"]
-    x_gland = xr + collar_l
-    x_bore = x_gland - barrel_l
-    x_cap = x_bore - head_l
-    x_gland_end = x_gland + head_l
-    unswept_mm = 15
-    piston_l, piston_d, gland_id = 65, bore - 1, 183
-    x_rod_home = x_bore + unswept_mm
-    x_rod_end_home = x_rod_home + rod_l
-    cyl_src = refs("cylinders.main_body.values", "cylinders.main.values")
+    rod_d, rod_l = main_body["rod_dimensions_mm"]
+    stem_d, fast_d = fixed["fast_stem_OD_mm"], fixed["fast_bore_mm"]
+    stem_a, stem_b = (xr+x for x in fixed["fast_stem_X_mm"])
+    branch_centres = fixed["fast_feed_bore_centers_Y_mm"]
+    feed_drill = fixed["fast_feed_bore_mm"]
+    x_piston, x_piston_end = (xr+x for x in axial["press_end"]["piston_X_mm"])
+    x_rod_end_home = xr + axial["home"]["rod_head_X_mm"]
+    x_connection = x_rod_end_home + press_mm
+    blind_end = xr + axial["press_end"]["fast_advance_oil_X_mm"][1]
+    bush_a, bush_b = (xr+x for x in axial["press_end"]["fast_gland_X_mm"])
+    fp_a, fp_b = (xr+x for x in fixed["fast_piston_X_mm"])
+    collar_od = fixed["main_collar_OD_mm"]
+    collar_id, neck_id = fixed["neck_OD_mm"], fixed["neck_ID_mm"]
+    x_collar_end = xr + fixed["main_collar_X_mm"][1]
+    radial_float = 2
+    joint_depth = stack["punch_joint_engagement_mm"]
+    joint_head_d = 64
+    joint_stem_d = 40
+    lip_mm = 10
+    joint_head_len = 10
+    mount = main_body["mount_to_rear_plate"]
+    force_N = main_body["rapid_and_cover_screen"]["proof_force_N"]
+    hyd = make_hydraulics(base, params, stack, channels, (xr, yc, zc))
+    channel_tools = {
+        name: [tube(seg["points_mm"][0][0], seg["points_mm"][0][1], seg["points_mm"][0][2],
+                    seg["ID_mm"], seg["length_mm"], seg.get("bore_mm",0), seg["axis"])
+               for seg in hyd["machining"] if seg["part"] == name]
+        for name in ("cover", "pf", "ma", "md")
+    }
     body("MainTube", "MainCylinder", tube(x_bore, yc, zc, bod, barrel_l, bore),
          cyl_src, row="main_cylinder.barrel")
-    body("CylinderCollar", "MainCylinder", tube(xr, yc, zc, collar_od, collar_l, collar_id),
-         rear_src, row="main_cylinder.mounting_collar")
-    head_fraction = head_d**2 / (2 * head_d**2 - gland_id**2)
-    body("RearHead", "MainCylinder", tube(x_cap, yc, zc, head_d, head_l),
-         cyl_src + [f"{ENG}#cylinder_screen"], row="main_cylinder.two_heads", fraction=head_fraction)
-    body("RodHead", "MainCylinder", tube(x_gland, yc, zc, head_d, head_l, gland_id),
-         cyl_src + [f"{ENG}#cylinder_screen"], row="main_cylinder.two_heads", fraction=1-head_fraction)
-    x_rod = x_rod_home + press_mm
-    body("MainRodAndPiston", "Ram", fuse(tube(x_rod, yc, zc, rod_d, rod_l),
-         tube(x_rod, yc, zc, piston_d, piston_l, rod_d)),
-         cyl_src + [f"{ENG}#cylinder_screen", f"{GEOM}#make_params", *chamber_src],
+    body("CylinderCollar", "MainCylinder", tube(xr, yc, zc, collar_od, x_collar_end-xr, collar_id),
+         cyl_src + [KD+"#4"], row="main_cylinder.mounting_collar")
+    body("CompressionNeck", "MainCylinder", tube(x_back, yc, zc, collar_id, x_collar_end-x_back, neck_id),
+         cyl_src + [KD+"#4"], row="main_cylinder.compression_neck")
+    cap_bolts = main_body["cover_bolts_quantity"]
+    bolt_mm = main_body["rapid_and_cover_screen"]["pressure_cover_bolts"]["thread_mm"][0]
+    bolt_centres = [(yc+cap_pcd/2*math.cos(math.tau*i/cap_bolts),
+                     zc+cap_pcd/2*math.sin(math.tau*i/cap_bolts)) for i in range(cap_bolts)]
+    bolt_bore = bolt_mm + 3
+    body("RearHead", "MainCylinder", cut(tube(x_cap, yc, zc, head_d, head_l),
+         *channel_tools["cover"], tube(x_cap, yc, zc, stem_d, head_l),
+         *(tube(x_cap, yy, zz, bolt_bore, head_l) for yy, zz in bolt_centres)),
+         cyl_src + [KD+"#10", CHANNELS+"#channels", assigned("гладкие отверстия с монтажным зазором для 12 M30")],
+         row="main_cylinder.two_heads", fraction=.5)
+    body("RodHead", "MainCylinder", tube(x_gland, yc, zc, head_d, head_l, fixed["nose_guide_ID_mm"]),
+         cyl_src + [KD+"#4", assigned("задний опорный поясок буксы совмещён с крышкой в эскизе")],
+         row="main_cylinder.two_heads", fraction=.5)
+    component("HeadSmallParts", "MainCylinder",
+              compound(*(tube(x_cap, yy, zz, bolt_mm, head_l) for yy, zz in bolt_centres)),
+              "main_cylinder.fasteners_seals_and_small_parts",
+              "стержни M30 в установочных отверстиях представляют квоту напорного крепежа, уплотнений и мелких деталей",
+              sources=[KD+"#10"])
+    body("MainRodAndPiston", "Ram", cut(
+         fuse(tube(x_piston, yc, zc, rod_d, rod_l), tube(x_piston, yc, zc, bore-1, x_piston_end-x_piston, rod_d)),
+         tube(x_piston, yc, zc, fast_d, blind_end-x_piston),
+         tube(x_connection-joint_depth, yc, zc, joint_head_d+2*radial_float, joint_depth-lip_mm),
+         tube(x_connection-lip_mm, yc, zc, joint_stem_d+2*radial_float, lip_mm)),
+         cyl_src + [STACK+"#poses.press_end", KD+"#14–15", assigned("гнездо плавающего хвостовика, стык в торце штока")],
          row="main_cylinder.rod_and_piston", role=["moving"])
-    component("HeadSmallParts", "MainCylinder", box(x_cap+5, yc+105, zc+220, 90, 90, 40),
-              "main_cylinder.fasteners_seals_and_small_parts", "внешняя огибающая крепежа и арматуры крышек")
-    component("MainOilAllowance", "MainCylinder", tube(x_bore, yc, zc, bore, unswept_mm),
+    body("RapidStemAndPiston", "MainCylinder", cut(
+         fuse(tube(x_cap, yc, zc, stem_d, stem_b-x_cap), tube(fp_a, yc, zc, fast_d, fp_b-fp_a, stem_d)),
+         *(tube(x_cap, yc+dy, zc, feed_drill, stem_b-x_cap) for dy in branch_centres)),
+         cyl_src + [KD+"#11"], row="main_cylinder.nested_rapid", fraction=.83)
+    body("RapidGland", "Ram", tube(bush_a, yc, zc, fast_d, bush_b-bush_a, stem_d),
+         cyl_src + [STACK+"#poses.press_end.fast_gland_X_mm"], row="main_cylinder.nested_rapid",
+         fraction=.17, role=["moving"])
+    unswept_mm = axial["home"]["piston_X_mm"][0] - fixed["main_bore_X_mm"][0]
+    component("MainOilAllowance", "MainCylinder", tube(x_bore, yc, zc, bore, unswept_mm, stem_d),
               "main_cylinder.oil", "эквивалент заправки в неизменном донном кармане; рабочие полости зависят от позы",
-              sources=[f"{GEOM}#make_params"])
-    rapid_piston_l, rapid_end_allowance = 40, 10
-    rapid_l = rapid["stroke_mm"]+rapid_piston_l+2*rapid_end_allowance
-    for i, (y, z) in enumerate(r_yz, 1):
-        x_fast = xr-rapid_l
-        x_fast_rod = x_fast+rapid_end_allowance
-        rapid_src = refs("cylinders.rapid.values", "frame.rear.values.rapid_centers_xy_mm")
-        component(f"FastCylinder{i}", "MainCylinder",
-                  tube(x_fast, y, z, 102, rapid_l, rapid["bore_mm"]), "tooling.rapid_cylinders",
-                  "огибающая Ø102 проходит в Ø110; ход плюс 40 мм на поршень и два торцевых резерва по 10 мм",
-                  sources=rapid_src, fraction=.33)
-        component(f"FastRod{i}", "Ram", fuse(
-                  tube(x_fast_rod+press_mm, y, z, rapid["rod_mm"], x_rod_end_home-x_fast_rod),
-                  tube(x_fast_rod+press_mm, y, z, rapid["bore_mm"]-1, rapid_piston_l, rapid["rod_mm"])),
-                  "tooling.rapid_cylinders", "длина штока по текущему соединению с траверсой",
-                  sources=rapid_src, fraction=.17, role=["moving"])
-
-    # The rail/crosshead is placed against the rod at its computed connection.
-    # The punch is placed at its process datum. A signed incompatibility is
-    # kept in the master instead of altering either datum.
-    x_connection = x_rod_end_home + press_mm
-    crosshead = fuse(box(x_connection, yc-292, zc-102, 40, 64, 139),
-                     box(x_connection, yc+228, zc-102, 40, 64, 139),
-                     box(x_connection, yc-292, zc-142, 40, 584, 40),
-                     box(x_connection, yc-23, zc-102, 40, 46, 22),
-                     tube(x_connection, yc, zc, 180, 40))
-    component("Crosshead", "Ram", crosshead, "tooling.punch_and_carriage",
-              "траверса по оси штока и симметричным связям быстрых цилиндров",
-              sources=[f"{ENG}#build_mass"], fraction=140/195, role=["moving"])
-    x_p = x_home + press_mm
+              sources=[CHANNELS+"#fixed_dead_L"])
+    x_p = xr + axial["press_end"]["punch_face_X_mm"]
     wear = base["wear_parts"]["values"]["parts"]
     _, _, _, tip_l = wear["punch_tip"]["pieces_mm"][0]
     wp, hp = w - 2*gap, h - 2*gap
-    punch_l = 230
+    punch_l = stack["punch_length_mm"]
+    punch_src = chamber_src + [STACK+"#punch_length_mm", assigned("радиусы канала 1 мм и пуансона 0,8 мм")]
     body("Punch", "Ram", rounded(x_p-punch_l, yc, zc, punch_l, wp, hp, r_mm-gap),
-         chamber_src + [assigned("угловой радиус отверстия 1 мм и длина направленного тела пуансона 230 мм для проверки зоны крыши"),
-                        f"{BASE}#wear_parts.values.parts.punch_tip"],
-         row="tooling.punch_and_carriage", equiv=True, role=["punch", "moving"],
-         fraction=55/195, pair="DieLiner")
-    # Keep one physically contiguous gauged profile. The nose mass is tracked
-    # by its actual profile and material independently of the aggregate shank.
+         punch_src + refs("wear_parts.values.parts.punch_tip"), row="tooling.punch_and_carriage",
+         role=["punch", "moving"], pair="DieLiner")
     tip_area_mm2 = wp*hp - (4-math.pi)*(r_mm-gap)**2
     bodies["Punch"]["nose"] = {"reference_row":"wear.punch_tip", "material":"MAGSTRONG H450",
                              "depth_mm":tip_l, "mass_kg":tip_area_mm2*tip_l*7850e-9}
-
+    guide_length, guide_width, guide_height = 165, 260, 210
+    guide_gap, guide_align = .05, .025
+    guide_x = x_home-guide_length
+    guide_land_mm = x_home-(xr+axial["installed_end"]["rod_head_X_mm"])-2
+    guide_recess_ID_mm = fixed["nose_guide_ID_mm"]
+    pre_wall = wear["prechamber"]["pieces_mm"][0][3]
+    shell_w, shell_z_below, shell_z_above = 265, 100, 95
+    cutback_x = x_window-pre_wall
+    shell_top_z = zc+shell_z_above
+    body("PunchGuide", "Chamber",
+         cut(box(guide_x, yc-guide_width/2, zc-guide_height/2, guide_length, guide_width, guide_height),
+             tube(guide_x, yc, zc, guide_recess_ID_mm, guide_length-guide_land_mm),
+             box(cutback_x, yc-guide_width/2, shell_top_z, x_home-cutback_x,
+                 guide_width, zc+guide_height/2-shell_top_z),
+             rounded(guide_x, yc, zc, guide_length, wp+2*guide_gap, hp+2*guide_gap, r_mm-gap+guide_gap)),
+         [KD+"#14", STACK+"#poses.installed_end", assigned(
+             "расточка пропускает головку с осевым запасом 2 мм; уступ по подошве съёмного вкладыша предкамеры")],
+         row="new.punch_guide", fraction=.98)
+    axial_joint_gap = .10
+    joint_x = x_connection-lip_mm-joint_head_len-axial_joint_gap
+    body("FloatingCoupling", "Ram", fuse(
+         tube(joint_x, yc, zc, joint_head_d, joint_head_len),
+         tube(joint_x+joint_head_len, yc, zc, joint_stem_d, x_connection-joint_x-joint_head_len)),
+         [KD+"#14–15", STACK+"#punch_joint_engagement_mm",
+          assigned("Т-образный хвостовик с радиальной свободой; сжатие по торцу штока, возврат через разъёмное кольцо")],
+         row="new.punch_guide", fraction=.02, role=["moving"])
     dl = wear["die_and_channel"]["pieces_mm"][0][3]
     die_box = box(x_home, yc - w/2-dl, zc - h/2-dl, chamber["length_mm"], w+2*dl, h+2*dl)
     body("DieLiner", "Chamber", cut(
@@ -256,21 +297,19 @@ def make_layout():
         chamber_src + refs("wear_parts.values.parts.die_and_channel") +
         [assigned("съёмная кассета: огибающая вкладышей; окно проходит сквозь верхнюю стенку")],
         row="wear.die_and_channel", role=["chamber_liner"], equiv=True, pair="Punch")
-    shell_w, shell_z_below, shell_z_above = 265, 100, 95
     component("ChamberAndRoof", "Chamber",
               cut(box(x_home, yc-shell_w/2, zc-shell_z_below, chamber["length_mm"], shell_w, shell_z_below+shell_z_above),
                   die_box, box(x_window, yc-w/2, z_top, win, w, shell_z_above),
                   box(x_home, yc-w/2, zc-h/2, chamber["length_mm"], w, h)),
               "tooling.chamber_roof_shoe", "квота корпуса с крышей и боковинами, точное сечение на КД",
-              sources=chamber_src, fraction=.80)
+              sources=chamber_src, fraction=.70)
 
     win_lo, y_in = yc-w/2, yc-w/2
     pre_l = wear["prechamber"]["pieces_mm"][0][2]
-    pre_wall = wear["prechamber"]["pieces_mm"][0][3]
     inlet_top = zc - h/2 + cfg["sequence"]["feed_overlap"]["feed_inlet_top_z_mm"]
-    inlet_x = x_gland_end + pre_wall + 2
-    inlet_w = x_window + win - inlet_x
-    inlet_h = win*w/inlet_w
+    inlet_x = x_window
+    inlet_w = win
+    inlet_h = w
     inlet_z = inlet_top - inlet_h
     # Lead-in collar has contact on four faces. The central 200 × 150 window
     # remains free of material above the shoe in the actual loading pose.
@@ -294,7 +333,15 @@ def make_layout():
               "tooling.chamber_roof_shoe", "плоскость башмака внизу заподлицо с верхом пресс-канала",
               sources=chamber_src, fraction=.20, role=["moving"])
     shoe_x = x_window + win/2
-    component("ShoeCylinder", "Chamber", tube(shoe_x, yc, 1190, 120, 477, shoe["bore_mm"], "Z"),
+    shoe_mount_z = 1190
+    shoe_post_x = x_roof + pre_wall + 9
+    component("ShoeMount", "Chamber",
+              cut(fuse(box(shoe_post_x,yc-65,shell_top_z,30,130,shoe_mount_z-shell_top_z-16),
+                       box(shoe_x-70,yc-85,shoe_mount_z-16,shoe_post_x+30-(shoe_x-70),170,16)),
+                  tube(shoe_x,yc,shoe_mount_z-16,shoe["rod_mm"]+4,16,axis="Z")),
+              "tooling.chamber_roof_shoe", "кронштейн от крыши к опорной плоскости цилиндра выше верхнего упора",
+              sources=chamber_src+refs("cylinders.shoe.values"), fraction=.10)
+    component("ShoeCylinder", "Chamber", tube(shoe_x, yc, shoe_mount_z, 120, 477, shoe["bore_mm"], "Z"),
               "tooling.precompaction_cylinder", "установочная огибающая Ø90/55; уточнить торцы и амортизацию",
               sources=refs("cylinders.shoe.values"), fraction=.75)
     component("ShoeRod", "Shoe", tube(shoe_x, yc, z_top+shoe_t, shoe["rod_mm"], 530, axis="Z"),
@@ -378,24 +425,75 @@ def make_layout():
     tank_inner = box(tank_x+wall,tank_y+wall,tank_z+wall,tank_l-2*wall,tank_w-2*wall,tank_h-2*wall)
     component("VentedTank", "Station", cut(tank_box, tank_inner), "station.vented_tank",
               "корпус бака с внутренними перегородками и опорами в квоте массы", sources=st_src)
-    component("PlantOil", "Station", box(tank_x+wall,tank_y+wall,tank_z+wall,tank_l-2*wall,tank_w-2*wall,
-              90e6/((tank_l-2*wall)*(tank_w-2*wall))), "station.plant_oil",
-              "суммарная заправка станции представлена в объёме масла открытого бака", sources=st_src)
+    thermal = base["station"]["thermal_and_volumes"]["values"]
+    oil_density = cfg["oil"]["density_kg_m3"]
+    open_oil_L = thermal["vented_oil_L"]
+    base_oil_kg = mass["station"]["plant_oil"]
+    fill = hyd["vessel"]
+    open_oil_share = open_oil_L*oil_density*.001/base_oil_kg
+    prefill_oil_share = fill["base_oil_L"]*oil_density*.001/base_oil_kg
+    body("PlantOil", "Station", box(tank_x+wall,tank_y+wall,tank_z+wall,tank_l-2*wall,tank_w-2*wall,
+              open_oil_L*1e6/((tank_l-2*wall)*(tank_w-2*wall))), st_src,
+         row="station.plant_oil", material="hydraulic oil", fraction=open_oil_share)
+    bodies["PlantOil"]["density_kg_m3"] = oil_density
+    pipe_oil_box = box(45,795,185,350,120,55)
+    component("PipeOil", "Station", pipe_oil_box, "station.plant_oil",
+              "эквивалент остатка инвентаря масла в линиях и арматуре вне баков и ГЦ",
+              sources=st_src, fraction=1-open_oil_share-prefill_oil_share)
     component("StationBase", "Station", compound(box(30, 975, 0, 1510, 500, motor_z),
               box(tank_x,tank_y,0,tank_l,tank_w,tank_z)), "station.base",
               "подмоторный подрамник и стойка бака", sources=st_src)
-    tf_d, tf_len = 408, 680 + 2*12
-    component("PrefillVessel", "Station", tube(50, 470, 1190, tf_d, tf_len),
-              "station.prefill_vessel", "горизонтальный бак наполнения над задней крышкой",
-              sources=[f"{ENG}#build_mass", *st_src])
-    component("PrefillValve", "Station", box(x_cap-134, 370, 555, 134, 200, 230),
-              "station.prefill", "клапан DG125 прямого присоединения, габарит предварительный",
-              sources=refs("valves.parts.prefill.values"))
+    tf = fill["envelope"]
+    tf_x, tf_y, tf_z = (tf[k+"_mm"] for k in ("x","y","z"))
+    tf_end_wall = tf["end_wall_mm"]
+    original_mount_kg = 10
+    mount_share = original_mount_kg/mass["station"]["prefill_vessel"]
+    tf_inside = tube(tf_x+tf_end_wall, tf_y, tf_z, tf["ID_mm"], tf["inner_length_mm"])
+    body("PrefillVessel", "Station", cut(
+         tube(tf_x, tf_y, tf_z, tf["OD_mm"], tf["outer_length_mm"]), tf_inside),
+         fill["sources"]+[fill["assumption"]], row="station.prefill_vessel", fraction=1-mount_share)
+    saddle_z, uprights = tf_z-tf["OD_mm"]/2-20, []
+    for xs in (330,460):
+        uprights.append(fuse(
+            box(xs,55,0,24,10,saddle_z),
+            box(xs,765,0,24,15,saddle_z),
+            cut(box(xs,55,saddle_z,24,725,55), tube(xs,tf_y,tf_z,tf["OD_mm"],24))))
+    component("PrefillVesselMounts", "Station", compound(*uprights), "station.prefill_vessel",
+              "стойки по обе стороны открытого бака, седловые поверхности цилиндрического сосуда; "
+              "эквивалент креплений и арматуры по исходной квоте",
+              sources=[ENG+"#build_mass.station.prefill_vessel"], fraction=mount_share)
+    body("PrefillOil", "Station",
+         {"partial_cylinder_mm":[tf_x+tf_end_wall,tf_y,tf_z,tf["ID_mm"],tf["inner_length_mm"],
+                                 fill["oil_L"]/fill["gross_L"]]},
+         fill["sources"]+[fill["assumption"]], row="station.plant_oil", material="hydraulic oil",
+         fraction=prefill_oil_share)
+    bodies["PrefillOil"]["density_kg_m3"] = oil_density
+    x_header = hyd["header_X_mm"]
+    bell_base = hyd["bell_base_Z_mm"]
+    bell_top = hyd["bell_top_Z_mm"]
+    component("PrefillValve", "Station", tube(x_header,yc,bell_base,130,bell_top-bell_base,100,"Z"),
+              "station.prefill", "Bell SVF-100 вертикально; верхний присоединительный узел и обойма по КД",
+              sources=refs("valves.parts.prefill.values")+["calc/T-1.9e/sources.yaml#hydraulics.prefill"])
+    component("PrefillInlet", "Station", tube(x_header,yc,bell_top,137,tf_z-tf["OD_mm"]/2-bell_top,125,"Z"),
+              "station.headers_filter_and_tubes", "подвод A к Bell; стенка 6 мм в монтажной огибающей",
+              sources=refs("valves.model.values.metering.fill_pipe"), fraction=.05)
+    pf_width = hyd["prefill_block_envelope_mm"][1]
+    pf_height = hyd["prefill_block_envelope_mm"][2]
+    component("PrefillBlock", "Station", cut(
+              box(x_header-55, yc-pf_width/2, bell_base-pf_height, x_cap-x_header+55, pf_width, pf_height),
+              *channel_tools["pf"]), "station.headers_filter_and_tubes",
+              "сверлёный переход от вертикального Bell к двум проходам крышки; подгонка габарита к плоскости крышки",
+              sources=[CHANNELS+"#prefill_block_envelope_mm"], fraction=.23)
+    component("PressureBlock", "Station",
+              cut(box(x_cap-88,yc+20,400,88,68,183), *channel_tools["ma"]),
+              "station.headers_filter_and_tubes", "сверлёный подвод P0/HP/MH/MA непосредственно к дну",
+              sources=[CHANNELS+"#channels"], fraction=.12)
     md_mass = base["valves"]["parts"]["decompression"]["values"]["mass_kg"]
     md_share = md_mass/mass["station"]["metering_and_decompression"]
-    component("DecompressionBlock", "Station", box(x_cap-120, 575, 760, 119, 150, 144),
-              "station.metering_and_decompression", "Huade LC40 на напорном узле задней крышки",
-              sources=refs("valves.parts.decompression.values"), fraction=md_share)
+    component("DecompressionBlock", "Station",
+              cut(box(x_cap-75, yc-116, 418, 75, 124, 158), *channel_tools["md"]),
+              "station.metering_and_decompression", "Huade LC40/LFA40 на нижнем блоке дна; отсечка MD",
+              sources=refs("valves.parts.decompression.values")+[CHANNELS+"#channels"], fraction=md_share)
     component("MeteringBlock", "Station", box(70, 780, 330, 260, 160, 200),
               "station.metering_and_decompression", "плиты и золотники возле выхода насоса",
               sources=refs("valves.parts.spool.values", "valves.parts.lc25.values"), fraction=1-md_share)
@@ -410,8 +508,9 @@ def make_layout():
     component("Cooler", "Station", box(645, 1520, 250, 560, 180, 300),
               "station.cooler_circuit", "зона теплообменника и доступа к водяным портам",
               sources=refs("station.thermal_and_volumes.values"))
-    component("HydraulicHeaders", "Station", box(40, 780, 130, 450, 160, 160),
-              "station.headers_filter_and_tubes", "агрегированная масса коллектора, фильтров и труб; оси трасс отдельно")
+    component("HydraulicHeaders", "Station", cut(box(40, 780, 130, 450, 160, 160), pipe_oil_box),
+              "station.headers_filter_and_tubes", "монтажная зона фильтров и остальных труб, за вычетом задних блоков",
+              fraction=.60)
     component("PriorityValve", "Station", box(520, 800, 170, 170, 155, 100),
               "station.priority_assembly", "зона трёхходового компенсатора",
               sources=refs("valves.parts.priority.values"))
@@ -429,13 +528,12 @@ def make_layout():
                            box(inlet_x-12, 55, guard_h, inlet_w+24, chute_w+20, 10))),
               "periphery.guards", "закрытые двери, верхняя панель, проход в защищённый выходной тоннель")
 
-    force_N = area_mm2(bore)*main["p_relief_bar"]/10
-    overlap_mm = collar_od/2 + rear["rapid_port_mm"]/2 - abs(rear["rapid_centers_xy_mm"][0][0])
     movable = cfg["mechanics"]
     gate_stroke = movable["gate_travel_mm"]
     shoe_work = movable["shoe_travel_mm"]
     poses = {
         "nominal": {},
+        "press_end": {},
         "home": {"Ram": [-press_mm,0,0]},
         "mid_work": {"Ram": [eject_mm/2-press_mm,0,0]},
         "ram_mid_installed": {"Ram": [install_mm/2-press_mm,0,0]},
@@ -446,7 +544,7 @@ def make_layout():
         "gate_mid": {"Slide": [0,0,-gate_stroke/2]},
         "gate_open": {"Slide": [0,0,-gate_stroke]},
         "eject": {"Ram": [eject_mm-press_mm,0,0], "Slide": [0,0,-gate_stroke], "Shoe": [0,0,shoe_work]},
-        "ram_limit": {"Ram": [install_mm-press_mm,0,0], "Slide": [0,0,-gate_stroke], "Shoe": [0,0,shoe_work]},
+        "installed_end": {"Ram": [install_mm-press_mm,0,0], "Slide": [0,0,-gate_stroke], "Shoe": [0,0,shoe_work]},
         "gate_limit": {"Slide": [0,0,-slide["stroke_mm"]]},
     }
 
@@ -466,24 +564,23 @@ def make_layout():
             fasteners=columns["thread"], load={"preload_per_column":columns["preload_per_N"],
             "external_reaction_per_column_symmetric":force_N/4}, gaps={"radial_column_in_plate_mm":(col_d-mid_d)/2},
             sources=rear_src+col_src+[KD+"#1–3"]),
-        "I02": face(["RearPlate","MainCylinder","FastCylinder"], x=xr, dimensions={
-            "collar_ID_OD_mm":[collar_id,collar_od], "fast_port_mm":rear["rapid_port_mm"],
-            "fast_centers_YZ_mm":r_yz, "rear_bore_mm":rear["bore_mm"]}, fasteners={
-            "head_quantity":main_body["cover_bolts_quantity"], "head_PCD_mm":cap_pcd,
-            "head_thread":"M30",
-            "head_pitch_mm":main_body["cover_bolts_thread_M30_pitch_mm"],
-            "rapid_mount":"торцы гильз с тыльной стороны бурта; паспортное крепление открыто"},
-            load={"cap_theoretical":force_N}, gaps={"rapid_hole_projected_overlap_mm":overlap_mm,
-            "rapid_rod_to_collar_mm":abs(rear["rapid_centers_xy_mm"][0][0])-collar_od/2-rapid["rod_mm"]/2,
-            "rapid_body_clearance_to_rear_head_X_mm":xr-rapid_l-x_bore},
-            sources=rear_src+cyl_src+[KD+"#4"]),
+        "I02": face(["RearPlate","CylinderCollar","CompressionNeck","RodHead"], x=xr, dimensions={
+            "collar_ID_OD_mm":[collar_id,collar_od], "rear_bore_mm":fixed["rear_plate_bore_mm"],
+            "rear_bush_bearing_X_mm":x_back, "neck_ID_OD_mm":[neck_id,collar_id],
+            "external_rapid_ports_count":0}, fasteners={
+            "thread":"M345×8","engagement_mm":mount["engagement_mm"],"preload_N":mount["preload_N"],
+            "flange_bolts_count":mount["flange_bolts_count"]},
+            load={"press_in_compression":force_N,"reverse_at_gland_flange":mount["reverse_N"]},
+            gaps={"neck_radial_to_plate_mm":stack["gaps_mm"]["neck_in_plate_radial"]},
+            sources=rear_src+cyl_src+[KD+"#4,11"]),
         "I03": face(["FrontPlate","Chamber","Outlet"], x=xf,
             dimensions={"opening_YZ_mm":[gw,gh], "proof_contact_ID_OD_mm":front["proof_contact_ID_OD_mm"],
             "window_XY_mm":[win,w],"roof_length_mm":roof}, fasteners="опорный уступ, удержание камеры по КД",
             load={"axial":force_N}, gaps={"gate_stack_mm":gate_depth,"outlet_Y_per_side_mm":(gw-w)/2},
             sources=front_src+chamber_src+[assigned("карман шибера перед плитой")]),
-        "I04": face(["PrepressShoe","Chamber"], z=z_top,
-            dimensions={"window_XY_mm":[win,w],"working_lift_mm":shoe_work,"installed_stroke_mm":shoe["stroke_mm"]},
+        "I04": face(["PrepressShoe","Chamber","ShoeMount","ShoeCylinder"], z=z_top,
+            dimensions={"window_XY_mm":[win,w],"working_lift_mm":shoe_work,"installed_stroke_mm":shoe["stroke_mm"],
+                        "cylinder_mount_Z_mm":shoe_mount_z,"cylinder_mount_shaft_clear_mm":shoe["rod_mm"]+4},
             fasteners="крышка и направляющие, схема крепления по КД", load={"cap_theoretical":area_mm2(shoe["bore_mm"])*31.5},
             gaps={"per_side_mm":gap, "freeboard_mm":cfg["sequence"]["feed_overlap"]["freeboard_mm"]},
             sources=chamber_src+refs("cylinders.shoe.values","gate_params.values.cycle_model.sequence.feed_overlap")),
@@ -513,18 +610,55 @@ def make_layout():
             fasteners="рамные петли и аппарат блокировки на неподвижной стойке",
             load={"mechanically_isolated":0}, gaps={"doors":"закрыты во всех проверяемых позах"},
             sources=["ops/criteria/design_criteria.yaml#criteria.C-SAFE-01",assigned("зоны датчиков и внешнего доступа")]),
-        "I09": face(["MainRodAndPiston","Crosshead","Punch"], x=x_rod_end_home,
+        "I09": face(["MainRodAndPiston","FloatingCoupling","Punch","PunchGuide","DieLiner"], x=x_rod_end_home,
             dimensions={"rod_end_at_home_X_mm":x_rod_end_home, "punch_face_at_home_X_mm":x_home,
-            "guide_entry_X_mm":x_home,"rod_diameter_mm":rod_d,"section_YZ_mm":[w,h],"installed_stroke_mm":install_mm},
-            fasteners="прямая соосная передача; сопряжение не размещается",
-            load={"axial":force_N,"rapid_cap_pair_theoretical":2*area_mm2(rapid["bore_mm"])*31.5},
-            gaps={"rod_end_to_punch_face_at_home_signed_mm":x_home-x_rod_end_home,
-                  "rod_end_to_punch_body_at_home_signed_mm":x_home-punch_l-x_rod_end_home},
-            sources=cyl_src+rear_src+chamber_src+[f"{ENG}#cylinder_screen",f"{GEOM}#make_params",
-                      assigned("продольная сборка с отдельным буртом и передней крышкой")]),
+                        "guide_entry_X_mm":guide_x, "guide_end_X_mm":x_home, "punch_section_YZ_mm":[wp,hp],
+                        "guide_land_mm":guide_land_mm,"guide_recess_ID_mm":guide_recess_ID_mm,
+                        "joint_depth_mm":joint_depth,"joint_head_mm":joint_head_d,"joint_stem_mm":joint_stem_d},
+            fasteners="разъёмный удерживающий упор в гнезде штока и крепёж кассеты к торцу камеры; детали по КД",
+            load={"axial":force_N,"reverse":mount["reverse_N"]},
+            gaps={"radial_joint_float_mm":radial_float,"guide_per_side_mm":guide_gap,
+                  "joint_reverse_lost_motion_mm":axial_joint_gap,
+                  "relative_alignment_mm":guide_align,"liner_per_side_mm":gap},
+            sources=cyl_src+chamber_src+[KD+"#14–15","calc/T-2.10/sources.yaml#punch_guidance",
+                assigned("прижимная площадка закалённая; контроль фреттинга и соосности кассеты с каналом")]),
+        "I10": face(["RearHead","MainTube","RapidStemAndPiston","HeadSmallParts"], x=x_bore,
+            dimensions={"PCD_mm":cap_pcd,"hole_mm":bolt_bore,"fast_feed_mm":feed_drill,
+                        "fast_feed_centres_offset_mm":branch_centres,"bore_and_rod_mm":[bore,rod_d],
+                        "inner_stage_mm":[fast_d,stem_d],"stroke_mm":install_mm},
+            fasteners={"count":cap_bolts,"size":"M30×3,5","grade":"10.9","preload_per_bolt_N":210000,
+                       "qualification":"VDI 2230 с Φ_en на реальном пятне, FKM 10⁷ на выходах Ø24 и глухой расточке"},
+            load={"bottom_proof":force_N}, gaps={"piston_to_bottom_at_home_mm":unswept_mm,
+                "piston_to_gland_limit_mm":axial["installed_end"]["main_piston_to_gland_axial_mm"],
+                "rapid_piston_to_gland_limit_mm":stack["gaps_mm"]["fast_piston_to_gland_axial"]},
+            sources=cyl_src+[KD+"#10–11,16","calc/T-1.9e/plate/rapid_strength.json"]),
+        "I11": face(["RearHead","PrefillBlock","PrefillValve","DecompressionBlock","PrefillVessel","PrefillVesselMounts"], x=x_cap,
+            dimensions={"bell_mount_XZ_mm":[x_header,bell_base],"prefill_DN_mm":100,
+                        "prefill_vessel_gross_L":fill["gross_L"],"OR8_mm":hyd["washer_orifice_mm"]},
+            fasteners="обойма Bell на 400 бар и крепление Huade LC40/LFA40; паспортные плоскости и каналы по КД",
+            load={"PF_and_MD_design_bar":main["p_relief_bar"],"tank_gauge_bar":fill["limit_gauge_bar"]},
+            gaps={"fill_pipe_free_height_mm":tf_z-tf["OD_mm"]/2-bell_top},
+            sources=[KD+"#8,12–13",CHANNELS,"calc/T-1.9e/sources.yaml#hydraulics.prefill",*fill["sources"]]),
+        "I12": face(["MainMotor","MainPump","ElectricalCabinet","StationBase"], z=motor_z,
+            dimensions={"motor_kW":mp["nominal_kW"],"power_setting_kW":cfg["pump"]["main_shaft_limit_kW"],
+                        "installed_kW":params["drive"]["installed_kW"],"motor_shelf_foot_AB_mm":mp["foot_centers_A_B_mm"]},
+            fasteners="лапы IM B3 и плавный пуск УПП1-37К; проверить ток ветви по паспорту",
+            load={"motor_weight":mp["mass_kg"]*9.80665}, gaps={"access":"съёмная панель ограждения со стороны +Y"},
+            sources=refs("motor.values","station.drive_start.values")+[KD+"#6–7,9"]),
     }
+    interfaces["I03"]["sources"].append(KD+"#5")
+    interfaces["I07"]["sources"].append(KD+"#6–9")
+    interfaces["I01"]["mating_dimensions"]["base_mass_kg"] = base["mass"]["values"]["total_kg"]
+    interfaces["I01"]["sources"].append(KD+"#9")
+    guide_poses = {}
+    for name, shifts in poses.items():
+        ram_shift = shifts.get("Ram", [0,0,0])[0]
+        guide_poses[name] = dict(face_X_mm=x_p+ram_shift, heel_X_mm=x_connection+ram_shift,
+                                 travel_mm=press_mm+ram_shift)
+        if name in axial:
+            assert math.isclose(guide_poses[name]["face_X_mm"], xr+axial[name]["punch_face_X_mm"])
     return {
-        "base":BASE, "status":"Диагностический скелет. Выпуск узловой модели остановлен по результатам проверки.",
+        "base":BASE, "status":"Мастер-компоновка D-GK-48. Статус приёмки определяется гейтами и ведомостью.",
         "coordinates":{"global":"правая тройка, Z=0 пол, X к выдаче, Y поперёк",
             "translations_mm":{"Frame":[xr,yc,zc],"Chamber":[x_home,yc,zc],
               "MainCylinder":[x_bore,yc,zc],"Station":[motor_x,motor_y,motor_z],
@@ -538,86 +672,34 @@ def make_layout():
                    "gate":{"closed_mm":0,"open_mm":gate_stroke,"installed_end_mm":slide["stroke_mm"]},
                    "sources":[*chamber_src,*cyl_src,
                     *refs("cylinders.shoe.values","cylinders.slide_gate.values","gate_params.values.raw.dose_kg"),
-                    f"{GEOM}#make_params"]},
+                    STACK+"#poses"]},
         "poses":poses,"bodies":bodies,"interfaces":interfaces,
-        "motion_pairs":[["Punch","DieLiner"],["MainRodAndPiston","DieLiner"],
-            ["MainRodAndPiston", "Punch"],["MainRodAndPiston","RodHead"],
-            ["Crosshead","FrontPlate"],["PrepressShoe","PrechamberLiner"],
-            ["GateLining","FrontPlate"],["GateRodAndClevis","GateCylinder"]],
+        "motion_pairs":[["Punch","DieLiner"],["Punch","PunchGuide"],
+            ["MainRodAndPiston","RodHead"],["MainRodAndPiston","RapidStemAndPiston"],
+            ["FloatingCoupling","MainRodAndPiston"],["PrepressShoe","PrechamberLiner"],
+            ["PrepressShoe","DieLiner"],["GateLining","FrontPlate"],["GateLining","Punch"],
+            ["GateRodAndClevis","GateCylinder"]],
+        "punch_guide": {
+            "punch_width_mm":wp,"punch_height_mm":hp,"guide_length_mm":guide_land_mm,
+            "guide_per_side_mm":guide_gap,"liner_per_side_mm":gap,"alignment_mm":guide_align,
+            "radial_float_mm":radial_float,"cassette_end_X_mm":x_home,"liner_end_X_mm":x_gate,
+            "E_MPa":rear["elastic_modulus_MPa"],"proof_N":force_N,
+            "eject_bound_N":main_body["rapid_and_cover_screen"]["fast_proof_N"],
+            "punch_mass_kg":mass["tooling"]["punch_and_carriage"]+mass["wear"]["punch_tip"],
+            "guide_bearing_length_mm":25,"guide_bearing_width_mm":40,"bearing_thickness_mm":10,
+            "stroke_poses":guide_poses,"press_end_mm":press_mm,
+            "sources":[STACK+"#poses",KD+"#14–15","calc/T-2.10/sources.yaml#punch_guidance",
+                       assigned("податливость планки по сжатию и изгиб консоли пуансона; размеры пятна опоры для расчёта")],
+        },
         "geometry_checks":{
             "hopper_opening_height_mm":hopper_z,"feed_opening_area_mm2":win*w,"rear_plate":plate["material"],
-            "feed_turn_normal_area_estimate_mm2":chute_turn_area_mm2,
-            "collar_rapid_overlap_mm":overlap_mm, "base_density_kg_m3":7850,
-            "piston_to_cap_min_mm":unswept_mm,
-            "rod_end_ahead_of_punch_face_mm":x_rod_end_home-x_home,
-            "protrusion_at_unallocated_stack_mm":x_rod_end_home-(xf-chamber["length_mm"]),
-            "min_protrusion_with_zero_unswept_at_unallocated_stack_mm":
-                x_rod_end_home-unswept_mm-(xf-chamber["length_mm"]),
-            "source":[*rear_src, *chamber_src, *cyl_src, f"{ENG}#CLEAR_SPAN_MM",
-                      f"{ENG}#STEEL_KG_PER_MM3", f"{GEOM}#make_params",
+            "feed_turn_normal_area_estimate_mm2":chute_turn_area_mm2,"rear_plate_external_fast_ports":0,
+            "piston_to_cap_min_mm":unswept_mm,"axis_Z_mm":zc,
+            "fill_passage_probe":box(x_window, y_in, z_top, win, w, inlet_top-z_top),
+            "source":[*rear_src,*chamber_src,*cyl_src,STACK+"#poses",KD+"#4",
                       assigned("проверка продольной сборки и фактического окна")],
         },
-        "hydraulics":hydraulics(x_cap,x_bore,x_gland,yc,zc,tank_x,tank_y,tank_z,wall),
-    }
-
-
-def hydraulics(x_cap, x_bore, x_gland, yc, zc, tank_x, tank_y, tank_z, wall):
-    old_route = "design/hydraulics/T-2.9g_circuit.yaml"
-    d1 = next(p for p in base["valves"]["model"]["values"]["decompression"] if p["name"]=="D1")
-    sizes = base["valves"]["model"]["values"]["metering"]["fill_pipe"]
-    a_y = yc + 82
-    a_z = zc + 65
-
-    def line(points, bore, source, pressurized, reason):
-        return {"points_mm": points, "ID_mm": bore, "counts_in_V_out": pressurized,
-                "sources":[source, assigned(reason)]}
-
-    return {
-        "routes": {
-            "P0": line([[175,995,400],[175,780,400]],50,old_route+"#lines.P0",True,"патрубок насоса и проход напорного коллектора"),
-            "HP": line([[175,780,400],[175,735,400],[175,735,a_z],[175,605,a_z]],50,
-                old_route+"#lines.HP",True,"напорный тракт от коллектора к крышке, диаметр условного прохода"),
-            "MH": line([[175,605,a_z],[x_cap,605,a_z],[x_cap,a_y,a_z]],40,
-                old_route+"#lines.MH",True,"подвод к каналу крышки"),
-            "MA": line([[x_cap,a_y,a_z],[x_bore,a_y,a_z]],66.4,old_route+"#lines.MA",True,"осевое сверление задней крышки"),
-            "PF_B": line([[x_cap-20,yc,zc],[x_bore,yc,zc]],sizes["cap_ID_mm"],
-                f"{BASE}#valves.model.values.metering.fill_pipe.cap_ID_mm",True,"проход от седла до полости A"),
-            "PF_A": line([[x_cap-75,yc,986],[x_cap-75,yc,785]],sizes["cap_ID_mm"],
-                f"{BASE}#valves.model.values.metering.fill_pipe",False,"подпитка до отсечного седла"),
-            "MD_A": line([[175,650,a_z],[175,650,760]],40,
-                f"{BASE}#valves.parts.decompression.values.model",True,"огибающая прохода LC40 до отсечки"),
-            "D1": line([[x_cap-24,650,850],[x_cap-24+d1["length_m"]*1000,650,850]],d1["ID_mm"],
-                f"{BASE}#valves.model.values.decompression.D1",False,"за отсечкой MD, длина и диаметр D1 заморожены"),
-            "BD_open": {
-                "points_mm": [[x_cap-14,650,850],[x_cap-14,650,520],[tank_x+95,650,475]],
-                "counts_in_V_out": False, "ID_mm": None,
-                "sources": [f"{BASE}#station.open_tank_discharge",
-                            assigned("открытый приём, далее самотёк в бак; сечение незаполненного слива уточнить")],
-            },
-            "DFBD": line([[tank_x+95,650,tank_z+wall+268],[tank_x+95,650,tank_z+wall+218]],200,
-                f"{BASE}#valves.model.values.decompression.diffuser",False,"концевой погружённый диффузор, только длина 50 мм"),
-            "MB": line([[x_gland,yc+65,zc+115],[x_gland,800,zc+115],[x_gland+25,935,zc+115]],sizes["annulus_ID_mm"],
-                f"{BASE}#valves.model.values.metering.fill_pipe.annulus_ID_mm",False,"штоковый тракт, вне полости A"),
-        },
-        "dead_bore_mm":15, "base_cap_dead_L":cfg["oil"]["cap_dead_L"], "oil_bulk_modulus_Pa":cfg["oil"]["bulk_modulus_Pa"],
-        "proof_bar":main["p_relief_bar"], "main_bore_mm":main["bore_mm"],
-        "axial_compliance_inputs":{
-            "rear_deflection_mm":rear["peak_deflection_mm"],
-            "front_deflection_mm":front["peak_deflection_mm"],
-            "E_MPa":rear["elastic_modulus_MPa"],
-            "column_body_length_mm":columns["stock_length_mm"]-2*(columns["nut_depth_mm"]+columns["washer_OD_ID_thickness_mm"][2]),
-            "column_thread_length_total_mm":2*(columns["nut_depth_mm"]+columns["washer_OD_ID_thickness_mm"][2]),
-            "column_body_diameter_mm":columns["nominal_body_diameter_mm"],
-            "column_thread_diameter_mm":columns["thread_diameter_mm"],
-            "column_thread_pitch_mm":columns["thread_pitch_mm"],
-            "column_count":columns["quantity"],
-            "thread_stress_diameter_coefficient":.9382,
-            "sources":[*refs("frame.rear.values","frame.front.values","frame.columns.values"),f"{ENG}#frame_screen"],
-        },
-        "decompression_compliance_multiplier":cfg["decompression"]["compliance_multiplier"],
-        "reference":[f"{GEOM}#make_params",f"{BASE}#gate_params.values.cycle_model.oil",
-                     f"{BASE}#gate_params.values.cycle_model.decompression.compliance_multiplier"],
-        "limitation":"Эскизная геометрия осей. Фактические камеры клапанов, штуцеры и проверка наружной огибающей трасс открыты.",
+        "hydraulics":hyd,
     }
 
 

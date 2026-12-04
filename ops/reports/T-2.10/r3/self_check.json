@@ -1,0 +1,183 @@
+{
+  "repeatability": {
+    "runs": [
+      {
+        "cad/T-2.10/bodies.json": "4bae9aca7aaa92957a4535c4d6843c7a78346423c7a34b7c501fa7c7c02ef319",
+        "calc/T-2.10/results.json": "98a5a78c811b5e55b8530b1f59d562856b846ab8f4525fba186c943f81583bdb"
+      },
+      {
+        "cad/T-2.10/bodies.json": "4bae9aca7aaa92957a4535c4d6843c7a78346423c7a34b7c501fa7c7c02ef319",
+        "calc/T-2.10/results.json": "98a5a78c811b5e55b8530b1f59d562856b846ab8f4525fba186c943f81583bdb"
+      }
+    ],
+    "byte_identical": true,
+    "commands": {
+      "cad/T-2.10/build_skeleton.py": [
+        0,
+        0
+      ],
+      "calc/T-2.10/pressurized_volume.py": [
+        0,
+        0
+      ],
+      "calc/T-2.10/mass_ledger.py": [
+        0,
+        0
+      ]
+    }
+  },
+  "geometry": {
+    "exit_code": 1,
+    "args": {
+      "model": "cad/T-2.10/skeleton_A20.FCStd",
+      "roles": "cad/T-2.10/roles.yaml",
+      "poses": "cad/T-2.10/poses.yaml",
+      "criteria": "ops/criteria/design_criteria.yaml",
+      "out": "gates.t210.geom.json"
+    },
+    "freecad_version": "1.1.4",
+    "criteria_version": 7,
+    "statuses": {
+      "G-ENV": "PASS",
+      "G-MASS": "WARN",
+      "G-COLL": "PASS",
+      "G-FEED": "PASS",
+      "G-CLEAR": "FAIL"
+    }
+  },
+  "hydraulics": {
+    "90": {
+      "input": "calc/T-2.10/params/params.a20_skeleton.yaml",
+      "output": "gates.t210.skeleton.90.json",
+      "exit_code": 0,
+      "criteria_version": 7,
+      "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+      "statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "cycle_s": 5.906459149132289,
+      "physical_min_unload_s": 0.22459176371317804,
+      "unload_s_input": 0.23,
+      "cycle_reason": null,
+      "rms_kW": 30.856924614909136,
+      "peak_kW": 43.20608108108109,
+      "installed_kW": 41.068000000000005,
+      "criteria_checks": {
+        "working_pressure_limit": true,
+        "relief_pressure_limit": true,
+        "motor_rating_limit": true,
+        "peak_rating_limit": true,
+        "cycle_model_inputs_qualified": true,
+        "pilot_x150_replay": true,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": true,
+        "installed_power_limit": true,
+        "model_feasible": true,
+        "cycle_time_limit": true,
+        "average_power_limit": true,
+        "peak_drive_power_limit": true,
+        "press_phase_present": true,
+        "press_configuration_valid": true,
+        "press_force_minimum": true,
+        "actuator_travel_limits": true,
+        "actuators_return_to_start": true,
+        "fill_routes_admissible": true,
+        "accumulator_pressure_covered": true,
+        "sequence_interlocks": true,
+        "pilot_pressure_available": true,
+        "integration_converged": true,
+        "rms_power_limit": true,
+        "pump_pressure_available": true,
+        "pump_continuous_pressure_covered": true
+      },
+      "copy_audit": {
+        "base": "calc/T-1.9e/params/params.a2-0_base.yaml",
+        "only_changed": "cycle_model.oil.cap_dead_L",
+        "base_sha256": "9b9974cde90ad1db5a559277a8af430acc32608653c40df60dbe1bbcae275d7d",
+        "params_sha256": "07dd4510d25a623b280a084fa1ab48500e099e1b1b150bf3a7c80311608b3873"
+      },
+      "out_sha256": "8426be68d72acedd3a061928ec47f5969c7e1f007e9c1d562a7f8579e25358bc"
+    },
+    "160": {
+      "input": "calc/T-2.10/params/params.a20_skeleton.160.yaml",
+      "output": "gates.t210.skeleton.160.json",
+      "exit_code": 0,
+      "criteria_version": 7,
+      "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+      "statuses": {
+        "G-PFACE": "PASS",
+        "G-DOSE": "PASS",
+        "G-CYCLE": "PASS"
+      },
+      "cycle_s": 5.836679687536824,
+      "physical_min_unload_s": 0.22459176371317804,
+      "unload_s_input": 0.23,
+      "cycle_reason": null,
+      "rms_kW": 31.02334808233061,
+      "peak_kW": 43.20608108108109,
+      "installed_kW": 41.068000000000005,
+      "criteria_checks": {
+        "working_pressure_limit": true,
+        "relief_pressure_limit": true,
+        "motor_rating_limit": true,
+        "peak_rating_limit": true,
+        "cycle_model_inputs_qualified": true,
+        "pilot_x150_replay": true,
+        "decompression_hp_dp_dt": true,
+        "decompression_hp_flow": true,
+        "decompression_lp_column": true,
+        "installed_power_limit": true,
+        "model_feasible": true,
+        "cycle_time_limit": true,
+        "average_power_limit": true,
+        "peak_drive_power_limit": true,
+        "press_phase_present": true,
+        "press_configuration_valid": true,
+        "press_force_minimum": true,
+        "actuator_travel_limits": true,
+        "actuators_return_to_start": true,
+        "fill_routes_admissible": true,
+        "accumulator_pressure_covered": true,
+        "sequence_interlocks": true,
+        "pilot_pressure_available": true,
+        "integration_converged": true,
+        "rms_power_limit": true,
+        "pump_pressure_available": true,
+        "pump_continuous_pressure_covered": true
+      },
+      "copy_audit": {
+        "base": "calc/T-1.9e/params/params.a2-0_base.160.yaml",
+        "only_changed": "cycle_model.oil.cap_dead_L",
+        "base_sha256": "57700ad256d33229f60edfebd4634fe1b34b7494677930b795a904f3a2292215",
+        "params_sha256": "e6c4b66ba468a8aa646f4ca8b9e8b93854223d25888f42166bfc93484a85072c"
+      },
+      "out_sha256": "488775f91fcc5091832a7d62e4afe89fecd3d50a1f018372e809b8b58f6e5432"
+    }
+  },
+  "criteria_sha256": "3544f03bcb06526572bdbdb494f75430616dc967e6e78f3fd19b7b82ec55c6f3",
+  "python_version": "3.13.17",
+  "fcstd_sizes_B": {
+    "oil_cores.FCStd": 21281,
+    "skeleton_A20.FCStd": 136131
+  },
+  "calc_size_B": 192620,
+  "encoding": {
+    "report.md": {
+      "encoding": "utf-8",
+      "double_question_marks": 0,
+      "replacement_characters": 0,
+      "sha256": "bbf75e4800f6aa0ff08b6e6b50854b6d5ca96824c1567504910435c539d95f22"
+    },
+    "metrics.json": {
+      "encoding": "utf-8",
+      "double_question_marks": 0,
+      "replacement_characters": 0,
+      "sha256": "ff3b2631fa056c98be6671ca708fa9720ebadef9ccc7f3f2b870ee16fc143e9e"
+    }
+  },
+  "status": "STOP",
+  "mass_ledger_matches_gate": true
+}

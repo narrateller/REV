@@ -1,4 +1,4 @@
-"""Publish acceptance and the CAD handoff in UTF-8."""
+"""Publish the Round 3 CAD handoff and evidence in UTF-8."""
 
 from hashlib import sha256
 
@@ -7,234 +7,256 @@ import yaml
 from mass_ledger import ROOT, HERE, write_json
 
 
-def num(value, digits=2):
+def num(value, digits=3):
     return "—" if value is None else f"{value:.{digits}f}".replace(".", ",")
 
 
-def dimensions(values):
+def dims(values):
     return " × ".join(num(value, 0) for value in values)
 
 
-def check(value, limit, passed):
-    return {"value":value, "limit":limit, "pass":bool(passed)}
+def acceptance_row(value, limit, passed):
+    return {"value":value,"limit":limit,"pass":bool(passed)}
 
 
 def publish(layout, criteria, geometry, results, hydraulic, checks):
     g = {gate["id"]:gate for gate in geometry["gates"]}
-    volume = results["volume"]
-    mass = results["mass"]
+    mass, oil, guide, vessel = (results[key] for key in ("mass","volume","punch_guide","vessel"))
     poses = results["moving_clearances"]
-    refs = layout["geometry_checks"]
-    sheet = yaml.safe_load((HERE / "plate_sheet.yaml").read_text(encoding="utf-8"))
-    sources = yaml.safe_load((HERE / "sources.yaml").read_text(encoding="utf-8"))["rear_plate_public"]
-    rear_verified = sheet["status"]!="STOP"
-    pair = g["G-CLEAR"]["details"]["pairs"][0]
-    open_window = pair.get("reason")=="замкнутый контур отверстия не найден в сечении"
-    nominal_clear_mm = poses["nominal"]["Punch/DieLiner"]["free_clearance_mm"]
-    clear_exception = open_window and pair["common_volume_mm3"]==0 and nominal_clear_mm>0
-    clear_text = "FAIL, открытое окно" if clear_exception else g["G-CLEAR"]["status"]
-    cycle90 = hydraulic["by_density_kg_m3"]["90"]
-    cycle160 = hydraulic["by_density_kg_m3"]["160"]
-    cycles = [cycle90["skeleton"], cycle160["skeleton"]]
-    cycle90_s = cycles[0]["cycle_s"]
-    all_calc_pass = all(set(row["statuses"].values())=={"PASS"} for row in cycles) and cycle90_s is not None and cycle90_s<=5.95
-    cycle_reason = next((row["cycle_reason"] for row in cycles if row["cycle_reason"]), None)
-    if cycle_reason=="unload_below_physical_minimum":
-        cycle_display = "FAIL, разгрузка не укладывается"
-    else:
-        cycle_display = ("PASS" if all_calc_pass else "FAIL") + " " + " / ".join(num(row["cycle_s"],4) for row in cycles) + " с"
-    combined_status = all(g[key]["status"]=="PASS" for key in ("G-ENV","G-COLL","G-FEED"))
-    gate_clear_ok = g["G-CLEAR"]["status"]=="PASS" or clear_exception
-    limit_kg = criteria["C-MASS-01"]["max_kg"]
-    mass_accept = g["G-MASS"]["status"] in {"PASS","WARN"} and abs(mass["mass_delta_pct"])<=1 and mass["mass_skeleton_kg"]<=limit_kg
-    size_ok = len(checks["fcstd_sizes_B"])==2 and max(checks["fcstd_sizes_B"].values())<=10_000_000
-    calc_size_B = sum(path.stat().st_size for path in HERE.rglob("*")
-                      if path.is_file() and "__pycache__" not in path.parts)
-    checks["calc_size_B_excluding_caches"] = calc_size_B
-    replay_ok = checks["repeatability"]["byte_identical"] and size_ok and calc_size_B<=5_000_000
-    height = refs["hopper_opening_height_mm"]
-    target_height = criteria["C-T-01"]
-    height_ok = abs(height-target_height["target_mm"])<=target_height["tol_mm"]
-    interface_ok = all(row.get("sources") for row in layout["interfaces"].values()) and height_ok and (
-        rear_verified or (sheet["material"].startswith("TBD:") and sheet["status"]=="STOP"))
-    calc_short = "PASS" if all(row["statuses"]["G-PFACE"]==row["statuses"]["G-DOSE"]=="PASS" for row in cycles) else "FAIL"
-
-    acceptance = {
-        "Геометрические гейты по всем заданным позам":check(
-            f"G-ENV {g['G-ENV']['status']} ({dimensions(g['G-ENV']['value'])} мм), G-COLL {g['G-COLL']['status']}, "
-            f"G-FEED {g['G-FEED']['status']}, G-CLEAR {clear_text}",
-            "2100 × 1900 × 2200 мм, 0 мм³, ≥30 000 мм², ≤0,3 мм или обоснованное исключение G-CLEAR",
-            combined_status and gate_clear_ok),
-        "G-MASS и построчная сверка":check(
-            f"{g['G-MASS']['status']}, {num(mass['mass_skeleton_kg'])} кг, Δ {num(mass['mass_delta_pct'],3)} %",
-            "WARN или PASS, ≤4300 кг, модуль Δ ≤1 %", mass_accept),
-        "V_out и G-PFACE, G-DOSE, G-CYCLE":check(
-            f"{num(volume['V_out_L'],3)} / {num(volume['V_out_L_method2'],3)} л, Δ {num(volume['method_delta_pct'],3)} %. "
-            f"G-PFACE/G-DOSE {calc_short}, G-CYCLE {cycle_display}",
-            "Δ ≤2 %, три PASS на v7 при 90 и 160 кг/м³, цикл при 90 кг/м³ ≤5,95 с",
-            volume["method_delta_pct"]<=2 and all_calc_pass),
-        "Мастер-размеры, интерфейсы, лист":check(
-            f"{len(layout['interfaces'])} интерфейсов, КД пп. 1–3, бункер {height:g} мм, " +
-            ("сертификат подтверждён" if rear_verified else "TBD, узел задней плиты STOP"),
-            "Источники и КД пп. 1–3, высота 1220 ± 100 мм, сертификат или TBD со стопом узла", interface_ok),
-        "Повторяемость и кодировка":check(
-            "Два совпавших прогона, UTF-8, 0 пар знаков вопроса" if replay_ok else "Проверка воспроизводимости не пройдена",
-            "Побайтное совпадение, UTF-8, 0 пар знаков вопроса, FCStd ≤10 МБ каждый, calc ≤5 МБ",
-            replay_ok),
+    fill = results["fill_passage"]
+    tech = layout["geometry_checks"]
+    sheet = yaml.safe_load((HERE/"plate_sheet.yaml").read_text(encoding="utf-8"))
+    sources = yaml.safe_load((HERE/"sources.yaml").read_text(encoding="utf-8"))
+    cases = [hydraulic[str(density)] for density in (90,160)]
+    cycle90, cycle160 = [row["cycle_s"] for row in cases]
+    power = criteria["C-PWR-01"]
+    power_ok = all(all(row[key] is not None and row[key]<=power[limit] for key,limit in
+                       (("rms_kW","max_rms_kW"),("peak_kW","max_peak_kW"),("installed_kW","max_installed_kW")))
+                   for row in cases)
+    cycle_ok = (all(set(row["statuses"].values())=={"PASS"} for row in cases)
+                and cycle90 is not None and cycle90<=5.95 and power_ok)
+    pair = next(pair for pair in g["G-CLEAR"]["details"]["pairs"] if pair["bodies"]==["Punch","DieLiner"])
+    walls = [edge["clearance_mm"] for section in pair["sections"] for edge in section.get("wall_edges", [])
+             if edge["clearance_mm"] is not None]
+    wall_max = max(walls, default=None)
+    max_allowed = criteria["C-CLR-01"]["max_mm"]
+    open_window_reason = "замкнутый контур отверстия не найден в сечении"
+    clear_exception = (pair.get("reason")==open_window_reason and pair["common_volume_mm3"]==0
+                       and wall_max is not None and 0<wall_max<=max_allowed
+                       and all(section.get("reason") in {None,open_window_reason} for section in pair["sections"]))
+    geometry_ok = (all(g[key]["status"]=="PASS" for key in ("G-ENV","G-COLL","G-FEED"))
+                   and (g["G-CLEAR"]["status"]=="PASS" or clear_exception)
+                   and not fill["intersections_mm3"])
+    clear = "FAIL, открытое окно" if clear_exception else g["G-CLEAR"]["status"]
+    exceptions = mass["base_row_exceptions"]
+    limit_mass = criteria["C-MASS-01"]["max_kg"]
+    mass_ok = (g["G-MASS"]["status"] in {"WARN","PASS"} and not exceptions
+               and abs(mass["mass_delta_pct"])<=1 and mass["mass_skeleton_kg"]<=limit_mass)
+    vessel_ok = (vessel["limit_gauge_bar"]<=.5
+                 and min(vessel["suction_at_limit_abs_bar"],vessel["suction_at_control_min_abs_bar"])>=.8)
+    height = tech["hopper_opening_height_mm"]
+    height_limits = criteria["C-T-01"]
+    height_ok = abs(height-height_limits["target_mm"])<=height_limits["tol_mm"]
+    has_sources = all(row["sources"] for row in layout["interfaces"].values())
+    cert_Rm = next((row["certified_Rm_MPa"] for row in sheet["offers"] if row["certified_Rm_MPa"] is not None),None)
+    plate_ok = cert_Rm is not None and cert_Rm>=sheet["requirements"]["certified_Rm_min_MPa"]
+    checks["calc_size_B"] = sum(path.stat().st_size for path in HERE.rglob("*") if path.is_file())
+    size_ok = (len(checks["fcstd_sizes_B"])==2 and max(checks["fcstd_sizes_B"].values())<=10_000_000
+               and checks["calc_size_B"]<=5_000_000)
+    replay_ok = checks["repeatability"]["byte_identical"] and size_ok
+    full_clear = [row["free_clearance_mm"] for every_pose in poses.values() for row in every_pose.values()]
+    positive_clear = [gap for gap in full_clear if gap>1e-7]
+    rm = num(cert_Rm,0) + " МПа" if plate_ok else "TBD, STOP по сертификату завода на 200 мм"
+    mismatch_labels = {
+        "frame.rear_plate":"плита", "frame.nuts_and_washers":"гайки и шайбы",
+        "main_cylinder.two_heads":"крышки ГЦ",
     }
-
-    status = "DONE" if all(row["pass"] for row in acceptance.values()) and rear_verified else "STOP"
-    worst = max(g["G-COLL"]["details"]["pairs"], key=lambda row:row["common_volume_mm3"], default=None)
-    clearances = [entry["free_clearance_mm"] for measurements in poses.values() for entry in measurements.values()]
-    certified = next((offer["certified_Rm_MPa"] for offer in sheet["offers"] if offer["certified_Rm_MPa"] is not None), None)
-    metrics = {
-        "status":status, "acceptance":acceptance, "envelope_mm":g["G-ENV"]["value"],
-        "envelope_per_pose_mm":g["G-ENV"]["details"]["per_pose_mm"], "mass_skeleton_kg":mass["mass_skeleton_kg"],
-        "mass_tree_kg":mass["mass_tree_kg"], "mass_delta_pct":mass["mass_delta_pct"], "bodies_count":mass["physical_bodies_count"],
-        "coll_max_mm3":g["G-COLL"]["value"], "coll_max_pair":worst, "feed_window_mm2":refs["feed_opening_area_mm2"],
-        "feed_gate_contact_mm2":g["G-FEED"]["value"], "clear_max_mm":g["G-CLEAR"]["value"],
-        "feed_turn_normal_area_estimate_mm2":refs["feed_turn_normal_area_estimate_mm2"],
-        "clear_on_existing_liner_walls_mm":nominal_clear_mm, "hopper_opening_height_mm":height,
-        "V_out_L":volume["V_out_L"], "V_out_L_method2":volume["V_out_L_method2"],
-        "V_out_method_delta_pct":volume["method_delta_pct"], "V_comp_L":volume["compliance"]["V_comp_L"],
-        "cap_dead_L_used":hydraulic["cap_dead_L"]["with_compliance_L"],
-        "cycle_s_90":cycle90_s, "cycle_s_160":cycles[1]["cycle_s"], "cycle_reason":cycle_reason,
-        "unload_min_s_90":cycles[0]["physical_min_unload_s"], "unload_min_s_160":cycles[1]["physical_min_unload_s"],
-        "unload_input_s":cycles[0]["unload_s_input"], "interfaces_count":len(layout["interfaces"]),
-        "min_moving_clearance_mm":min(clearances), "rear_plate_material":sheet["material"], "rear_plate_Rm_MPa":certified,
-        "rear_collar_rapid_hole_overlap_mm":refs["collar_rapid_overlap_mm"],
-        "rod_end_ahead_of_punch_face_mm":refs["rod_end_ahead_of_punch_face_mm"],
-        "rod_min_protrusion_with_zero_unswept_at_unallocated_stack_mm":
-            refs["min_protrusion_with_zero_unswept_at_unallocated_stack_mm"],
+    mass_details = ", ".join(f"{mismatch_labels.get(key,key)} {num(pct,2)} %" for key,pct in exceptions.items())
+    mass_value = f"{g['G-MASS']['status']}, {num(mass['mass_skeleton_kg'],2)} кг"
+    if mass_details:
+        mass_value += ", STOP по строкам базы · "+mass_details
+    accepted = {
+        "G-ENV, G-COLL, G-FEED, G-CLEAR":acceptance_row(
+            f"{dims(g['G-ENV']['value'])} мм, {g['G-ENV']['status']}/{g['G-COLL']['status']}/{g['G-FEED']['status']}, зазор {clear}",
+            "2100 × 1900 × 2200 мм, 0 мм³, окно ≥30 000 мм², зазор ≤0,3 мм или обоснованное исключение",geometry_ok),
+        "Направление и сосуд":acceptance_row(
+            f"{num(guide['mass_kg'],2)} кг, увод {num(guide['worst_at_entry_mm'])} мм, упругий {num(guide['worst_entry_elastic_mm'])} мм, "
+            f"{num(vessel['gross_L'],2)} л, {num(vessel['limit_gauge_bar'],2)} бар изб., всас {num(vessel['suction_at_limit_abs_bar'])} бар абс.",
+            "20–40 кг, 0,3/0,15 мм, ≤0,50 бар изб., ≥0,80 бар абс.",
+            guide["entry_offset_pass"] and guide["mass_pass"] and vessel_ok),
+        "G-MASS и построчная сверка":acceptance_row(
+            mass_value,
+            "WARN или PASS, ≤4300 кг, по строкам базы ≤1 %",mass_ok),
+        "V_out, G-PFACE, G-DOSE, G-CYCLE":acceptance_row(
+            f"{num(oil['V_out_L'])}/{num(oil['V_out_L_method2'])} л, цикл {num(cycle90)}/{num(cycle160)} с, "
+            f"G-CYCLE {cases[0]['statuses']['G-CYCLE']}/{cases[1]['statuses']['G-CYCLE']}",
+            "Δ объёма ≤2 %, три PASS при 90/160, цикл 90 ≤5,95 с, RMS ≤32, пик ≤45, установл. ≤41,2 кВт",
+            oil["method_delta_pct"]<=2 and cycle_ok),
+        "Интерфейсы, КД, лист":acceptance_row(
+            f"{len(layout['interfaces'])} интерфейсов, загрузка {height:g} мм, {rm}",
+            "КД пп. 1–16, высота 1220 ±100 мм, сертификат или TBD со стопом плиты",
+            height_ok and has_sources and (plate_ok or sheet["material"].startswith("TBD:"))),
+        "Двойной прогон и UTF-8":acceptance_row(
+            "SHA-256 совпали, UTF-8" if replay_ok else "Совпадение или предел размера не подтверждён",
+            "Побайтное совпадение, 0 пар знаков вопроса, ≤10 МБ за FCStd, calc ≤5 МБ",replay_ok),
     }
-    report = render(status, acceptance, layout, metrics, mass, poses, volume, hydraulic, sheet, sources)
-    (ROOT/"report.md").write_text(report, encoding="utf-8", newline="\n")
-    write_json(ROOT/"metrics.json", metrics)
+    status = "DONE" if plate_ok and all(row["pass"] for row in accepted.values()) else "STOP"
+    m = {
+        "status":status,"acceptance":accepted,
+        "envelope_mm":g["G-ENV"]["value"],"envelope_per_pose_mm":g["G-ENV"]["details"]["per_pose_mm"],
+        "mass_skeleton_kg":mass["mass_skeleton_kg"],"mass_tree_kg":mass["mass_tree_kg"],"mass_delta_pct":mass["mass_delta_pct"],
+        "mass_base_row_exceptions":exceptions,"bodies_count":mass["physical_bodies_count"],
+        "coll_max_mm3":g["G-COLL"]["value"],"feed_window_mm2":fill["profile_area_mm2"],
+        "feed_gate_contact_mm2":g["G-FEED"]["value"],"feed_fill_intersections_mm3":fill["intersections_mm3"],
+        "clear_max_mm":wall_max,"clear_gate_value_mm":g["G-CLEAR"]["value"],"clear_gate_exception":clear_exception,
+        "hopper_opening_height_mm":height,"V_out_L":oil["V_out_L"],"V_out_L_method2":oil["V_out_L_method2"],
+        "V_out_method_delta_pct":oil["method_delta_pct"],"V_comp_L":oil["compliance"]["V_comp_L"],
+        "cap_dead_L_used":oil["cap_dead_with_frame_compliance_L"],"cycle_s_90":cycle90,"cycle_s_160":cycle160,
+        "rms_power_kW_90":cases[0]["rms_kW"],"rms_power_kW_160":cases[1]["rms_kW"],
+        "peak_power_kW_90":cases[0]["peak_kW"],"peak_power_kW_160":cases[1]["peak_kW"],
+        "installed_power_kW":cases[0]["installed_kW"],"interfaces_count":len(layout["interfaces"]),
+        "min_moving_clearance_mm":min(full_clear),"min_positive_moving_clearance_mm":min(positive_clear,default=None),
+        "rear_plate_material":sheet["material"],"rear_plate_Rm_MPa":cert_Rm,
+        "guide_mass_kg":guide["mass_kg"],"guide_entry_offset_max_mm":guide["worst_at_entry_mm"],
+        "guide_elastic_offset_max_mm":guide["worst_entry_elastic_mm"],"vessel_gross_L":vessel["gross_L"],
+        "vessel_oil_L":vessel["oil_L"],"vessel_max_gauge_bar":vessel["limit_gauge_bar"],
+        "vessel_suction_at_max_abs_bar":vessel["suction_at_limit_abs_bar"],
+        "vessel_suction_at_min_control_abs_bar":vessel["suction_at_control_min_abs_bar"],
+    }
+    body = render(m, layout, results, cases, sheet, sources, g)
+    (ROOT/"report.md").write_text(body, encoding="utf-8", newline="\n")
+    write_json(ROOT/"metrics.json", m)
     encoding = {}
-    for name in ("report.md", "metrics.json"):
+    for name in ("report.md","metrics.json"):
         raw = (ROOT/name).read_bytes()
-        decoded = raw.decode("utf-8")
-        encoding[name] = {"encoding":"utf-8", "double_question_marks":decoded.count("?"*2),
-                          "replacement_characters":decoded.count("\ufffd"), "sha256":sha256(raw).hexdigest()}
-    if not all(row["double_question_marks"]==row["replacement_characters"]==0 for row in encoding.values()):
-        raise ValueError("Text output failed the UTF-8 content check")
-    checks.update(encoding=encoding, status=status, mass_ledger_matches_gate=True)
-    write_json(ROOT/"self_check.json", checks)
+        text = raw.decode("utf-8")
+        encoding[name] = {"encoding":"utf-8","double_question_marks":text.count("?"*2),
+                          "replacement_characters":text.count("\ufffd"),"sha256":sha256(raw).hexdigest()}
+    if any(row["double_question_marks"] or row["replacement_characters"] for row in encoding.values()):
+        raise ValueError("Text output failed UTF-8 content validation")
+    checks.update(encoding=encoding,status=status,mass_ledger_matches_gate=True)
+    write_json(ROOT/"self_check.json",checks)
 
 
-def render(status, acceptance, layout, m, mass, poses, volume, hydraulic, sheet, sources):
-    fit = layout["interfaces"]["I09"]["mating_dimensions"]
-    if status=="STOP":
-        first = [
-            f"**STOP** · ГЦ, траверса и камера пересекаются. Торец штока в исходной позе на {num(m['rod_end_ahead_of_punch_face_mm'],0)} мм впереди торца пуансона.",
-            f"Гидравлика · При 90 кг/м³ нужно {num(m['unload_min_s_90'],4)} с на разгрузку при выделенных {num(m['unload_input_s'],3)} с. Полного цикла нет.",
-            "Задняя плита · Требуется сертификат партии на лист 200 мм.",
-        ]
-    else:
-        first = ["**DONE**"]
-    lines = ["## Итог", *first, "", "| Критерий приёмки карточки | Значение | Предел | PASS/FAIL |",
-             "|---|---|---|---|"]
-    for name, row in acceptance.items():
-        lines.append(f"| {name} | {row['value']} | {row['limit']} | {'PASS' if row['pass'] else 'FAIL'} |")
-    assert len(lines)<=12
-    worst = m["coll_max_pair"]
-    collar = layout["interfaces"]["I02"]
-    gate = layout["interfaces"]["I05"]["datum_mm"]["X"]
-    cut = layout["interfaces"]["I04"]["datum_mm"]["Z"]
-    frame = layout["coordinates"]["translations_mm"]["Frame"]
-    main = layout["strokes"]["main"]
+def render(m, layout, results, cases, sheet, sources, g):
+    mass, oil, guide, vessel = (results[key] for key in ("mass","volume","punch_guide","vessel"))
+    lines = ["## Итог", "", f"**{m['status']} · T-2.10, круг 3, A2-0 / D-GK-48**",
+             "", "| Критерий приёмки карточки | Значение | Предел | PASS/FAIL |","|---|---|---|---|"]
+    for title, row in m["acceptance"].items():
+        verdict = "PASS" if row["pass"] else "FAIL"
+        lines.append(f"| {title} | {row['value']} | {row['limit']} | {verdict} |")
+    lines += ["","## Причины STOP и компоновка",""]
+    if mass["base_row_exceptions"]:
+        lines.append("- ГК требуется согласовать расхождения ведомости с геометрией КД. Значения ниже.")
+    if sheet["status"]=="STOP":
+        lines.append("- Узел задней плиты остановлен до сертификата плавки на 200 мм с ReH/Rp0,2 ≥265 МПа и Rm ≥450 МПа.")
+    if any(row["statuses"]["G-CYCLE"]!="PASS" for row in cases) or (
+            m["cycle_s_90"] is not None and m["cycle_s_90"]>5.95):
+        lines.append("- Запас цикла не подтверждён. Объёмы, времена и мощность приведены ниже.")
+    if g["G-COLL"]["status"]!="PASS":
+        worst = max(g["G-COLL"]["details"]["pairs"],key=lambda row:row["common_volume_mm3"])
+        lines.append(f"- Коллизия {worst['bodies']} в {worst['pose']}, {num(worst['common_volume_mm3'])} мм³.")
     lines += [
-        "", "## Компоновка и гейты", "",
-        f"В модели {m['bodies_count']} физических тел и один путь подачи. Пол Z=0, X к выдаче, Y поперёк. "
-        f"Внутренняя плоскость задней плиты X={frame[0]:g} мм, окно на Z={cut:g} мм, плоскость запирания шибера X={gate:g} мм. "
-        f"От исходной позиции торец пуансона проходит {num(main['press_mm'],3)} мм до конца прессования, "
-        f"{main['eject_mm']:g} мм до выдачи и {main['installed_end_mm']:g} мм до физического предела. "
-        f"Реакция при 315 бар — {num(collar['loads_at_315_bar_N']['cap_theoretical']/1e6,3)} МН, "
-        f"перекрытие быстрых отверстий буртом — {m['rear_collar_rapid_hole_overlap_mm']:g} мм.",
         "",
-        f"Для соосной сборки с отдельным буртом и крышкой торец штока Ø180 в home находится на X={fit['rod_end_at_home_X_mm']:g} мм, "
-        f"а торец пуансона на X={fit['punch_face_at_home_X_mm']:g} мм. Даже при полном исходном подводе 175 мм без кармана шибера "
-        f"и нулевом донном кармане остаётся {m['rod_min_protrusion_with_zero_unswept_at_unallocated_stack_mm']:g} мм выступания штока. "
-        f"Гильзы быстрых цилиндров с запасом на поршень пересекают осевой интервал задней крышки ГЦ на "
-        f"{-collar['clearances']['rapid_body_clearance_to_rear_head_X_mm']:g} мм. "
-        f"Наибольшая коллизия в {worst['pose']} между {worst['bodies'][0]} и {worst['bodies'][1]} — "
-        f"{num(worst['common_volume_mm3'],0)} мм³. Для продолжения нужен утверждённый разрез крепления ГЦ и передачи усилия "
-        "с контрольным размером от бурта до траверсы. [Мастер](design/layout.a20.yaml) · [Гейты](gates.t210.geom.json)",
+        f"Одна компоновка с ram-in-ram, колоннами 1040 мм и закрытыми ограждениями. Z=0 на полу, "
+        f"X к выдаче, Y поперёк. Смещения узлов, 14 поз, плоскости и крепления записаны в мастер-файле. "
+        f"Масса {num((m['mass_skeleton_kg']/3050-1)*100,1)}% выше BP500. Силовой путь по переднему бурту Ø440 "
+        "и заднему фланцу буксы, выход через плиту 155 мм. Крепёж дна 12×M30, квалификация Φ_en, FKM "
+        "и характеристика Bell Δp–Q открыты по КД пп. 10–12.",
         "",
-        f"G-FEED измерил {num(m['feed_gate_contact_mm2'],1)} мм² контакта пути с боковой горловиной. Геометрическое окно "
-        f"{num(m['feed_window_mm2'],0)} мм². Переход над колонной ограничивает подачу, ориентир нормального сечения "
-        f"{num(m['feed_turn_normal_area_estimate_mm2'],0)} мм². Выдача дозы за 0,64 с требует проверки с дозатором. "
-        f"G-CLEAR вернул FAIL на открытом участке окна, где метод требует замкнутого контура. По имеющимся стенкам геометрический зазор "
-        f"{num(m['clear_on_existing_liner_walls_mm'],3)} мм на сторону. Пуансон размечен одной парой. Прогиб под нагрузкой открыт.",
+        f"Окно 200 × 150 мм, G-FEED измерил {num(m['feed_gate_contact_mm2'],0)} мм² контакта боковой горловины. "
+        "В позе fill проверен свободный вертикальный проход к окну после боковой горловины. "
+        "В позе nominal G-CLEAR обнаруживает открытое сечение окна в едином вкладыше. "
+        f"На замкнутых сечениях зазор {num(m['clear_max_mm'])} мм на сторону, сохранённые стенки окна имеют тот же профиль. "
+        "Верхняя стенка в зоне подачи отсутствует по технологии. Положение башмака и зазор стенок проверить на КД "
+        "в сечениях окна, крыши и передней плиты.",
         "",
-        "| Поза | Пуансон–вкладыш, мм | Шток–вкладыш, мм | Траверса–передняя плита, мм |",
-        "|---|---:|---:|---:|",
+        "| Поза | Пуансон / вкладыш, мм | Пуансон / кассета, мм | Шток / букса, мм | Башмак / предкамера, мм | Шибер / пуансон, мм |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
-    for name, values in poses.items():
-        pairs = ("Punch/DieLiner", "MainRodAndPiston/DieLiner", "Crosshead/FrontPlate")
-        desc = ["пересечение" if values[key]["overlap_mm3"]>0 else num(values[key]["free_clearance_mm"]) for key in pairs]
-        lines.append(f"| {name} | " + " | ".join(desc) + " |")
+    keys = ("Punch/DieLiner","Punch/PunchGuide","MainRodAndPiston/RodHead",
+            "PrepressShoe/PrechamberLiner","GateLining/Punch")
+    for name,row in results["moving_clearances"].items():
+        lines.append("| "+name+" | "+" | ".join(num(row[key]["free_clearance_mm"]) for key in keys)+" |")
     lines += [
-        "", "Прочие проверенные пары, зазоры и объёмы пересечений приведены в results.json.",
-        "", "## Заправленная масса и объём напорного тракта", "",
-        f"Масса базы {num(mass['mass_tree_kg'])} кг, скелета {num(mass['mass_skeleton_kg'])} кг. "
-        f"Резерв до предела {num(4300-mass['mass_skeleton_kg'])} кг. Стальные детали с заданным объёмом посчитаны с 7850 кг/м³. "
-        "Масса покупных изделий и агрегатных огибающих взята из строк базы. Допуск ±1 % применён к суммарной массе. "
-        f"Колонны дают Δ {num(mass['rows']['frame.columns']['delta_kg'])} кг из-за резьбовых концов, "
-        f"гайки с шайбами — Δ {num(mass['rows']['frame.nuts_and_washers']['delta_kg'])} кг из-за отверстий Ø82 и фасок. "
-        "Относительно BP500 масса выше примерно на 40 %, "
-        "мощность главного привода выше на 23 %. [Построчная сверка](calc/T-2.10/results.json)",
         "",
-        "| Проход под давлением | ID, мм | Длина, мм | Аналитика, л |",
-        "|---|---:|---:|---:|",
+        f"{guide['scheme']} Максимум у входа {num(guide['worst_at_entry_mm'],4)} мм, "
+        f"упругая часть {num(guide['worst_entry_elastic_mm'],4)} мм. "
+        f"{guide['bounds']} Удержание и направляющие основаны на КД пп. 14–15 и принципе сменной торцевой посадки. "
+        f"[US2110972A]({sources['punch_guidance'][1]['url']})",
+        "",
+        "| Зона обслуживания | Доступ при снятом ограждении и изолированной энергии |",
+        "|---|---|",
+        "| Вкладыши, торец пуансона, нож шибера, предкамера | Сменный комплект через сторону камеры и выдачи, с отсоединением дозатора и привода шибера по месту. Грузовой доступ сверху. Проверка выемки и нормы 4 ч для двух человек остаётся на узловой КД. |",
+        "| Снятие ГЦ | Направление −X после разъёма муфты и бурта, снятия блока Bell, гидроподвода и задней панели. Место для такелажа и извлечения за внешним габаритом. |",
+        "| Станция | Двери +Y, теплообменник и шкаф доступны снаружи. Двигатель и насос выводятся с подъёмом после снятия верхней секции. |",
+        "",
+        "## Масса и лист",
+        "",
+        "| Строка | База, кг | CAD, кг | Δ, кг | Δ, % |",
+        "|---|---:|---:|---:|---:|",
     ]
-    for name, row in volume["lines"].items():
-        if row["counts_in_V_out"]:
-            lines.append(f"| {name} | {num(row['ID_mm'],1)} | {num(row['length_mm'],1)} | {num(row['analytical_L'],3)} |")
-    limits = hydraulic["cap_dead_L"]
-    cases = hydraulic["by_density_kg_m3"]
-    sensitivity = hydraulic["geometry_only_at_90"]
+    for name in mass["base_row_exceptions"]:
+        row = mass["rows"][name]
+        lines.append(f"| {name} | {num(row['reference_kg'])} | {num(row['cad_kg'])} | {num(row['delta_kg'])} | {num(row['delta_pct'])} |")
     lines += [
         "",
-        "CAD-объём получен объединением стержней с вычетом пересечений. Проходы DN для HP/MH/MA приняты за внутренние диаметры "
-        "до получения портовых чертежей. Д1, открытый слив и вход наполнения до седла исключены из V_out. "
-        "Полости покупных клапанов, стенки и монтажные огибающие трасс требуют уточнения. "
-        f"В cap_dead_L входят {num(m['V_out_L_method2'],3)} л по CAD, {num(volume['unswept_bore_L'],3)} л донного объёма "
-        f"и {num(m['V_comp_L'],3)} л осевой податливости плит и колонн. Множитель 2,0 в фазе разгрузки сохранён, "
-        "что даёт консервативную оценку разгрузки.",
+        "В базе плиты учтены два Ø110, удалённые согласно КД п. 4. Масса шайб отличается из-за прохода Ø82 "
+        "и фасок по КД п. 3. Масса крышек отражает эскизные сквозные отверстия крепежа и посадку быстрого штока. "
+        "Дельты оболочки и масла сосуда учтены отдельно от исходной ведомости. "
+        "Стойки и арматура сохранены в исходной квоте 10 кг.",
         "",
-        f"При исходных {num(limits['base_L'],3)} л прогоны круга 1 дали {num(cases['90']['base']['cycle_s'],4)} / "
-        f"{num(cases['160']['base']['cycle_s'],4)} с. При {num(m['cap_dead_L_used'],3)} л расчёт остановился на разгрузке. "
-        f"Физический минимум при 90 / 160 кг/м³ — {num(m['unload_min_s_90'],4)} / {num(m['unload_min_s_160'],4)} с "
-        f"при бюджете {num(m['unload_input_s'],3)} с. При одном геометрическом объёме {num(limits['geometry_L'],3)} л "
-        f"минимум при 90 кг/м³ — {num(sensitivity['physical_min_unload_s'],4)} с. В двух копиях параметров изменён только cap_dead_L. "
-        "[90 кг/м³](gates.t210.skeleton.90.json) · [160 кг/м³](gates.t210.skeleton.160.json)",
-        "", "## Лист и обслуживание", "",
-        f"Задняя плита — {sheet['material']}. Партия должна подтвердить Rp0,2 ≥265 МПа и Rm ≥450 МПа на фактических 200 мм. "
-        "Справочные свойства в таблице относятся к толщине 200 мм. Сертификаты плавки публично недоступны.",
-        "", "| Марка и поставщик | Стандарт и справочные ReH / Rm, МПа | Цена | Источник, 04.12.2026 |",
-        "|---|---|---|---|",
+        f"Направляющая +{num(guide['mass_kg'])} кг, оболочка сосуда "
+        f"{num(mass['additions']['new.prefill_vessel_shell_change']['cad_kg'])} кг, масло сосуда "
+        f"{num(mass['additions']['new.prefill_vessel_oil_change']['cad_kg'])} кг. Сталь посчитана по объёму "
+        "и 7850 кг/м³. COTS и агрегаты промаркированы equiv со ссылкой на строку. Полная ведомость в results.json.",
+        "",
+        "Кандидат S355J2+N EN 10025-2, при 200 мм ReH ≥285 МПа и Rm 450–600 МПа по декларации производителя. "
+        f"[Marcegaglia, таблица 1]({sources['rear_plate_public']['s355j2_dop']['url']})",
+        "",
     ]
     for offer in sheet["offers"]:
-        properties = offer.get("reference_properties_200_mm")
-        norm = " / ".join((str(properties["ReH_min_MPa"]), "–".join(map(str,properties["Rm_range_MPa"])))) if properties else "—"
-        evidence = f"[Предложение]({sources[offer['source_id']]['url']})"
-        if properties:
-            evidence += f" · [Сортамент]({sources[properties['source_id']]['url']})"
-        lines.append(f"| {offer['grade']}, {offer['supplier']} ({offer['location']}) | "
-                     f"{offer['standard_as_listed']}, {norm} | По запросу | {evidence} |")
+        info = sources["rear_plate_public"][offer["source_id"]]
+        cost = offer.get("price_RUB_t")
+        price = f"{cost:g} ₽/т" if cost else "цена по запросу"
+        lines.append(f"- {offer['supplier']}, {offer['grade']}, {offer['standard_as_listed']}, "
+                     f"{price}, сертификат партии открыт. [{info['checked_on']}]({info['url']})")
     lines += [
-        "", "| Операция | Зона доступа и проверка на КД |",
-        "|---|---|",
-        "| Матрица и канал | По X со стороны выдачи. Устье плиты 158 × 65 мм. Проверить поштучный выход вкладышей при установленном шибере. |",
-        "| Торец пуансона | Через боковую крышку окна, пуансон на механическом фиксаторе. Проверить доступ после решения I09. |",
-        "| Накладка и нож шибера | Доступ с боковой стороны упора, шибер закреплён. |",
-        "| Вставки предкамеры | Вверх через съёмную крышку при подпёртом башмаке. Длина вставки 320 мм плюс захват. |",
-        "| Снятие ГЦ | По −X через заднюю панель. Корпус с крышками 676 × Ø440 мм. Такелаж и съём бурта увязать с разрезом I02/I09. |",
-        "| Станция | Двери по +Y для насоса и арматуры, доступ к сливному баку с задней стороны. Проверить ход съёмных панелей. |",
         "",
-        "Места датчиков блокировки заданы в I08. Стендовая проверка цикла, обслуживание и выбор PL открыты. "
-        "Двойная сборка и статусы штатных прогонов записаны в self_check.json.",
+        "## Заполнение, податливость и цикл",
+        "",
+        f"Сосуд {num(vessel['gross_L'],2)} л брутто = 1,5 × ({num(vessel['working_sweep_L'],2)} л хода + "
+        f"{num(m['cap_dead_L_used'])} л эквивалента) + {num(vessel['rod_differential_L'],2)} л дифференциального расхода "
+        f"+ {vessel['gas_reserve_L']} л газового резерва. Масло {num(vessel['oil_L'],2)} л. При подпоре "
+        f"0,50 бар всас {num(vessel['suction_at_limit_abs_bar'])} бар абс., при нижней уставке 0,45 бар "
+        f"всас {num(vessel['suction_at_control_min_abs_bar'])} бар абс. Потери и остаточный статический напор "
+        "наследованы из T-1.9e. Регулирование подпора, минимальный уровень и характеристика Bell подлежат подтверждению.",
+        "",
+        "| P0 | HP | MH | MA | MD до седла | PF после седла | V_out CAD, л |",
+        "|---:|---:|---:|---:|---:|---:|---:|",
+        "| "+" | ".join(num(oil["lines"][key]["analytical_L"]) for key in ("P0","HP","MH","MA","MD_A","PF_B"))
+        +f" | {num(m['V_out_L_method2'])} |",
         "",
     ]
+    comps = oil["compliance"]["components_L"]
+    lines += [
+        f"cap_dead = {num(oil['unswept_bore_L'])} л ГЦ + {num(m['V_out_L_method2'])} л наружных каналов + "
+        f"{num(m['V_comp_L'])} л податливости. Добавки к T-1.9e, л. Труба {num(comps['pressure_barrel'])}, "
+        f"гильзовый участок буксы {num(comps['gland_section'])}, дно изгиб/сдвиг "
+        f"{num(comps['bottom_bending'])}/{num(comps['bottom_shear'])}, болты {num(comps['bottom_bolts'])}. "
+        "База — осевое сжатие распорок и растяжение колонн, прогиб плит и сжатие шейки. "
+        "В дне принято защемление по PCD и Φ=0,30, расчёт по среднему раскрытию под давлением. "
+        "Трассы от насоса и слива указаны отдельно от запертого объёма по базе. Фактическое отсечение и полости COTS открыты.",
+        "",
+        "| кг/м³ | G-PFACE | G-DOSE | G-CYCLE | Цикл, с | RMS, кВт | Пик, кВт | Установл., кВт |",
+        "|---:|---|---|---|---:|---:|---:|---:|",
+    ]
+    for density, case in zip((90,160),cases):
+        states = " | ".join(case["statuses"][key] for key in ("G-PFACE","G-DOSE","G-CYCLE"))
+        values = " | ".join(num(case[key]) for key in ("cycle_s","rms_kW","peak_kW","installed_kW"))
+        lines.append(f"| {density} | {states} | {values} |")
+    lines += ["",
+              "Прогоны на v7. Копии params отличаются только cycle_model.oil.cap_dead_L. Подпор и расход в прогоне "
+              "остаются по входу T-1.9e, проверка понижения подпора показана отдельно. Геометрию, тела масла "
+              "и ведомость пересобрали дважды. Контрольные суммы, гейты и кодировка записаны в self_check.json.", ""]
     return "\n".join(lines)

@@ -1,18 +1,18 @@
-base: calc/T-1.9d/a2-0_base.yaml
-status: Диагностический скелет. Выпуск узловой модели остановлен по результатам проверки.
+base: calc/T-1.9e/a2-0_base.yaml
+status: Мастер-компоновка D-GK-48. Статус приёмки определяется гейтами и ведомостью.
 coordinates:
   global: правая тройка, Z=0 пол, X к выдаче, Y поперёк
   translations_mm:
     Frame:
-    - 780
+    - 1025
     - 470
     - 650
     Chamber:
-    - 930
+    - 1266
     - 470
     - 650
     MainCylinder:
-    - 364
+    - 244
     - 470
     - 650
     Station:
@@ -20,19 +20,19 @@ coordinates:
     - 975
     - 110
     Ram:
-    - 930
+    - 1266
     - 470
     - 650
     Shoe:
-    - 1035.0
+    - 1371.0
     - 470
     - 680.0
     Slide:
-    - 1225
+    - 1561
     - 470
     - 650
     Feed:
-    - 935
+    - 1271
     - 52
     - 1220
     Guards:
@@ -41,10 +41,10 @@ coordinates:
     - 0
   sources:
   - Назначено T-2.10 — раскладка от пола и оси; координаты тел записаны в глобальной СК
-  - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
-  - calc/T-1.9d/a2-0_base.yaml#frame.front.values
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+  - calc/T-1.9e/a2-0_base.yaml#frame.rear.values
+  - calc/T-1.9e/a2-0_base.yaml#frame.front.values
+  - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+  - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
 strokes:
   main:
     home_mm: 0
@@ -62,16 +62,18 @@ strokes:
     open_mm: 100.0
     installed_end_mm: 105.0
   sources:
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
-  - calc/T-1.9d/a2-0_base.yaml#cylinders.main_body.values
-  - calc/T-1.9d/a2-0_base.yaml#cylinders.main.values
-  - calc/T-1.9d/a2-0_base.yaml#cylinders.shoe.values
-  - calc/T-1.9d/a2-0_base.yaml#cylinders.slide_gate.values
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.raw.dose_kg
-  - calc/T-1.9/calculate.py#make_params
+  - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+  - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+  - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+  - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+  - calc/T-1.9e/stack.yaml#fixed
+  - calc/T-1.9e/a2-0_base.yaml#cylinders.shoe.values
+  - calc/T-1.9e/a2-0_base.yaml#cylinders.slide_gate.values
+  - calc/T-1.9e/a2-0_base.yaml#gate_params.values.raw.dose_kg
+  - calc/T-1.9e/stack.yaml#poses
 poses:
   nominal: {}
+  press_end: {}
   home:
     Ram:
     - -226.3180105762088
@@ -138,7 +140,7 @@ poses:
     - 0
     - 0
     - 257.4074074074074
-  ram_limit:
+  installed_end:
     Ram:
     - 169.6819894237912
     - 0
@@ -162,7 +164,7 @@ bodies:
     shape:
       stock:
         box_mm:
-        - 580
+        - 825
         - 130.0
         - 330.0
         - 200
@@ -170,7 +172,7 @@ bodies:
         - 640
       voids:
       - cylinder_mm:
-        - 580
+        - 825
         - 470
         - 650
         - 350.0
@@ -178,23 +180,7 @@ bodies:
         - 0
         axis: X
       - cylinder_mm:
-        - 580
-        - 210.0
-        - 650
-        - 110.0
-        - 200
-        - 0
-        axis: X
-      - cylinder_mm:
-        - 580
-        - 730.0
-        - 650
-        - 110.0
-        - 200
-        - 0
-        axis: X
-      - cylinder_mm:
-        - 580
+        - 825
         - 240.0
         - 420.0
         - 82
@@ -202,7 +188,7 @@ bodies:
         - 0
         axis: X
       - cylinder_mm:
-        - 580
+        - 825
         - 240.0
         - 880.0
         - 82
@@ -210,7 +196,7 @@ bodies:
         - 0
         axis: X
       - cylinder_mm:
-        - 580
+        - 825
         - 700.0
         - 420.0
         - 82
@@ -218,7 +204,7 @@ bodies:
         - 0
         axis: X
       - cylinder_mm:
-        - 580
+        - 825
         - 700.0
         - 880.0
         - 82
@@ -226,8 +212,8 @@ bodies:
         - 0
         axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.rear.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#1
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -241,7 +227,7 @@ bodies:
     shape:
       stock:
         box_mm:
-        - 1250
+        - 1586
         - 130.0
         - 330.0
         - 155
@@ -249,14 +235,14 @@ bodies:
         - 640
       voids:
       - box_mm:
-        - 1250
+        - 1586
         - 391.0
         - 617.5
         - 155
         - 158
         - 65
       - cylinder_mm:
-        - 1250
+        - 1586
         - 240.0
         - 420.0
         - 82
@@ -264,7 +250,7 @@ bodies:
         - 0
         axis: X
       - cylinder_mm:
-        - 1250
+        - 1586
         - 240.0
         - 880.0
         - 82
@@ -272,7 +258,7 @@ bodies:
         - 0
         axis: X
       - cylinder_mm:
-        - 1250
+        - 1586
         - 700.0
         - 420.0
         - 82
@@ -280,7 +266,7 @@ bodies:
         - 0
         axis: X
       - cylinder_mm:
-        - 1250
+        - 1586
         - 700.0
         - 880.0
         - 82
@@ -288,8 +274,8 @@ bodies:
         - 0
         axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.front.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.front.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -302,32 +288,33 @@ bodies:
     shape:
       fuse:
       - cylinder_mm:
-        - 518.0
+        - 763.0
         - 240.0
         - 420.0
         - 72
-        - 62.0
+        - 50
         - 0
         axis: X
       - cylinder_mm:
-        - 580
+        - 813.0
         - 240.0
         - 420.0
         - 76
-        - 825.0
+        - 940
         - 0
         axis: X
       - cylinder_mm:
-        - 1405
+        - 1753.0
         - 240.0
         - 420.0
         - 72
-        - 62.0
+        - 50
         - 0
         axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
-    - Назначено T-2.10 — резьба гладкой огибающей по номинальному диаметру
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
+    - Назначено T-2.10 — резьба по номинальному диаметру на длине гайки; под шайбой гладкая часть, сбег резьбы по
+      КД
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -339,15 +326,15 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 780
+      - 1025
       - 240.0
       - 420.0
       - 132
-      - 470
+      - 561
       - 82
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -359,7 +346,7 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 518.0
+      - 763.0
       - 240.0
       - 420.0
       - 109
@@ -367,7 +354,7 @@ bodies:
       - 72
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#2
     - Назначено T-2.10 — цилиндрическая огибающая опорной поверхности гайки
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
@@ -381,7 +368,7 @@ bodies:
     group: Frame
     shape:
       washer_mm:
-      - 568.0
+      - 813.0
       - 240.0
       - 420.0
       - 132
@@ -390,7 +377,7 @@ bodies:
       - 2
       plate_face: end
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#3
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -403,7 +390,7 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 1417.0
+      - 1753.0
       - 240.0
       - 420.0
       - 109
@@ -411,7 +398,7 @@ bodies:
       - 72
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#2
     - Назначено T-2.10 — цилиндрическая огибающая опорной поверхности гайки
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
@@ -425,7 +412,7 @@ bodies:
     group: Frame
     shape:
       washer_mm:
-      - 1405
+      - 1741
       - 240.0
       - 420.0
       - 132
@@ -434,7 +421,7 @@ bodies:
       - 2
       plate_face: start
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#3
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -448,32 +435,33 @@ bodies:
     shape:
       fuse:
       - cylinder_mm:
-        - 518.0
+        - 763.0
         - 240.0
         - 880.0
         - 72
-        - 62.0
+        - 50
         - 0
         axis: X
       - cylinder_mm:
-        - 580
+        - 813.0
         - 240.0
         - 880.0
         - 76
-        - 825.0
+        - 940
         - 0
         axis: X
       - cylinder_mm:
-        - 1405
+        - 1753.0
         - 240.0
         - 880.0
         - 72
-        - 62.0
+        - 50
         - 0
         axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
-    - Назначено T-2.10 — резьба гладкой огибающей по номинальному диаметру
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
+    - Назначено T-2.10 — резьба по номинальному диаметру на длине гайки; под шайбой гладкая часть, сбег резьбы по
+      КД
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -485,15 +473,15 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 780
+      - 1025
       - 240.0
       - 880.0
       - 132
-      - 470
+      - 561
       - 82
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -505,7 +493,7 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 518.0
+      - 763.0
       - 240.0
       - 880.0
       - 109
@@ -513,7 +501,7 @@ bodies:
       - 72
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#2
     - Назначено T-2.10 — цилиндрическая огибающая опорной поверхности гайки
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
@@ -527,7 +515,7 @@ bodies:
     group: Frame
     shape:
       washer_mm:
-      - 568.0
+      - 813.0
       - 240.0
       - 880.0
       - 132
@@ -536,7 +524,7 @@ bodies:
       - 2
       plate_face: end
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#3
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -549,7 +537,7 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 1417.0
+      - 1753.0
       - 240.0
       - 880.0
       - 109
@@ -557,7 +545,7 @@ bodies:
       - 72
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#2
     - Назначено T-2.10 — цилиндрическая огибающая опорной поверхности гайки
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
@@ -571,7 +559,7 @@ bodies:
     group: Frame
     shape:
       washer_mm:
-      - 1405
+      - 1741
       - 240.0
       - 880.0
       - 132
@@ -580,7 +568,7 @@ bodies:
       - 2
       plate_face: start
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#3
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -594,32 +582,33 @@ bodies:
     shape:
       fuse:
       - cylinder_mm:
-        - 518.0
+        - 763.0
         - 700.0
         - 420.0
         - 72
-        - 62.0
+        - 50
         - 0
         axis: X
       - cylinder_mm:
-        - 580
+        - 813.0
         - 700.0
         - 420.0
         - 76
-        - 825.0
+        - 940
         - 0
         axis: X
       - cylinder_mm:
-        - 1405
+        - 1753.0
         - 700.0
         - 420.0
         - 72
-        - 62.0
+        - 50
         - 0
         axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
-    - Назначено T-2.10 — резьба гладкой огибающей по номинальному диаметру
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
+    - Назначено T-2.10 — резьба по номинальному диаметру на длине гайки; под шайбой гладкая часть, сбег резьбы по
+      КД
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -631,15 +620,15 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 780
+      - 1025
       - 700.0
       - 420.0
       - 132
-      - 470
+      - 561
       - 82
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -651,7 +640,7 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 518.0
+      - 763.0
       - 700.0
       - 420.0
       - 109
@@ -659,7 +648,7 @@ bodies:
       - 72
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#2
     - Назначено T-2.10 — цилиндрическая огибающая опорной поверхности гайки
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
@@ -673,7 +662,7 @@ bodies:
     group: Frame
     shape:
       washer_mm:
-      - 568.0
+      - 813.0
       - 700.0
       - 420.0
       - 132
@@ -682,7 +671,7 @@ bodies:
       - 2
       plate_face: end
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#3
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -695,7 +684,7 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 1417.0
+      - 1753.0
       - 700.0
       - 420.0
       - 109
@@ -703,7 +692,7 @@ bodies:
       - 72
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#2
     - Назначено T-2.10 — цилиндрическая огибающая опорной поверхности гайки
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
@@ -717,7 +706,7 @@ bodies:
     group: Frame
     shape:
       washer_mm:
-      - 1405
+      - 1741
       - 700.0
       - 420.0
       - 132
@@ -726,7 +715,7 @@ bodies:
       - 2
       plate_face: start
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#3
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -740,32 +729,33 @@ bodies:
     shape:
       fuse:
       - cylinder_mm:
-        - 518.0
+        - 763.0
         - 700.0
         - 880.0
         - 72
-        - 62.0
+        - 50
         - 0
         axis: X
       - cylinder_mm:
-        - 580
+        - 813.0
         - 700.0
         - 880.0
         - 76
-        - 825.0
+        - 940
         - 0
         axis: X
       - cylinder_mm:
-        - 1405
+        - 1753.0
         - 700.0
         - 880.0
         - 72
-        - 62.0
+        - 50
         - 0
         axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
-    - Назначено T-2.10 — резьба гладкой огибающей по номинальному диаметру
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
+    - Назначено T-2.10 — резьба по номинальному диаметру на длине гайки; под шайбой гладкая часть, сбег резьбы по
+      КД
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -777,15 +767,15 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 780
+      - 1025
       - 700.0
       - 880.0
       - 132
-      - 470
+      - 561
       - 82
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -797,7 +787,7 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 518.0
+      - 763.0
       - 700.0
       - 880.0
       - 109
@@ -805,7 +795,7 @@ bodies:
       - 72
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#2
     - Назначено T-2.10 — цилиндрическая огибающая опорной поверхности гайки
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
@@ -819,7 +809,7 @@ bodies:
     group: Frame
     shape:
       washer_mm:
-      - 568.0
+      - 813.0
       - 700.0
       - 880.0
       - 132
@@ -828,7 +818,7 @@ bodies:
       - 2
       plate_face: end
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#3
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -841,7 +831,7 @@ bodies:
     group: Frame
     shape:
       cylinder_mm:
-      - 1417.0
+      - 1753.0
       - 700.0
       - 880.0
       - 109
@@ -849,7 +839,7 @@ bodies:
       - 72
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#2
     - Назначено T-2.10 — цилиндрическая огибающая опорной поверхности гайки
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
@@ -863,7 +853,7 @@ bodies:
     group: Frame
     shape:
       washer_mm:
-      - 1405
+      - 1741
       - 700.0
       - 880.0
       - 132
@@ -872,7 +862,7 @@ bodies:
       - 2
       plate_face: start
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#3
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
@@ -886,43 +876,43 @@ bodies:
     shape:
       compound:
       - box_mm:
-        - 530
+        - 780
         - 95
         - 10
-        - 1035
+        - 1031
         - 850
         - 105
       - box_mm:
-        - 580
+        - 825
         - 150
         - 115
         - 200
         - 640
         - 215.0
       - box_mm:
-        - 1250
+        - 1586
         - 150
         - 115
         - 155
         - 640
         - 215.0
       - box_mm:
-        - 530
+        - 780
         - 100
         - 0
-        - 1035
+        - 1031
         - 40
         - 10
       - box_mm:
-        - 530
+        - 780
         - 900
         - 0
-        - 1035
+        - 1031
         - 40
         - 10
     sources:
     - Назначено T-2.10 — огибающие сварной опоры и пятки на полу
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.frame.base_and_mounts
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.frame.base_and_mounts
     roles:
     - machine
     mass_row: frame.base_and_mounts
@@ -933,15 +923,15 @@ bodies:
     group: Frame
     shape:
       box_mm:
-      - 800
+      - 1045
       - 155
       - 115
-      - 435
+      - 521
       - 10
       - 8
     sources:
     - Назначено T-2.10 — припуск швов на открытой верхней кромке основания
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.frame.wire_deposited
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.frame.wire_deposited
     roles:
     - machine
     mass_row: frame.wire_deposited
@@ -952,16 +942,17 @@ bodies:
     group: MainCylinder
     shape:
       cylinder_mm:
-      - 364
+      - 244
       - 470
       - 650
       - 345
       - 486
-      - 265
+      - 274.2717630380495
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main_body.values
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -973,7 +964,7 @@ bodies:
     group: MainCylinder
     shape:
       cylinder_mm:
-      - 780
+      - 1025
       - 470
       - 650
       - 440.0
@@ -981,7 +972,10 @@ bodies:
       - 345
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - docs/KD_requirements.md#4
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
@@ -989,77 +983,420 @@ bodies:
     base_share: 1
     material: steel
     density_kg_m3: 7850
-  RearHead:
+  CompressionNeck:
     group: MainCylinder
     shape:
       cylinder_mm:
-      - 269
+      - 825
       - 470
       - 650
-      - 440
-      - 95
-      - 0
+      - 345
+      - 270
+      - 250
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main_body.values
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main.values
-    - calc/T-1.9/engineering.py#cylinder_screen
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - docs/KD_requirements.md#4
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
+    roles:
+    - machine
+    mass_row: main_cylinder.compression_neck
+    base_share: 1
+    material: steel
+    density_kg_m3: 7850
+  RearHead:
+    group: MainCylinder
+    shape:
+      stock:
+        cylinder_mm:
+        - 149
+        - 470
+        - 650
+        - 440
+        - 95
+        - 0
+        axis: X
+      voids:
+      - cylinder_mm:
+        - 139
+        - 524
+        - 560
+        - 40
+        - 105
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 416
+        - 560
+        - 40
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 416
+        - 475
+        - 40
+        - 85
+        - 0
+        axis: Z
+      - cylinder_mm:
+        - 149
+        - 416
+        - 448
+        - 40
+        - 27
+        - 0
+        axis: Z
+      - cylinder_mm:
+        - 79
+        - 386
+        - 650
+        - 70.71067811865476
+        - 165
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 79
+        - 554
+        - 650
+        - 70.71067811865476
+        - 165
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 79
+        - 386
+        - 650
+        - 70.71067811865476
+        - 168
+        - 0
+        axis: Y
+      - cylinder_mm:
+        - 79
+        - 470
+        - 650
+        - 100
+        - 55
+        - 0
+        axis: Z
+      - cylinder_mm:
+        - 79
+        - 470
+        - 705
+        - 130
+        - 22
+        - 0
+        axis: Z
+      - cylinder_mm:
+        - 149
+        - 470
+        - 650
+        - 70.71067811865476
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 652.5
+        - 650.0
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 628.0496361906601
+        - 741.25
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 561.25
+        - 808.0496361906601
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 470.0
+        - 832.5
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 378.75000000000006
+        - 808.0496361906601
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 311.95036380933993
+        - 741.25
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 287.5
+        - 650.0
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 311.95036380933993
+        - 558.75
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 378.7499999999999
+        - 491.95036380934
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 469.99999999999994
+        - 467.5
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 561.25
+        - 491.95036380933993
+        - 33
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 628.0496361906601
+        - 558.7499999999999
+        - 33
+        - 95
+        - 0
+        axis: X
+    sources:
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - docs/KD_requirements.md#10
+    - calc/T-1.9e/volume/channels.json#channels
+    - Назначено T-2.10 — гладкие отверстия с монтажным зазором для 12 M30
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
     mass_row: main_cylinder.two_heads
-    base_share: 0.5473394946722041
+    base_share: 0.5
     material: steel
     density_kg_m3: 7850
   RodHead:
     group: MainCylinder
     shape:
       cylinder_mm:
-      - 850
+      - 730
       - 470
       - 650
       - 440
       - 95
-      - 183
+      - 197.39079605813717
       axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main_body.values
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main.values
-    - calc/T-1.9/engineering.py#cylinder_screen
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - docs/KD_requirements.md#4
+    - Назначено T-2.10 — задний опорный поясок буксы совмещён с крышкой в эскизе
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
     mass_row: main_cylinder.two_heads
-    base_share: 0.4526605053277959
+    base_share: 0.5
     material: steel
     density_kg_m3: 7850
-  MainRodAndPiston:
-    group: Ram
+  HeadSmallParts:
+    group: MainCylinder
     shape:
-      fuse:
+      compound:
       - cylinder_mm:
-        - 605.3180105762087
-        - 470
-        - 650
-        - 180
-        - 611
+        - 149
+        - 652.5
+        - 650.0
+        - 30
+        - 95
         - 0
         axis: X
       - cylinder_mm:
-        - 605.3180105762087
-        - 470
-        - 650
-        - 264
-        - 65
-        - 180
+        - 149
+        - 628.0496361906601
+        - 741.25
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 561.25
+        - 808.0496361906601
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 470.0
+        - 832.5
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 378.75000000000006
+        - 808.0496361906601
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 311.95036380933993
+        - 741.25
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 287.5
+        - 650.0
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 311.95036380933993
+        - 558.75
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 378.7499999999999
+        - 491.95036380934
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 469.99999999999994
+        - 467.5
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 561.25
+        - 491.95036380933993
+        - 30
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 628.0496361906601
+        - 558.7499999999999
+        - 30
+        - 95
+        - 0
         axis: X
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main_body.values
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main.values
-    - calc/T-1.9/engineering.py#cylinder_screen
-    - calc/T-1.9/calculate.py#make_params
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - docs/KD_requirements.md#10
+    - Назначено T-2.10 — стержни M30 в установочных отверстиях представляют квоту напорного крепежа, уплотнений
+      и мелких деталей
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.main_cylinder.fasteners_seals_and_small_parts
+    roles:
+    - machine
+    mass_row: main_cylinder.fasteners_seals_and_small_parts
+    base_share: 1
+    material: equiv:main_cylinder.fasteners_seals_and_small_parts
+    equivalent_mass_kg: 27.0
+  MainRodAndPiston:
+    group: Ram
+    shape:
+      stock:
+        fuse:
+        - cylinder_mm:
+          - 485.31801057620874
+          - 470
+          - 650
+          - 193.39079605813717
+          - 581
+          - 0
+          axis: X
+        - cylinder_mm:
+          - 485.31801057620874
+          - 470
+          - 650
+          - 273.2717630380495
+          - 65.0
+          - 193.39079605813717
+          axis: X
+      voids:
+      - cylinder_mm:
+        - 485.31801057620874
+        - 470
+        - 650
+        - 113.13708498984761
+        - 521.0
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 1026.3180105762087
+        - 470
+        - 650
+        - 68
+        - 30
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 1056.3180105762087
+        - 470
+        - 650
+        - 44
+        - 10
+        - 0
+        axis: X
+    sources:
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - calc/T-1.9e/stack.yaml#poses.press_end
+    - docs/KD_requirements.md#14–15
+    - Назначено T-2.10 — гнездо плавающего хвостовика, стык в торце штока
     - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - moving
@@ -1067,229 +1404,125 @@ bodies:
     base_share: 1
     material: steel
     density_kg_m3: 7850
-  HeadSmallParts:
+  RapidStemAndPiston:
     group: MainCylinder
     shape:
-      box_mm:
-      - 274
-      - 575
-      - 870
-      - 90
-      - 90
-      - 40
+      stock:
+        fuse:
+        - cylinder_mm:
+          - 149
+          - 470
+          - 650
+          - 70.71067811865476
+          - 591
+          - 0
+          axis: X
+        - cylinder_mm:
+          - 710
+          - 470
+          - 650
+          - 113.13708498984761
+          - 30
+          - 70.71067811865476
+          axis: X
+      voids:
+      - cylinder_mm:
+        - 149
+        - 454
+        - 650
+        - 24
+        - 591
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 486
+        - 650
+        - 24
+        - 591
+        - 0
+        axis: X
     sources:
-    - Назначено T-2.10 — внешняя огибающая крепежа и арматуры крышек
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.main_cylinder.fasteners_seals_and_small_parts
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - docs/KD_requirements.md#11
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
-    mass_row: main_cylinder.fasteners_seals_and_small_parts
-    base_share: 1
-    material: equiv:main_cylinder.fasteners_seals_and_small_parts
-    equivalent_mass_kg: 27.0
+    mass_row: main_cylinder.nested_rapid
+    base_share: 0.83
+    material: steel
+    density_kg_m3: 7850
+  RapidGland:
+    group: Ram
+    shape:
+      cylinder_mm:
+      - 485.31801057620874
+      - 470
+      - 650
+      - 113.13708498984761
+      - 25.0
+      - 70.71067811865476
+      axis: X
+    sources:
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - calc/T-1.9e/stack.yaml#poses.press_end.fast_gland_X_mm
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
+    roles:
+    - moving
+    mass_row: main_cylinder.nested_rapid
+    base_share: 0.17
+    material: steel
+    density_kg_m3: 7850
   MainOilAllowance:
     group: MainCylinder
     shape:
       cylinder_mm:
-      - 364
+      - 244
       - 470
       - 650
-      - 265
+      - 274.2717630380495
       - 15
-      - 0
+      - 70.71067811865476
       axis: X
     sources:
-    - calc/T-1.9/calculate.py#make_params
+    - calc/T-1.9e/volume/channels.json#fixed_dead_L
     - Назначено T-2.10 — эквивалент заправки в неизменном донном кармане; рабочие полости зависят от позы
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.main_cylinder.oil
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.main_cylinder.oil
     roles:
     - machine
     mass_row: main_cylinder.oil
     base_share: 1
     material: equiv:main_cylinder.oil
-    equivalent_mass_kg: 16.556142245701384
-  FastCylinder1:
-    group: MainCylinder
-    shape:
-      cylinder_mm:
-      - 324
-      - 210.0
-      - 650
-      - 102
-      - 456
-      - 80
-      axis: X
-    sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.rapid.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values.rapid_centers_xy_mm
-    - Назначено T-2.10 — огибающая Ø102 проходит в Ø110; ход плюс 40 мм на поршень и два торцевых резерва по 10
-      мм
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.rapid_cylinders
-    roles:
-    - machine
-    mass_row: tooling.rapid_cylinders
-    base_share: 0.33
-    material: equiv:tooling.rapid_cylinders
-    equivalent_mass_kg: 26.07
-  FastRod1:
-    group: Ram
-    shape:
-      fuse:
-      - cylinder_mm:
-        - 560.3180105762087
-        - 210.0
-        - 650
-        - 50
-        - 656
-        - 0
-        axis: X
-      - cylinder_mm:
-        - 560.3180105762087
-        - 210.0
-        - 650
-        - 79
-        - 40
-        - 50
-        axis: X
-    sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.rapid.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values.rapid_centers_xy_mm
-    - Назначено T-2.10 — длина штока по текущему соединению с траверсой
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.rapid_cylinders
-    roles:
-    - moving
-    mass_row: tooling.rapid_cylinders
-    base_share: 0.17
-    material: equiv:tooling.rapid_cylinders
-    equivalent_mass_kg: 13.430000000000001
-  FastCylinder2:
-    group: MainCylinder
-    shape:
-      cylinder_mm:
-      - 324
-      - 730.0
-      - 650
-      - 102
-      - 456
-      - 80
-      axis: X
-    sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.rapid.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values.rapid_centers_xy_mm
-    - Назначено T-2.10 — огибающая Ø102 проходит в Ø110; ход плюс 40 мм на поршень и два торцевых резерва по 10
-      мм
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.rapid_cylinders
-    roles:
-    - machine
-    mass_row: tooling.rapid_cylinders
-    base_share: 0.33
-    material: equiv:tooling.rapid_cylinders
-    equivalent_mass_kg: 26.07
-  FastRod2:
-    group: Ram
-    shape:
-      fuse:
-      - cylinder_mm:
-        - 560.3180105762087
-        - 730.0
-        - 650
-        - 50
-        - 656
-        - 0
-        axis: X
-      - cylinder_mm:
-        - 560.3180105762087
-        - 730.0
-        - 650
-        - 79
-        - 40
-        - 50
-        axis: X
-    sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.rapid.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values.rapid_centers_xy_mm
-    - Назначено T-2.10 — длина штока по текущему соединению с траверсой
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.rapid_cylinders
-    roles:
-    - moving
-    mass_row: tooling.rapid_cylinders
-    base_share: 0.17
-    material: equiv:tooling.rapid_cylinders
-    equivalent_mass_kg: 13.430000000000001
-  Crosshead:
-    group: Ram
-    shape:
-      fuse:
-      - box_mm:
-        - 1216.3180105762087
-        - 178
-        - 548
-        - 40
-        - 64
-        - 139
-      - box_mm:
-        - 1216.3180105762087
-        - 698
-        - 548
-        - 40
-        - 64
-        - 139
-      - box_mm:
-        - 1216.3180105762087
-        - 178
-        - 508
-        - 40
-        - 584
-        - 40
-      - box_mm:
-        - 1216.3180105762087
-        - 447
-        - 548
-        - 40
-        - 46
-        - 22
-      - cylinder_mm:
-        - 1216.3180105762087
-        - 470
-        - 650
-        - 180
-        - 40
-        - 0
-        axis: X
-    sources:
-    - calc/T-1.9/engineering.py#build_mass
-    - Назначено T-2.10 — траверса по оси штока и симметричным связям быстрых цилиндров
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.punch_and_carriage
-    roles:
-    - moving
-    mass_row: tooling.punch_and_carriage
-    base_share: 0.717948717948718
-    material: equiv:tooling.punch_and_carriage
-    equivalent_mass_kg: 140.0
+    equivalent_mass_kg: 19.641657344760894
   Punch:
     group: Ram
     shape:
       rounded_x_mm:
-      - 926.3180105762087
+      - 1066.3180105762087
       - 470
       - 650
-      - 230
+      - 426
       - 149.6
       - 59.6
       - 0.8
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
-    - Назначено T-2.10 — угловой радиус отверстия 1 мм и длина направленного тела пуансона 230 мм для проверки зоны
-      крыши
-    - calc/T-1.9d/a2-0_base.yaml#wear_parts.values.parts.punch_tip
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.punch_and_carriage
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/stack.yaml#punch_length_mm
+    - Назначено T-2.10 — радиусы канала 1 мм и пуансона 0,8 мм
+    - calc/T-1.9e/a2-0_base.yaml#wear_parts.values.parts.punch_tip
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - punch
     - moving
     mass_row: tooling.punch_and_carriage
-    base_share: 0.28205128205128205
-    material: equiv:tooling.punch_and_carriage
-    equivalent_mass_kg: 55.0
+    base_share: 1
+    material: steel
+    density_kg_m3: 7850
     pair: DieLiner
     stroke_axis:
     - 1
@@ -1300,12 +1533,90 @@ bodies:
       material: MAGSTRONG H450
       depth_mm: 20
       mass_kg: 1.3997508672298327
+  PunchGuide:
+    group: Chamber
+    shape:
+      stock:
+        box_mm:
+        - 1101
+        - 340.0
+        - 545.0
+        - 165
+        - 260
+        - 210
+      voids:
+      - cylinder_mm:
+        - 1101
+        - 470
+        - 650
+        - 197.39079605813717
+        - 137
+        - 0
+        axis: X
+      - box_mm:
+        - 1263
+        - 340.0
+        - 745
+        - 3
+        - 260
+        - 10.0
+      - rounded_x_mm:
+        - 1101
+        - 470
+        - 650
+        - 165
+        - 149.7
+        - 59.7
+        - 0.8500000000000001
+    sources:
+    - docs/KD_requirements.md#14
+    - calc/T-1.9e/stack.yaml#poses.installed_end
+    - Назначено T-2.10 — расточка пропускает головку с осевым запасом 2 мм; уступ по подошве съёмного вкладыша предкамеры
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
+    roles:
+    - machine
+    mass_row: new.punch_guide
+    base_share: 0.98
+    material: steel
+    density_kg_m3: 7850
+  FloatingCoupling:
+    group: Ram
+    shape:
+      fuse:
+      - cylinder_mm:
+        - 1046.2180105762088
+        - 470
+        - 650
+        - 64
+        - 10
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 1056.2180105762088
+        - 470
+        - 650
+        - 40
+        - 10.099999999999909
+        - 0
+        axis: X
+    sources:
+    - docs/KD_requirements.md#14–15
+    - calc/T-1.9e/stack.yaml#punch_joint_engagement_mm
+    - Назначено T-2.10 — Т-образный хвостовик с радиальной свободой; сжатие по торцу штока, возврат через разъёмное
+      кольцо
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
+    roles:
+    - moving
+    mass_row: new.punch_guide
+    base_share: 0.02
+    material: steel
+    density_kg_m3: 7850
   DieLiner:
     group: Chamber
     shape:
       stock: &id001
         box_mm:
-        - 930
+        - 1266
         - 383.0
         - 608.0
         - 295
@@ -1313,7 +1624,7 @@ bodies:
         - 84
       voids:
       - rounded_x_mm:
-        - 930
+        - 1266
         - 470
         - 650
         - 295
@@ -1321,18 +1632,18 @@ bodies:
         - 60
         - 1.0
       - box_mm:
-        - 935
+        - 1271
         - 395.0
         - 679.0
         - 200
         - 150
         - 13.0
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
-    - calc/T-1.9d/a2-0_base.yaml#wear_parts.values.parts.die_and_channel
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#wear_parts.values.parts.die_and_channel
     - 'Назначено T-2.10 — съёмная кассета: огибающая вкладышей; окно проходит сквозь верхнюю стенку'
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.wear.die_and_channel
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.wear.die_and_channel
     roles:
     - chamber_liner
     mass_row: wear.die_and_channel
@@ -1349,7 +1660,7 @@ bodies:
     shape:
       stock:
         box_mm:
-        - 930
+        - 1266
         - 337.5
         - 550
         - 295
@@ -1358,37 +1669,37 @@ bodies:
       voids:
       - *id001
       - box_mm:
-        - 935
+        - 1271
         - 395.0
         - 680.0
         - 200
         - 150
         - 95
       - box_mm:
-        - 930
+        - 1266
         - 395.0
         - 620.0
         - 295
         - 150
         - 60
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
     - Назначено T-2.10 — квота корпуса с крышей и боковинами, точное сечение на КД
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.chamber_roof_shoe
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.tooling.chamber_roof_shoe
     roles:
     - machine
     mass_row: tooling.chamber_roof_shoe
-    base_share: 0.8
+    base_share: 0.7
     material: equiv:tooling.chamber_roof_shoe
-    equivalent_mass_kg: 256.0
+    equivalent_mass_kg: 224.0
   PrechamberLiner:
     group: Chamber
     shape:
       fuse:
       - stock:
           box_mm:
-          - 927
+          - 1263
           - 387.0
           - 745
           - 216
@@ -1396,42 +1707,42 @@ bodies:
           - 320
         voids:
         - box_mm:
-          - 935
+          - 1271
           - 395.0
           - 745
           - 200
           - 150
           - 320
         - box_mm:
-          - 955
+          - 1271
           - 387.0
-          - 765.7407407407408
-          - 180
+          - 782.4074074074074
+          - 200
           - 8
-          - 166.66666666666666
+          - 150
       - stock:
           box_mm:
-          - 947
+          - 1263
           - 345.0
-          - 757.7407407407408
-          - 196
+          - 774.4074074074074
+          - 216
           - 50
-          - 182.66666666666666
+          - 166
         voids:
         - box_mm:
-          - 955
+          - 1271
           - 345.0
-          - 765.7407407407408
-          - 180
+          - 782.4074074074074
+          - 200
           - 50
-          - 166.66666666666666
+          - 150
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
-    - calc/T-1.9d/a2-0_base.yaml#wear_parts.values.parts.prechamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.sequence.feed_overlap
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#wear_parts.values.parts.prechamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.sequence.feed_overlap
     - Назначено T-2.10 — боковая горловина по проходу 200 × 150 со съёмной кассетой
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.wear.prechamber
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.wear.prechamber
     roles:
     - chamber_liner
     mass_row: wear.prechamber
@@ -1442,7 +1753,7 @@ bodies:
     group: Chamber
     shape:
       box_mm:
-      - 1005
+      - 1341
       - 554
       - 752
       - 90
@@ -1450,7 +1761,7 @@ bodies:
       - 45
     sources:
     - Назначено T-2.10 — стопор кассеты вне прохода
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.wear.retaining_strips_fasteners_and_lift_eyes
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.wear.retaining_strips_fasteners_and_lift_eyes
     roles:
     - machine
     mass_row: wear.retaining_strips_fasteners_and_lift_eyes
@@ -1461,28 +1772,68 @@ bodies:
     group: Shoe
     shape:
       box_mm:
-      - 935.2
+      - 1271.2
       - 395.2
       - 680.0
       - 199.6
       - 149.6
       - 25
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
     - Назначено T-2.10 — плоскость башмака внизу заподлицо с верхом пресс-канала
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.chamber_roof_shoe
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.tooling.chamber_roof_shoe
     roles:
     - moving
     mass_row: tooling.chamber_roof_shoe
     base_share: 0.2
     material: equiv:tooling.chamber_roof_shoe
     equivalent_mass_kg: 64.0
+  ShoeMount:
+    group: Chamber
+    shape:
+      stock:
+        fuse:
+        - box_mm:
+          - 1488
+          - 405
+          - 745
+          - 30
+          - 130
+          - 429
+        - box_mm:
+          - 1301.0
+          - 385
+          - 1174
+          - 217.0
+          - 170
+          - 16
+      voids:
+      - cylinder_mm:
+        - 1371.0
+        - 470
+        - 1174
+        - 59
+        - 16
+        - 0
+        axis: Z
+    sources:
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.shoe.values
+    - Назначено T-2.10 — кронштейн от крыши к опорной плоскости цилиндра выше верхнего упора
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.tooling.chamber_roof_shoe
+    roles:
+    - machine
+    mass_row: tooling.chamber_roof_shoe
+    base_share: 0.1
+    material: equiv:tooling.chamber_roof_shoe
+    equivalent_mass_kg: 32.0
   ShoeCylinder:
     group: Chamber
     shape:
       cylinder_mm:
-      - 1035.0
+      - 1371.0
       - 470
       - 1190
       - 120
@@ -1490,9 +1841,9 @@ bodies:
       - 90
       axis: Z
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.shoe.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.shoe.values
     - Назначено T-2.10 — установочная огибающая Ø90/55; уточнить торцы и амортизацию
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.precompaction_cylinder
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.tooling.precompaction_cylinder
     roles:
     - machine
     mass_row: tooling.precompaction_cylinder
@@ -1503,7 +1854,7 @@ bodies:
     group: Shoe
     shape:
       cylinder_mm:
-      - 1035.0
+      - 1371.0
       - 470
       - 705.0
       - 55
@@ -1511,9 +1862,9 @@ bodies:
       - 0
       axis: Z
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.shoe.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.shoe.values
     - Назначено T-2.10 — огибающая штока с заходом в цилиндр на нижнем упоре
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.precompaction_cylinder
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.tooling.precompaction_cylinder
     roles:
     - moving
     mass_row: tooling.precompaction_cylinder
@@ -1524,16 +1875,16 @@ bodies:
     group: Slide
     shape:
       box_mm:
-      - 1225
+      - 1561
       - 385.0
       - 605.0
       - 18
       - 170
       - 90
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#wear_parts.values.parts.gate_and_blade
+    - calc/T-1.9e/a2-0_base.yaml#wear_parts.values.parts.gate_and_blade
     - Назначено T-2.10 — закрытая рабочая плоскость и пакет накладки/ножа
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.wear.gate_and_blade
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.wear.gate_and_blade
     roles:
     - moving
     mass_row: wear.gate_and_blade
@@ -1545,14 +1896,14 @@ bodies:
     shape:
       fuse:
       - box_mm:
-        - 1243
+        - 1579
         - 385.0
         - 590.0
         - 7
         - 170
         - 105
       - box_mm:
-        - 1243
+        - 1579
         - 454
         - 526
         - 7
@@ -1560,7 +1911,7 @@ bodies:
         - 64.0
     sources:
     - Назначено T-2.10 — каретка опирается на плоскость передней плиты; выдвижение вниз
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.gate_and_drive
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.tooling.gate_and_drive
     roles:
     - moving
     mass_row: tooling.gate_and_drive
@@ -1571,7 +1922,7 @@ bodies:
     group: Chamber
     shape:
       cylinder_mm:
-      - 1160
+      - 1496
       - 470
       - 230
       - 108
@@ -1579,9 +1930,9 @@ bodies:
       - 81
       axis: Z
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.slide_gate.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.slide_gate.values
     - Назначено T-2.10 — привод шибера снизу, огибающая монтажного цилиндра
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.gate_and_drive
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.tooling.gate_and_drive
     roles:
     - machine
     mass_row: tooling.gate_and_drive
@@ -1593,7 +1944,7 @@ bodies:
     shape:
       fuse:
       - cylinder_mm:
-        - 1160
+        - 1496
         - 470
         - 390
         - 45
@@ -1601,16 +1952,16 @@ bodies:
         - 0
         axis: Z
       - box_mm:
-        - 1144
+        - 1480
         - 454
         - 516
         - 106
         - 32
         - 10
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.slide_gate.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.slide_gate.values
     - Назначено T-2.10 — шток и вилка к нижней части шибера
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.tooling.gate_and_drive
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.tooling.gate_and_drive
     roles:
     - moving
     mass_row: tooling.gate_and_drive
@@ -1622,7 +1973,7 @@ bodies:
     shape:
       stock:
         box_mm:
-        - 1405
+        - 1741
         - 382.0
         - 605.5
         - 205.0
@@ -1630,16 +1981,16 @@ bodies:
         - 81
       voids:
       - box_mm:
-        - 1405
+        - 1741
         - 391.0
         - 617.5
         - 205.0
         - 158
         - 73
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.outlet
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.outlet
     - Назначено T-2.10 — нижний выходной лоток и боковые направляющие
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.periphery.outlet_and_reserve
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.periphery.outlet_and_reserve
     roles:
     - machine
     mass_row: periphery.outlet_and_reserve
@@ -1651,16 +2002,16 @@ bodies:
     shape: &id002
       fuse:
       - box_mm:
-        - 955
+        - 1271
         - 52
         - 975
-        - 180
+        - 200
         - 178
         - 245
       - loft_y_mm:
           x_limits_mm:
-          - 955
-          - 1135
+          - 1271
+          - 1471
           sections_y_z0_z1_mm:
           - - 230
             - 975
@@ -1669,18 +2020,18 @@ bodies:
             - 975
             - 1120
           - - 345.0
-            - 765.7407407407408
+            - 782.4074074074074
             - 932.4074074074074
       - box_mm:
-        - 955
+        - 1271
         - 345.0
-        - 765.7407407407408
-        - 180
+        - 782.4074074074074
+        - 200
         - 50
-        - 166.66666666666666
+        - 150
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
     - Назначено T-2.10 — переход проходит над втулкой, затем направлен в боковую горловину
     roles:
     - feed_path
@@ -1689,24 +2040,24 @@ bodies:
     shape:
       stock:
         box_mm:
-        - 947
+        - 1263
         - 44
         - 1120
-        - 196
+        - 216
         - 194
         - 100
       voids:
       - box_mm:
-        - 955
+        - 1271
         - 52
         - 1120
-        - 180
+        - 200
         - 178
         - 100
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.envelope_budget.values.loading_opening_mm
+    - calc/T-1.9e/a2-0_base.yaml#frame.envelope_budget.values.loading_opening_mm
     - Назначено T-2.10 — приёмный бункер и отсечка дозатора, зона вала дозатора по КД
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.periphery.feed
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.periphery.feed
     roles:
     - hopper
     mass_row: periphery.feed
@@ -1719,16 +2070,16 @@ bodies:
       stock:
         fuse:
         - box_mm:
-          - 951
+          - 1267
           - 48
           - 971
-          - 188
+          - 208
           - 182
           - 149
         - loft_y_mm:
             x_limits_mm:
-            - 951
-            - 1139
+            - 1267
+            - 1475
             sections_y_z0_z1_mm:
             - - 230
               - 971
@@ -1737,20 +2088,20 @@ bodies:
               - 971
               - 1124
             - - 345.0
-              - 761.7407407407408
+              - 778.4074074074074
               - 936.4074074074074
       voids:
       - *id002
       - box_mm:
-        - 943
+        - 1259
         - 40
         - 1120
-        - 204
+        - 224
         - 202
         - 10
     sources:
     - Назначено T-2.10 — кожух перехода над колонной
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.periphery.feed
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.periphery.feed
     roles:
     - machine
     mass_row: periphery.feed
@@ -1768,9 +2119,9 @@ bodies:
       - 470
       - 560
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#motor.values
+    - calc/T-1.9e/a2-0_base.yaml#motor.values
     - Назначено T-2.10 — ориентация вала к задней части, двигатель IM B3
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.main_motor
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.main_motor
     roles:
     - machine
     mass_row: station.main_motor
@@ -1788,9 +2139,9 @@ bodies:
       - 340
       - 250
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#station.shaft_connection.values
+    - calc/T-1.9e/a2-0_base.yaml#station.shaft_connection.values
     - Назначено T-2.10 — резерв по оси двигателя, габарит фланца уточнить
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.pump_combination_drive
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.pump_combination_drive
     roles:
     - machine
     mass_row: station.pump_combination_drive
@@ -1808,9 +2159,9 @@ bodies:
       - 430
       - 360
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#pump.catalog.values
+    - calc/T-1.9e/a2-0_base.yaml#pump.catalog.values
     - Назначено T-2.10 — монтажная огибающая AH180, порты и центры по паспорту поставки
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.main_pump
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.main_pump
     roles:
     - machine
     mass_row: station.main_pump
@@ -1837,10 +2188,10 @@ bodies:
         - 692
         - 372
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#station.construction.values
-    - calc/T-1.9d/a2-0_base.yaml#station.thermal_and_volumes.values
+    - calc/T-1.9e/a2-0_base.yaml#station.construction.values
+    - calc/T-1.9e/a2-0_base.yaml#station.thermal_and_volumes.values
     - Назначено T-2.10 — корпус бака с внутренними перегородками и опорами в квоте массы
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.vented_tank
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.vented_tank
     roles:
     - machine
     mass_row: station.vented_tank
@@ -1858,16 +2209,36 @@ bodies:
       - 692
       - 264.34512900042296
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#station.construction.values
-    - calc/T-1.9d/a2-0_base.yaml#station.thermal_and_volumes.values
-    - Назначено T-2.10 — суммарная заправка станции представлена в объёме масла открытого бака
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.plant_oil
+    - calc/T-1.9e/a2-0_base.yaml#station.construction.values
+    - calc/T-1.9e/a2-0_base.yaml#station.thermal_and_volumes.values
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
     mass_row: station.plant_oil
-    base_share: 1
+    base_share: 0.5212147812770977
+    material: hydraulic oil
+    density_kg_m3: 870
+  PipeOil:
+    group: Station
+    shape: &id003
+      box_mm:
+      - 45
+      - 795
+      - 185
+      - 350
+      - 120
+      - 55
+    sources:
+    - calc/T-1.9e/a2-0_base.yaml#station.construction.values
+    - calc/T-1.9e/a2-0_base.yaml#station.thermal_and_volumes.values
+    - Назначено T-2.10 — эквивалент остатка инвентаря масла в линиях и арматуре вне баков и ГЦ
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.plant_oil
+    roles:
+    - machine
+    mass_row: station.plant_oil
+    base_share: 0.10235232113388715
     material: equiv:station.plant_oil
-    equivalent_mass_kg: 150.51
+    equivalent_mass_kg: 15.375977490789376
   StationBase:
     group: Station
     shape:
@@ -1887,10 +2258,10 @@ bodies:
         - 700
         - 15
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#station.construction.values
-    - calc/T-1.9d/a2-0_base.yaml#station.thermal_and_volumes.values
+    - calc/T-1.9e/a2-0_base.yaml#station.construction.values
+    - calc/T-1.9e/a2-0_base.yaml#station.thermal_and_volumes.values
     - Назначено T-2.10 — подмоторный подрамник и стойка бака
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.base
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.base
     roles:
     - machine
     mass_row: station.base
@@ -1900,60 +2271,344 @@ bodies:
   PrefillVessel:
     group: Station
     shape:
-      cylinder_mm:
-      - 50
-      - 470
-      - 1190
-      - 408
-      - 704
-      - 0
-      axis: X
+      stock:
+        cylinder_mm:
+        - 12
+        - 470
+        - 1135
+        - 400
+        - 610.8573802828042
+        - 0
+        axis: X
+      voids:
+      - cylinder_mm:
+        - 24
+        - 470
+        - 1135
+        - 392
+        - 586.8573802828042
+        - 0
+        axis: X
     sources:
-    - calc/T-1.9/engineering.py#build_mass
-    - calc/T-1.9d/a2-0_base.yaml#station.construction.values
-    - calc/T-1.9d/a2-0_base.yaml#station.thermal_and_volumes.values
-    - Назначено T-2.10 — горизонтальный бак наполнения над задней крышкой
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.prefill_vessel
+    - calc/T-1.9e/comparison.py#prefill
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.prefill
+    - calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.tank
+    - docs/KD_requirements.md#13
+    - Назначено T-2.10 — сохранить 20 л газового резерва, принять регулируемый подпор 0,45…0,50 бар с ограничением
+      по верхней границе. Огибающая и стенки предварительные. В расчёте всаса сохранены потери и минимальный столб
+      исходной проверки.
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
     roles:
     - machine
     mass_row: station.prefill_vessel
-    base_share: 1
+    base_share: 0.8380082679162189
+    material: steel
+    density_kg_m3: 7850
+  PrefillVesselMounts:
+    group: Station
+    shape:
+      compound:
+      - fuse:
+        - box_mm:
+          - 330
+          - 55
+          - 0
+          - 24
+          - 10
+          - 915.0
+        - box_mm:
+          - 330
+          - 765
+          - 0
+          - 24
+          - 15
+          - 915.0
+        - stock:
+            box_mm:
+            - 330
+            - 55
+            - 915.0
+            - 24
+            - 725
+            - 55
+          voids:
+          - cylinder_mm:
+            - 330
+            - 470
+            - 1135
+            - 400
+            - 24
+            - 0
+            axis: X
+      - fuse:
+        - box_mm:
+          - 460
+          - 55
+          - 0
+          - 24
+          - 10
+          - 915.0
+        - box_mm:
+          - 460
+          - 765
+          - 0
+          - 24
+          - 15
+          - 915.0
+        - stock:
+            box_mm:
+            - 460
+            - 55
+            - 915.0
+            - 24
+            - 725
+            - 55
+          voids:
+          - cylinder_mm:
+            - 460
+            - 470
+            - 1135
+            - 400
+            - 24
+            - 0
+            axis: X
+    sources:
+    - calc/T-1.9/engineering.py#build_mass.station.prefill_vessel
+    - Назначено T-2.10 — стойки по обе стороны открытого бака, седловые поверхности цилиндрического сосуда; эквивалент
+      креплений и арматуры по исходной квоте
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.prefill_vessel
+    roles:
+    - machine
+    mass_row: station.prefill_vessel
+    base_share: 0.1619917320837812
     material: equiv:station.prefill_vessel
-    equivalent_mass_kg: 61.73154562498324
+    equivalent_mass_kg: 10.0
+  PrefillOil:
+    group: Station
+    shape:
+      partial_cylinder_mm:
+      - 24
+      - 470
+      - 1135
+      - 392
+      - 586.8573802828042
+      - 0.7176190404586889
+    sources:
+    - calc/T-1.9e/comparison.py#prefill
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.prefill
+    - calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.tank
+    - docs/KD_requirements.md#13
+    - Назначено T-2.10 — сохранить 20 л газового резерва, принять регулируемый подпор 0,45…0,50 бар с ограничением
+      по верхней границе. Огибающая и стенки предварительные. В расчёте всаса сохранены потери и минимальный столб
+      исходной проверки.
+    - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
+    roles:
+    - machine
+    mass_row: station.plant_oil
+    base_share: 0.3764328975890151
+    material: hydraulic oil
+    density_kg_m3: 870
   PrefillValve:
     group: Station
     shape:
-      box_mm:
-      - 135
-      - 370
-      - 555
-      - 134
-      - 200
-      - 230
+      cylinder_mm:
+      - 79
+      - 470
+      - 705
+      - 130
+      - 84
+      - 100
+      axis: Z
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#valves.parts.prefill.values
-    - Назначено T-2.10 — клапан DG125 прямого присоединения, габарит предварительный
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.prefill
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.prefill.values
+    - calc/T-1.9e/sources.yaml#hydraulics.prefill
+    - Назначено T-2.10 — Bell SVF-100 вертикально; верхний присоединительный узел и обойма по КД
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.prefill
     roles:
     - machine
     mass_row: station.prefill
     base_share: 1
     material: equiv:station.prefill
-    equivalent_mass_kg: 26.0
+    equivalent_mass_kg: 12.3
+  PrefillInlet:
+    group: Station
+    shape:
+      cylinder_mm:
+      - 79
+      - 470
+      - 789
+      - 137
+      - 146.0
+      - 125
+      axis: Z
+    sources:
+    - calc/T-1.9e/a2-0_base.yaml#valves.model.values.metering.fill_pipe
+    - Назначено T-2.10 — подвод A к Bell; стенка 6 мм в монтажной огибающей
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.headers_filter_and_tubes
+    roles:
+    - machine
+    mass_row: station.headers_filter_and_tubes
+    base_share: 0.05
+    material: equiv:station.headers_filter_and_tubes
+    equivalent_mass_kg: 8.049119157186013
+  PrefillBlock:
+    group: Station
+    shape:
+      stock:
+        box_mm:
+        - 24
+        - 335.0
+        - 585
+        - 125
+        - 270
+        - 120
+      voids:
+      - cylinder_mm:
+        - 79
+        - 386
+        - 650
+        - 70.71067811865476
+        - 165
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 79
+        - 554
+        - 650
+        - 70.71067811865476
+        - 165
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 79
+        - 386
+        - 650
+        - 70.71067811865476
+        - 168
+        - 0
+        axis: Y
+      - cylinder_mm:
+        - 79
+        - 470
+        - 650
+        - 100
+        - 55
+        - 0
+        axis: Z
+      - cylinder_mm:
+        - 79
+        - 470
+        - 705
+        - 130
+        - 22
+        - 0
+        axis: Z
+    sources:
+    - calc/T-1.9e/volume/channels.json#prefill_block_envelope_mm
+    - Назначено T-2.10 — сверлёный переход от вертикального Bell к двум проходам крышки; подгонка габарита к плоскости
+      крышки
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.headers_filter_and_tubes
+    roles:
+    - machine
+    mass_row: station.headers_filter_and_tubes
+    base_share: 0.23
+    material: equiv:station.headers_filter_and_tubes
+    equivalent_mass_kg: 37.02594812305566
+  PressureBlock:
+    group: Station
+    shape:
+      stock:
+        box_mm:
+        - 61
+        - 490
+        - 400
+        - 88
+        - 68
+        - 183
+      voids:
+      - cylinder_mm:
+        - 89
+        - 524
+        - 430
+        - 50
+        - 50
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 139
+        - 524
+        - 430
+        - 50
+        - 70
+        - 0
+        axis: Z
+      - cylinder_mm:
+        - 139
+        - 524
+        - 500
+        - 40
+        - 60
+        - 0
+        axis: Z
+      - cylinder_mm:
+        - 139
+        - 524
+        - 560
+        - 40
+        - 105
+        - 0
+        axis: X
+    sources:
+    - calc/T-1.9e/volume/channels.json#channels
+    - Назначено T-2.10 — сверлёный подвод P0/HP/MH/MA непосредственно к дну
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.headers_filter_and_tubes
+    roles:
+    - machine
+    mass_row: station.headers_filter_and_tubes
+    base_share: 0.12
+    material: equiv:station.headers_filter_and_tubes
+    equivalent_mass_kg: 19.31788597724643
   DecompressionBlock:
     group: Station
     shape:
-      box_mm:
-      - 149
-      - 575
-      - 760
-      - 119
-      - 150
-      - 144
+      stock:
+        box_mm:
+        - 74
+        - 354
+        - 418
+        - 75
+        - 124
+        - 158
+      voids:
+      - cylinder_mm:
+        - 149
+        - 416
+        - 560
+        - 40
+        - 95
+        - 0
+        axis: X
+      - cylinder_mm:
+        - 149
+        - 416
+        - 475
+        - 40
+        - 85
+        - 0
+        axis: Z
+      - cylinder_mm:
+        - 149
+        - 416
+        - 448
+        - 40
+        - 27
+        - 0
+        axis: Z
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#valves.parts.decompression.values
-    - Назначено T-2.10 — Huade LC40 на напорном узле задней крышки
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.metering_and_decompression
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.decompression.values
+    - calc/T-1.9e/volume/channels.json#channels
+    - Назначено T-2.10 — Huade LC40/LFA40 на нижнем блоке дна; отсечка MD
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.metering_and_decompression
     roles:
     - machine
     mass_row: station.metering_and_decompression
@@ -1971,10 +2626,10 @@ bodies:
       - 160
       - 200
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#valves.parts.spool.values
-    - calc/T-1.9d/a2-0_base.yaml#valves.parts.lc25.values
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.spool.values
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.lc25.values
     - Назначено T-2.10 — плиты и золотники возле выхода насоса
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.metering_and_decompression
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.metering_and_decompression
     roles:
     - machine
     mass_row: station.metering_and_decompression
@@ -1992,9 +2647,9 @@ bodies:
       - 300
       - 140
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#valves.parts.pilot_small.values
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.pilot_small.values
     - Назначено T-2.10 — сервисный блок пилота и защиты
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.pilot_checks_and_protection
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.pilot_checks_and_protection
     roles:
     - machine
     mass_row: station.pilot_checks_and_protection
@@ -2012,9 +2667,9 @@ bodies:
       - 230
       - 500
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#station.pilot.values
+    - calc/T-1.9e/a2-0_base.yaml#station.pilot.values
     - Назначено T-2.10 — место единственного пилотного ГА
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.pilot_accumulator_and_block
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.pilot_accumulator_and_block
     roles:
     - machine
     mass_row: station.pilot_accumulator_and_block
@@ -2033,7 +2688,7 @@ bodies:
       - 255
     sources:
     - Назначено T-2.10 — монтажная зона тандема и циркуляционного насоса
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.pilot_and_cooling_pumps
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.pilot_and_cooling_pumps
     roles:
     - machine
     mass_row: station.pilot_and_cooling_pumps
@@ -2051,9 +2706,9 @@ bodies:
       - 180
       - 300
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#station.thermal_and_volumes.values
+    - calc/T-1.9e/a2-0_base.yaml#station.thermal_and_volumes.values
     - Назначено T-2.10 — зона теплообменника и доступа к водяным портам
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.cooler_circuit
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.cooler_circuit
     roles:
     - machine
     mass_row: station.cooler_circuit
@@ -2063,22 +2718,25 @@ bodies:
   HydraulicHeaders:
     group: Station
     shape:
-      box_mm:
-      - 40
-      - 780
-      - 130
-      - 450
-      - 160
-      - 160
+      stock:
+        box_mm:
+        - 40
+        - 780
+        - 130
+        - 450
+        - 160
+        - 160
+      voids:
+      - *id003
     sources:
-    - Назначено T-2.10 — агрегированная масса коллектора, фильтров и труб; оси трасс отдельно
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.headers_filter_and_tubes
+    - Назначено T-2.10 — монтажная зона фильтров и остальных труб, за вычетом задних блоков
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.headers_filter_and_tubes
     roles:
     - machine
     mass_row: station.headers_filter_and_tubes
-    base_share: 1
+    base_share: 0.6
     material: equiv:station.headers_filter_and_tubes
-    equivalent_mass_kg: 118.0
+    equivalent_mass_kg: 96.58942988623215
   PriorityValve:
     group: Station
     shape:
@@ -2090,9 +2748,9 @@ bodies:
       - 155
       - 100
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#valves.parts.priority.values
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.priority.values
     - Назначено T-2.10 — зона трёхходового компенсатора
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.station.priority_assembly
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.station.priority_assembly
     roles:
     - machine
     mass_row: station.priority_assembly
@@ -2111,7 +2769,7 @@ bodies:
       - 775
     sources:
     - Назначено T-2.10 — шкаф, пускатель, датчики и проводка
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.periphery.electrical
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.periphery.electrical
     roles:
     - machine
     mass_row: periphery.electrical
@@ -2127,22 +2785,22 @@ bodies:
           - 10
           - 45
           - 120
-          - 1600.0
+          - 1936.0
           - 10
           - 1660
         voids:
         - box_mm:
-          - 943
+          - 1259
           - 44
           - 967
-          - 204
+          - 224
           - 12
           - 813
       - box_mm:
         - 10
         - 1790
         - 120
-        - 1600.0
+        - 1936.0
         - 10
         - 1660
       - box_mm:
@@ -2154,7 +2812,7 @@ bodies:
         - 1660
       - stock:
           box_mm:
-          - 1610.0
+          - 1946.0
           - 55
           - 120
           - 10
@@ -2162,7 +2820,7 @@ bodies:
           - 1660
         voids:
         - box_mm:
-          - 1610.0
+          - 1946.0
           - 360
           - 595
           - 10
@@ -2173,20 +2831,20 @@ bodies:
           - 10
           - 55
           - 1780
-          - 1600.0
+          - 1936.0
           - 1735
           - 10
         voids:
         - box_mm:
-          - 943
+          - 1259
           - 55
           - 1780
-          - 204
+          - 224
           - 198
           - 10
     sources:
     - Назначено T-2.10 — закрытые двери, верхняя панель, проход в защищённый выходной тоннель
-    - calc/T-1.9d/a2-0_base.yaml#mass.values.items.periphery.guards
+    - calc/T-1.9e/a2-0_base.yaml#mass.values.items.periphery.guards
     roles:
     - machine
     mass_row: periphery.guards
@@ -2199,13 +2857,13 @@ interfaces:
     - Frame
     - Columns
     datum_mm:
-      X: 580
+      X: 825
     mating_dimensions:
       bearing_planes_X_mm:
-      - 580
-      - 780
-      - 1250
-      - 1405
+      - 825
+      - 1025
+      - 1586
+      - 1741
       square_mm:
       - 460
       - 460
@@ -2220,58 +2878,59 @@ interfaces:
       rear_plate_cert_Rp0_2_min_MPa: 265.0
       rear_plate_cert_Rm_min_MPa: 450.0
       rear_plate_cert_thickness_mm: 200
+      base_mass_kg: 4165.52056877184
     fasteners: М72×4
     loads_at_315_bar_N:
       preload_per_column: 520000.0
-      external_reaction_per_column_symmetric: 434342.3649436132
+      external_reaction_per_column_symmetric: 434342.36494361324
     clearances:
       radial_column_in_plate_mm: 3.0
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.rear.values
+    - calc/T-1.9e/a2-0_base.yaml#frame.columns.values
     - docs/KD_requirements.md#1–3
+    - docs/KD_requirements.md#9
   I02:
     nodes:
     - RearPlate
-    - MainCylinder
-    - FastCylinder
+    - CylinderCollar
+    - CompressionNeck
+    - RodHead
     datum_mm:
-      X: 780
+      X: 1025
     mating_dimensions:
       collar_ID_OD_mm:
       - 345
       - 440.0
-      fast_port_mm: 110.0
-      fast_centers_YZ_mm:
-      - - 210.0
-        - 650
-      - - 730.0
-        - 650
       rear_bore_mm: 350.0
+      rear_bush_bearing_X_mm: 825
+      neck_ID_OD_mm:
+      - 250
+      - 345
+      external_rapid_ports_count: 0
     fasteners:
-      head_quantity: 12
-      head_PCD_mm: 365
-      head_thread: M30
-      head_pitch_mm: 3.5
-      rapid_mount: торцы гильз с тыльной стороны бурта; паспортное крепление открыто
+      thread: M345×8
+      engagement_mm: 64
+      preload_N: 250000
+      flange_bolts_count: 0
     loads_at_315_bar_N:
-      cap_theoretical: 1737369.4597744527
+      press_in_compression: 1737369.459774453
+      reverse_at_gland_flange: 192972.32874675305
     clearances:
-      rapid_hole_projected_overlap_mm: 15.0
-      rapid_rod_to_collar_mm: 15.0
-      rapid_body_clearance_to_rear_head_X_mm: -40
+      neck_radial_to_plate_mm: 2.5
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main_body.values
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main.values
-    - docs/KD_requirements.md#4
+    - calc/T-1.9e/a2-0_base.yaml#frame.rear.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - docs/KD_requirements.md#4,11
   I03:
     nodes:
     - FrontPlate
     - Chamber
     - Outlet
     datum_mm:
-      X: 1250
+      X: 1586
     mating_dimensions:
       opening_YZ_mm:
       - 158
@@ -2285,19 +2944,22 @@ interfaces:
       roof_length_mm: 90
     fasteners: опорный уступ, удержание камеры по КД
     loads_at_315_bar_N:
-      axial: 1737369.4597744527
+      axial: 1737369.459774453
     clearances:
       gate_stack_mm: 25
       outlet_Y_per_side_mm: 4.0
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.front.values
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#frame.front.values
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
     - Назначено T-2.10 — карман шибера перед плитой
+    - docs/KD_requirements.md#5
   I04:
     nodes:
     - PrepressShoe
     - Chamber
+    - ShoeMount
+    - ShoeCylinder
     datum_mm:
       Z: 680.0
     mating_dimensions:
@@ -2306,6 +2968,8 @@ interfaces:
       - 150
       working_lift_mm: 257.4074074074074
       installed_stroke_mm: 392
+      cylinder_mount_Z_mm: 1190
+      cylinder_mount_shaft_clear_mm: 59
     fasteners: крышка и направляющие, схема крепления по КД
     loads_at_315_bar_N:
       cap_theoretical: 200394.34139085893
@@ -2313,32 +2977,32 @@ interfaces:
       per_side_mm: 0.2
       freeboard_mm: 5.0
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.shoe.values
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.sequence.feed_overlap
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.shoe.values
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.sequence.feed_overlap
   I05:
     nodes:
     - GateSlide
     - GateCylinder
     - FrontPlate
     datum_mm:
-      X: 1225
+      X: 1561
     mating_dimensions:
       stroke_mm: 105.0
       work_mm: 100.0
       liner_depth_mm: 18
     fasteners: ступень и тыльный крепёж накладки; вилка к штоку
     loads_at_315_bar_N:
-      gate_support: 1737369.4597744527
+      gate_support: 1737369.459774453
       drive_cap_theoretical: 162319.41652659574
     clearances:
       open_to_channel_Z_mm: 25.0
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.slide_gate.values
-    - calc/T-1.9d/a2-0_base.yaml#wear_parts.values.parts.gate_and_blade
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.slide_gate.values
+    - calc/T-1.9e/a2-0_base.yaml#wear_parts.values.parts.gate_and_blade
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
   I06:
     nodes:
     - HopperAndDoser
@@ -2349,8 +3013,8 @@ interfaces:
     mating_dimensions:
       load_Z_mm: 1220
       side_inlet_XZ_mm:
-      - 180
-      - 166.66666666666666
+      - 200
+      - 150
       chamber_window_XY_mm:
       - 200
       - 150
@@ -2360,10 +3024,10 @@ interfaces:
     clearances:
       shoe_freeboard_mm: 5.0
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
-    - calc/T-1.9d/a2-0_base.yaml#frame.envelope_budget.values
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.sequence.feed_overlap
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - calc/T-1.9e/a2-0_base.yaml#frame.envelope_budget.values
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.sequence.feed_overlap
     - Назначено T-2.10 — горловина по верхней кромке входа модели фаз
   I07:
     nodes:
@@ -2374,7 +3038,7 @@ interfaces:
     datum_mm:
       Z: 110
     mating_dimensions:
-      motor_foot_AB_mm:
+      motor_foot_AB_mm: &id004
       - 356
       - 286
       motor_hole_K_mm: 18.5
@@ -2392,10 +3056,11 @@ interfaces:
     clearances:
       access_from_positive_Y: сервисные двери
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#motor.values
-    - calc/T-1.9d/a2-0_base.yaml#pump.catalog.values
-    - calc/T-1.9d/a2-0_base.yaml#station.shaft_connection.values
-    - calc/T-1.9d/a2-0_base.yaml#station.construction.values
+    - calc/T-1.9e/a2-0_base.yaml#motor.values
+    - calc/T-1.9e/a2-0_base.yaml#pump.catalog.values
+    - calc/T-1.9e/a2-0_base.yaml#station.shaft_connection.values
+    - calc/T-1.9e/a2-0_base.yaml#station.construction.values
+    - docs/KD_requirements.md#6–9
   I08:
     nodes:
     - GuardsClosed
@@ -2424,258 +3089,739 @@ interfaces:
   I09:
     nodes:
     - MainRodAndPiston
-    - Crosshead
+    - FloatingCoupling
     - Punch
+    - PunchGuide
+    - DieLiner
     datum_mm:
-      X: 990
+      X: 840
     mating_dimensions:
-      rod_end_at_home_X_mm: 990
-      punch_face_at_home_X_mm: 930
-      guide_entry_X_mm: 930
-      rod_diameter_mm: 180
-      section_YZ_mm:
-      - 150
-      - 60
-      installed_stroke_mm: 396
-    fasteners: прямая соосная передача; сопряжение не размещается
+      rod_end_at_home_X_mm: 840
+      punch_face_at_home_X_mm: 1266
+      guide_entry_X_mm: 1101
+      guide_end_X_mm: 1266
+      punch_section_YZ_mm:
+      - 149.6
+      - 59.6
+      guide_land_mm: 28
+      guide_recess_ID_mm: 197.39079605813717
+      joint_depth_mm: 40
+      joint_head_mm: 64
+      joint_stem_mm: 40
+    fasteners: разъёмный удерживающий упор в гнезде штока и крепёж кассеты к торцу камеры; детали по КД
     loads_at_315_bar_N:
-      axial: 1737369.4597744527
-      rapid_cap_pair_theoretical: 316672.53948185116
+      axial: 1737369.459774453
+      reverse: 192972.32874675305
     clearances:
-      rod_end_to_punch_face_at_home_signed_mm: -60
-      rod_end_to_punch_body_at_home_signed_mm: -290
+      radial_joint_float_mm: 2
+      guide_per_side_mm: 0.05
+      joint_reverse_lost_motion_mm: 0.1
+      relative_alignment_mm: 0.025
+      liner_per_side_mm: 0.2
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main_body.values
-    - calc/T-1.9d/a2-0_base.yaml#cylinders.main.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-    - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
-    - calc/T-1.9/engineering.py#cylinder_screen
-    - calc/T-1.9/calculate.py#make_params
-    - Назначено T-2.10 — продольная сборка с отдельным буртом и передней крышкой
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+    - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+    - docs/KD_requirements.md#14–15
+    - calc/T-2.10/sources.yaml#punch_guidance
+    - Назначено T-2.10 — прижимная площадка закалённая; контроль фреттинга и соосности кассеты с каналом
+  I10:
+    nodes:
+    - RearHead
+    - MainTube
+    - RapidStemAndPiston
+    - HeadSmallParts
+    datum_mm:
+      X: 244
+    mating_dimensions:
+      PCD_mm: 365
+      hole_mm: 33
+      fast_feed_mm: 24
+      fast_feed_centres_offset_mm:
+      - -16
+      - 16
+      bore_and_rod_mm:
+      - 274.2717630380495
+      - 193.39079605813717
+      inner_stage_mm:
+      - 113.13708498984761
+      - 70.71067811865476
+      stroke_mm: 396
+    fasteners:
+      count: 12
+      size: M30×3,5
+      grade: '10.9'
+      preload_per_bolt_N: 210000
+      qualification: VDI 2230 с Φ_en на реальном пятне, FKM 10⁷ на выходах Ø24 и глухой расточке
+    loads_at_315_bar_N:
+      bottom_proof: 1737369.459774453
+    clearances:
+      piston_to_bottom_at_home_mm: 15
+      piston_to_gland_limit_mm: 10
+      rapid_piston_to_gland_limit_mm: 30
+    sources:
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+    - calc/T-1.9e/stack.yaml#fixed
+    - docs/KD_requirements.md#10–11,16
+    - calc/T-1.9e/plate/rapid_strength.json
+  I11:
+    nodes:
+    - RearHead
+    - PrefillBlock
+    - PrefillValve
+    - DecompressionBlock
+    - PrefillVessel
+    - PrefillVesselMounts
+    datum_mm:
+      X: 149
+    mating_dimensions:
+      bell_mount_XZ_mm:
+      - 79
+      - 705
+      prefill_DN_mm: 100
+      prefill_vessel_gross_L: 70.82630511804774
+      OR8_mm: 8.65
+    fasteners: обойма Bell на 400 бар и крепление Huade LC40/LFA40; паспортные плоскости и каналы по КД
+    loads_at_315_bar_N:
+      PF_and_MD_design_bar: 315
+      tank_gauge_bar: 0.5
+    clearances:
+      fill_pipe_free_height_mm: 146.0
+    sources:
+    - docs/KD_requirements.md#8,12–13
+    - calc/T-1.9e/volume/channels.json
+    - calc/T-1.9e/sources.yaml#hydraulics.prefill
+    - calc/T-1.9e/comparison.py#prefill
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.prefill
+    - calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.tank
+    - docs/KD_requirements.md#13
+  I12:
+    nodes:
+    - MainMotor
+    - MainPump
+    - ElectricalCabinet
+    - StationBase
+    datum_mm:
+      Z: 110
+    mating_dimensions:
+      motor_kW: 37
+      power_setting_kW: 38.0
+      installed_kW: 41.068000000000005
+      motor_shelf_foot_AB_mm: *id004
+    fasteners: лапы IM B3 и плавный пуск УПП1-37К; проверить ток ветви по паспорту
+    loads_at_315_bar_N:
+      motor_weight: 3000.8349
+    clearances:
+      access: съёмная панель ограждения со стороны +Y
+    sources:
+    - calc/T-1.9e/a2-0_base.yaml#motor.values
+    - calc/T-1.9e/a2-0_base.yaml#station.drive_start.values
+    - docs/KD_requirements.md#6–7,9
 motion_pairs:
 - - Punch
   - DieLiner
-- - MainRodAndPiston
-  - DieLiner
-- - MainRodAndPiston
-  - Punch
+- - Punch
+  - PunchGuide
 - - MainRodAndPiston
   - RodHead
-- - Crosshead
-  - FrontPlate
+- - MainRodAndPiston
+  - RapidStemAndPiston
+- - FloatingCoupling
+  - MainRodAndPiston
 - - PrepressShoe
   - PrechamberLiner
+- - PrepressShoe
+  - DieLiner
 - - GateLining
   - FrontPlate
+- - GateLining
+  - Punch
 - - GateRodAndClevis
   - GateCylinder
+punch_guide:
+  punch_width_mm: 149.6
+  punch_height_mm: 59.6
+  guide_length_mm: 28
+  guide_per_side_mm: 0.05
+  liner_per_side_mm: 0.2
+  alignment_mm: 0.025
+  radial_float_mm: 2
+  cassette_end_X_mm: 1266
+  liner_end_X_mm: 1561
+  E_MPa: 210000
+  proof_N: 1737369.459774453
+  eject_bound_N: 316672.5394818512
+  punch_mass_kg: 29.816530655999987
+  guide_bearing_length_mm: 25
+  guide_bearing_width_mm: 40
+  bearing_thickness_mm: 10
+  stroke_poses:
+    nominal:
+      face_X_mm: 1492.3180105762087
+      heel_X_mm: 1066.3180105762087
+      travel_mm: 226.3180105762088
+    press_end:
+      face_X_mm: 1492.3180105762087
+      heel_X_mm: 1066.3180105762087
+      travel_mm: 226.3180105762088
+    home:
+      face_X_mm: 1266.0
+      heel_X_mm: 840.0
+      travel_mm: 0.0
+    mid_work:
+      face_X_mm: 1451.5
+      heel_X_mm: 1025.5
+      travel_mm: 185.5
+    ram_mid_installed:
+      face_X_mm: 1464.0
+      heel_X_mm: 1038.0
+      travel_mm: 198.0
+    fill:
+      face_X_mm: 1266.0
+      heel_X_mm: 840.0
+      travel_mm: 0.0
+    shoe_mid:
+      face_X_mm: 1492.3180105762087
+      heel_X_mm: 1066.3180105762087
+      travel_mm: 226.3180105762088
+    shoe_mid_installed:
+      face_X_mm: 1492.3180105762087
+      heel_X_mm: 1066.3180105762087
+      travel_mm: 226.3180105762088
+    shoe_upper_limit:
+      face_X_mm: 1266.0
+      heel_X_mm: 840.0
+      travel_mm: 0.0
+    gate_mid:
+      face_X_mm: 1492.3180105762087
+      heel_X_mm: 1066.3180105762087
+      travel_mm: 226.3180105762088
+    gate_open:
+      face_X_mm: 1492.3180105762087
+      heel_X_mm: 1066.3180105762087
+      travel_mm: 226.3180105762088
+    eject:
+      face_X_mm: 1637.0
+      heel_X_mm: 1211.0
+      travel_mm: 371.0
+    installed_end:
+      face_X_mm: 1662.0
+      heel_X_mm: 1236.0
+      travel_mm: 396.0
+    gate_limit:
+      face_X_mm: 1492.3180105762087
+      heel_X_mm: 1066.3180105762087
+      travel_mm: 226.3180105762088
+  press_end_mm: 226.3180105762088
+  sources:
+  - calc/T-1.9e/stack.yaml#poses
+  - docs/KD_requirements.md#14–15
+  - calc/T-2.10/sources.yaml#punch_guidance
+  - Назначено T-2.10 — податливость планки по сжатию и изгиб консоли пуансона; размеры пятна опоры для расчёта
 geometry_checks:
   hopper_opening_height_mm: 1220
   feed_opening_area_mm2: 30000
   rear_plate: 'TBD: лист 200 мм Rm ≥ 450 (D-GK-46)'
-  feed_turn_normal_area_estimate_mm2: 4193.222895199804
-  collar_rapid_overlap_mm: 15.0
-  base_density_kg_m3: 7850
+  feed_turn_normal_area_estimate_mm2: 4598.709330994476
+  rear_plate_external_fast_ports: 0
   piston_to_cap_min_mm: 15
-  rod_end_ahead_of_punch_face_mm: 60
-  protrusion_at_unallocated_stack_mm: 35
-  min_protrusion_with_zero_unswept_at_unallocated_stack_mm: 20
+  axis_Z_mm: 650
+  fill_passage_probe:
+    box_mm:
+    - 1271
+    - 395.0
+    - 680.0
+    - 200
+    - 150
+    - 252.4074074074074
   source:
-  - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.chamber
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
-  - calc/T-1.9d/a2-0_base.yaml#cylinders.main_body.values
-  - calc/T-1.9d/a2-0_base.yaml#cylinders.main.values
-  - calc/T-1.9/engineering.py#CLEAR_SPAN_MM
-  - calc/T-1.9/engineering.py#STEEL_KG_PER_MM3
-  - calc/T-1.9/calculate.py#make_params
+  - calc/T-1.9e/a2-0_base.yaml#frame.rear.values
+  - calc/T-1.9e/a2-0_base.yaml#gate_params.values.chamber
+  - calc/T-1.9e/a2-0_base.yaml#gate_params.values.cycle_model.mechanics
+  - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+  - calc/T-1.9e/a2-0_base.yaml#cylinders.rapid.values
+  - calc/T-1.9e/stack.yaml#fixed
+  - calc/T-1.9e/stack.yaml#poses
+  - docs/KD_requirements.md#4
   - Назначено T-2.10 — проверка продольной сборки и фактического окна
 hydraulics:
   routes:
-    P0:
-      points_mm:
-      - - 175
-        - 995
-        - 400
-      - - 175
-        - 780
-        - 400
-      ID_mm: 50
-      counts_in_V_out: true
-      sources:
-      - design/hydraulics/T-2.9g_circuit.yaml#lines.P0
-      - Назначено T-2.10 — патрубок насоса и проход напорного коллектора
-    HP:
-      points_mm:
-      - - 175
-        - 780
-        - 400
-      - - 175
-        - 735
-        - 400
-      - - 175
-        - 735
-        - 715
-      - - 175
-        - 605
-        - 715
-      ID_mm: 50
-      counts_in_V_out: true
-      sources:
-      - design/hydraulics/T-2.9g_circuit.yaml#lines.HP
-      - Назначено T-2.10 — напорный тракт от коллектора к крышке, диаметр условного прохода
-    MH:
-      points_mm:
-      - - 175
-        - 605
-        - 715
-      - - 269
-        - 605
-        - 715
-      - - 269
-        - 552
-        - 715
-      ID_mm: 40
-      counts_in_V_out: true
-      sources:
-      - design/hydraulics/T-2.9g_circuit.yaml#lines.MH
-      - Назначено T-2.10 — подвод к каналу крышки
-    MA:
-      points_mm:
-      - - 269
-        - 552
-        - 715
-      - - 364
-        - 552
-        - 715
-      ID_mm: 66.4
-      counts_in_V_out: true
-      sources:
-      - design/hydraulics/T-2.9g_circuit.yaml#lines.MA
-      - Назначено T-2.10 — осевое сверление задней крышки
-    PF_B:
-      points_mm:
-      - - 249
-        - 470
-        - 650
-      - - 364
-        - 470
-        - 650
-      ID_mm: 125
-      counts_in_V_out: true
-      sources:
-      - calc/T-1.9d/a2-0_base.yaml#valves.model.values.metering.fill_pipe.cap_ID_mm
-      - Назначено T-2.10 — проход от седла до полости A
-    PF_A:
-      points_mm:
-      - - 194
-        - 470
-        - 986
-      - - 194
-        - 470
-        - 785
-      ID_mm: 125
-      counts_in_V_out: false
-      sources:
-      - calc/T-1.9d/a2-0_base.yaml#valves.model.values.metering.fill_pipe
-      - Назначено T-2.10 — подпитка до отсечного седла
-    MD_A:
-      points_mm:
-      - - 175
-        - 650
-        - 715
-      - - 175
-        - 650
-        - 760
-      ID_mm: 40
-      counts_in_V_out: true
-      sources:
-      - calc/T-1.9d/a2-0_base.yaml#valves.parts.decompression.values.model
-      - Назначено T-2.10 — огибающая прохода LC40 до отсечки
-    D1:
-      points_mm:
-      - - 245
-        - 650
-        - 850
-      - - 255.0
-        - 650
-        - 850
-      ID_mm: 25
-      counts_in_V_out: false
-      sources:
-      - calc/T-1.9d/a2-0_base.yaml#valves.model.values.decompression.D1
-      - Назначено T-2.10 — за отсечкой MD, длина и диаметр D1 заморожены
-    BD_open:
-      points_mm:
-      - - 255
-        - 650
-        - 850
-      - - 255
-        - 650
-        - 520
-      - - 107
-        - 650
-        - 475
-      counts_in_V_out: false
-      ID_mm: null
-      sources:
-      - calc/T-1.9d/a2-0_base.yaml#station.open_tank_discharge
-      - Назначено T-2.10 — открытый приём, далее самотёк в бак; сечение незаполненного слива уточнить
-    DFBD:
-      points_mm:
-      - - 107
-        - 650
-        - 287
-      - - 107
-        - 650
-        - 237
-      ID_mm: 200
-      counts_in_V_out: false
-      sources:
-      - calc/T-1.9d/a2-0_base.yaml#valves.model.values.decompression.diffuser
-      - Назначено T-2.10 — концевой погружённый диффузор, только длина 50 мм
-    MB:
-      points_mm:
-      - - 850
-        - 535
-        - 765
-      - - 850
-        - 800
-        - 765
-      - - 875
-        - 935
-        - 765
-      ID_mm: 100
-      counts_in_V_out: false
-      sources:
-      - calc/T-1.9d/a2-0_base.yaml#valves.model.values.metering.fill_pipe.annulus_ID_mm
-      - Назначено T-2.10 — штоковый тракт, вне полости A
-  dead_bore_mm: 15
-  base_cap_dead_L: 1.827318790368787
-  oil_bulk_modulus_Pa: 1400000000
-  proof_bar: 315
-  main_bore_mm: 265
-  axial_compliance_inputs:
-    rear_deflection_mm: 0.08752064858272174
-    front_deflection_mm: 0.141224
+  - element: P0
+    points_mm:
+    - &id005
+      - 89
+      - 524
+      - 430
+    - &id006
+      - 139
+      - 524
+      - 430
+    ID_mm: 50
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[0]
+  - element: HP
+    points_mm:
+    - &id007
+      - 139
+      - 524
+      - 430
+    - &id008
+      - 139
+      - 524
+      - 500
+    ID_mm: 50
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[1]
+  - element: MH
+    points_mm:
+    - &id009
+      - 139
+      - 524
+      - 500
+    - &id010
+      - 139
+      - 524
+      - 560
+    ID_mm: 40
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[2]
+  - element: MA
+    points_mm:
+    - &id011
+      - 139
+      - 524
+      - 560
+    - &id012
+      - 244
+      - 524
+      - 560
+    ID_mm: 40
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[3]
+  - element: MD_A
+    points_mm:
+    - &id013
+      - 149
+      - 416
+      - 560
+    - &id014
+      - 244
+      - 416
+      - 560
+    ID_mm: 40
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[4]
+  - element: MD_A
+    points_mm:
+    - &id016
+      - 149
+      - 416
+      - 560
+    - &id015
+      - 149
+      - 416
+      - 475
+    ID_mm: 40
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[5]
+  - element: MD_A
+    points_mm:
+    - &id018
+      - 149
+      - 416
+      - 475
+    - &id017
+      - 149
+      - 416
+      - 448
+    ID_mm: 40
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[6]
+  - element: PF_B
+    points_mm:
+    - &id019
+      - 79
+      - 386
+      - 650
+    - &id020
+      - 244
+      - 386
+      - 650
+    ID_mm: 70.71067811865476
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[7]
+  - element: PF_B
+    points_mm:
+    - &id021
+      - 79
+      - 554
+      - 650
+    - &id022
+      - 244
+      - 554
+      - 650
+    ID_mm: 70.71067811865476
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[8]
+  - element: PF_B
+    points_mm:
+    - &id023
+      - 79
+      - 386
+      - 650
+    - &id024
+      - 79
+      - 554
+      - 650
+    ID_mm: 70.71067811865476
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[9]
+  - element: PF_B
+    points_mm:
+    - &id025
+      - 79
+      - 470
+      - 650
+    - &id026
+      - 79
+      - 470
+      - 705
+    ID_mm: 100
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[10]
+  - element: PF_B
+    points_mm:
+    - &id027
+      - 79
+      - 470
+      - 705
+    - &id028
+      - 79
+      - 470
+      - 727
+    ID_mm: 130
+    counts_in_V_out: true
+    source: calc/T-1.9e/volume/channels.json#channels[11]
+  - element: P_supply
+    points_mm:
+    - - 175
+      - 995
+      - 430
+    - - 175
+      - 810
+      - 430
+    - - 40
+      - 810
+      - 430
+    - - 40
+      - 524
+      - 430
+    - - 89
+      - 524
+      - 430
+    ID_mm: 50
+    counts_in_V_out: false
+    source: calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.valves; design/hydraulics/T-2.9g_circuit.yaml#elements.MHOLD
+    assumption: Назначено T-2.10 — трасса между монтажными плоскостями, вне V_out. Подвод от выхода насоса до местного
+      блока. Расчётная граница запертого объёма по channels.json, изоляцию насоса седлом MHOLD проверить при деталировке.
+  - element: PF_A
+    points_mm:
+    - - 79
+      - 470
+      - 935.0
+    - - 79
+      - 470
+      - 789
+    ID_mm: 125
+    counts_in_V_out: false
+    source: calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.valves.fill_pipe.cap_ID_mm
+    assumption: Назначено T-2.10 — трасса между монтажными плоскостями, вне V_out.
+  - element: D1
+    points_mm:
+    - - 149
+      - 416
+      - 435
+    - - 139.0
+      - 416
+      - 435
+    ID_mm: 25
+    counts_in_V_out: false
+    source: calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.decompression.path.D1
+    assumption: Назначено T-2.10 — трасса между монтажными плоскостями, вне V_out.
+  - element: BD_open
+    points_mm:
+    - - 139.0
+      - 416
+      - 435
+    - - 129
+      - 416
+      - 355
+    ID_mm: null
+    counts_in_V_out: false
+    source: calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.decompression.discharge
+    assumption: Назначено T-2.10 — трасса между монтажными плоскостями, вне V_out.
+  - element: DFBD
+    points_mm:
+    - - 129
+      - 416
+      - 285
+    - - 129
+      - 416
+      - 235.0
+    ID_mm: 200.0
+    counts_in_V_out: false
+    source: calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.decompression.path.diffuser
+    assumption: Назначено T-2.10 — трасса между монтажными плоскостями, вне V_out.
+  - element: MB
+    points_mm:
+    - - 725
+      - 620
+      - 770
+    - - 725
+      - 840
+      - 770
+    - - 695
+      - 930
+      - 770
+    ID_mm: 100
+    counts_in_V_out: false
+    source: calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.valves.fill_pipe.annulus_ID_mm
+    assumption: Назначено T-2.10 — трасса между монтажными плоскостями, вне V_out.
+  machining:
+  - part: ma
+    points_mm:
+    - *id005
+    - *id006
+    ID_mm: 50
+    length_mm: 50
+    axis: X
+  - part: ma
+    points_mm:
+    - *id007
+    - *id008
+    ID_mm: 50
+    length_mm: 70
+    axis: Z
+  - part: ma
+    points_mm:
+    - *id009
+    - *id010
+    ID_mm: 40
+    length_mm: 60
+    axis: Z
+  - part: cover
+    points_mm:
+    - *id011
+    - *id012
+    ID_mm: 40
+    length_mm: 105
+    axis: X
+  - part: ma
+    points_mm:
+    - *id011
+    - *id012
+    ID_mm: 40
+    length_mm: 105
+    axis: X
+  - part: cover
+    points_mm:
+    - *id013
+    - *id014
+    ID_mm: 40
+    length_mm: 95
+    axis: X
+  - part: md
+    points_mm:
+    - *id013
+    - *id014
+    ID_mm: 40
+    length_mm: 95
+    axis: X
+  - part: cover
+    points_mm:
+    - *id015
+    - *id016
+    ID_mm: 40
+    length_mm: 85
+    axis: Z
+  - part: md
+    points_mm:
+    - *id015
+    - *id016
+    ID_mm: 40
+    length_mm: 85
+    axis: Z
+  - part: cover
+    points_mm:
+    - *id017
+    - *id018
+    ID_mm: 40
+    length_mm: 27
+    axis: Z
+  - part: md
+    points_mm:
+    - *id017
+    - *id018
+    ID_mm: 40
+    length_mm: 27
+    axis: Z
+  - part: cover
+    points_mm:
+    - *id019
+    - *id020
+    ID_mm: 70.71067811865476
+    length_mm: 165
+    axis: X
+  - part: pf
+    points_mm:
+    - *id019
+    - *id020
+    ID_mm: 70.71067811865476
+    length_mm: 165
+    axis: X
+  - part: cover
+    points_mm:
+    - *id021
+    - *id022
+    ID_mm: 70.71067811865476
+    length_mm: 165
+    axis: X
+  - part: pf
+    points_mm:
+    - *id021
+    - *id022
+    ID_mm: 70.71067811865476
+    length_mm: 165
+    axis: X
+  - part: cover
+    points_mm:
+    - *id023
+    - *id024
+    ID_mm: 70.71067811865476
+    length_mm: 168
+    axis: Y
+  - part: pf
+    points_mm:
+    - *id023
+    - *id024
+    ID_mm: 70.71067811865476
+    length_mm: 168
+    axis: Y
+  - part: cover
+    points_mm:
+    - *id025
+    - *id026
+    ID_mm: 100
+    length_mm: 55
+    axis: Z
+  - part: pf
+    points_mm:
+    - *id025
+    - *id026
+    ID_mm: 100
+    length_mm: 55
+    axis: Z
+  - part: cover
+    points_mm:
+    - *id027
+    - *id028
+    ID_mm: 130
+    length_mm: 22
+    axis: Z
+  - part: pf
+    points_mm:
+    - *id027
+    - *id028
+    ID_mm: 130
+    length_mm: 22
+    axis: Z
+  bell_base_Z_mm: 705
+  bell_top_Z_mm: 789
+  header_X_mm: 79
+  prefill_block_envelope_mm:
+  - 140
+  - 270
+  - 120
+  compliance:
+    force_N: 1737369.459774453
+    proof_pressure_MPa: 31.5
     E_MPa: 210000
-    column_body_length_mm: 825.0
-    column_thread_length_total_mm: 124.0
-    column_body_diameter_mm: 76
-    column_thread_diameter_mm: 72
-    column_thread_pitch_mm: 4
-    column_count: 4
-    thread_stress_diameter_coefficient: 0.9382
+    poisson_ratio: 0.3
+    components_mm:
+      columns_with_sleeves: 0.10760863766955087
+      rear_plate: 0.08752064858272174
+      front_plate: 0.141224
+      compression_mount_neck: 0.05719683257918552
+      pressure_barrel: 0.11688133561643832
+      gland_section: 0.012499161018957722
+      bottom_bending: 0.009870841055644845
+      bottom_shear: 0.015923283455225132
+      bottom_bolts: 0.04611905560219789
+    components_L:
+      columns_with_sleeves: 0.26378266059261013
+      rear_plate: 0.21454067294147866
+      front_plate: 0.3461845002993824
+      compression_mount_neck: 0.1402074499032231
+      pressure_barrel: 0.286512963552237
+      gland_section: 0.03063938007356681
+      bottom_bending: 0.024196540095047864
+      bottom_shear: 0.03903298253889237
+      bottom_bolts: 0.11305232975929241
+    V_comp_L: 1.4581494797557308
+    barrel_and_gland_X_mm:
+    - -781
+    - -200
+    bolt_stress_area_mm2: 560.5863316462294
+    bolt_effective_length_mm: 125
+    bolt_load_share: 0.3
+    bottom_clamp_radius_mm: 182.5
+    bottom_effective_loaded_radius_mm: 132.5
     sources:
-    - calc/T-1.9d/a2-0_base.yaml#frame.rear.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.front.values
-    - calc/T-1.9d/a2-0_base.yaml#frame.columns.values
-    - calc/T-1.9/engineering.py#frame_screen
-  decompression_compliance_multiplier: 2.0
-  reference:
-  - calc/T-1.9/calculate.py#make_params
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.oil
-  - calc/T-1.9d/a2-0_base.yaml#gate_params.values.cycle_model.decompression.compliance_multiplier
-  limitation: Эскизная геометрия осей. Фактические камеры клапанов, штуцеры и проверка наружной огибающей трасс
-    открыты.
+    - calc/T-1.9e/volume/channels.json#incremental_deflections_mm
+    - calc/T-1.9e/a2-0_base.yaml#cylinders.main_body.values
+    - calc/T-1.9e/plate/rapid_strength.json#pressure_cover_bolts
+    - docs/KD_requirements.md#16
+    - https://doi.org/10.1115/1.4010217
+    assumption: Назначено T-2.10 — линейный осевой расчёт, плита защемлена по PCD, однородное эквивалентное давление;
+      средний прогиб по площади масла, краевые эффекты сверлений и действительная контактная жёсткость открыты по
+      КД.
+  vessel:
+    working_sweep_L: 21.84121606573598
+    hydraulic_cap_dead_design_L: 5.325005615859431
+    rod_differential_L: 10.07697259565462
+    fill_factor: 1.5
+    gas_reserve_L: 20
+    oil_L: 50.82630511804774
+    gross_L: 70.82630511804774
+    base_oil_L: 65
+    base_gross_L: 85
+    limit_gauge_bar: 0.5
+    control_min_gauge_bar: 0.45
+    suction_at_limit_abs_bar: 0.9357474713757753
+    suction_at_control_min_abs_bar: 0.8857474713757754
+    suction_min_abs_bar: 0.8
+    envelope:
+      x_mm: 12
+      y_mm: 470
+      z_mm: 1135
+      OD_mm: 400
+      ID_mm: 392
+      outer_length_mm: 610.8573802828042
+      inner_length_mm: 586.8573802828042
+      wall_mm: 4
+      end_wall_mm: 12
+    sources:
+    - calc/T-1.9e/comparison.py#prefill
+    - calc/T-1.9e/a2-0_base.yaml#valves.parts.prefill
+    - calc/T-1.9e/params/params.a2-0_base.yaml#cycle_model.tank
+    - docs/KD_requirements.md#13
+    assumption: Назначено T-2.10 — сохранить 20 л газового резерва, принять регулируемый подпор 0,45…0,50 бар с
+      ограничением по верхней границе. Огибающая и стенки предварительные. В расчёте всаса сохранены потери и минимальный
+      столб исходной проверки.
+  base_cap_dead_L: 4.831571419840395
+  cylinder_dead_L: 0.8273187903687869
+  volume_reference: calc/T-1.9e/volume/channels.json
+  washer_orifice_mm: 8.65
