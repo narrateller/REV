@@ -1,0 +1,24 @@
+# Бюджет массы узлов A2-0 для T-2.4 (D-GK-51, 04.12.2026). Ведёт ГК, меняется только записью D.
+# Предел C-MASS-01 v8 (D-OP-38): цель 4300, предел 4450 кг; BP500 3050 кг — референс сверки курса.
+# База — ведомость скелета calc/T-2.10/results.json (4200,12 кг) + прирост деталировки T-1.9f
+# (calc/T-1.9f/inventory.yaml) + поправки квот по VER T-1.9f (ops/reports/T-1.9f/GK_review.md).
+# Правило: узел укладывается в свой бюджет; облегчение, подтверждённое расчётом в карточке узла,
+# уходит в общий резерв; превышение — только за счёт общего резерва записью D ГК.
+version: 1
+criteria_version: 8
+skeleton_kg: 4200.12
+nodes:                         # skeleton_kg — CAD-ведомость; detailing_kg — T-1.9f + поправки VER; budget_kg — предел узла
+  frame:          {skeleton_kg: 1485.20, detailing_kg: 14.80, budget_kg: 1500.0, note: "рымы 6,6 (на силовой раме, не на щеках), швы основания ~3, анкеры и опоры ~5"}
+  main_cylinder:  {skeleton_kg: 593.19, detailing_kg: 0.58, budget_kg: 594.0}
+  chamber:        {skeleton_kg: 570.64, detailing_kg: 1.63, budget_kg: 573.0, note: "подпрессовка, шибер, направление пуансона 36,14 (квота ≤ 40)"}
+  station:        {skeleton_kg: 844.27, detailing_kg: 43.73, budget_kg: 888.0, note: "T-1.9f 2,39; VER: колокол с муфтой 11 → 20–40 кг (+12), арматура бака +10, фланцы SAE DN100 и колодки +15, крепёж мотора и насоса +8; стенки бака 3 мм (−4,09) не закладывать"}
+  pipes_hoses:    {skeleton_kg: 160.98, detailing_kg: 11.87, budget_kg: 173.0}
+  feed_hopper:    {skeleton_kg: 218.00, detailing_kg: 1.05, budget_kg: 219.0}
+  guards:         {skeleton_kg: 90.00, detailing_kg: 61.71, budget_kg: 152.0, note: "VER: квота 90 кг — обшивка 0,75 мм без каркаса и дверей; каркас, двери, петли, блокировки +60"}
+  electrical:     {skeleton_kg: 80.30, detailing_kg: 14.75, budget_kg: 95.0}
+  paint:          {skeleton_kg: 0.00, detailing_kg: 13.14, budget_kg: 13.0}
+  oil:            {skeleton_kg: 157.54, detailing_kg: 0.74, budget_kg: 158.0}
+nodes_total_kg: 4365.0
+general_reserve_kg: 85.0       # 4450 − 4365; облегчения узлов, подтверждённые КЭ или расчётом, добавляются сюда
+limit_kg: 4450
+target_kg: 4300                # цель C-MASS-01 v8: достигается подтверждёнными облегчениями узлов (оценки T-1.9f ~100 кг: углы плит, основание, станция)
