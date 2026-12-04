@@ -1,0 +1,72 @@
+﻿date_checked: '2026-12-04'
+assembly:
+  BP500:
+    url: https://briketovani.com/wp-content/uploads/2024/10/BP500.pdf
+    locator: 'UMP, с. 1–3, публикация 10.2024. Паспортный масштаб 3050 кг, 30 кВт, 600 шт/ч. Внутреннее крепление по фото не установлено.'
+  coaxial_rapid:
+    url: https://patentimages.storage.googleapis.com/d7/59/c3/fe404bf771a949/US2516924.pdf#page=2
+    locator: 'US2516924A, 01.08.1950, рис. 1, с. 1–2 описания, полый поршень 4, трубка 14, клапан 20.'
+    second_url: https://patents.google.com/patent/JP2655102B2/en
+    second_locator: 'JP2655102B2, 17.09.1997, рис. 1, быстрый цилиндр 17 и наполнитель 40.'
+  side_rapid:
+    url: https://patentimages.storage.googleapis.com/ac/65/7d/1fae21b5176362/US3172261.pdf#page=3
+    locator: 'US3172261A, 09.03.1965, с. 3 PDF, боковые цилиндры и наполнение горизонтального пресса.'
+    second_url: https://patents.google.com/patent/US3888168A/en
+    second_locator: 'US3888168A, 10.06.1975, рис. 1, боковые цилиндры на траверсе.'
+  regenerative:
+    url: https://patents.google.com/patent/EP0501596A2/en
+    locator: 'EP0501596A2, 02.09.1992, описание Differential circuit, формула площадей при быстром ходе.'
+  compression_shoulder:
+    url: https://patentimages.storage.googleapis.com/47/c6/f3/d97bdd8e0e9d92/US2502072.pdf#page=4
+    locator: 'US2502072A, 28.03.1950, с. 4, цилиндр базируется между ответными опорными поверхностями. Исполнение втулки REV рассчитано отдельно.'
+  recessed_ram_joint:
+    url: https://patentimages.storage.googleapis.com/4a/2a/35/527edc0ff359ce/US2110972.pdf#page=4
+    locator: 'US2110972A, 15.03.1938, с. 4, поз. 20, 33–35, сменный пуансон в торце поршня.'
+hydraulics:
+  prefill:
+    url: https://bellhyd.com/products/pre-fill-valve/pre-fill-valves-svfsvf/
+    pdf: https://bellhyd.com/wp-content/uploads/2011/02/Pre%20Fill%20Valve%28Pre%20Fill%20Valves%20SVF-SCF%29.pdf#page=1
+    locator: 'Bell Hydromatics, SVF100-21C стальной, таблица заказа, габариты Ø130 и F44, схема вертикальной установки и вариант обоймы 400 бар.'
+    confirmed_catalog_reference: https://hydromobile.co.za/wp-content/uploads/2025/03/SVF-Series.pdf#page=1
+    reference_locator: 'Серия SVF-21C, с. 1. NG80 1000, NG100 1600 л/мин, 400 бар, 12,3 кг, 8 M30 для 400 бар. Артикул и Δp–Q Bell подлежат подтверждению.'
+    typical_flow_curve: https://www.taicin.com.tw/en/product/prefill-valves-SCF_SVF.html
+    flow_locator: 'Таблица SVF-100, прим. 3, 0,3 кгс/см² при 1600 л/мин. Только ориентир перепада: пределы давления Taicin не перенесены на Bell.'
+    old_heavy_reference: https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=63
+    old_locator: 'Taifeng, 10.2014, с. 123–124; CF100 75 кг, CF125 130 кг. TCF100B 65 кг на с. 120.'
+    analogous_budget: https://www.made-in-china.com/showroom/rsind-cz/product-list/catalog-1.html
+    analogous_budget_locator: 'Changzhou Rongsui, карточка SVF-100 Series Hydraulic Charging Valve, $321 FOB с MOQ 1. Бюджетный аналог, цена Bell открыта.'
+    fx: https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&UniDbQuery.To=04.12.2026
+  cartridge:
+    url: https://thmhuade.com/wp-content/uploads/2020/07/LC-LFA-Pressure-function.pdf#page=3
+    locator: 'Huade LC/LFA, с. 3: проход 40 мм, H2 105, H3 87, L1 125 мм. Эскизная длина полости 27 мм до седла.'
+  old_inventory: calc/T-2.10/pressurized_volume.py
+  decompression: ops/gates/cycle_model/decompression.py
+  base_layout: design/layout.a20.yaml
+plate:
+  roark_11_2:
+    url: https://notes.jaydickson.net/assets/resources/Textbooks/Roarks%20Formulas%20for%20Stress%20and%20Strain%20by%20Warren%20C.%20Young.pdf#page=474
+    locator: 'Roark, 7 изд., табл. 11.2, свободная внутренняя и шарнирная наружная кромка.'
+  mindlin:
+    url: https://doi.org/10.1115/1.4010217
+    locator: 'J. Appl. Mech. 18(1), 1951, с. 31–38, поперечный сдвиг.'
+  fkm: 'FKM Analytical Strength Assessment 7th ed. ch. 4, параметры T-1.9d/plate_fea/round2.py'
+  vdi_preload:
+    url: https://www.bossard.com/-/media/bossard-group/website/documents/technical-resources/en/f-047-en.pdf#page=2
+    locator: 'Bossard F047, 05.2023, с. 2, VDI 2230; крутящий момент, трение.'
+  vdi_fatigue:
+    url: https://www.bossard.com/global-en/knowledge-hub/resources/technical-information/fatigue-resistance/
+    locator: 'Bossard, Fatigue resistance, амплитуда для резьбы, накатанной до ТО.'
+  benchmark: ops/reports/T-1.9d/GK_review.md
+  material: docs/KD_requirements.md
+manufacturing:
+  cylinder_RF:
+    url: https://gidrotema.ru/sfera-deyatelnosti/izgotovlenie-gidrocilindra/
+    locator: 'ГидроТема, изготовление нестандартных ГЦ по ТЗ. Возможность изготовления конкретного ram-in-ram не подтверждена.'
+  cylinder_SHOS:
+    url: https://www.henglihydraulics.com/en/col494/1473
+    locator: 'Hengli КНР, Press Cylinder, custom fabrication, master/side/return. Срок штучного ram-in-ram не опубликован.'
+  lead_proxy:
+    url: https://hydraulicunit.ru/konstruktor-gidrocilindrov/raschet-i-podbor/
+    locator: 'ГС Юнит, типовой Ø80/50×400, 108 106 ₽ с НДС, от 20 рабочих дней. Срок сложного ГЦ по этой серии не гарантирован.'
+  cost: calc/T-1.9d/estimate.yaml
+  RFQ: ops/reports/T-1.9c/RFQ_list.md

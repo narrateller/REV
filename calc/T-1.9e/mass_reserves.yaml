@@ -1,0 +1,157 @@
+order: Нулевая цена, затем кг/|Δ₽| по убыванию внутри каждого блока.
+rows:
+- node: 'Оснастка: бюджет массы башмака → обмер'
+  delta_kg: -52.279887200000005
+  delta_RUB: 0
+  kg_per_RUB: null
+  complexity: Уточнить квоту по оснастке.
+  verification: Сток 5,86 кг ×2. КЭ и взвешивание полного башмака.
+  source: design/layout.a20.yaml#bodies.PrepressShoe
+  status: оценка
+  requires_D: false
+  credit: false
+  applied: false
+- node: 'Рама: внешние углы обеих плит'
+  delta_kg: -35.670399999999994
+  delta_RUB: 2800
+  kg_per_RUB: 0.01273942857142857
+  complexity: Четыре диагонали при существующем раскрое, без точной обработки.
+  verification: От среза до оси колонны 84,9 мм, от шайбы 18,9 мм. КЭ 8/6/5, FKM у
+    опор.
+  source: 'T-1.9d: плиты 680×640, опоры ±230, шайбы Ø132. Эскиз срезов 80×80.'
+  status: оценка
+  requires_D: false
+  credit: true
+  applied: false
+- node: 'Станция: стенки сливного бака 4 → 3 мм'
+  delta_kg: -12.31
+  delta_RUB: -1147
+  kg_per_RUB: 0.010732345248474282
+  complexity: Та же сварка, шаблон от коробления.
+  verification: Полоса стенки 45.5 МПа / 2.41 мм. Днище и крепления проверить.
+  source: TASK.md, round_3; calc/T-1.9b/estimate.yaml#station
+  status: посчитано
+  requires_D: false
+  credit: true
+  applied: false
+- node: 'Станция: плита стойки бака 15 → 10 мм'
+  delta_kg: -13.737499999999999
+  delta_RUB: -1539.9737499999999
+  kg_per_RUB: 0.008920606601248885
+  complexity: Тот же раскрой. Подмоторная опора вне облегчения.
+  verification: Проверить прогиб при полной заправке, вибрацию и кронштейны.
+  source: 'design/layout.a20.yaml#bodies.StationBase: опорная плита 500×700×15.'
+  status: оценка
+  requires_D: false
+  credit: true
+  applied: false
+- node: 'Станция: коллекторы и трубопровод'
+  delta_kg: -10.357830978885547
+  delta_RUB: -1161.1128527330698
+  kg_per_RUB: 0.008920606601248885
+  complexity: Исключить 0,7 м линии при установке блока на крышку.
+  verification: Обмер добавленного блока, сверка оставшейся трассы и волны давления.
+  source: T-2.10 routes P0/HP/MH; Ø50 проход, Ø70 сметная огибающая.
+  status: оценка
+  requires_D: false
+  credit: true
+  applied: false
+- node: 'ГЦ: передняя крышка 95 → 85 вне шейки'
+  delta_kg: -9.871444499168712
+  delta_RUB: -1717.6313428553558
+  kg_per_RUB: 0.005747126436781609
+  complexity: Меньше заготовка, число токарных операций прежнее.
+  verification: Пластина σ=143,86×(95/85)²=179,8 МПа, общий запас 3,61. КЭ отверстий,
+    уплотнений и FKM.
+  source: calc/T-1.9/engineering.py#cylinder_screen
+  status: оценка
+  requires_D: false
+  credit: true
+  applied: false
+- node: 'Рама: окна в продольных щеках основания'
+  delta_kg: -12.245999999999999
+  delta_RUB: 2800
+  kg_per_RUB: 0.004373571428571428
+  complexity: Вырезы при лазерной резке, число деталей и сварных швов прежнее.
+  verification: Две щеки 1280×200×12, по четыре окна 250×65, стенка между окнами ≥40.
+    Проверить изгиб, опрокидывание и моды.
+  source: calc/T-1.9/engineering.py#frame_screen
+  status: оценка
+  requires_D: false
+  credit: true
+  applied: false
+- node: 'Крыша: симметричная выборка запаса снаружи стенок'
+  delta_kg: -18.062849999999997
+  delta_RUB: 6400
+  kg_per_RUB: 0.0028223203124999995
+  complexity: Два прохода фрезы, без новых сварных швов.
+  verification: КЭ окна/крыши при 315 бар, FKM и отвод башмака.
+  source: 'design/layout.a20.yaml#bodies.ChamberAndRoof: 265×195, 295 по оси. Снять
+    снаружи по 20 мм.'
+  status: оценка
+  requires_D: false
+  credit: true
+  applied: false
+- node: 'ГЦ: задняя крышка, периферия вне PCD365'
+  delta_kg: -4.550047180010438
+  delta_RUB: 12800
+  kg_per_RUB: 0.00035547243593831546
+  complexity: Один проход по кольцу, дополнительная проверка опор M30.
+  verification: КЭ клапана, штока и шайб.
+  source: 'T-1.9d: Ø440×95 и PCD365. Эскиз уступа за Ø380 глубиной 15 мм.'
+  status: оценка
+  requires_D: false
+  credit: false
+  applied: false
+- node: 'Станция: дозирование и предразгрузка, общая плита'
+  delta_kg: -4.29296875
+  delta_RUB: 32000
+  kg_per_RUB: 0.0001341552734375
+  complexity: Одна обработанная плита вместо основания двух блоков, меньше соединений.
+  verification: Нынешняя квота 104.2 кг. CAD, расчёт каналов, повтор G-CYCLE и стендовое
+    dp/dt.
+  source: 'Huade LC40: монтажный квадрат 125. Сэкономленная плита 35 мм по эскизу.'
+  status: оценка
+  requires_D: false
+  credit: true
+  applied: false
+- node: 'Станция: слить 20 л из сливного контура'
+  delta_kg: -17.4
+  delta_RUB: 0
+  kg_per_RUB: null
+  complexity: Сокращение заправки, без мехобработки.
+  verification: Термобаланс, деаэрация, высота над всасом, устойчивость вспенивания.
+  source: 'T-1.9d: 90 л в сливном баке, отдельный объём наполнения 65 л.'
+  status: оценка
+  requires_D: true
+  credit: true
+  applied: false
+- node: 'Рама: ослабление доли прогиба, плиты 185/145 мм'
+  delta_kg: -66.8892991935484
+  delta_RUB: -7498.290439596775
+  kg_per_RUB: 0.008920606601248885
+  complexity: Те же операции, другой лист. Конфликтует с суммой по срезу углов.
+  verification: Передняя плита 0,1412×(155/145)³≈0,1725 мм. Пересмотр C-CLR-01, КЭ
+    и FKM.
+  source: 'T-1.9d: плиты 200/155 мм; оценка по масштабированию t⁻³.'
+  status: оценка
+  requires_D: true
+  credit: true
+  applied: false
+- node: 'Станция: сосуд наполнения в общей перегородке'
+  delta_kg: -46.29865921873743
+  delta_RUB: 17209.920301579536
+  kg_per_RUB: 0.0026902308905223755
+  complexity: Снимается сосуд, остаются общая перегородка и устройство подпора.
+  verification: Проверить цикл, кавитацию, автоподпор и термобаланс при пересмотре
+    компоновки двух баков.
+  source: 'T-1.9d: сосуд 61,73 кг. 25% возвращено под перегородку.'
+  status: оценка
+  requires_D: true
+  credit: true
+  applied: false
+total_candidate_kg: 116.54899422805426
+requires_D_kg_before_overlap: 130.58795841228581
+remaining_to_4000_kg: 48.971574543785664
+mass_after_candidates_kg: 4048.9715745437857
+verified_reserve_kg: 0

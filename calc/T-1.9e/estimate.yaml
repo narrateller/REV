@@ -1,0 +1,592 @@
+date: '2026-12-04'
+currency: RUB
+basis: Денежные затраты на один заправленный экземпляр. Публичные цены с НДС там,
+  где он указан. По остальным — бюджет с налогом, если применим. Суммы округляются
+  в отчёте. НИОКР, строительно-монтажные работы на площадке и закупка производственных
+  станков вне сметы.
+original: calc/T-1.9d/estimate.yaml
+rates:
+  shop_RUB_h: 1400
+  shop_rate_method: 'оценка: метод — параметр цехового часа с оборудованием, основание
+    для чувствительности 950–1100 ₽/ч у IRONEX без операций тяжёлого монтажа'
+  contractor_RUB_h:
+    turn: 2500
+    mill: 3200
+    heat: 3100
+    test: 2300
+    hydraulic: 2500
+    install: 1800
+  contractor_rate_method: 'оценка: метод — 2–3× опубликованный нижний тариф IRONEX
+    на станкочас для тяжёлых и штучных операций; heat/test — расчётное время установки/контроля
+    и печи'
+  steel_RUB_kg:
+    plate: 95
+    alloy: 145
+    wear: 240
+    thin: 81
+  material_method: лист 09Г2С ГОСТ 19281-2025 и 19903 с 95 ₽/кг по плите 160 мм и
+    80.48 ₽/кг по 80 мм; 40Х ГОСТ 4543/2590 и H450 по аналогии 1.53 и 2.53 цены плиты
+    соответственно, рыночная цена этих двух позиций требует подтверждения
+  wire_RUB_kg: 202.52
+  shield_gas_RUB_arc_h: 180
+  stock_waste_fraction:
+    plate: 0.18
+    alloy: 0.2
+    wear: 0.25
+    thin: 0.15
+  source_ids:
+  - plate
+  - plate80
+  - material
+  - alloy
+  - wire
+  - shop
+  - wear_steel
+cost_range_RUB:
+- 4720795.382926922
+- 6375422.704556747
+cost_RUB: 5498904.542741834
+cost_delta_vs_T19c_RUB:
+- -54853.74000000022
+- 0.0
+purchased:
+- position: pump180
+  qty: 1
+  total_RUB:
+  - 392420
+  - 392420
+- position: motor
+  qty: 1
+  total_RUB:
+  - 381770.23
+  - 436623.97
+- position: spool
+  qty: 4
+  total_RUB:
+  - 140000
+  - 260000
+- position: lc25
+  qty: 2
+  total_RUB:
+  - 62288
+  - 85000
+- position: lc40
+  qty: 1
+  total_RUB:
+  - 42000
+  - 65000
+- position: decompression
+  qty: 1
+  total_RUB:
+  - 76760.0
+  - 137360.0
+- position: prefill
+  qty: 1
+  total_RUB:
+  - 26590.998
+  - 125000
+- position: priority
+  qty: 1
+  total_RUB:
+  - 65000
+  - 130000
+- position: pilot_small
+  qty: 10
+  total_RUB:
+  - 80000
+  - 160000
+- position: pilot_pumps
+  qty: 1
+  total_RUB:
+  - 30000
+  - 60000
+- position: circulation
+  qty: 1
+  total_RUB:
+  - 41000
+  - 82000
+- position: pilot_acc
+  qty: 1
+  total_RUB:
+  - 39140
+  - 39140
+- position: pilot_block
+  qty: 1
+  total_RUB:
+  - 61230
+  - 61230
+- position: filters
+  qty: 1
+  total_RUB:
+  - 44000
+  - 88000
+- position: cooler
+  qty: 1
+  total_RUB:
+  - 45000
+  - 90000
+- position: main_cylinder
+  qty: 1
+  total_RUB: &id001
+  - 779610.7136489311
+  - 1098905.5989037561
+- position: shoe_cylinder
+  qty: 1
+  total_RUB:
+  - 60000
+  - 105000
+- position: gate_cylinder
+  qty: 1
+  total_RUB:
+  - 42000
+  - 75000
+- position: main_seals
+  qty: 1
+  total_RUB:
+  - 27000
+  - 54000
+- position: rapid_seals
+  qty: 2
+  total_RUB:
+  - 18000
+  - 36000
+- position: instrumentation
+  qty: 5
+  total_RUB:
+  - 41480
+  - 68500
+- position: plc
+  qty: 1
+  total_RUB:
+  - 43920
+  - 59353
+- position: starter
+  qty: 1
+  total_RUB:
+  - 43493
+  - 43493
+- position: oil
+  qty: 1
+  total_RUB:
+  - 35500
+  - 71000
+- position: rod_makeup
+  qty: 1
+  total_RUB:
+  - 64000
+  - 115000
+- position: bellhousing_and_coupling
+  qty: 1
+  total_RUB:
+  - 36600.0
+  - 73200.0
+- position: lines_and_fittings
+  qty: 1
+  total_RUB:
+  - 70000
+  - 118000
+- position: hmi
+  qty: 1
+  total_RUB:
+  - 32940
+  - 32940
+- position: cabinet_and_safety
+  qty: 1
+  total_RUB:
+  - 122060
+  - 242060
+- position: feed_drive_and_bearings
+  qty: 1
+  total_RUB:
+  - 60000
+  - 115000
+- position: cable_upgrade
+  qty: 1
+  total_RUB:
+  - 2941.9396874999998
+  - 4546.634062499999
+- position: network_upgrade
+  qty: 1
+  total_RUB:
+  - 3600.0
+  - 7200.0
+fabricated:
+- part: корпуса, бункер, ограждения и лотки
+  tree_items:
+  - periphery.feed
+  - periphery.guards
+  - periphery.outlet_and_reserve
+  steel: thin
+  cut_h: 26
+  weld_h: 21
+  wire_kg: 8
+  other_RUB:
+  - 12000
+  - 24000
+  finished_kg: 308.0
+  stock_kg: 354.2
+  cost_RUB:
+  - 108110.36
+  - 120110.36
+- part: баки и рама станции
+  tree_items:
+  - station.prefill_vessel
+  - station.vented_tank
+  - station.base
+  steel: thin
+  cut_h: 14
+  weld_h: 17
+  wire_kg: 5
+  other_RUB:
+  - 11000
+  - 22000
+  finished_kg: 168.90017282498323
+  stock_kg: 194.2351987487307
+  cost_RUB:
+  - 71145.65109864718
+  - 82145.65109864718
+- part: корпус предкамеры, каретка и тело шибера
+  tree_items:
+  - tooling.chamber_roof_shoe
+  - tooling.punch_and_carriage
+  - tooling.gate_and_drive
+  steel: plate
+  cut_h: 22
+  weld_h: 24
+  wire_kg: 12
+  other_RUB:
+  - 8000
+  - 16000
+  finished_kg: 579.0
+  stock_kg: 683.2199999999999
+  cost_RUB:
+  - 139736.13999999998
+  - 147736.13999999998
+contractor:
+- part: сопряжения корпуса оснастки, базы траверсы и тела шибера
+  mass_ref: tooling_base
+  hours: 74
+  rate: mill
+  method: 7–9 ч на каждую установочную операцию плюс расточка и контроль
+  mass_kg: 579.0
+  cost_RUB: 236800
+- part: компенсаторный блок, OR8, распределение и жёсткие линии
+  mass_ref: station.headers_filter_and_tubes
+  hours: 36
+  rate: mill
+  method: расточка коллектора, метрология и нарезание резьб
+  mass_kg: 118.0
+  cost_RUB: 115200
+- part: сборка гидравлики, промывка, опрессовка
+  mass_ref: station
+  hours: 54
+  rate: hydraulic
+  method: 2 человека по 27 ч, включая 4 ч опрессовки
+  mass_kg: 1101.4101728249832
+  cost_RUB: 135000
+- part: монтаж электрики и проверка блокировок
+  mass_ref: periphery.electrical
+  hours: 40
+  rate: install
+  method: комплектование шкафа, прозвонка и проверка сигналов
+  mass_kg: 75.0
+  cost_RUB: 72000
+- part: подготовка локальной наплавки на твёрдых упорах при ремонте
+  mass_ref: null
+  hours: 0
+  rate: heat
+  method: наплавка в первой сборке отсутствует, сменные рабочие поверхности из H450
+  mass_kg: 0
+  cost_RUB: 0
+extras:
+- part: местная доставка покупного
+  cost_RUB:
+  - 32000
+  - 60000
+  method: 'оценка: метод — 5–8 малых сборных партий с минимумом 5000–7500 ₽ или 500
+    кг по базовому тарифу; https://www.ts-tk.ru/uslugi/sbornye-gruzy'
+- part: пусковые расходники и заводские испытания
+  cost_RUB:
+  - 25000
+  - 55000
+  method: 'оценка: метод — 10–22 нормочаса подрядчика вместе с расходниками и контрольным
+    сырьём'
+- part: международная доставка, представитель и оформление комплектующих из КНР
+  cost_RUB:
+  - 50000
+  - 95000
+  method: 'оценка: метод — минимальная партия 100–180 кг × от 3 USD/кг × 82.838 ₽/USD.
+    Остаток диапазона — консолидация, оформление и налог на перевозку. Доставка по
+    РФ отдельно.'
+  source: component_freight
+frame_columns:
+  parts_kg:
+    rear_plate: 469.2070920701648
+    front_plate: 491.33086654091886
+    columns: 135.18015075144461
+    sleeves: 124.0226952209891
+    nuts_and_washers: 23.227682585174147
+    base_and_mounts: 176.41776
+  mass_kg: 1420.2764371686915
+  old_mass_kg: 1469.071068105549
+  front_saving_kg: 47.54814837492762
+  cutting_h: 14
+  welding_h: 6.92728125
+  filler_wire_kg: 0.9890999999999999
+  weld_deposit_kg: 0.8901899999999999
+  metal:
+  - part: rear_plate
+    finished_kg: 469.2070920701648
+    stock_kg: 553.6643686427944
+    cost_RUB: 52598.115021065474
+  - part: front_plate
+    finished_kg: 491.33086654091886
+    stock_kg: 598.4726942124224
+    cost_RUB: 56854.90595018013
+  - part: columns
+    finished_kg: 135.18015075144461
+    stock_kg: 162.21618090173354
+    cost_RUB: 23521.346230751362
+  - part: sleeves
+    finished_kg: 124.0226952209891
+    stock_kg: 148.82723426518692
+    cost_RUB: 21579.948968452103
+  - part: nuts_and_washers
+    finished_kg: 23.227682585174147
+    stock_kg: 27.873219102208974
+    cost_RUB: 4041.616769820301
+  - part: base_and_mounts
+    finished_kg: 176.41776
+    stock_kg: 208.17295679999998
+    cost_RUB: 19776.430895999998
+  shop_cost_RUB: 29565.270532
+  contractor:
+  - parts:
+    - rear_plate
+    work: Фрезерование баз, расточка кольца и отверстий
+    mass_kg: 469.2070920701648
+    labor_h: 23
+    cost_RUB: 73600
+  - parts:
+    - front_plate
+    work: Фрезерование баз, окно, отверстия и посадки
+    mass_kg: 491.33086654091886
+    labor_h: 22
+    cost_RUB: 70400
+  - parts:
+    - columns
+    work: Точение четырёх стержней и накатка восьми резьб М72×4 до ТО
+    mass_kg: 135.18015075144461
+    labor_h: 28
+    cost_RUB: 70000
+  - parts:
+    - columns
+    work: Закалка и отпуск 40Х
+    mass_kg: 135.18015075144461
+    labor_h: 8
+    cost_RUB: 24800
+  - parts:
+    - sleeves
+    - nuts_and_washers
+    work: Торцовка втулок, точение шайб и резьба гаек
+    mass_kg: 147.25037780616324
+    labor_h: 25
+    cost_RUB: 62500
+  - parts:
+    - columns
+    - sleeves
+    - nuts_and_washers
+    work: Контроль твёрдости, резьб и преднатяга
+    mass_kg: 282.4305285576079
+    labor_h: 9
+    cost_RUB: 20700
+  total_RUB: 529937.6343682694
+  total_RUB_kg: 373.12287981394337
+  note: Условие ресурса — накатанная М72×4 до ТО, подтверждение укладывается в маршрут
+    подрядчика.
+station:
+  heat_from_gates_kW: 17.43995340609278
+  design_heat_kW: 20.927944087311335
+  oil_flow_L_min: 60
+  water_flow_L_min: 37.55013891263996
+  oil_drop_K: 12.660583234913087
+  LMTD_K: 14.545477558141208
+  UA_min_kW_K: 1.4387938796549045
+  tank_kg: 61.827027199999996
+  support_kg: 45.3416
+  vented_tank_gross_L: 126.652608
+  vented_oil_L: 90
+  oil_thermal_expansion_L: 3.255
+  rod_sweep_L: 12.730381385830645
+  min_level_mm: 226.95385889306758
+  hot_min_headspace_mm: 60.703118726706364
+  assumed_level_geometry_ok: true
+  circulation_residence_s: 77.26961861416936
+  worst_suction_turnover_s: 17.49500798811382
+  pressurized_tank_oil_L: 65
+  pressurized_tank_gross_L: 85
+  pressurized_tank_gauge_bar: 0.6
+  other_oil_L: 37.03004855827746
+frame_and_station_delta:
+  rear_plate:
+    delta_kg: 0.0
+    delta_stock_kg: 0.0
+    delta_RUB: 0.0
+    rate_source: calc/T-1.9c/estimate.yaml#rates
+  columns:
+    delta_kg: 0.0
+    delta_stock_kg: 0.0
+    delta_RUB: 0.0
+    rate_source: calc/T-1.9c/estimate.yaml#rates
+drive_comparison:
+  motor_price_sources:
+  - motor_37_DN_2025
+  - motor_30_DN_2025
+  - motor_37_DN_2026
+  - motor_30_DN_2026
+  same_date_same_series_delta_RUB: 32064.55
+  newer_different_date_delta_RUB: 44459.85
+  ancillary_delta_RUB:
+  - 20472.9396875
+  - 35277.6340625
+  paired_total_drive_delta_RUB:
+  - 52537.4896875
+  - 67342.1840625
+baseline_subtotals:
+  purchased_RUB:
+  - 2886309.1804096103
+  - 4447027.500039435
+  fabricated_RUB:
+  - 318992.15109864715
+  - 349992.15109864715
+  contractor_RUB: 559000.0
+  extras_RUB:
+  - 107000.0
+  - 210000.0
+  frame_RUB: 529937.6343682694
+  wear_RUB: 166030.537
+changes_t19e:
+  frame.columns:
+    delta_kg: 12.962480209042631
+    delta_RUB: 2255.471556373418
+    new_kg: 148.14263096048725
+    source: Размеры T-1.9d, длина из stack.yaml
+  frame.sleeves:
+    delta_kg: 24.012904819383
+    delta_RUB: 2691.846630252834
+    new_kg: 148.03560004037212
+    source: Размеры T-1.9d, длина из stack.yaml
+  main_cylinder.barrel:
+    delta_kg: -14.981862665887974
+    delta_RUB: 0
+    new_kg: 131.24111695317913
+    source: Увеличена расточка при той же заготовке Ø345.
+  tooling.punch_and_carriage:
+    delta_kg: -166.596469344
+    delta_RUB: -18675.4642134624
+    new_kg: 28.403530655999987
+    source: Сплошное сечение эскиза 149,6×59,6, вычтен сменный торец из wear. Бюджет
+      сопряжения и работы T-1.9d сохранён.
+  tooling.rapid_cylinders:
+    delta_kg: -79.0
+    delta_RUB: -142000.0
+    new_kg: 0.0
+    source: Две наружные позиции заменены внутренним приводом.
+  main_cylinder.compression_neck:
+    delta_kg: 94.0944207988134
+    delta_RUB: 70172.42921899354
+    new_kg: 94.0944207988134
+    source: Добавлена цилиндрическая часть буксы; кольцо Ø345/440×70 включено в исходную
+      массу.
+  main_cylinder.rod_and_piston:
+    delta_kg: -29.20541699159606
+    delta_RUB: 53272.38170677574
+    new_kg: 107.79317429570355
+    source: Одна глухая расточка; стоимость удаляемой стружки не зачтена.
+  main_cylinder.nested_rapid:
+    delta_kg: 16.66604598305482
+    delta_RUB: 89299.89200105154
+    new_kg: 16.66604598305482
+    source: Толщина поршня 30 мм и втулки 25 мм. Заготовка и плановый подряд по ставкам
+      T-1.9d.
+  main_cylinder.two_heads:
+    delta_kg: -10.937635260283672
+    delta_RUB: 51200
+    new_kg: 196.23467519828517
+    source: Стружка отверстий в унаследованной заготовке. Квалификация новых отверстий
+      открыта.
+  station.prefill:
+    delta_kg: -13.7
+    delta_RUB: -67159.00200000001
+    new_kg: 12.3
+    source: Bell SVF-100-21C 12,3 кг, цена по FOB-аналогу Rongsui $321 × курс ЦБ.
+      НДС, логистика и цена Bell открыты.
+  station.headers_filter_and_tubes:
+    delta_kg: 42.98238314372027
+    delta_RUB: 43218.325150411045
+    new_kg: 160.98238314372026
+    source: Заготовка Huade и сверлёный блок 140×270×120 и кольцевая переходная обойма,
+      вычтены каналы PF. Старые трубные позиции в квоте.
+  station.metering_and_decompression:
+    delta_kg: 0
+    delta_RUB: 0
+    new_kg: 104.2
+    source: Декомпрессия Huade и распределение быстрого хода по базе сохранены.
+  station.plant_oil:
+    delta_kg: -0.2840225092106255
+    delta_RUB: 0
+    new_kg: 150.22597749078938
+    source: Наружные каналы против инвентаря T-2.10.
+  main_cylinder.oil:
+    delta_kg: 3.0855150990595104
+    delta_RUB: 0
+    new_kg: 19.641657344760894
+    source: Геометрическая заправка внутренних быстроходных полостей. Vcomp не добавляет
+      массы.
+known_delta_RUB: 84275.8800503957
+contract_t19e:
+- operation: Букса с удлинённой шейкой, расточка, опорные торцы, резьба кольца
+  process: turn
+  mass_kg: 94.0944207988134
+  hours: 16
+  cost_RUB: 40000
+- operation: Бурт, механическая обработка опорной плоскости и контроль
+  process: test
+  mass_kg: 32.18480188543291
+  hours: 6
+  cost_RUB: 13800
+- operation: Глухая расточка и хон Ø113,14×521 в подвижном штоке
+  process: mill
+  mass_kg: 107.79317429570355
+  hours: 16
+  cost_RUB: 51200
+- operation: Два глубоких сверления Ø24 по 591 мм и поперечные выходы
+  process: mill
+  mass_kg: 16.66604598305482
+  hours: 12
+  cost_RUB: 38400
+- operation: Шлифовка Ø70,71, посадки поршня, направляющая и уплотнения
+  process: turn
+  mass_kg: 16.66604598305482
+  hours: 10
+  cost_RUB: 25000
+- operation: ТО и стендовая проверка внутренних полостей
+  process: test
+  mass_kg: 16.66604598305482
+  hours: 10
+  cost_RUB: 23000
+- operation: 'Дно: напорные сверления, уплотнение и посадка неподвижного штока'
+  process: mill
+  mass_kg: 196.23467519828517
+  hours: 16
+  cost_RUB: 51200
+- operation: Компактный коллектор и напорная развилка PF
+  process: mill
+  mass_kg: 42.98238314372027
+  hours: 12
+  cost_RUB: 38400
+nested_cylinder_contract_h: 86.0
+nested_cylinder_lead_proxy_workdays: 31
+nested_cylinder_RUB: *id001
+scope_t19e: Эскизная смета от T-1.9d. Точная мехобработка подрядом. Котировки Bell,
+  и цилиндра открыты.

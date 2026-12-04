@@ -1,0 +1,185 @@
+datum: Внутренняя плоскость задней плиты; X к выдаче; Y и Z от оси ГЦ.
+fixed:
+  rear_plate_X_mm:
+  - -200
+  - 0
+  front_plate_X_mm:
+  - 561
+  - 716
+  main_gland_X_mm:
+  - -295
+  - -200
+  main_bottom_cover_X_mm:
+  - -876
+  - -781
+  main_bore_X_mm:
+  - -781
+  - -295
+  bore_mm: 265
+  barrel_OD_mm: 345
+  main_flange_OD_mm: 480
+  main_flange_X_mm:
+  - -250
+  - -200
+  main_flange_bolt_PCD_mm: 420
+  main_cap_OD_mm: 440
+  main_gland_OD_mm: 440
+  fast_axis_Y_mm:
+  - -280
+  - 280
+  fast_bore_mm: 80
+  fast_shell_OD_mm: 102
+  fast_rod_port_mm: 65
+  fast_shell_X_mm:
+  - -771
+  - -315
+  fast_nose_OD_mm: 76
+  fast_nose_X_mm:
+  - -315
+  - -200
+  chamber_X_mm:
+  - 241
+  - 536
+  gate_X_mm:
+  - 536
+  - 561
+  transverse_yoke_Z_mm:
+  - -159.0
+  - -105
+poses:
+  home:
+    travel_mm: 0
+    piston_rear_X_mm: -766
+    piston_front_X_mm: -701
+    rod_head_X_mm: -185
+    central_yoke_X_mm:
+    - -185
+    - -165
+    transverse_yoke_X_mm:
+    - 5
+    - 135
+    punch_face_X_mm: 241
+    fast_piston_X_mm:
+    - -761
+    - -721
+    fast_rod_end_X_mm: 40
+    yoke_front_gap_mm: 426
+    yoke_gate_gap_mm: 401
+    central_yoke_to_chamber_gap_mm: 406
+  press_end:
+    travel_mm: 226.3180105762088
+    piston_rear_X_mm: -539.6819894237913
+    piston_front_X_mm: -474.6819894237912
+    rod_head_X_mm: 41.31801057620879
+    central_yoke_X_mm:
+    - 41.31801057620879
+    - 61.31801057620879
+    transverse_yoke_X_mm:
+    - 231.3180105762088
+    - 361.3180105762088
+    punch_face_X_mm: 467.3180105762088
+    fast_piston_X_mm:
+    - -534.6819894237913
+    - -494.6819894237912
+    fast_rod_end_X_mm: 266.3180105762088
+    yoke_front_gap_mm: 199.6819894237912
+    yoke_gate_gap_mm: 174.6819894237912
+    central_yoke_to_chamber_gap_mm: 179.6819894237912
+  eject:
+    travel_mm: 371
+    piston_rear_X_mm: -395
+    piston_front_X_mm: -330
+    rod_head_X_mm: 186
+    central_yoke_X_mm:
+    - 186
+    - 206
+    transverse_yoke_X_mm:
+    - 376
+    - 506
+    punch_face_X_mm: 612
+    fast_piston_X_mm:
+    - -390
+    - -350
+    fast_rod_end_X_mm: 411
+    yoke_front_gap_mm: 55
+    yoke_gate_gap_mm: 30
+    central_yoke_to_chamber_gap_mm: 35
+  installed_end:
+    travel_mm: 396
+    piston_rear_X_mm: -370
+    piston_front_X_mm: -305
+    rod_head_X_mm: 211
+    central_yoke_X_mm:
+    - 211
+    - 231
+    transverse_yoke_X_mm:
+    - 401
+    - 531
+    punch_face_X_mm: 637
+    fast_piston_X_mm:
+    - -365
+    - -325
+    fast_rod_end_X_mm: 436
+    yoke_front_gap_mm: 30
+    yoke_gate_gap_mm: 5
+    central_yoke_to_chamber_gap_mm: 10
+clear_span_before_mm: 470
+clear_span_mm: 561
+column_extension_mm: 91
+sleeve_extension_mm: 91
+stack_shortfall_mm:
+  before: 236
+  after: 0
+main_rod_length_mm: 581
+fast_rod_length_mm: 801
+punch_length_mm: 406
+gaps_mm:
+  fast_shell_to_main_cap_radial: 9.0
+  fast_shell_to_main_cap_axial: 10
+  fast_shell_to_front_flange_axial: 65
+  fast_nose_to_flange_radial: 2.0
+  fast_port_to_flange_radial: 7.5
+  fast_piston_to_gland_at_limit: 10
+  main_piston_to_gland_at_limit: 10
+  transverse_yoke_to_chamber: 5
+  transverse_yoke_to_sleeves: 5
+sources:
+  plate_and_barrel: 'calc/T-1.9d/a2-0_base.yaml#frame, #cylinders.main_body'
+  stroke_and_fast_skeleton: 'design/layout.a20.yaml#strokes, #bodies.FastCylinder1'
+  chamber: calc/T-1.9d/params/params.a2-0_base.yaml#chamber; design/layout.a20.yaml#interfaces.I03
+  yoke: Эскиз T-1.9e. Зазоры по 5 мм от плиты, корпуса и втулок. Полноразмерное сечение
+    сводки в stack.yaml.
+  flange: Эскиз T-1.9e. PCD 420 под двенадцать M30 с поворотом 15° к болтам крышки.
+    Диаметр 480 по опорной шайбе и кромке.
+  collar: Эскиз T-1.9e. Торцевая силовая передача и U-образная связь быстрых ГЦ ниже
+    камеры.
+yoke_screen:
+  parts_volume_mm3:
+    transverse_bridge_mm3: 3931200.0
+    longitudinal_keel_mm3: 1060800
+    central_drop_mm3: 376800
+    rapid_lugs_mm3: 1274000
+    punch_mm3: 3441637.76
+  parts_mass_kg:
+    transverse_bridge_kg: 30.85992
+    longitudinal_keel_kg: 8.32728
+    central_drop_kg: 2.95788
+    rapid_lugs_kg: 10.0009
+    punch_kg: 27.016856415999996
+  proof_rapid_each_N: 158336.26974092558
+  transverse_beam_bending_MPa: 229.0202455161317
+  centre_keel_combined_MPa: 817.836501743686
+  centre_keel_to_bore_gap_mm: 6.925611707196737
+  centre_keel_eccentricity_mm: 131.0
+  full_bore_segment_screen:
+    area_mm2: 13698.41605129937
+    centroid_Z_mm: -133.5434203839802
+    combined_MPa: 400.70822438353355
+    yield_safety: 0.8859314044430882
+    added_steel_kg: 9.953256220459007
+  Rp_s355_MPa: 355
+  yield_safety_min: 0.43407209050111434
+  allowable_rapid_pair_force_N: 91639.14081145586
+  qualified: false
+  limitation: Осевая компоновка эскиза. Нижняя связь не проходит простую оценку прочности
+    от обоих быстрых ГЦ при 315 бар.

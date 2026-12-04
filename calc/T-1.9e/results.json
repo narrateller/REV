@@ -1,0 +1,2116 @@
+{
+  "metrics": {
+    "status": "STOP",
+    "stack_shortfall_mm": {
+      "before": 236,
+      "after": 0
+    },
+    "column_extension_mm": 91,
+    "max_common_volume_mm3": 0.0,
+    "force_N": 1737369.459774453,
+    "proof_pressure_MPa": 31.5,
+    "V_out_L": 3.0395373457349133,
+    "V_out_CAD_L": 3.0395372648466954,
+    "V_out_method_delta_pct": 2.661201647935485e-06,
+    "V_comp_L": 0.9647152837366944,
+    "cap_dead_L": 4.831571419840395,
+    "unload_s": 0.22032503749881857,
+    "unload_budget_s": 0.23,
+    "unload_budget_margin_ms": 9.674962501181438,
+    "unload_multiplier_margin_L": 17.314047603079022,
+    "unload_multiplier_dead_only_margin_L": 4.831571419840395,
+    "unload_multiplier_margin_ms": 75.14282169860665,
+    "orifice_mm": 8.65,
+    "power_setting_kW": 38.0,
+    "cycle_s_90": 5.89872477413212,
+    "cycle_s_160": 5.828945312536655,
+    "rms_kW": 30.989191357950094,
+    "peak_kW": 43.20608108108109,
+    "installed_kW": 41.068000000000005,
+    "rear_plate_deflection_ratio": 1.0,
+    "rear_plate_Pm_plus_Pb_ratio": 1.0,
+    "rapid_yield_screen": 1.6875183711933146,
+    "rapid_FKM_screen": 1.1143257701091218,
+    "pressure_cover_bolt_fatigue_screen": 0.9350831876721533,
+    "mass_kg": 4165.52056877184,
+    "mass_reserves_to_4000_kg": 116.54899422805426,
+    "remaining_to_4000_kg": 48.971574543785664,
+    "cost_RUB": 5498904.542741834,
+    "acceptance": {
+      "стек замкнут во всех позах (home, конец прессования, выдача, предел хода): звенья X с источниками, без пересечений траверса–передняя плита и быстрые цилиндры–крышка ГЦ; решение типовое для класса с URL": {
+        "value": "0 мм³, +91 мм",
+        "limit": "0 мм³, Δ ≤190 мм",
+        "pass": true
+      },
+      "крепление ГЦ: реакция сжатием или болты по VDI 2230 с запасом ≥ 1,0 при 10⁷; задняя плита по Roark против T-1.9d (КЭ при росте > 10 %)": {
+        "value": "0,0875 мм, nₛ 2,49, FKM 1,06",
+        "limit": "≤0,15 мм, ≥1,5 и ≥1,0",
+        "pass": true
+      },
+      "таблица сравнения с типовым решением класса и один выбор с URL; связь быстрого хода и траверса — статика ≥ 1,5 при 315 бар и FKM 10⁷": {
+        "value": "nₛ 1,69. Усталость болтов дна 0,94",
+        "limit": "≥1,5 при 315 бар, FKM 10⁷",
+        "pass": false
+      },
+      "клапан наполнения подобран по расходу с каталогом РФ или ШОС": {
+        "value": "1390/1600 л/мин, паспорт Bell открыт",
+        "limit": "Подбор и подтверждение для SVF",
+        "pass": false
+      },
+      "V_out двумя методами, Δ ≤ 2 %; V_comp учтена один раз; запас множителя 2,0 записан": {
+        "value": "3,040 л, Δ 0,000003 %, Vcomp один раз",
+        "limit": "Δ ≤2 %, запас 2,0 указан",
+        "pass": true
+      },
+      "G-PFACE, G-DOSE, G-CYCLE PASS на v7 при 90 и 160 кг/м³, цикл при 90 кг/м³ ≤ 5,95 с; порядок закрытия объём → шайба → уставка соблюдён и показан таблицей; C-PWR-01 v7 не нарушен": {
+        "value": "5,8987 / 5,8289 с",
+        "limit": "PASS 90/160, ≤5,95 с при 90, C-PWR-01 v7",
+        "pass": true
+      },
+      "масса ≤ 4300 кг (дерево масс) или STOP с числами; компенсация — с Δкг, Δ₽, проверкой; таблица резервов до 4000 кг по кг/₽ со сложностью": {
+        "value": "4165,5 кг, 13 кандидатов",
+        "limit": "≤4300 кг, ≥8 кандидатов",
+        "pass": true
+      },
+      "self_check: двойной прогон — те же results.json и гейты; report.md и metrics.json в UTF-8 через Python encoding='utf-8', 0 «??»": {
+        "value": "8/8 пар гейтов",
+        "limit": "Совпадение и UTF-8",
+        "pass": true
+      }
+    }
+  },
+  "cycle": {
+    "baseline": {
+      "cap_dead_L": 1.827318790368787,
+      "orifice_mm": 8.1,
+      "by_density": {
+        "90": {
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          },
+          "cycle_s": 5.924447430382681,
+          "average_kW": 27.227963460690276,
+          "rms_kW": 30.402720927043895,
+          "peak_kW": 42.141891891891895,
+          "installed_kW": 41.068000000000005,
+          "motor_kW": 37,
+          "reason": null,
+          "unload_min_s": 0.21151659272823373,
+          "unload_input_s": 0.23,
+          "unload_at_pressure_equivalent_L": 14.309794973607417,
+          "unload_decay_s": 0.14151659272823372,
+          "hp_dp_dt_bar_ms": 4.122945514752045,
+          "hp_flow_L_min": 500.57076120126465,
+          "hp_dp_dt_pass": true,
+          "hp_flow_pass": true,
+          "lp_pass": true,
+          "lp_checks": {
+            "topology": "open_tank",
+            "passed": true,
+            "checks": {
+              "diffuser_length_m": true,
+              "vented": true,
+              "diffuser_submergence_mm": true,
+              "BD_clearance_over_T0_max_mm": true
+            },
+            "failed_fields": [],
+            "geometry": {
+              "topology": "open_tank",
+              "diffuser_length_m": 0.05,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0,
+              "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+            },
+            "limits": {
+              "diffuser_length_m": 0.3,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0
+            }
+          },
+          "worst_density_cycle_s": 5.924447430382681,
+          "checks": {
+            "working_pressure_limit": true,
+            "relief_pressure_limit": true,
+            "motor_rating_limit": true,
+            "peak_rating_limit": true,
+            "cycle_model_inputs_qualified": true,
+            "pilot_x150_replay": true,
+            "decompression_hp_dp_dt": true,
+            "decompression_hp_flow": true,
+            "decompression_lp_column": true,
+            "installed_power_limit": true,
+            "model_feasible": true,
+            "cycle_time_limit": true,
+            "average_power_limit": true,
+            "peak_drive_power_limit": true,
+            "press_phase_present": true,
+            "press_configuration_valid": true,
+            "press_force_minimum": true,
+            "actuator_travel_limits": true,
+            "actuators_return_to_start": true,
+            "fill_routes_admissible": true,
+            "accumulator_pressure_covered": true,
+            "sequence_interlocks": true,
+            "pilot_pressure_available": true,
+            "integration_converged": true,
+            "rms_power_limit": true,
+            "pump_pressure_available": true,
+            "pump_continuous_pressure_covered": true
+          }
+        },
+        "160": {
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          },
+          "cycle_s": 5.844785156287001,
+          "average_kW": 27.227963460690276,
+          "rms_kW": 30.58685531488609,
+          "peak_kW": 42.141891891891895,
+          "installed_kW": 41.068000000000005,
+          "motor_kW": 37,
+          "reason": null,
+          "unload_min_s": 0.21151659272823373,
+          "unload_input_s": 0.23,
+          "unload_at_pressure_equivalent_L": 14.309794973607417,
+          "unload_decay_s": 0.14151659272823372,
+          "hp_dp_dt_bar_ms": 4.122945514752045,
+          "hp_flow_L_min": 500.57076120126465,
+          "hp_dp_dt_pass": true,
+          "hp_flow_pass": true,
+          "lp_pass": true,
+          "lp_checks": {
+            "topology": "open_tank",
+            "passed": true,
+            "checks": {
+              "diffuser_length_m": true,
+              "vented": true,
+              "diffuser_submergence_mm": true,
+              "BD_clearance_over_T0_max_mm": true
+            },
+            "failed_fields": [],
+            "geometry": {
+              "topology": "open_tank",
+              "diffuser_length_m": 0.05,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0,
+              "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+            },
+            "limits": {
+              "diffuser_length_m": 0.3,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0
+            }
+          },
+          "worst_density_cycle_s": 5.924447430382681,
+          "checks": {
+            "working_pressure_limit": true,
+            "relief_pressure_limit": true,
+            "motor_rating_limit": true,
+            "peak_rating_limit": true,
+            "cycle_model_inputs_qualified": true,
+            "pilot_x150_replay": true,
+            "decompression_hp_dp_dt": true,
+            "decompression_hp_flow": true,
+            "decompression_lp_column": true,
+            "installed_power_limit": true,
+            "model_feasible": true,
+            "cycle_time_limit": true,
+            "average_power_limit": true,
+            "peak_drive_power_limit": true,
+            "press_phase_present": true,
+            "press_configuration_valid": true,
+            "press_force_minimum": true,
+            "actuator_travel_limits": true,
+            "actuators_return_to_start": true,
+            "fill_routes_admissible": true,
+            "accumulator_pressure_covered": true,
+            "sequence_interlocks": true,
+            "pilot_pressure_available": true,
+            "integration_converged": true,
+            "rms_power_limit": true,
+            "pump_pressure_available": true,
+            "pump_continuous_pressure_covered": true
+          }
+        }
+      }
+    },
+    "volume": {
+      "cap_dead_L": 4.831571419840395,
+      "orifice_mm": 8.1,
+      "by_density": {
+        "90": {
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "FAIL"
+          },
+          "cycle_s": null,
+          "average_kW": null,
+          "rms_kW": null,
+          "peak_kW": null,
+          "installed_kW": 41.068000000000005,
+          "motor_kW": 37,
+          "reason": "unload_below_physical_minimum",
+          "unload_min_s": 0.24120399498288844,
+          "unload_input_s": 0.23,
+          "unload_at_pressure_equivalent_L": 17.314047603079022,
+          "unload_decay_s": 0.17120399498288844,
+          "hp_dp_dt_bar_ms": 3.4092519508457184,
+          "hp_flow_L_min": 500.5054093672092,
+          "hp_dp_dt_pass": true,
+          "hp_flow_pass": true,
+          "lp_pass": true,
+          "lp_checks": {
+            "topology": "open_tank",
+            "passed": true,
+            "checks": {
+              "diffuser_length_m": true,
+              "vented": true,
+              "diffuser_submergence_mm": true,
+              "BD_clearance_over_T0_max_mm": true
+            },
+            "failed_fields": [],
+            "geometry": {
+              "topology": "open_tank",
+              "diffuser_length_m": 0.05,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0,
+              "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+            },
+            "limits": {
+              "diffuser_length_m": 0.3,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0
+            }
+          },
+          "worst_density_cycle_s": null,
+          "checks": {
+            "working_pressure_limit": true,
+            "relief_pressure_limit": true,
+            "motor_rating_limit": true,
+            "peak_rating_limit": true,
+            "cycle_model_inputs_qualified": false,
+            "pilot_x150_replay": false,
+            "decompression_hp_dp_dt": true,
+            "decompression_hp_flow": true,
+            "decompression_lp_column": true,
+            "installed_power_limit": true
+          }
+        },
+        "160": {
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "FAIL"
+          },
+          "cycle_s": null,
+          "average_kW": null,
+          "rms_kW": null,
+          "peak_kW": null,
+          "installed_kW": 41.068000000000005,
+          "motor_kW": 37,
+          "reason": "unload_below_physical_minimum",
+          "unload_min_s": 0.24120399498288844,
+          "unload_input_s": 0.23,
+          "unload_at_pressure_equivalent_L": 17.314047603079022,
+          "unload_decay_s": 0.17120399498288844,
+          "hp_dp_dt_bar_ms": 3.4092519508457184,
+          "hp_flow_L_min": 500.5054093672092,
+          "hp_dp_dt_pass": true,
+          "hp_flow_pass": true,
+          "lp_pass": true,
+          "lp_checks": {
+            "topology": "open_tank",
+            "passed": true,
+            "checks": {
+              "diffuser_length_m": true,
+              "vented": true,
+              "diffuser_submergence_mm": true,
+              "BD_clearance_over_T0_max_mm": true
+            },
+            "failed_fields": [],
+            "geometry": {
+              "topology": "open_tank",
+              "diffuser_length_m": 0.05,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0,
+              "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+            },
+            "limits": {
+              "diffuser_length_m": 0.3,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0
+            }
+          },
+          "worst_density_cycle_s": null,
+          "checks": {
+            "working_pressure_limit": true,
+            "relief_pressure_limit": true,
+            "motor_rating_limit": true,
+            "peak_rating_limit": true,
+            "cycle_model_inputs_qualified": false,
+            "pilot_x150_replay": false,
+            "decompression_hp_dp_dt": true,
+            "decompression_hp_flow": true,
+            "decompression_lp_column": true,
+            "installed_power_limit": true
+          }
+        }
+      }
+    },
+    "orifice": {
+      "cap_dead_L": 4.831571419840395,
+      "orifice_mm": 8.65,
+      "by_density": {
+        "90": {
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          },
+          "cycle_s": 5.977884930383848,
+          "average_kW": 27.343744399108697,
+          "rms_kW": 30.501665634314516,
+          "peak_kW": 42.141891891891895,
+          "installed_kW": 41.068000000000005,
+          "motor_kW": 37,
+          "reason": null,
+          "unload_min_s": 0.2203109517292184,
+          "unload_input_s": 0.23,
+          "unload_at_pressure_equivalent_L": 17.314047603079022,
+          "unload_decay_s": 0.1503109517292184,
+          "hp_dp_dt_bar_ms": 3.8756601644754785,
+          "hp_flow_L_min": 570.2638728101098,
+          "hp_dp_dt_pass": true,
+          "hp_flow_pass": true,
+          "lp_pass": true,
+          "lp_checks": {
+            "topology": "open_tank",
+            "passed": true,
+            "checks": {
+              "diffuser_length_m": true,
+              "vented": true,
+              "diffuser_submergence_mm": true,
+              "BD_clearance_over_T0_max_mm": true
+            },
+            "failed_fields": [],
+            "geometry": {
+              "topology": "open_tank",
+              "diffuser_length_m": 0.05,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0,
+              "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+            },
+            "limits": {
+              "diffuser_length_m": 0.3,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0
+            }
+          },
+          "worst_density_cycle_s": 5.977884930383848,
+          "checks": {
+            "working_pressure_limit": true,
+            "relief_pressure_limit": true,
+            "motor_rating_limit": true,
+            "peak_rating_limit": true,
+            "cycle_model_inputs_qualified": true,
+            "pilot_x150_replay": true,
+            "decompression_hp_dp_dt": true,
+            "decompression_hp_flow": true,
+            "decompression_lp_column": true,
+            "installed_power_limit": true,
+            "model_feasible": true,
+            "cycle_time_limit": true,
+            "average_power_limit": true,
+            "peak_drive_power_limit": true,
+            "press_phase_present": true,
+            "press_configuration_valid": true,
+            "press_force_minimum": true,
+            "actuator_travel_limits": true,
+            "actuators_return_to_start": true,
+            "fill_routes_admissible": true,
+            "accumulator_pressure_covered": true,
+            "sequence_interlocks": true,
+            "pilot_pressure_available": true,
+            "integration_converged": true,
+            "rms_power_limit": true,
+            "pump_pressure_available": true,
+            "pump_continuous_pressure_covered": true
+          }
+        },
+        "160": {
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          },
+          "cycle_s": 5.898222656288167,
+          "average_kW": 27.343744399108697,
+          "rms_kW": 30.647594125182682,
+          "peak_kW": 42.141891891891895,
+          "installed_kW": 41.068000000000005,
+          "motor_kW": 37,
+          "reason": null,
+          "unload_min_s": 0.2203109517292184,
+          "unload_input_s": 0.23,
+          "unload_at_pressure_equivalent_L": 17.314047603079022,
+          "unload_decay_s": 0.1503109517292184,
+          "hp_dp_dt_bar_ms": 3.8756601644754785,
+          "hp_flow_L_min": 570.2638728101098,
+          "hp_dp_dt_pass": true,
+          "hp_flow_pass": true,
+          "lp_pass": true,
+          "lp_checks": {
+            "topology": "open_tank",
+            "passed": true,
+            "checks": {
+              "diffuser_length_m": true,
+              "vented": true,
+              "diffuser_submergence_mm": true,
+              "BD_clearance_over_T0_max_mm": true
+            },
+            "failed_fields": [],
+            "geometry": {
+              "topology": "open_tank",
+              "diffuser_length_m": 0.05,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0,
+              "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+            },
+            "limits": {
+              "diffuser_length_m": 0.3,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0
+            }
+          },
+          "worst_density_cycle_s": 5.977884930383848,
+          "checks": {
+            "working_pressure_limit": true,
+            "relief_pressure_limit": true,
+            "motor_rating_limit": true,
+            "peak_rating_limit": true,
+            "cycle_model_inputs_qualified": true,
+            "pilot_x150_replay": true,
+            "decompression_hp_dp_dt": true,
+            "decompression_hp_flow": true,
+            "decompression_lp_column": true,
+            "installed_power_limit": true,
+            "model_feasible": true,
+            "cycle_time_limit": true,
+            "average_power_limit": true,
+            "peak_drive_power_limit": true,
+            "press_phase_present": true,
+            "press_configuration_valid": true,
+            "press_force_minimum": true,
+            "actuator_travel_limits": true,
+            "actuators_return_to_start": true,
+            "fill_routes_admissible": true,
+            "accumulator_pressure_covered": true,
+            "sequence_interlocks": true,
+            "pilot_pressure_available": true,
+            "integration_converged": true,
+            "rms_power_limit": true,
+            "pump_pressure_available": true,
+            "pump_continuous_pressure_covered": true
+          }
+        }
+      }
+    },
+    "setting": {
+      "cap_dead_L": 4.831571419840395,
+      "orifice_mm": 8.65,
+      "by_density": {
+        "90": {
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          },
+          "cycle_s": 5.89872477413212,
+          "average_kW": 27.494436877961732,
+          "rms_kW": 30.788810299477014,
+          "peak_kW": 43.20608108108109,
+          "installed_kW": 41.068000000000005,
+          "motor_kW": 37,
+          "reason": null,
+          "unload_min_s": 0.22032503749881857,
+          "unload_input_s": 0.23,
+          "unload_at_pressure_equivalent_L": 17.314047603079022,
+          "unload_decay_s": 0.15032503749881856,
+          "hp_dp_dt_bar_ms": 3.876016331187934,
+          "hp_flow_L_min": 570.3155256231353,
+          "hp_dp_dt_pass": true,
+          "hp_flow_pass": true,
+          "lp_pass": true,
+          "lp_checks": {
+            "topology": "open_tank",
+            "passed": true,
+            "checks": {
+              "diffuser_length_m": true,
+              "vented": true,
+              "diffuser_submergence_mm": true,
+              "BD_clearance_over_T0_max_mm": true
+            },
+            "failed_fields": [],
+            "geometry": {
+              "topology": "open_tank",
+              "diffuser_length_m": 0.05,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0,
+              "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+            },
+            "limits": {
+              "diffuser_length_m": 0.3,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0
+            }
+          },
+          "worst_density_cycle_s": 5.89872477413212,
+          "checks": {
+            "working_pressure_limit": true,
+            "relief_pressure_limit": true,
+            "motor_rating_limit": true,
+            "peak_rating_limit": true,
+            "cycle_model_inputs_qualified": true,
+            "pilot_x150_replay": true,
+            "decompression_hp_dp_dt": true,
+            "decompression_hp_flow": true,
+            "decompression_lp_column": true,
+            "installed_power_limit": true,
+            "model_feasible": true,
+            "cycle_time_limit": true,
+            "average_power_limit": true,
+            "peak_drive_power_limit": true,
+            "press_phase_present": true,
+            "press_configuration_valid": true,
+            "press_force_minimum": true,
+            "actuator_travel_limits": true,
+            "actuators_return_to_start": true,
+            "fill_routes_admissible": true,
+            "accumulator_pressure_covered": true,
+            "sequence_interlocks": true,
+            "pilot_pressure_available": true,
+            "integration_converged": true,
+            "rms_power_limit": true,
+            "pump_pressure_available": true,
+            "pump_continuous_pressure_covered": true
+          }
+        },
+        "160": {
+          "gates": {
+            "G-PFACE": "PASS",
+            "G-DOSE": "PASS",
+            "G-CYCLE": "PASS"
+          },
+          "cycle_s": 5.828945312536655,
+          "average_kW": 27.494436877961732,
+          "rms_kW": 30.989191357950094,
+          "peak_kW": 43.20608108108109,
+          "installed_kW": 41.068000000000005,
+          "motor_kW": 37,
+          "reason": null,
+          "unload_min_s": 0.22032503749881857,
+          "unload_input_s": 0.23,
+          "unload_at_pressure_equivalent_L": 17.314047603079022,
+          "unload_decay_s": 0.15032503749881856,
+          "hp_dp_dt_bar_ms": 3.876016331187934,
+          "hp_flow_L_min": 570.3155256231353,
+          "hp_dp_dt_pass": true,
+          "hp_flow_pass": true,
+          "lp_pass": true,
+          "lp_checks": {
+            "topology": "open_tank",
+            "passed": true,
+            "checks": {
+              "diffuser_length_m": true,
+              "vented": true,
+              "diffuser_submergence_mm": true,
+              "BD_clearance_over_T0_max_mm": true
+            },
+            "failed_fields": [],
+            "geometry": {
+              "topology": "open_tank",
+              "diffuser_length_m": 0.05,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0,
+              "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+            },
+            "limits": {
+              "diffuser_length_m": 0.3,
+              "vented": true,
+              "diffuser_submergence_mm": 10.0,
+              "BD_clearance_over_T0_max_mm": 300.0
+            }
+          },
+          "worst_density_cycle_s": 5.89872477413212,
+          "checks": {
+            "working_pressure_limit": true,
+            "relief_pressure_limit": true,
+            "motor_rating_limit": true,
+            "peak_rating_limit": true,
+            "cycle_model_inputs_qualified": true,
+            "pilot_x150_replay": true,
+            "decompression_hp_dp_dt": true,
+            "decompression_hp_flow": true,
+            "decompression_lp_column": true,
+            "installed_power_limit": true,
+            "model_feasible": true,
+            "cycle_time_limit": true,
+            "average_power_limit": true,
+            "peak_drive_power_limit": true,
+            "press_phase_present": true,
+            "press_configuration_valid": true,
+            "press_force_minimum": true,
+            "actuator_travel_limits": true,
+            "actuators_return_to_start": true,
+            "fill_routes_admissible": true,
+            "accumulator_pressure_covered": true,
+            "sequence_interlocks": true,
+            "pilot_pressure_available": true,
+            "integration_converged": true,
+            "rms_power_limit": true,
+            "pump_pressure_available": true,
+            "pump_continuous_pressure_covered": true
+          }
+        }
+      }
+    }
+  },
+  "decompression": {
+    "90": {
+      "source": "gates.t19e.volume.90.json",
+      "two": {
+        "cap_volume_L": 17.314047603079022,
+        "compliance_mL_bar": 2.473435371868432,
+        "conductance": 1.7387868825175653e-06,
+        "conductance_with_second_stage": null,
+        "p_start_bar": 298.88618737641707,
+        "discharge_backpressure_bar": 0.2,
+        "release_guard_bar": 3.0,
+        "eject_entry_bar": 0.5341388,
+        "t_to_release_guard_s": 0.14043178196505307,
+        "t_to_eject_entry_s": 0.15028564339721331,
+        "Q_peak_L_min": 570.1710666249913,
+        "rated_element_flows": [
+          {
+            "element": "path[0]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": 1100,
+            "exceeds_Q_max": false
+          },
+          {
+            "element": "path[1]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": null,
+            "exceeds_Q_max": null
+          },
+          {
+            "element": "path[3]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": null,
+            "exceeds_Q_max": null
+          }
+        ],
+        "max_dp_dt_bar_ms": 3.8419645884008173
+      },
+      "one": {
+        "cap_volume_L": 17.314047603079022,
+        "compliance_mL_bar": 1.236717685934216,
+        "conductance": 1.7387868825175653e-06,
+        "conductance_with_second_stage": null,
+        "p_start_bar": 298.88618737641707,
+        "discharge_backpressure_bar": 0.2,
+        "release_guard_bar": 3.0,
+        "eject_entry_bar": 0.5341388,
+        "t_to_release_guard_s": 0.07021589098252654,
+        "t_to_eject_entry_s": 0.07514282169860666,
+        "Q_peak_L_min": 570.1710666249913,
+        "rated_element_flows": [
+          {
+            "element": "path[0]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": 1100,
+            "exceeds_Q_max": false
+          },
+          {
+            "element": "path[1]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": null,
+            "exceeds_Q_max": null
+          },
+          {
+            "element": "path[3]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": null,
+            "exceeds_Q_max": null
+          }
+        ],
+        "max_dp_dt_bar_ms": 7.683929176801635
+      },
+      "hp": {
+        "dp_dt_bar_ms": 3.875020230069086,
+        "Q_L_min_by_element": {
+          "MD": 575.0767262254554,
+          "D1": 575.0767262254554,
+          "OR8": 571.8393138187026,
+          "diffuser": 571.8393138187026
+        },
+        "gate_window_ms": 1.0,
+        "dp_dt_limit_bar_ms": 4.4,
+        "Q_max_L_min_by_element": {
+          "MD": 1100
+        },
+        "windows_ms": {
+          "0.5": {
+            "dp_dt_bar_ms": 3.909851658778712,
+            "Q_L_min_by_element": {
+              "MD": 580.2459234947775,
+              "D1": 580.2459234947775,
+              "OR8": 573.7280407546584,
+              "diffuser": 573.7280407546584
+            }
+          },
+          "1.0": {
+            "dp_dt_bar_ms": 3.875020230069086,
+            "Q_L_min_by_element": {
+              "MD": 575.0767262254554,
+              "D1": 575.0767262254554,
+              "OR8": 571.8393138187026,
+              "diffuser": 571.8393138187026
+            }
+          },
+          "2.0": {
+            "dp_dt_bar_ms": 3.8482557894166187,
+            "Q_L_min_by_element": {
+              "MD": 571.1047193724023,
+              "D1": 571.1047193724023,
+              "OR8": 569.507361312981,
+              "diffuser": 569.507361312981
+            }
+          }
+        },
+        "instantaneous": {
+          "dp_dt_bar_ms": 6.850733440721785,
+          "Q_L_min_by_element": {
+            "MD": 1016.6907849313912,
+            "D1": 1016.6907849313912,
+            "OR8": 685.6911916792474,
+            "diffuser": 685.6911916792474
+          }
+        },
+        "charge_step_bar": 0.059675082165535596,
+        "convergence_fraction": 0.0008686715326551476,
+        "convergence_limit_fraction": 0.005,
+        "dp_dt_pass": true,
+        "flow_pass": true
+      },
+      "lp": {
+        "topology": "open_tank",
+        "passed": true,
+        "checks": {
+          "diffuser_length_m": true,
+          "vented": true,
+          "diffuser_submergence_mm": true,
+          "BD_clearance_over_T0_max_mm": true
+        },
+        "failed_fields": [],
+        "geometry": {
+          "topology": "open_tank",
+          "diffuser_length_m": 0.05,
+          "vented": true,
+          "diffuser_submergence_mm": 10.0,
+          "BD_clearance_over_T0_max_mm": 300.0,
+          "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+        },
+        "limits": {
+          "diffuser_length_m": 0.3,
+          "vented": true,
+          "diffuser_submergence_mm": 10.0,
+          "BD_clearance_over_T0_max_mm": 300.0
+        }
+      },
+      "physical_min_unload_s": 0.22028564339721332,
+      "unload_budget_s": 0.23,
+      "added_equivalent_L": 17.314047603079022,
+      "added_decay_ms": 75.14282169860665
+    },
+    "160": {
+      "source": "gates.t19e.volume.160.json",
+      "two": {
+        "cap_volume_L": 17.314047603079022,
+        "compliance_mL_bar": 2.473435371868432,
+        "conductance": 1.7387868825175653e-06,
+        "conductance_with_second_stage": null,
+        "p_start_bar": 298.88618737641707,
+        "discharge_backpressure_bar": 0.2,
+        "release_guard_bar": 3.0,
+        "eject_entry_bar": 0.5341388,
+        "t_to_release_guard_s": 0.14043178196505307,
+        "t_to_eject_entry_s": 0.15028564339721331,
+        "Q_peak_L_min": 570.1710666249913,
+        "rated_element_flows": [
+          {
+            "element": "path[0]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": 1100,
+            "exceeds_Q_max": false
+          },
+          {
+            "element": "path[1]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": null,
+            "exceeds_Q_max": null
+          },
+          {
+            "element": "path[3]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": null,
+            "exceeds_Q_max": null
+          }
+        ],
+        "max_dp_dt_bar_ms": 3.8419645884008173
+      },
+      "one": {
+        "cap_volume_L": 17.314047603079022,
+        "compliance_mL_bar": 1.236717685934216,
+        "conductance": 1.7387868825175653e-06,
+        "conductance_with_second_stage": null,
+        "p_start_bar": 298.88618737641707,
+        "discharge_backpressure_bar": 0.2,
+        "release_guard_bar": 3.0,
+        "eject_entry_bar": 0.5341388,
+        "t_to_release_guard_s": 0.07021589098252654,
+        "t_to_eject_entry_s": 0.07514282169860666,
+        "Q_peak_L_min": 570.1710666249913,
+        "rated_element_flows": [
+          {
+            "element": "path[0]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": 1100,
+            "exceeds_Q_max": false
+          },
+          {
+            "element": "path[1]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": null,
+            "exceeds_Q_max": null
+          },
+          {
+            "element": "path[3]",
+            "Q_peak_L_min": 570.1710666249913,
+            "Q_max_L_min": null,
+            "exceeds_Q_max": null
+          }
+        ],
+        "max_dp_dt_bar_ms": 7.683929176801635
+      },
+      "hp": {
+        "dp_dt_bar_ms": 3.875020230069086,
+        "Q_L_min_by_element": {
+          "MD": 575.0767262254554,
+          "D1": 575.0767262254554,
+          "OR8": 571.8393138187026,
+          "diffuser": 571.8393138187026
+        },
+        "gate_window_ms": 1.0,
+        "dp_dt_limit_bar_ms": 4.4,
+        "Q_max_L_min_by_element": {
+          "MD": 1100
+        },
+        "windows_ms": {
+          "0.5": {
+            "dp_dt_bar_ms": 3.909851658778712,
+            "Q_L_min_by_element": {
+              "MD": 580.2459234947775,
+              "D1": 580.2459234947775,
+              "OR8": 573.7280407546584,
+              "diffuser": 573.7280407546584
+            }
+          },
+          "1.0": {
+            "dp_dt_bar_ms": 3.875020230069086,
+            "Q_L_min_by_element": {
+              "MD": 575.0767262254554,
+              "D1": 575.0767262254554,
+              "OR8": 571.8393138187026,
+              "diffuser": 571.8393138187026
+            }
+          },
+          "2.0": {
+            "dp_dt_bar_ms": 3.8482557894166187,
+            "Q_L_min_by_element": {
+              "MD": 571.1047193724023,
+              "D1": 571.1047193724023,
+              "OR8": 569.507361312981,
+              "diffuser": 569.507361312981
+            }
+          }
+        },
+        "instantaneous": {
+          "dp_dt_bar_ms": 6.850733440721785,
+          "Q_L_min_by_element": {
+            "MD": 1016.6907849313912,
+            "D1": 1016.6907849313912,
+            "OR8": 685.6911916792474,
+            "diffuser": 685.6911916792474
+          }
+        },
+        "charge_step_bar": 0.059675082165535596,
+        "convergence_fraction": 0.0008686715326551476,
+        "convergence_limit_fraction": 0.005,
+        "dp_dt_pass": true,
+        "flow_pass": true
+      },
+      "lp": {
+        "topology": "open_tank",
+        "passed": true,
+        "checks": {
+          "diffuser_length_m": true,
+          "vented": true,
+          "diffuser_submergence_mm": true,
+          "BD_clearance_over_T0_max_mm": true
+        },
+        "failed_fields": [],
+        "geometry": {
+          "topology": "open_tank",
+          "diffuser_length_m": 0.05,
+          "vented": true,
+          "diffuser_submergence_mm": 10.0,
+          "BD_clearance_over_T0_max_mm": 300.0,
+          "source": "design/hydraulics/T-2.9g_circuit.yaml:elements.BD/DFBD and requirements.T-2.3"
+        },
+        "limits": {
+          "diffuser_length_m": 0.3,
+          "vented": true,
+          "diffuser_submergence_mm": 10.0,
+          "BD_clearance_over_T0_max_mm": 300.0
+        }
+      },
+      "physical_min_unload_s": 0.22028564339721332,
+      "unload_budget_s": 0.23,
+      "added_equivalent_L": 17.314047603079022,
+      "added_decay_ms": 75.14282169860665
+    }
+  },
+  "plate": {
+    "old": {
+      "load_radii_mm": [
+        175,
+        220
+      ],
+      "support_radius_mm": 325.2691193458119,
+      "maximum_deflection_mm": 0.06901043074900208,
+      "Pm_plus_Pb_MPa": 50.496604731266316,
+      "bending_plus_average_shear_radius_mm": 175.0,
+      "at_200_mm_MPa": 42.49754303993743
+    },
+    "new": {
+      "load_radii_mm": [
+        175,
+        220
+      ],
+      "support_radius_mm": 325.2691193458119,
+      "maximum_deflection_mm": 0.06901043074900208,
+      "Pm_plus_Pb_MPa": 50.496604731266316,
+      "bending_plus_average_shear_radius_mm": 175.0,
+      "at_200_mm_MPa": 42.49754303993743
+    },
+    "deflection_ratio": 1.0,
+    "Pm_plus_Pb_ratio": 1.0,
+    "fea_required": false,
+    "scaled_rear_deflection_mm": 0.08752064858272174,
+    "scaled_rear_Pm_plus_Pb_MPa": 106.3,
+    "scaled_yield_safety": 2.4929444967074317,
+    "inherited_FKM_min": 1.06,
+    "mount": {
+      "reaction": "сжатие в опорной паре бурт — передний торец задней плиты",
+      "reverse_reaction": "сжатие в опорной паре фланец буксы — задний торец задней плиты",
+      "flange_bolts_count": 0,
+      "vdi2230_mounting_bolts": "не применимо: прижим резьбовым кольцом, две ответные опорные плоскости",
+      "neck_thread_major_mm": 345,
+      "neck_thread_root_mm": 335,
+      "neck_ID_mm": 250,
+      "pitch_mm": 8,
+      "engagement_mm": 64,
+      "preload_N": 250000,
+      "torque_estimate_Nm": 12177.709999999997,
+      "p_bearing_MPa": 37.824534057829915,
+      "p_G_MPa": 490,
+      "reverse_N": 192972.32874675305,
+      "neck_root_vm_MPa": 310.0276523843164,
+      "neck_yield_safety": 2.096587175373141,
+      "neck_FKM_screen": 1.0380272987934076,
+      "collar_pressure_nominal_MPa": 31.112341772151897,
+      "qualification": "Эскизный расчёт корня. Форму резьбы, заход, монтажный ключ и фактическую долю нагрузки первого витка подтвердить. Исходный напорный крепёж крышек ГЦ отдельный."
+    },
+    "reverse_N": 192972.32874675305,
+    "limitation": "Пятно, порты и плита T-1.9d сохранены. Перепроверить распределение контакта при деталировке резьбового бурта."
+  },
+  "geometry": {
+    "freecad_version": "1.1.4",
+    "volume": {
+      "V_out_L": 3.0395372648466954,
+      "analytical_L": 3.0395373457349133,
+      "method_delta_pct": 2.661201647935485e-06,
+      "method": "CAD-стержни с объединением пересечений прямых сверлений и полости PF_B.",
+      "limit": "Совпадение объёмов геометрии. Развилка PF и полость клапана требуют чертежа и обмера."
+    },
+    "common_volume_mm3": {
+      "home": {
+        "rod_front": 0.0,
+        "rod_chamber": 0.0,
+        "rod_rear": 0.0,
+        "rod_neck": 0.0,
+        "punch_collar": 0.0,
+        "punch_gate": 0.0,
+        "punch_chamber": 0.0,
+        "punch_front": 0.0,
+        "fast_piston_cap": 0.0,
+        "fast_piston_inner_gland": 0.0,
+        "fast_piston_rod": 0.0,
+        "main_piston_cap": 0.0,
+        "main_piston_gland": 0.0,
+        "neck_rear": 0.0
+      },
+      "press_end": {
+        "rod_front": 0.0,
+        "rod_chamber": 0.0,
+        "rod_rear": 0.0,
+        "rod_neck": 0.0,
+        "punch_collar": 0.0,
+        "punch_gate": 0.0,
+        "punch_chamber": 0.0,
+        "punch_front": 0.0,
+        "fast_piston_cap": 0.0,
+        "fast_piston_inner_gland": 0.0,
+        "fast_piston_rod": 0.0,
+        "main_piston_cap": 0.0,
+        "main_piston_gland": 0.0,
+        "neck_rear": 0.0
+      },
+      "eject": {
+        "rod_front": 0.0,
+        "rod_chamber": 0.0,
+        "rod_rear": 0.0,
+        "rod_neck": 0.0,
+        "punch_collar": 0.0,
+        "punch_gate": 0.0,
+        "punch_chamber": 0.0,
+        "punch_front": 0.0,
+        "fast_piston_cap": 0.0,
+        "fast_piston_inner_gland": 0.0,
+        "fast_piston_rod": 0.0,
+        "main_piston_cap": 0.0,
+        "main_piston_gland": 0.0,
+        "neck_rear": 0.0
+      },
+      "installed_end": {
+        "rod_front": 0.0,
+        "rod_chamber": 0.0,
+        "rod_rear": 0.0,
+        "rod_neck": 0.0,
+        "punch_collar": 0.0,
+        "punch_gate": 0.0,
+        "punch_chamber": 0.0,
+        "punch_front": 0.0,
+        "fast_piston_cap": 0.0,
+        "fast_piston_inner_gland": 0.0,
+        "fast_piston_rod": 0.0,
+        "main_piston_cap": 0.0,
+        "main_piston_gland": 0.0,
+        "neck_rear": 0.0
+      }
+    }
+  },
+  "volume": {
+    "V_out_L": 3.0395373457349133,
+    "V_comp_L": 0.9647152837366944,
+    "cap_dead_L": 4.831571419840395,
+    "cylinder_dead_L": 0.8273187903687869,
+    "nested_dead_L": {
+      "advance": 0.4021238596594936,
+      "return_chamber": 2.609721017337042,
+      "stem_feeds": 0.5347242023822114
+    },
+    "fixed_dead_L": 0.8273187903687869,
+    "parts": {
+      "P0": {
+        "length_mm": 50.0,
+        "gross_L": 0.09817477042468103,
+        "intersection_correction_L": 0,
+        "analytical_L": 0.09817477042468103
+      },
+      "HP": {
+        "length_mm": 70.0,
+        "gross_L": 0.13744467859455348,
+        "intersection_correction_L": 0.020833333333333332,
+        "analytical_L": 0.11661134526122015
+      },
+      "MH": {
+        "length_mm": 60.0,
+        "gross_L": 0.07539822368615504,
+        "intersection_correction_L": 0,
+        "analytical_L": 0.07539822368615504
+      },
+      "MA": {
+        "length_mm": 105.0,
+        "gross_L": 0.1319468914507713,
+        "intersection_correction_L": 0.010666666666666666,
+        "analytical_L": 0.12128022478410462
+      },
+      "MD_A": {
+        "length_mm": 207.0,
+        "gross_L": 0.2601238717172349,
+        "intersection_correction_L": 0.010666666666666666,
+        "analytical_L": 0.24945720505056823
+      },
+      "PF_B": {
+        "length_mm": 575.0,
+        "gross_L": 2.679621453879414,
+        "intersection_correction_L": 0.3010058773512299,
+        "analytical_L": 2.3786155765281842
+      }
+    },
+    "channels": [
+      {
+        "element": "P0",
+        "A_mm": [
+          -155,
+          54,
+          -220
+        ],
+        "B_mm": [
+          -105,
+          54,
+          -220
+        ],
+        "diameter_mm": 50
+      },
+      {
+        "element": "HP",
+        "A_mm": [
+          -105,
+          54,
+          -220
+        ],
+        "B_mm": [
+          -105,
+          54,
+          -150
+        ],
+        "diameter_mm": 50
+      },
+      {
+        "element": "MH",
+        "A_mm": [
+          -105,
+          54,
+          -150
+        ],
+        "B_mm": [
+          -105,
+          54,
+          -90
+        ],
+        "diameter_mm": 40
+      },
+      {
+        "element": "MA",
+        "A_mm": [
+          -105,
+          54,
+          -90
+        ],
+        "B_mm": [
+          0,
+          54,
+          -90
+        ],
+        "diameter_mm": 40
+      },
+      {
+        "element": "MD_A",
+        "A_mm": [
+          -95,
+          -54,
+          -90
+        ],
+        "B_mm": [
+          0,
+          -54,
+          -90
+        ],
+        "diameter_mm": 40
+      },
+      {
+        "element": "MD_A",
+        "A_mm": [
+          -95,
+          -54,
+          -90
+        ],
+        "B_mm": [
+          -95,
+          -54,
+          -175
+        ],
+        "diameter_mm": 40
+      },
+      {
+        "element": "MD_A",
+        "A_mm": [
+          -95,
+          -54,
+          -175
+        ],
+        "B_mm": [
+          -95,
+          -54,
+          -202
+        ],
+        "diameter_mm": 40,
+        "source": "Huade LC40: 27 mm to seat"
+      },
+      {
+        "element": "PF_B",
+        "A_mm": [
+          -165,
+          -84,
+          0
+        ],
+        "B_mm": [
+          0,
+          -84,
+          0
+        ],
+        "diameter_mm": 70.71067811865476,
+        "source": "Split of D100, branch 1"
+      },
+      {
+        "element": "PF_B",
+        "A_mm": [
+          -165,
+          84,
+          0
+        ],
+        "B_mm": [
+          0,
+          84,
+          0
+        ],
+        "diameter_mm": 70.71067811865476,
+        "source": "Split of D100, branch 2"
+      },
+      {
+        "element": "PF_B",
+        "A_mm": [
+          -165,
+          -84,
+          0
+        ],
+        "B_mm": [
+          -165,
+          84,
+          0
+        ],
+        "diameter_mm": 70.71067811865476,
+        "source": "Transverse header"
+      },
+      {
+        "element": "PF_B",
+        "A_mm": [
+          -165,
+          0,
+          0
+        ],
+        "B_mm": [
+          -165,
+          0,
+          55
+        ],
+        "diameter_mm": 100,
+        "source": "Vertical Bell mounting"
+      },
+      {
+        "element": "PF_B",
+        "A_mm": [
+          -165,
+          0,
+          55
+        ],
+        "B_mm": [
+          -165,
+          0,
+          77
+        ],
+        "diameter_mm": 130,
+        "source": "Estimate seat-side cup: 130 mm wet envelope, 22 mm (half 44 mm catalog F)"
+      }
+    ],
+    "force_N": 1737369.459774453,
+    "pressure_MPa": 31.5,
+    "K_eff_Pa": 1400000000,
+    "incremental_deflections_mm": {
+      "columns_with_sleeves": 0.10760863766955087,
+      "rear_plate": 0.08752064858272174,
+      "front_plate": 0.141224,
+      "compression_mount_neck": 0.05719683257918552
+    },
+    "column_stiffness_N_mm": 890522.4174575511,
+    "sleeve_stiffness_N_mm": 3145792.6437683892,
+    "bolt_load_share": 0.2206275783603163,
+    "sleeve_residual_N": 58708.37009516725,
+    "prefill_block_envelope_mm": [
+      140,
+      270,
+      120
+    ],
+    "measurement_limitations": "Сверления PF на эскизе; полость SVF под седлом по огибающей. Быстрые полости в плавающем режиме на рабочем ходе, в V_out не входят.",
+    "physical_min_cap_dead_L": 1.7920340741054812
+  },
+  "stack": {
+    "datum": "X=0 внутренняя плоскость задней плиты; X к выдаче, Y/Z от оси ГЦ.",
+    "fixed": {
+      "rear_plate_X_mm": [
+        -200,
+        0
+      ],
+      "front_plate_X_mm": [
+        561,
+        716
+      ],
+      "chamber_X_mm": [
+        241,
+        536
+      ],
+      "gate_X_mm": [
+        536,
+        561
+      ],
+      "main_bottom_cover_X_mm": [
+        -876,
+        -781
+      ],
+      "main_bore_X_mm": [
+        -781,
+        -295
+      ],
+      "main_gland_X_mm": [
+        -295,
+        -200
+      ],
+      "main_collar_X_mm": [
+        0,
+        70
+      ],
+      "main_collar_OD_mm": 440.0,
+      "neck_X_mm": [
+        -200,
+        70
+      ],
+      "neck_OD_mm": 345,
+      "neck_ID_mm": 250,
+      "rear_plate_bore_mm": 350.0,
+      "main_cap_OD_mm": 440,
+      "main_bore_mm": 274.2717630380495,
+      "main_rod_OD_mm": 193.39079605813717,
+      "nose_guide_ID_mm": 197.39079605813717,
+      "effective_main_bore_mm": 265,
+      "effective_main_rod_mm": 180,
+      "fast_stem_OD_mm": 70.71067811865476,
+      "fast_stem_X_mm": [
+        -781,
+        -285
+      ],
+      "fast_piston_X_mm": [
+        -315,
+        -285
+      ],
+      "fast_bore_mm": 113.13708498984761,
+      "fast_feed_bore_mm": 24,
+      "fast_feed_bore_centers_Y_mm": [
+        -16,
+        16
+      ]
+    },
+    "poses": {
+      "home": {
+        "travel_mm": 0,
+        "piston_X_mm": [
+          -766,
+          -701
+        ],
+        "rod_head_X_mm": -185,
+        "punch_body_X_mm": [
+          -185,
+          241
+        ],
+        "punch_face_X_mm": 241,
+        "fast_gland_X_mm": [
+          -766,
+          -741
+        ],
+        "fast_return_oil_X_mm": [
+          -741,
+          -315
+        ],
+        "fast_advance_oil_X_mm": [
+          -285,
+          -245
+        ],
+        "rod_to_chamber_axial_mm": 426,
+        "rod_to_front_axial_mm": 746,
+        "fast_piston_to_gland_axial_mm": 426,
+        "fast_piston_to_blind_axial_mm": 40,
+        "main_piston_to_gland_axial_mm": 406
+      },
+      "press_end": {
+        "travel_mm": 226.3180105762088,
+        "piston_X_mm": [
+          -539.6819894237913,
+          -474.68198942379126
+        ],
+        "rod_head_X_mm": 41.31801057620879,
+        "punch_body_X_mm": [
+          41.31801057620879,
+          467.3180105762088
+        ],
+        "punch_face_X_mm": 467.3180105762088,
+        "fast_gland_X_mm": [
+          -539.6819894237913,
+          -514.6819894237913
+        ],
+        "fast_return_oil_X_mm": [
+          -514.6819894237913,
+          -315
+        ],
+        "fast_advance_oil_X_mm": [
+          -285,
+          -18.681989423791208
+        ],
+        "rod_to_chamber_axial_mm": 199.6819894237912,
+        "rod_to_front_axial_mm": 519.6819894237913,
+        "fast_piston_to_gland_axial_mm": 199.68198942379126,
+        "fast_piston_to_blind_axial_mm": 266.3180105762088,
+        "main_piston_to_gland_axial_mm": 179.68198942379126
+      },
+      "eject": {
+        "travel_mm": 371,
+        "piston_X_mm": [
+          -395,
+          -330
+        ],
+        "rod_head_X_mm": 186,
+        "punch_body_X_mm": [
+          186,
+          612
+        ],
+        "punch_face_X_mm": 612,
+        "fast_gland_X_mm": [
+          -395,
+          -370
+        ],
+        "fast_return_oil_X_mm": [
+          -370,
+          -315
+        ],
+        "fast_advance_oil_X_mm": [
+          -285,
+          126
+        ],
+        "rod_to_chamber_axial_mm": 55,
+        "rod_to_front_axial_mm": 375,
+        "fast_piston_to_gland_axial_mm": 55,
+        "fast_piston_to_blind_axial_mm": 411,
+        "main_piston_to_gland_axial_mm": 35
+      },
+      "installed_end": {
+        "travel_mm": 396,
+        "piston_X_mm": [
+          -370,
+          -305
+        ],
+        "rod_head_X_mm": 211,
+        "punch_body_X_mm": [
+          211,
+          637
+        ],
+        "punch_face_X_mm": 637,
+        "fast_gland_X_mm": [
+          -370,
+          -345
+        ],
+        "fast_return_oil_X_mm": [
+          -345,
+          -315
+        ],
+        "fast_advance_oil_X_mm": [
+          -285,
+          151
+        ],
+        "rod_to_chamber_axial_mm": 30,
+        "rod_to_front_axial_mm": 350,
+        "fast_piston_to_gland_axial_mm": 30,
+        "fast_piston_to_blind_axial_mm": 436,
+        "main_piston_to_gland_axial_mm": 10
+      }
+    },
+    "clear_span_before_mm": 470,
+    "clear_span_mm": 561,
+    "column_extension_mm": 91,
+    "sleeve_extension_mm": 91,
+    "stack_shortfall_mm": {
+      "before": 236,
+      "after": 0
+    },
+    "main_rod_length_mm": 581,
+    "punch_length_mm": 426,
+    "punch_joint_engagement_mm": 40,
+    "blind_floor_mm": 20,
+    "gaps_mm": {
+      "fast_piston_to_gland_axial": 30,
+      "fast_piston_to_blind_axial": 40,
+      "external_fast_shell_count": 0,
+      "rod_in_neck_radial": 28.304601970931415,
+      "neck_in_plate_radial": 2.5
+    },
+    "sources": {
+      "plate_and_barrel": "calc/T-1.9d/a2-0_base.yaml#frame, #cylinders.main_body",
+      "strokes": "design/layout.a20.yaml#strokes",
+      "chamber": "calc/T-1.9d/params/params.a2-0_base.yaml#chamber; design/layout.a20.yaml#interfaces.I03",
+      "home": "T-1.9e круг 1: X головки = тыл задней плиты + донный зазор; вход камеры через 396 + 30 от головки.",
+      "mount": "Круг 2: несущая втулка Ø345/250 проходит сквозь Ø350, бурт Ø440×70 на внутренней плоскости.",
+      "nested": "Площади 2×Ø80/50. Букса 25 = 10 мм под направляющую + 10 уплотнение + 5 монтаж. Поршень 30 = 2×8 направляющие + 8 уплотнение + 6 перемычки. Home 40 мм назначен с запасом. Торец штока 40 мм резьбы + 20 мм до масла. Пакеты до привязки каталогов."
+    }
+  },
+  "strength": {
+    "proof_force_N": 1737369.459774453,
+    "fast_proof_N": 316672.5394818512,
+    "fast_reverse_proof_N": 192972.3287467531,
+    "fast_cap_area_mm2": 10053.09649148734,
+    "fast_rod_area_mm2": 3926.9908169872415,
+    "fast_return_area_mm2": 6126.105674500099,
+    "effective_main_cap_area_mm2": 55154.58602458579,
+    "effective_main_annulus_area_mm2": 29707.68553050847,
+    "rapid_stem": {
+      "net_mm2": 3022.212132753381,
+      "feed_wall_mm": 7.3553390593273775,
+      "ligament_between_feeds_mm": 8,
+      "axial_proof_MPa": 314.3451143451144,
+      "local_hoop_proof_MPa": 70.83587751594483,
+      "yield_safety": 1.6875183711933146,
+      "FKM_screen": 1.1143257701091218,
+      "cycles": 10000000,
+      "Kt_screen": 3,
+      "source": "T-1.9d round2.py (FKM) + Lamé; 42CrMo4+QT Rp650/Rm850"
+    },
+    "rod": {
+      "axial_proof_MPa": 89.92225609756099,
+      "net_mm2": 19320.794819577226,
+      "component_proof_pressures_MPa": {
+        "main_cap": 31.5,
+        "nested": 31.5
+      },
+      "FKM_notch_open": "Корень глухой расточки, переход поршня, переток и разгрузка быстрых полостей через VR."
+    },
+    "barrel": {
+      "proof_vm_MPa": 148.26384571193825,
+      "yield_safety": 2.394380088384658,
+      "min_wall_mm": 35.364118480975236
+    },
+    "punch": {
+      "seat_mm2": 5699.169122724052,
+      "proof_contact_MPa": 304.84609639800203,
+      "yield_safety_min": 2.132223465152628,
+      "euler_N": 7535793.293879732,
+      "thread": "M64×4, эскиз, глухая посадка в торце штока",
+      "thread_proof_MPa": 77.84473799123172,
+      "thread_shear_safety": 6.34008213121926,
+      "blind_floor_bending_MPa": 60.48000000000001,
+      "thread_FKM_screen": 4.0103683802461525
+    },
+    "pressure_cover_bolts": {
+      "number": 12,
+      "thread_mm": [
+        30,
+        3.5
+      ],
+      "property_class": "10.9",
+      "preload_N": 210000,
+      "phi_inherited": 0.3,
+      "gross_bound_force_N": 1861069.6705095505,
+      "yield_safety": 1.7733479661251728,
+      "clamp_residual_N": 27400.366423076222,
+      "fatigue_safety_screen": 0.9350831876721533,
+      "max_phi_for_FKM": 0.2805249563016459,
+      "note": "Расчёт стыка крышки по VDI 2230 на верхнюю оценку силы. Для серийного выпуска требуется реальное пятно и Phi. Болты не крепят ГЦ к раме."
+    },
+    "cap_holes": {
+      "radial_to_main_bore_mm": 17.780542459697386,
+      "radial_to_stem_mm": 13.289321881345245,
+      "stress_and_FKM": "Открыто: два отверстия Ø70,71, MA/MD и опора штока."
+    },
+    "qualification": "Нет локальной верификации у выходов поперечных сверлений, уплотнений и переходов торца. Крышка потребует проверки отдельного узла."
+  },
+  "mass": {
+    "source": "calc/T-1.9d/mass_tree.json",
+    "items": {
+      "frame": {
+        "rear_plate": 469.2070920701648,
+        "front_plate": 491.33086654091886,
+        "columns": 148.14263096048725,
+        "sleeves": 148.03560004037212,
+        "nuts_and_washers": 23.227682585174147,
+        "base_and_mounts": 176.41776,
+        "wire_deposited": 0.8901899999999999
+      },
+      "main_cylinder": {
+        "barrel": 131.24111695317913,
+        "two_heads": 196.23467519828517,
+        "rod_and_piston": 107.79317429570355,
+        "mounting_collar": 32.18480188543291,
+        "fasteners_seals_and_small_parts": 27.0,
+        "oil": 19.641657344760894,
+        "compression_neck": 94.0944207988134,
+        "nested_rapid": 16.66604598305482
+      },
+      "tooling": {
+        "chamber_roof_shoe": 320.0,
+        "punch_and_carriage": 28.403530655999987,
+        "gate_and_drive": 64.0,
+        "precompaction_cylinder": 84.0,
+        "rapid_cylinders": 0.0
+      },
+      "periphery": {
+        "feed": 180.0,
+        "guards": 90.0,
+        "electrical": 80.299,
+        "outlet_and_reserve": 38.0
+      },
+      "station": {
+        "main_motor": 306,
+        "main_pump": 102,
+        "pump_combination_drive": 11.0,
+        "pilot_and_cooling_pumps": 36.0,
+        "pilot_accumulator_and_block": 24.0,
+        "prefill": 12.3,
+        "metering_and_decompression": 104.2,
+        "pilot_checks_and_protection": 45.0,
+        "prefill_vessel": 61.73154562498324,
+        "vented_tank": 61.827027199999996,
+        "plant_oil": 150.22597749078938,
+        "cooler_circuit": 32,
+        "headers_filter_and_tubes": 160.98238314372026,
+        "base": 45.3416,
+        "priority_assembly": 8
+      },
+      "wear": {
+        "die_and_channel": 13.385819999999999,
+        "punch_tip": 1.4129999999999998,
+        "gate_and_blade": 3.2357699999999996,
+        "prechamber": 14.0672,
+        "retaining_strips_fasteners_and_lift_eyes": 6.0
+      }
+    },
+    "groups_kg": {
+      "frame": 1457.2518221971172,
+      "main_cylinder": 624.8558924592298,
+      "tooling": 496.403530656,
+      "periphery": 388.299,
+      "station": 1160.608533459493,
+      "wear": 38.10179
+    },
+    "total_kg": 4165.52056877184,
+    "max_kg": 4300,
+    "reserve_kg": 134.47943122816014,
+    "previous_total_kg": 4286.422225489745,
+    "delta_kg": -120.9016567179051,
+    "column_length_mm": 1040,
+    "column_previous_length_mm": 949,
+    "filled": true,
+    "changes": {
+      "frame.columns": {
+        "delta_kg": 12.962480209042631,
+        "delta_RUB": 2255.471556373418,
+        "new_kg": 148.14263096048725,
+        "source": "Размеры T-1.9d, длина из stack.yaml"
+      },
+      "frame.sleeves": {
+        "delta_kg": 24.012904819383,
+        "delta_RUB": 2691.846630252834,
+        "new_kg": 148.03560004037212,
+        "source": "Размеры T-1.9d, длина из stack.yaml"
+      },
+      "main_cylinder.barrel": {
+        "delta_kg": -14.981862665887974,
+        "delta_RUB": 0,
+        "new_kg": 131.24111695317913,
+        "source": "Увеличена расточка при той же заготовке Ø345."
+      },
+      "tooling.punch_and_carriage": {
+        "delta_kg": -166.596469344,
+        "delta_RUB": -18675.4642134624,
+        "new_kg": 28.403530655999987,
+        "source": "Сплошное сечение эскиза 149,6×59,6, вычтен сменный торец из wear. Бюджет сопряжения и работы T-1.9d сохранён."
+      },
+      "tooling.rapid_cylinders": {
+        "delta_kg": -79.0,
+        "delta_RUB": -142000.0,
+        "new_kg": 0.0,
+        "source": "Две наружные позиции заменены внутренним приводом."
+      },
+      "main_cylinder.compression_neck": {
+        "delta_kg": 94.0944207988134,
+        "delta_RUB": 70172.42921899354,
+        "new_kg": 94.0944207988134,
+        "source": "Добавлена цилиндрическая часть буксы; кольцо Ø345/440×70 включено в исходную массу."
+      },
+      "main_cylinder.rod_and_piston": {
+        "delta_kg": -29.20541699159606,
+        "delta_RUB": 53272.38170677574,
+        "new_kg": 107.79317429570355,
+        "source": "Одна глухая расточка; стоимость удаляемой стружки не зачтена."
+      },
+      "main_cylinder.nested_rapid": {
+        "delta_kg": 16.66604598305482,
+        "delta_RUB": 89299.89200105154,
+        "new_kg": 16.66604598305482,
+        "source": "Толщина поршня 30 мм и втулки 25 мм. Заготовка и плановый подряд по ставкам T-1.9d."
+      },
+      "main_cylinder.two_heads": {
+        "delta_kg": -10.937635260283672,
+        "delta_RUB": 51200,
+        "new_kg": 196.23467519828517,
+        "source": "Стружка отверстий в унаследованной заготовке. Квалификация новых отверстий открыта."
+      },
+      "station.prefill": {
+        "delta_kg": -13.7,
+        "delta_RUB": -67159.00200000001,
+        "new_kg": 12.3,
+        "source": "Bell SVF-100-21C 12,3 кг, цена по FOB-аналогу Rongsui $321 × курс ЦБ. НДС, логистика и цена Bell открыты."
+      },
+      "station.headers_filter_and_tubes": {
+        "delta_kg": 42.98238314372027,
+        "delta_RUB": 43218.325150411045,
+        "new_kg": 160.98238314372026,
+        "source": "Заготовка Huade и сверлёный блок 140×270×120 и кольцевая переходная обойма, вычтены каналы PF. Старые трубные позиции в квоте."
+      },
+      "station.metering_and_decompression": {
+        "delta_kg": 0,
+        "delta_RUB": 0,
+        "new_kg": 104.2,
+        "source": "Декомпрессия Huade и распределение быстрого хода по базе сохранены."
+      },
+      "station.plant_oil": {
+        "delta_kg": -0.2840225092106255,
+        "delta_RUB": 0,
+        "new_kg": 150.22597749078938,
+        "source": "Наружные каналы против инвентаря T-2.10."
+      },
+      "main_cylinder.oil": {
+        "delta_kg": 3.0855150990595104,
+        "delta_RUB": 0,
+        "new_kg": 19.641657344760894,
+        "source": "Геометрическая заправка внутренних быстроходных полостей. Vcomp не добавляет массы."
+      }
+    },
+    "mass_compensation_required": false,
+    "tank_reserve": {
+      "source": "TASK.md, round_3; calc/T-1.9b/estimate.yaml#station",
+      "existing_wall_mm": 4,
+      "proposed_wall_mm": 3,
+      "delta_kg": -12.31,
+      "delta_RUB": -1147,
+      "requires_wall_and_mount_stiffness_check": true,
+      "applied": false
+    },
+    "scope": "Масса эскиза. Без экономии по резервам; габариты блока и детали соединения проверить."
+  },
+  "reserves": {
+    "order": "Нулевая цена, затем кг/|Δ₽| по убыванию внутри каждого блока.",
+    "rows": [
+      {
+        "node": "Оснастка: бюджет массы башмака → обмер",
+        "delta_kg": -52.279887200000005,
+        "delta_RUB": 0,
+        "kg_per_RUB": null,
+        "complexity": "Уточнить квоту по оснастке.",
+        "verification": "Сток 5,86 кг ×2. КЭ и взвешивание полного башмака.",
+        "source": "design/layout.a20.yaml#bodies.PrepressShoe",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": false,
+        "applied": false
+      },
+      {
+        "node": "Рама: внешние углы обеих плит",
+        "delta_kg": -35.670399999999994,
+        "delta_RUB": 2800,
+        "kg_per_RUB": 0.01273942857142857,
+        "complexity": "Четыре диагонали при существующем раскрое, без точной обработки.",
+        "verification": "От среза до оси колонны 84,9 мм, от шайбы 18,9 мм. КЭ 8/6/5, FKM у опор.",
+        "source": "T-1.9d: плиты 680×640, опоры ±230, шайбы Ø132. Эскиз срезов 80×80.",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "Станция: стенки сливного бака 4 → 3 мм",
+        "delta_kg": -12.31,
+        "delta_RUB": -1147,
+        "kg_per_RUB": 0.010732345248474282,
+        "complexity": "Та же сварка, шаблон от коробления.",
+        "verification": "Полоса стенки 45.5 МПа / 2.41 мм. Днище и крепления проверить.",
+        "source": "TASK.md, round_3; calc/T-1.9b/estimate.yaml#station",
+        "status": "посчитано",
+        "requires_D": false,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "Станция: плита стойки бака 15 → 10 мм",
+        "delta_kg": -13.737499999999999,
+        "delta_RUB": -1539.9737499999999,
+        "kg_per_RUB": 0.008920606601248885,
+        "complexity": "Тот же раскрой. Подмоторная опора вне облегчения.",
+        "verification": "Проверить прогиб при полной заправке, вибрацию и кронштейны.",
+        "source": "design/layout.a20.yaml#bodies.StationBase: опорная плита 500×700×15.",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "Станция: коллекторы и трубопровод",
+        "delta_kg": -10.357830978885547,
+        "delta_RUB": -1161.1128527330698,
+        "kg_per_RUB": 0.008920606601248885,
+        "complexity": "Исключить 0,7 м линии при установке блока на крышку.",
+        "verification": "Обмер добавленного блока, сверка оставшейся трассы и волны давления.",
+        "source": "T-2.10 routes P0/HP/MH; Ø50 проход, Ø70 сметная огибающая.",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "ГЦ: передняя крышка 95 → 85 вне шейки",
+        "delta_kg": -9.871444499168712,
+        "delta_RUB": -1717.6313428553558,
+        "kg_per_RUB": 0.005747126436781609,
+        "complexity": "Меньше заготовка, число токарных операций прежнее.",
+        "verification": "Пластина σ=143,86×(95/85)²=179,8 МПа, общий запас 3,61. КЭ отверстий, уплотнений и FKM.",
+        "source": "calc/T-1.9/engineering.py#cylinder_screen",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "Рама: окна в продольных щеках основания",
+        "delta_kg": -12.245999999999999,
+        "delta_RUB": 2800,
+        "kg_per_RUB": 0.004373571428571428,
+        "complexity": "Вырезы при лазерной резке, число деталей и сварных швов прежнее.",
+        "verification": "Две щеки 1280×200×12, по четыре окна 250×65, стенка между окнами ≥40. Проверить изгиб, опрокидывание и моды.",
+        "source": "calc/T-1.9/engineering.py#frame_screen",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "Крыша: симметричная выборка запаса снаружи стенок",
+        "delta_kg": -18.062849999999997,
+        "delta_RUB": 6400,
+        "kg_per_RUB": 0.0028223203124999995,
+        "complexity": "Два прохода фрезы, без новых сварных швов.",
+        "verification": "КЭ окна/крыши при 315 бар, FKM и отвод башмака.",
+        "source": "design/layout.a20.yaml#bodies.ChamberAndRoof: 265×195, 295 по оси. Снять снаружи по 20 мм.",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "ГЦ: задняя крышка, периферия вне PCD365",
+        "delta_kg": -4.550047180010438,
+        "delta_RUB": 12800,
+        "kg_per_RUB": 0.00035547243593831546,
+        "complexity": "Один проход по кольцу, дополнительная проверка опор M30.",
+        "verification": "КЭ клапана, штока и шайб.",
+        "source": "T-1.9d: Ø440×95 и PCD365. Эскиз уступа за Ø380 глубиной 15 мм.",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": false,
+        "applied": false
+      },
+      {
+        "node": "Станция: дозирование и предразгрузка, общая плита",
+        "delta_kg": -4.29296875,
+        "delta_RUB": 32000,
+        "kg_per_RUB": 0.0001341552734375,
+        "complexity": "Одна обработанная плита вместо основания двух блоков, меньше соединений.",
+        "verification": "Нынешняя квота 104.2 кг. CAD, расчёт каналов, повтор G-CYCLE и стендовое dp/dt.",
+        "source": "Huade LC40: монтажный квадрат 125. Сэкономленная плита 35 мм по эскизу.",
+        "status": "оценка",
+        "requires_D": false,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "Станция: слить 20 л из сливного контура",
+        "delta_kg": -17.4,
+        "delta_RUB": 0,
+        "kg_per_RUB": null,
+        "complexity": "Сокращение заправки, без мехобработки.",
+        "verification": "Термобаланс, деаэрация, высота над всасом, устойчивость вспенивания.",
+        "source": "T-1.9d: 90 л в сливном баке, отдельный объём наполнения 65 л.",
+        "status": "оценка",
+        "requires_D": true,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "Рама: ослабление доли прогиба, плиты 185/145 мм",
+        "delta_kg": -66.8892991935484,
+        "delta_RUB": -7498.290439596775,
+        "kg_per_RUB": 0.008920606601248885,
+        "complexity": "Те же операции, другой лист. Конфликтует с суммой по срезу углов.",
+        "verification": "Передняя плита 0,1412×(155/145)³≈0,1725 мм. Пересмотр C-CLR-01, КЭ и FKM.",
+        "source": "T-1.9d: плиты 200/155 мм; оценка по масштабированию t⁻³.",
+        "status": "оценка",
+        "requires_D": true,
+        "credit": true,
+        "applied": false
+      },
+      {
+        "node": "Станция: сосуд наполнения в общей перегородке",
+        "delta_kg": -46.29865921873743,
+        "delta_RUB": 17209.920301579536,
+        "kg_per_RUB": 0.0026902308905223755,
+        "complexity": "Снимается сосуд, остаются общая перегородка и устройство подпора.",
+        "verification": "Проверить цикл, кавитацию, автоподпор и термобаланс при пересмотре компоновки двух баков.",
+        "source": "T-1.9d: сосуд 61,73 кг. 25% возвращено под перегородку.",
+        "status": "оценка",
+        "requires_D": true,
+        "credit": true,
+        "applied": false
+      }
+    ],
+    "total_candidate_kg": 116.54899422805426,
+    "requires_D_kg_before_overlap": 130.58795841228581,
+    "remaining_to_4000_kg": 48.971574543785664,
+    "mass_after_candidates_kg": 4048.9715745437857,
+    "verified_reserve_kg": 0
+  },
+  "valve": {
+    "stem_oil_speed_m_s": 9.333333333333334,
+    "stem_line_dp_bar": 1.0844598333333333,
+    "model": "Bell SVF-100-21C",
+    "supplier": "Bell Fluidtechnics, Mumbai, India",
+    "manufacturer_url": "https://bellhyd.com/products/pre-fill-valve/pre-fill-valves-svfsvf/",
+    "pressure_rating_bar": 400,
+    "operating_rating_scope": "со стальным SVF и обоймой на 400 бар",
+    "max_flow_L_min": 1600,
+    "smaller_DN80_flow_L_min": 1000,
+    "mass_kg": 12.3,
+    "design_fill_speed_m_s": 0.42000000000000004,
+    "intake_Q_L_min": 1389.8955678195623,
+    "return_Q_L_min": 1422.9883194343136,
+    "throat_velocity_m_s": 2.94945,
+    "valve_dp_screen_bar": 0.3,
+    "extra_header_drop_bar": 0.080794962532881,
+    "cap_intake_abs_bar": 0.9857474713757752,
+    "cap_intake_min_abs_bar": 0.8,
+    "capacity_and_intake_pass": true,
+    "return_outlet_bar": 1.238668671000278,
+    "exhaust_max_bar": 3.0,
+    "cap_intake_without_pressurised_vessel_abs_bar": 0.4357474713757753,
+    "vessel_oil_L": 65,
+    "buffer_min_L": 50.08615382401918,
+    "budget_FOB_analog_RUB": 26590.998,
+    "supplier_quote_RUB": null,
+    "supplier_lead_days": null,
+    "installation": "Вертикально на угловом сверлёном блоке, A сверху, B вниз, X сбоку; держатель и фланец на 400 бар.",
+    "open": "Характеристика Δp–Q и объём пилота Bell для масла базы; цена и срок Bell. Расчёт потерь с Δp ≤0,3 бар по SVF-100 класса."
+  },
+  "comparison": {
+    "coaxial": {
+      "choice": true,
+      "extension_mm": 91,
+      "mass_delta_kg": -120.9016567179051,
+      "cost_delta_RUB": 84275.8800503957,
+      "static_safety_min": 1.6875183711933146,
+      "FKM_screen": 1.1143257701091218,
+      "phases": "Площади 10 053 / 3927 / 6126 мм² как у пары. Фактические потери Ø24 и утечки требуют подтверждения.",
+      "complexity": "Один спец-ГЦ, нет пары покупных ГЦ и траверсы. Хон, сверление, шлифовка у подрядчика, арматура A2-0.",
+      "source": "US2516924A, рис. 1; JP2655102B2, fig. 1"
+    },
+    "transversal": {
+      "choice": false,
+      "extension_min_mm": 397.7156967211315,
+      "mass_of_bridge_kg": 50.44195244577508,
+      "added_columns_and_bridge_kg": 212.0429526448124,
+      "added_columns_and_bridge_RUB": 20144.08050125718,
+      "net_accounted_delta_kg": 45.44648330081239,
+      "net_accounted_delta_RUB": 1468.616287794779,
+      "connector_radial_gap_mm": 9.0,
+      "yield_safety_screen": 1.4999999999999996,
+      "FKM_screen": 0.6615737236348223,
+      "bridge_thickness_min_mm": 71.71569672113155,
+      "phases": "Площади и лимиты прежние. Движущаяся масса при эскизе растёт.",
+      "complexity": "Два серийных или заказных ГЦ, траверса и увеличенные колонны. Объёмы и цены прямых добавок от T-1.9d.",
+      "source": "US3172261A с. 3 и US3888168A рис. 1"
+    },
+    "regenerative": {
+      "choice": false,
+      "extension_mm": 91,
+      "removed_fast_cylinders_kg": 79.0,
+      "removed_fast_cylinders_RUB": 142000.0,
+      "disjoint_hydraulic_time_penalty_s": 2.1339038516564415,
+      "indicative_cycle_s": 8.058351282039123,
+      "min_phase_times": {
+        "prefill": {
+          "min_s": 0.8803019099276356,
+          "measured_s": 0.4571093749995844
+        },
+        "eject": {
+          "min_s": 0.8181573749693363,
+          "measured_s": 0.5958789062630068
+        },
+        "return": {
+          "min_s": 2.4492336292930332,
+          "measured_s": 0.9608007812709722
+        }
+      },
+      "fast_feed_area_mm2": 25446.900494077323,
+      "return_area_mm2": 29707.685530508483,
+      "static_safety_main_body_ref": 2.67,
+      "FKM_frame_ref": 1.06,
+      "complexity": "Один обычный ГЦ и регенеративная арматура; упрощение, но площади и лимиты фаз меняются.",
+      "source": "EP0501596A2, раздел Differential circuit; D-GK-46 / T-1.9d"
+    }
+  },
+  "cost_RUB": 5498904.542741834
+}
