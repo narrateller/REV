@@ -1,0 +1,66 @@
+{
+  "task": "T-1.9d",
+  "round": 2,
+  "status": "STOP",
+  "acceptance": {
+    "КЭ задней плиты на 3 сетках со сходимостью; прогиб ≤ 0,15 мм; статика и усталость 10⁷ с запасами; контроль передней плиты воспроизведён": {
+      "value": "205 мм; 0,08433 мм; Pm+Pb 103,0 МПа; контроль 0,141224 мм; p_G и Kₜ у шайбы не подтверждены",
+      "limit": "≥3 сетки; Δ SCL ≤5 %; ≤0,15 мм; nₛ ≥1,5; 10⁷ циклов; смятие PASS",
+      "pass": false
+    },
+    "мотор с паспортом и URL, масса ≤ 319 кг или компенсация; смета исправлена": {
+      "value": "Aikon YE3-225S-4, 306 кг; доплата 32 064,55 ₽",
+      "limit": "≤319 кг; паспортные данные с URL; цены одной серии",
+      "pass": true
+    },
+    "масса A2-0 ≤ 4300 кг (дерево масс); компенсация, если была, — с Δкг, Δ₽ и проверкой": {
+      "value": "4 298,86 кг для расчётной плиты 205 мм; годная толщина не принята",
+      "limit": "≤4300 кг для принятой базы",
+      "pass": false
+    },
+    "a2-0_base.yaml: все числа с источниками; G-PFACE, G-DOSE, G-CYCLE PASS на v7 при 90 и 160 кг/м³": {
+      "value": "Гейты v7 3/3 PASS при 90 и 160 кг/м³; CAD-база STOP",
+      "limit": "единая допущенная CAD-база; 3/3 PASS на v7 при 90 и 160 кг/м³",
+      "pass": false
+    },
+    "self_check: двойной прогон — те же results.json и гейты; report.md и metrics.json в UTF-8 через Python encoding='utf-8', 0 пар знаков вопроса": {
+      "value": "Два совпадающих прогона сборки и гейтов; UTF-8; calc/T-1.9d недоступен для записи",
+      "limit": "актуальные results.json и гейты в worktree; UTF-8; 0 пар знаков вопроса",
+      "pass": false
+    }
+  },
+  "rear_plate_mm": 205,
+  "rear_plate_accepted": false,
+  "rear_deflection_mm": 0.0843344289951276,
+  "rear_sigma_max_MPa": 128.5179980668758,
+  "rear_linearized_max_MPa": 103.0479330941644,
+  "static_margin": 2.5716187801442367,
+  "fatigue_margin": null,
+  "local_fatigue_margins": {
+    "bore": 2.550725858399626,
+    "ligament": 1.595261765643079
+  },
+  "column_max_admissible_Kt": 3.315270588133189,
+  "bearing": {
+    "assembly": {
+      "plate_mean_MPa": 68.06475678135564,
+      "plate_active_mean_MPa": 68.06475678135564,
+      "plate_peak_MPa": 136.08034999999998,
+      "nut_mean_MPa": 125.63274445204642,
+      "nut_peak_MPa": 130.44802843092575
+    },
+    "proof": {
+      "plate_mean_MPa": 86.15040751790511,
+      "plate_active_mean_MPa": 88.2155809389026,
+      "plate_peak_MPa": 353.07475,
+      "nut_mean_MPa": 159.01492408037754,
+      "nut_peak_MPa": 376.32156532934783
+    }
+  },
+  "motor_model": "Aikon YE3-225S-4",
+  "motor_kg": 306,
+  "mass_kg": 4298.864626978809,
+  "mass_reserve_kg": 1.135373021191299,
+  "cost_RUB": 5416067.542575558,
+  "front_deflection_mm": 0.141224
+}
