@@ -32,6 +32,12 @@ def params():
     return load_yaml(EXAMPLE.read_bytes(), EXAMPLE)
 
 
+def pin_power(criteria):
+    """Boundary tests are written for the synthetic 30 kW example: pin C-PWR-01 to v6 values (D-OP-37 moved the project to 37 kW)."""
+    criteria["C-PWR-01"].update(max_main_kW=30.0, max_installed_kW=34.2, max_rms_kW=30.0, max_peak_kW=40.0)
+    return criteria
+
+
 def run_calc(tmp_path, path, *args, cwd=ROOT):
     out = tmp_path / "gate_report.json"
     process = subprocess.run(
@@ -302,6 +308,7 @@ def test_cycle_time_and_pressure_boundaries(params, criteria):
 
 
 def test_cycle_average_power_boundary(params, criteria):
+    pin_power(criteria)
     params["cycle"] = [phase("out", "extend", 50, 300, press=True), phase("back", "retract", 50, 300)]
     energy_kJ = calc.evaluate_cycle(params, criteria)["details"]["total_motor_energy_kJ"]
     params["drive"]["peak_kW"] = 30 * energy_kJ / (energy_kJ - 30 * 0.2)
@@ -316,6 +323,7 @@ def test_cycle_average_power_boundary(params, criteria):
 
 @pytest.mark.parametrize("grouped", [False, True], ids=["serial", "grouped"])
 def test_peak_rating_increases_flow_and_rms_includes_idle(params, criteria, grouped):
+    pin_power(criteria)
     params["cycle"] = [
         phase("press", "extend", 10, 290, dwell_s=0.25, press=True),
         phase("back", "retract", 10, 0),
@@ -342,6 +350,7 @@ def test_peak_rating_increases_flow_and_rms_includes_idle(params, criteria, grou
 
 
 def test_cycle_fails_only_rms_when_average_and_peak_meet_limits(params, criteria):
+    pin_power(criteria)
     params["drive"]["peak_kW"] = 40
     params["cycle"] = [phase("press", "extend", 40, 300, press=True), phase("back", "retract", 40, 300)]
     phases = calc.evaluate_cycle(params, criteria)["details"]["phases"]
@@ -356,6 +365,7 @@ def test_cycle_fails_only_rms_when_average_and_peak_meet_limits(params, criteria
 
 
 def test_legacy_power_criteria_keep_nominal_peak_and_skip_rms_check(params, criteria):
+    pin_power(criteria)
     power = criteria["C-PWR-01"]
     del power["max_peak_kW"], power["max_rms_kW"]
     gate = calc.evaluate_cycle(params, criteria)
@@ -401,6 +411,7 @@ def test_cycle_press_requires_main_piston_extension(params, criteria, configurat
 
 
 def test_cycle_peak_and_installed_power_boundaries(params, criteria):
+    pin_power(criteria)
     gate = calc.evaluate_cycle(params, criteria)
     assert gate["status"] == "PASS"
     assert gate["details"]["peak_drive_power_kW"] == pytest.approx(30)
@@ -423,6 +434,7 @@ def test_cycle_peak_and_installed_power_boundaries(params, criteria):
 
 
 def test_cycle_validates_declared_and_actual_peak_independently(params, criteria):
+    pin_power(criteria)
     params["cycle"] = [phase("hold", "extend", 0, 290, dwell_s=0.1, press=True)]
     params["drive"]["peak_kW"] = 40.001
     gate = calc.evaluate_cycle(params, criteria)
