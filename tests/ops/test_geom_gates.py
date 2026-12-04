@@ -314,6 +314,7 @@ def check_mass_and_exit_codes(app, part, workdir):
     # Keep the 4500 kg warning fixture independent of the project mass target.
     criteria = yaml.safe_load(CRITERIA.read_bytes())
     criteria["criteria"]["C-MASS-01"]["target_kg"] = 4000
+    criteria["criteria"]["C-MASS-01"]["max_kg"] = 5000
     test_criteria = workdir / "mass_criteria.yaml"
     test_criteria.write_text(yaml.safe_dump(criteria, allow_unicode=True), encoding="utf-8")
     report = run_gate(workdir, model, 0, "WARN", roles=roles, gates=["G-MASS"], criteria=test_criteria)

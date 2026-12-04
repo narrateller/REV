@@ -3,8 +3,8 @@
   "tool": "calc_gates",
   "tool_version": "1.1.0",
   "input": "ops\\calibration\\w02_04_params.yaml",
-  "criteria_version": 1,
-  "criteria_sha256": "db10c8799276113953451c474805dc97686438cb903a0d91ce98c193ea2a55a1",
+  "criteria_version": 6,
+  "criteria_sha256": "b979ab7155c002d14f4d750e9f07b2f92e5c252e9d123664e32282c05a19d40c",
   "overall": "FAIL",
   "gates": [
     {
@@ -140,10 +140,11 @@
       "threshold": {
         "max_cycle_s": 6.0,
         "max_average_power_kW": 30.0,
-        "max_peak_drive_power_kW": 30.0,
+        "max_peak_drive_power_kW": 40.0,
         "max_installed_kW": 34.2,
         "max_pressure_bar": 300,
-        "min_press_force_N": 1500000.0
+        "min_press_force_N": 1500000.0,
+        "max_rms_power_kW": 30.0
       },
       "unit": "s",
       "criteria_ids": [
@@ -158,7 +159,6 @@
           "average_power_limit": true,
           "peak_drive_power_limit": true,
           "motor_rating_limit": true,
-          "pump_power_within_motor_rating": true,
           "working_pressure_limit": true,
           "press_phase_present": false,
           "press_configuration_valid": true,
@@ -166,7 +166,9 @@
           "actuator_travel_limits": true,
           "actuators_return_to_start": true,
           "requested_speeds_met": true,
-          "accumulator_pressure_covered": true
+          "accumulator_pressure_covered": true,
+          "peak_rating_limit": true,
+          "rms_power_limit": true
         },
         "phases": [
           {
@@ -183,6 +185,8 @@
             "oil_L": 102.30030989737516,
             "pump_limit_L_min": 180,
             "required_flow_L_min": null,
+            "dwell_s": 0,
+            "accumulator_pressure_covered": true,
             "available_flow_L_min": 180.0,
             "required_pump_flow_L_min": 180,
             "pump_rate_L_min": 180,
@@ -190,11 +194,9 @@
             "pump_oil_L": 102.30030989737516,
             "accumulator_oil_L": 0.0,
             "motion_s": 34.10010329912505,
-            "dwell_s": 0,
             "time_s": 34.10010329912505,
             "motor_energy_kJ": 1023.0030989737515,
             "requested_speed_met": true,
-            "accumulator_pressure_covered": true,
             "switch_s": 0.1,
             "peak_drive_power_kW": 30.0,
             "peak_hydraulic_power_kW": 30.0
@@ -213,6 +215,8 @@
             "oil_L": 76.72523242303136,
             "pump_limit_L_min": 180,
             "required_flow_L_min": null,
+            "dwell_s": 0,
+            "accumulator_pressure_covered": true,
             "available_flow_L_min": 180.0,
             "required_pump_flow_L_min": 180,
             "pump_rate_L_min": 180,
@@ -220,11 +224,9 @@
             "pump_oil_L": 76.72523242303136,
             "accumulator_oil_L": 0.0,
             "motion_s": 25.575077474343782,
-            "dwell_s": 0,
             "time_s": 25.575077474343782,
             "motor_energy_kJ": 767.2523242303135,
             "requested_speed_met": true,
-            "accumulator_pressure_covered": true,
             "switch_s": 0.1,
             "peak_drive_power_kW": 30.0,
             "peak_hydraulic_power_kW": 30.0
@@ -243,9 +245,15 @@
         "total_pump_oil_L": 179.02554232040652,
         "total_motor_energy_kJ": 1790.2554232040652,
         "average_power_kW": 29.899791534280283,
+        "rms_power_kW": 29.949853856545083,
+        "squared_power_time_kW2_s": 53707.66269612195,
+        "idle_kW": 0.0,
+        "idle_time_s": 0.2,
+        "idle_motor_energy_kJ": 0.0,
         "peak_hydraulic_power_kW": 30.0,
         "peak_drive_power_kW": 30.0,
         "motor_kW": 30,
+        "peak_kW": 30,
         "installed_kW": null,
         "max_pressure_bar": 100,
         "actuator_travel_mm": {
@@ -253,6 +261,11 @@
         },
         "actuator_limits_mm": {
           "main_cylinder": 636
+        },
+        "method": "legacy_equivalent",
+        "method_warning": {
+          "status": "WARN",
+          "message": "эквивалент без эталонной модели"
         },
         "main_full_stroke_round_trip_oil_L": 208.30015930361765
       }
