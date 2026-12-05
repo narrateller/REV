@@ -1,0 +1,102 @@
+{
+  "status": "STOP",
+  "checked_on": "2026-12-05",
+  "python": "E:/Tools/Python313/python.exe",
+  "checks": [
+    {
+      "id": "G-REAL-A20",
+      "tool": "ops/gates/real_gate.py",
+      "input": "ops/calibration/real_A20.yaml",
+      "report": "ops/calibration/real_A20.json",
+      "exit_code": 1,
+      "observed": "FAIL",
+      "expected": "FAIL",
+      "pass": true,
+      "repeat_digest_match": true,
+      "sha256": "a12a961701cce7dce055d3279b04eb0f30f729719084c7f147084feb10d4f152"
+    },
+    {
+      "id": "G-REAL-T24a",
+      "tool": "ops/gates/real_gate.py",
+      "input": "ops/calibration/real_T24a.yaml",
+      "report": "ops/calibration/real_T24a.json",
+      "exit_code": 1,
+      "observed": "FAIL",
+      "expected": "FAIL с обоими ожидаемыми результатами сортамента",
+      "pass": true,
+      "repeat_digest_match": true,
+      "sha256": "182e7def3583ed93cb3848e0a62d2cb1d9f870af09abf52c55c96032a9eaa3b9"
+    },
+    {
+      "id": "example",
+      "tool": "ops/gates/real_gate.py",
+      "input": "design/purchased.example.yaml",
+      "exit_code": 0,
+      "observed": "WARN",
+      "pass": true
+    },
+    {
+      "id": "G-SCOPE",
+      "tool": "ops/gates/scope_gate.py",
+      "input": "TASK.md",
+      "exit_code": 0,
+      "observed": "WARN",
+      "pass": true,
+      "first_run": {
+        "status": "ERROR",
+        "exit_code": 2,
+        "reason": "Git LFS storage not writable"
+      },
+      "paths_allowed": true,
+      "protected_hashes_match": true,
+      "reasoning_effort_checked": false,
+      "reason": "Хранилище Git LFS переопределено только для процесса. Метаданные исполнителя отсутствуют."
+    },
+    {
+      "id": "synthetic",
+      "command": "python -m pytest -p no:cacheprovider tests/ops/test_real_gate.py -q",
+      "exit_code": 0,
+      "passed_count": 30,
+      "pass": true
+    },
+    {
+      "id": "regression",
+      "command": "python -m pytest -p no:cacheprovider tests/ops -q",
+      "observed": "PASS",
+      "exit_code": 0,
+      "passed_count": 271,
+      "skipped_count": 1,
+      "subtests_passed_count": 10,
+      "failed_count": 0,
+      "duration_s": 591.46,
+      "reason": "В Python 3.13 недоступен модуль FreeCAD. CAD-проверка выполнена через FreeCADcmd.",
+      "pass": true
+    },
+    {
+      "id": "regression_geom",
+      "tool": "E:/Tools/FreeCAD-1.1/bin/freecadcmd.exe",
+      "tool_version": "1.1.4",
+      "test": "tests/ops/test_geom_gates.py::check_freecad",
+      "fixture_location": "temporary directory",
+      "exit_code": 0,
+      "observed": "PASS",
+      "pass": true
+    },
+    {
+      "id": "w02_baseline",
+      "command": "Сравнение байтов с git show HEAD:<path>",
+      "unchanged_file_count": 4,
+      "pass": true
+    },
+    {
+      "id": "card_parser",
+      "observed": "REJECTED",
+      "checked_shapes": [
+        "path",
+        "list[path]"
+      ],
+      "pass": false,
+      "reason": "Парсер в ops/lib/config.py отклоняет gate_inputs.purchased. Файл вне allowed_paths."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "status": "STOP",
+  "criteria_version": 9,
+  "standards_table_count": 8,
+  "calibration_A20": {
+    "status": "FAIL",
+    "item_count": 35,
+    "status_counts": {
+      "PASS": 1,
+      "WARN": 8,
+      "FAIL": 26
+    },
+    "expected_fail_count": 5,
+    "expected_pass_or_warn_count": 3
+  },
+  "calibration_T24a": {
+    "status": "FAIL",
+    "item_count": 8,
+    "status_counts": {
+      "PASS": 2,
+      "WARN": 1,
+      "FAIL": 5
+    },
+    "front_stock_thickness_mm": 170,
+    "rear_stock_thickness_interval_mm": [
+      205,
+      210
+    ],
+    "sheet_standard_max_thickness_mm": 160,
+    "sleeve_stock_OD_mm": 133,
+    "sleeve_stock_wall_mm": 25,
+    "column_stock_diameter_mm": 80
+  },
+  "synthetic_tests_passed_count": 30,
+  "w02_unchanged_file_count": 4,
+  "acceptance": {
+    "calibration_A20_expected": {
+      "value": "FAIL. 5 из 5 ожидаемых FAIL, 3 из 3 ожидаемых PASS/WARN",
+      "limit": "Все ожидаемые исходы и общий FAIL",
+      "pass": true
+    },
+    "calibration_T24a_expected": {
+      "value": "M30 PASS, M16 PASS, Ø80 WARN. Лист 170 мм вне ряда, труба 133 × 25 мм в ряду",
+      "limit": "Три позиции PASS/WARN, оба размера сверены с ГОСТ",
+      "pass": true
+    },
+    "synthetic_tests": {
+      "value": "30 прошли",
+      "limit": "Все границы карточки",
+      "pass": true
+    },
+    "regression": {
+      "value": "271 тест PASS, пропуск CAD закрыт в FreeCADcmd. 4 файла W02 совпадают с HEAD",
+      "limit": "Все прежние тесты PASS, W02 без изменений",
+      "pass": true
+    },
+    "runner": {
+      "value": "Вызов гейта проверен для обоих вариантов входа. Парсер карточки отклоняет `purchased`",
+      "limit": "Раннер принимает путь или список путей из карточки",
+      "pass": false
+    }
+  },
+  "regression": {
+    "pytest_passed_count": 271,
+    "pytest_skipped_count": 1,
+    "pytest_subtests_passed_count": 10,
+    "pytest_failed_count": 0,
+    "freecadcmd_passed_count": 1
+  }
+}

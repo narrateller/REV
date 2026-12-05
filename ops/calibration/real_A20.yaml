@@ -1,0 +1,577 @@
+node: A2-0
+accessed_on: '2026-12-05'
+sources:
+- ops/reports/D-OP-39/real_check_A20.md
+- calc/T-1.9e/bom.yaml
+- ops/reports/T-1.9c/RFQ_list.md
+- DECISIONS.md (D-GK-52)
+items:
+- id: pump180
+  quantity: 1
+  category: purchased
+  function: главный насос
+  kind: pump
+  min_params: &id001
+    pressure_bar: 300
+  target_params:
+    displacement_cm3: 180
+    speed_rpm: 1480
+    regulator: LR2G
+  samples:
+  - country: CN
+    series: AH-A4VSO180LR2G/30R-PPB13N00
+    url: https://accesshydro.ru/catalog/aksialno-porshnevye-nasosy-i-motory/nasosy-ah4vso/nasos-ah-a4vso180lr2g-30r-ppb13n00/
+    supplier: ООО АксесГидро
+    params_confirmed: false
+  notes: Изготовитель за маркой АксесГидро не раскрыт по D-OP-39.
+- id: motor
+  quantity: 1
+  category: purchased
+  function: двигатель главного насоса
+  kind: motor
+  frame_IEC: 225S
+  min_params:
+    power_kW: 37
+    voltage_V: 380
+  target_params:
+    power_kW: 37
+    speed_rpm: 1500
+    efficiency_class: IE3
+    mounting: IM B3
+  samples:
+  - manufacturer: Aikon
+    country: CN
+    series: Aikon YE3-225S-4
+    url: https://dn.ru/elektrodvigateli/obshchepromyshlennye/aikon/ye3-225s/4
+    supplier: DN.ru
+    params_confirmed: true
+    frame_IEC: 225S
+    function_match: true
+  - manufacturer: ESQ
+    series: 5АИ200М4
+    url: https://rospolus.ru/prom_oborudovanie/motors/obsheprom-motors/mtr_0065.html
+    supplier: Росполюс
+    frame_IEC: 200M
+    params_confirmed: false
+    function_match: true
+  notes: Страна выпуска ESQ в исходных материалах не указана. При замене требуется сверить присоединение.
+- id: spool
+  quantity: 4
+  category: purchased
+  function: распределители пары, башмака, шибера и ГЦ
+  kind: valve_iso4401
+  size_NG: 25
+  min_params: *id001
+  target_params:
+    size_NG: 25
+    pilot: гидравлический
+  samples:
+  - manufacturer: Beijing Huade
+    country: CN
+    series: 4WEH25
+    url: https://indust-group.ru/huade/
+    supplier: Индастри Групп
+    params_confirmed: false
+- id: lc25
+  quantity: 2
+  category: purchased
+  function: логические вставки с крышками NG25
+  kind: valve_iso7368
+  size_DN: 25
+  min_params: *id001
+  target_params:
+    size_DN: 25
+    cover: LFA25
+  samples:
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC25A20E7XB, крышка LFA25
+    url: https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf
+    supplier: ИмпортТехСнаб
+    params_confirmed: false
+- id: lc40
+  quantity: 1
+  category: purchased
+  function: Ограничение давления главного контура
+  kind: valve_iso7368
+  size_DN: 40
+  min_params: *id001
+  target_params:
+    size_DN: 40
+    setting_bar: 315
+  samples:
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC40, LFA40
+    url: https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf
+    supplier: ИмпортТехСнаб
+    params_confirmed: false
+- id: decompression
+  quantity: 1
+  category: purchased
+  function: MD предразгрузка и пилот крышки
+  kind: valve_iso7368
+  size_DN: 40
+  min_params:
+    pressure_bar: 315
+    max_switch_time_ms: 70
+  target_params:
+    size_DN: 40
+    washer_mm: 8.65
+    pilot: 3/2
+    cap_dead_L: 4.832
+  samples:
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC40/LFA40, пилот 3/2 и OR8
+    url: https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf#page=4
+    supplier: ИмпортТехСнаб и местный подрядчик
+    params_confirmed: false
+    size_DN: 40
+    function_match: true
+  - manufacturer: Taifeng
+    country: CN
+    series: TLCF040-2WRCD
+    url: https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=90
+    size_DN: 40
+    function_match: true
+    params_confirmed: false
+- id: prefill
+  quantity: 1
+  category: purchased
+  function: наполнение и обратный слив A↔B
+  kind: other
+  size_DN: 100
+  min_params:
+    body_pressure_bar: 400
+    intake_flow_L_min: 1390
+    return_flow_L_min: 1423
+    max_delta_p_bar: 0.3
+  target_params:
+    size_DN: 100
+    max_flow_L_min: 1600
+    mounting: вертикальное
+  samples:
+  - manufacturer: Bell Hydraulics
+    country: IN
+    series: SVF-100-21C
+    url: https://bellhyd.com/products/pre-fill-valve/pre-fill-valves-svfsvf/
+    params_confirmed: false
+    function_match: true
+  notes: Входы не подтверждают монтажную полость ISO 7368 для клапана наполнения.
+- id: priority
+  quantity: 1
+  category: purchased
+  function: компенсатор приоритета башмака
+  kind: other
+  min_params:
+    inlet_flow_L_min: 265
+  target_params:
+    inlet_flow_L_min: 265
+    delta_p_bar: 5
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: HVSP, компенсация расхода
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/HVSP_EN.pdf#page=6
+    supplier: Jiangsu Hengli Hydraulic
+    params_confirmed: false
+    function_match: false
+  notes: HVSP — секционный мобильный распределитель с LS.
+- id: pilot_small
+  quantity: 10
+  category: purchased
+  function: пилотные клапаны, разгрузка и защита
+  kind: other
+  target_params:
+    families:
+    - 4WE6
+    - DBD
+    - обратные
+    independent_unload: true
+  samples: []
+  notes: Десять эквивалентов без параметров отдельных функций и количества каждого исполнения.
+- id: pilot_pumps
+  quantity: 1
+  category: purchased
+  function: пилотный тандем 1.60+3.34 см³
+  kind: pump
+  min_params:
+    speed_rpm: 1450
+  target_params:
+    section_displacements_cm3:
+    - 1.6
+    - 3.34
+    arrangement: тандем
+  samples:
+  - manufacturer: Casappa
+    country: IT
+    series: Polaris PLP10/10
+    url: https://www.kamchau.com/ru/product/casappa-plm-plp-gear-pump-motor/
+    params_confirmed: false
+  notes: URL POOCCA в BOM ведёт на Casappa; отдельные секции без подтверждённого тандемного изделия.
+- id: circulation
+  quantity: 1
+  category: purchased
+  function: насос циркуляции, муфта и мотор
+  kind: pump
+  min_params:
+    flow_L_min: 60
+    max_pressure_bar: 9
+  target_params:
+    drive_power_kW: 1.5
+    flow_L_min: 60
+  samples: []
+  notes: Комплект из насоса, муфты и мотора без серийного образца комплекта.
+- id: pilot_acc
+  quantity: 1
+  category: purchased
+  function: пилотный баллон X150
+  kind: other
+  min_params:
+    gas_volume_L: 5.55
+  target_params:
+    nominal_volume_L: 6
+    precharge_bar: 105
+  samples:
+  - country: CN
+    series: PED 6/34.5
+    url: https://accesshydro.ru/catalog/gidravlicheskie-akkumulyatory/gidroakkumulyator-ballonnyy-ped-6-34-5-sb330-6a/
+    supplier: ООО АксесГидро
+    params_confirmed: false
+  notes: Вход указывает марку поставщика; отдельный изготовитель не подтверждён.
+- id: pilot_block
+  quantity: 1
+  category: purchased
+  function: запорно-предохранительный блок X150
+  kind: other
+  target_params:
+    setting: под уставку пилота X150
+  samples:
+  - country: CN
+    series: AH-SAF20M12Y1N210A-S13
+    url: https://accesshydro.ru/catalog/gidravlicheskie-akkumulyatory/
+    supplier: ООО АксесГидро
+    params_confirmed: false
+  notes: Категория каталога и модель из BOM без отдельного подтверждения изготовителя и уставки.
+- id: filters
+  quantity: 1
+  category: purchased
+  function: сливная, циркуляционная и дыхательная фильтрация
+  kind: other
+  target_params:
+    flow_screen_L_min:
+    - 60
+    - 200
+  samples: []
+  notes: Три тракта, серии для каждого не определены.
+- id: cooler
+  quantity: 1
+  category: purchased
+  function: водомасляный охладитель и арматура
+  kind: other
+  min_params:
+    heat_rejection_kW: 21.3
+  target_params:
+    medium: вода–масло
+  samples: []
+  notes: ХНГ S22 приведён без выбранной модели и паспортной мощности.
+- id: main_cylinder
+  quantity: 1
+  category: custom_order
+  function: главный цилиндр
+  kind: cylinder
+  bore_mm: 274.27
+  rod_mm: 193.39
+  fixed_rod_mm: 70.71
+  fast_bore_mm: 113.14
+  stroke_mm: 396
+  standard: ISO 3320:2013
+  makers:
+  - manufacturer: ГидроТема
+    url: https://gidrotema.ru/sfera-deyatelnosti/izgotovlenie-gidrocilindra/
+    params_confirmed: false
+    function_match: false
+  - manufacturer: Hengli
+    url: https://www.henglihydraulics.com/en/col494/1473
+    params_confirmed: false
+    function_match: false
+  rounding_targets_mm:
+    source: D-GK-52
+    bore_mm:
+    - 280
+    rod_mm:
+    - 200
+    fixed_rod_mm:
+    - 70
+    fast_bore_mm:
+    - 110
+    - 125
+  min_params:
+    pressure_bar: 315
+    life_cycles: 10000000
+  target_params:
+    stroke_mm: 396
+    rapid_speed_m_s: 0.42
+  notes: Изготовление ГЦ известно, практика встроенного быстрого плунжера не подтверждена (D-OP-39).
+- id: shoe_cylinder
+  quantity: 1
+  category: custom_order
+  function: гидроцилиндр башмака
+  kind: cylinder
+  bore_mm: 90
+  rod_mm: 55
+  stroke_mm: 392
+  standard: ISO 3320:2013
+  makers:
+  - &id002
+    manufacturer: ГидроТема
+    url: https://gidrotema.ru/sfera-deyatelnosti/izgotovlenie-gidrocilindra/
+    params_confirmed: false
+  min_params: *id001
+  target_params:
+    bore_mm: 90
+    rod_mm: 55
+    stroke_mm: 392
+- id: gate_cylinder
+  quantity: 1
+  category: custom_order
+  function: гидроцилиндр шибера
+  kind: cylinder
+  bore_mm: 81
+  rod_mm: 45
+  stroke_mm: 105
+  standard: ISO 3320:2013
+  makers:
+  - *id002
+  min_params: *id001
+  target_params:
+    bore_mm: 81
+    rod_mm: 45
+    stroke_mm: 105
+- id: main_seals
+  quantity: 1
+  category: custom_order
+  function: уплотнения главного ГЦ
+  kind: seal
+  makers:
+  - manufacturer: Спецгидрополимер
+    url: https://sgpolimer.ru/catalog/uplotneniya-metodom-tocheniya/simmetrichnye-uplotneniya/
+    params_confirmed: false
+  target_params:
+    material: полиуретан
+    anti_extrusion_rings: true
+    bom_interfaces_mm:
+    - 265
+    - 180
+  notes: Позиция запаса из BOM, размеры уплотнений под фактическую геометрию ГЦ не подтверждены.
+- id: rapid_seals
+  quantity: 2
+  category: custom_order
+  function: уплотнения быстрых ГЦ
+  kind: seal
+  makers:
+  - manufacturer: Спецгидрополимер
+    url: https://sgpolimer.ru/catalog/uplotneniya-metodom-tocheniya/simmetrichnye-uplotneniya/
+    params_confirmed: false
+  target_params:
+    bom_interfaces_mm:
+    - 80
+    - 50
+  notes: BOM сохранила уплотнения удалённых быстрых ГЦ, нужна привязка к встроенному плунжеру.
+- id: instrumentation
+  quantity: 5
+  category: purchased
+  function: преобразователи давления
+  kind: other
+  target_params:
+    main_sensor_range_MPa: 40
+  samples:
+  - manufacturer: ОВЕН
+    country: RU
+    series: ПД100-ДИ40,0-171-0,5
+    url: https://owen.ru/product/datchik_preobrazovatel_izbitochnogo_davleniya_PD100_dlya_nasosov_kotelnykh_vodosnabzheniya/price
+    supplier: ОВЕН
+    params_confirmed: false
+  notes: Датчики на другие магистрали без диапазонов; 40 МПа не подходит для измерения отсечки 0,53 бар.
+- id: plc
+  quantity: 1
+  category: purchased
+  function: ПЛК
+  kind: other
+  target_params:
+    series: ПЛК110 [М02]
+  samples:
+  - manufacturer: ОВЕН
+    country: RU
+    series: ПЛК110 [М02]
+    url: https://owen.ru/pricelist/plc
+    supplier: ОВЕН
+    params_confirmed: false
+  notes: Нет требований по вводам-выводам.
+- id: starter
+  quantity: 1
+  category: purchased
+  function: плавный пуск 37 кВт
+  kind: other
+  min_params:
+    power_kW: 37
+    current_A: 69.6
+  target_params:
+    power_kW: 37
+    current_A: 75
+  samples:
+  - manufacturer: ОВЕН
+    country: RU
+    series: УПП1-37К-В
+    url: https://owen.ru/uploads/602/kr_upp1_1-ru-131557-1.2.pdf
+    supplier: ОВЕН
+    params_confirmed: true
+    function_match: true
+  - manufacturer: INSTART
+    series: SSI-37/75-04
+  notes: Для INSTART в разрешённых входах серии сопутствуют без URL и страны.
+- id: oil
+  quantity: 1
+  category: purchased
+  function: первая заправка
+  kind: other
+  min_params:
+    iso_viscosity_grade: 46
+  target_params:
+    pack_volume_L: 205
+  samples:
+  - manufacturer: Роснефть
+    country: RU
+    series: Gidrotec HLP46 205 л
+    url: https://www.autoopt.ru/catalog/478676-maslo_gidravlicheskoe_gidrotec_hlp_46_205l180kg_rosneft
+    supplier: АвтоАльянс
+    params_confirmed: false
+- id: rod_makeup
+  quantity: 1
+  category: purchased
+  function: Подпитка штоковой полости NG63
+  kind: valve_iso7368
+  size_DN: 63
+  min_params: *id001
+  target_params:
+    size_DN: 63
+    cover: LFA63
+  samples:
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC63 / LFA63
+    url: https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf
+    supplier: ИмпортТехСнаб
+    params_confirmed: false
+- id: bellhousing_and_coupling
+  quantity: 1
+  category: purchased
+  function: муфта и колокол
+  kind: other
+  target_params:
+    coupling_nominal_torque_Nm: 400
+    motor_frame_IEC: 225S
+    motor_shaft_mm: 60
+  samples: []
+  notes: Единая строка стоимости, серийный образец относится к муфте и в комплект не засчитан.
+- id: lines_and_fittings
+  quantity: 1
+  category: purchased
+  function: трубопроводы и фитинги
+  kind: other
+  target_params:
+    hose_series:
+    - 4SP
+    - 4SH
+    flanges: SAE
+  samples: []
+  notes: Опубликован РВД, а комплект включает также трубы, фланцы и фитинги по КД.
+- id: hmi
+  quantity: 1
+  category: purchased
+  function: панель оператора
+  kind: other
+  target_params:
+    series: СП307-Р
+  samples:
+  - manufacturer: ОВЕН
+    country: RU
+    series: СП307-Р
+    url: https://owen.ru/pricelist/plc
+    supplier: ОВЕН
+    params_confirmed: false
+- id: cabinet_and_safety
+  quantity: 1
+  category: purchased
+  function: шкаф, аппаратура и цепи безопасности
+  kind: other
+  samples: []
+  notes: Компоненты КЭАЗ указаны без выбранной комплектации шкафа и канала безопасности.
+- id: feed_drive_and_bearings
+  quantity: 1
+  category: purchased
+  function: привод, опоры и датчики дозатора
+  kind: other
+  target_params:
+    gearbox: МЧ-63
+  samples: []
+  notes: Передаточное число в КД; образец МЧ-63 относится к редуктору, не к группе опор и датчиков.
+- id: cable_upgrade
+  quantity: 1
+  category: purchased
+  function: доплата ветви 37 кВт
+  kind: other
+  target_params:
+    cross_section_mm2: 25
+    cores: 4
+    length_m: 10
+  samples: []
+  notes: Доплата, изготовитель в BOM не указан.
+- id: network_upgrade
+  quantity: 1
+  category: purchased
+  function: доплата ветви 37 кВт
+  kind: other
+  min_params:
+    voltage_V: 380
+  samples: []
+  notes: Доплата за адаптацию защиты и выводов; исполнение не выбрано.
+- id: sheet_155
+  quantity: 1
+  category: purchased
+  function: Передняя силовая плита исходной A2-0
+  kind: rolled_plate
+  thickness_mm: 155
+  min_params:
+    tensile_strength_MPa: 450
+  target_params:
+    thickness_mm: 155
+  samples: []
+  notes: В проверке только противоречивое объявление о листе 160 мм.
+- id: sheet_200
+  quantity: 1
+  category: purchased
+  function: Задняя силовая плита исходной A2-0
+  kind: rolled_plate
+  thickness_mm: 200
+  min_params:
+    tensile_strength_MPa: 450
+  target_params:
+    thickness_mm: 200
+  samples: []
+- id: nut_M72
+  category: own_make
+  function: Опора и натяг колонны
+  kind: fastener
+  thread: M72
+  stock:
+    kind: rolled_bar
+    standard: ГОСТ 2590-2006
+  operations:
+  - точение
+  min_params:
+    min_bearing_diameter_mm: 109
+  target_params:
+    thread: M72
+  notes: Заготовка из круга, количество, диаметр и марка в проверке A2-0 не указаны.

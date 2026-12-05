@@ -127,6 +127,20 @@ def run_gates(root, worktree, card_path, card, run_dir, changes, task_intact, me
     else:
         results.update((gate, entry(gate, "NOT_AVAILABLE", "card requires gate_inputs.params")) for gate in calc_ids)
 
+    if "G-REAL" in card.gates:
+        purchased = inputs.get("purchased")
+        paths = [purchased] if isinstance(purchased, str) else purchased
+        if not paths:
+            results["G-REAL"] = entry("G-REAL", "ERROR", "card requires gate_inputs.purchased")
+        else:
+            def real(script, output):
+                return [
+                    python, script, "--list", *(contained_path(worktree, path) for path in paths),
+                    "--criteria", criteria, "--standards", root / "ops/gates/standards", "--out", output,
+                ], env
+
+            results.update(_invoke(root, run_dir, "real_gate", ["G-REAL"], real))
+
     geom_ids = [gate for gate in card.gates if gate in GEOM_GATES]
     if geom_ids and {"model", "roles"} <= inputs.keys():
         def geometry(script, output):

@@ -99,10 +99,14 @@ def read_card(path, task_id):
         raise RunnerError(f"{path}: gates must be a list or mapping of G-* ids")
     gate_inputs = data.get("gate_inputs", spec.get("gate_inputs", {}))
     if not isinstance(gate_inputs, dict) or any(
-        key not in {"model", "roles", "poses", "params"} or not repository_path(value)
+        key not in {"model", "roles", "poses", "params", "purchased"}
+        or not (
+            repository_path(value)
+            or (key == "purchased" and isinstance(value, list) and value and all(map(repository_path, value)))
+        )
         for key, value in gate_inputs.items()
     ):
-        raise RunnerError(f"{path}: gate_inputs must map model, roles, poses or params to repository-relative paths")
+        raise RunnerError(f"{path}: gate_inputs must map model, roles, poses, params or purchased to repository-relative paths")
     return Card(task_id, content, data, tuple(paths), minutes * 60, tuple(dict.fromkeys(["G-SCOPE", *gates])), gate_inputs)
 
 

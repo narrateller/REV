@@ -1,0 +1,43 @@
+node: Пример ведомости узла A2-0
+accessed_on: '2026-12-05'
+items:
+  - id: main_motor
+    quantity: 1
+    category: purchased
+    function: Привод главного насоса
+    min_params: {power_kW: 37, voltage_V: 380}
+    target_params: {power_kW: 37, speed_rpm: 1500, efficiency_class: IE3, mounting: IM B3}
+    kind: motor
+    frame_IEC: 225S
+    samples:
+      - manufacturer: Aikon
+        country: CN
+        series: YE3-225S-4
+        url: https://dn.ru/elektrodvigateli/obshchepromyshlennye/aikon/ye3-225s/4
+        supplier: DN.ru
+        frame_IEC: 225S
+        params_confirmed: true
+        function_match: true
+  - id: shoe_cylinder
+    quantity: 1
+    category: custom_order
+    function: Привод башмака
+    min_params: {stroke_mm: 392, pressure_bar: 300}
+    target_params: {stroke_mm: 392, bore_mm: 90, rod_mm: 56}
+    kind: cylinder
+    bore_mm: 90
+    rod_mm: 56
+    stroke_mm: 392
+    makers:
+      - manufacturer: ГидроТема
+        url: https://gidrotema.ru/sfera-deyatelnosti/izgotovlenie-gidrocilindra/
+        params_confirmed: false
+  - id: sleeve_blank
+    quantity: 1
+    category: own_make
+    function: Заготовка направляющей втулки
+    min_params: {finished_OD_mm: 132, finished_ID_mm: 82}
+    target_params: {stock_OD_mm: 133, stock_wall_mm: 25}
+    kind: other
+    stock: {kind: rolled_tube, grade: '20', standard: ГОСТ 8732-78, OD_mm: 133, wall_mm: 25}
+    operations: [резка, расточка, точение]

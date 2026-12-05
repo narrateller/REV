@@ -1,0 +1,364 @@
+{
+  "schema": "rev.gate_report/1",
+  "tool": "real_gate",
+  "tool_version": "1.1.0",
+  "input": "ops/calibration/real_T24a.yaml",
+  "criteria_version": 9,
+  "criteria_sha256": "fb60e3ea6c4b04d25c711d01b41c4c62dee183e278b311dcf72db08893366473",
+  "overall": "FAIL",
+  "gates": [
+    {
+      "id": "G-REAL",
+      "status": "FAIL",
+      "value": {
+        "PASS": 2,
+        "WARN": 1,
+        "FAIL": 5
+      },
+      "threshold": {
+        "min_samples": 1,
+        "target_samples": 2,
+        "countries": [
+          "RU",
+          "BY",
+          "KZ",
+          "KG",
+          "TJ",
+          "UZ",
+          "CN",
+          "IN",
+          "PK",
+          "IR"
+        ]
+      },
+      "unit": "items",
+      "criteria_ids": [
+        "C-REAL-01",
+        "C-SUP-01"
+      ],
+      "details": {
+        "lists": [
+          {
+            "input": "ops/calibration/real_T24a.yaml",
+            "node": "Рама T-2.4a",
+            "status": "FAIL",
+            "issues": [],
+            "items": [
+              {
+                "index": 0,
+                "id": "column_nut_M72x4",
+                "category": "own_make",
+                "kind": "fastener",
+                "issues": [
+                  {
+                    "field": "stock.grade",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [
+                  {
+                    "field": "stock.diameter_mm",
+                    "value": null,
+                    "status": "FAIL",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "status": "FAIL"
+              },
+              {
+                "index": 1,
+                "id": "hardened_washers",
+                "category": "own_make",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "stock",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [],
+                "status": "FAIL"
+              },
+              {
+                "index": 2,
+                "id": "swivel_lifting_point",
+                "category": "purchased",
+                "kind": "fastener",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "H-Lift",
+                    "country": "CN",
+                    "series": "LTS 8-LTS-30035, артикул 50202830035",
+                    "url": "https://www.h-lift.cn/products/grade-80-lifting-swivel-lts-type",
+                    "params_confirmed": true,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Shandong Shenli Rigging",
+                    "country": "CN",
+                    "series": "SL-R1021-15",
+                    "url": "https://m.dslrigging.com/Content/upload/PDF/201714456/SHENLI-RIGGING-CATALOG.pdf#page=44",
+                    "params_confirmed": true,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 3,
+                "id": "floor_anchor",
+                "category": "purchased",
+                "kind": "fastener",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "GRAF",
+                    "country": "RU",
+                    "series": "WAM II M16×140",
+                    "url": "https://graffast.ru/catalog/klinovye-ankery-wam-ii/",
+                    "params_confirmed": true,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Тех-КРЕП",
+                    "country": "RU",
+                    "series": "WAM 16×180",
+                    "url": "https://cdn.vseinstrumenti.ru/instruction/nomenclaturecontent/202501/47094371.pdf/854987_other.pdf#page=1",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 4,
+                "id": "sheet_front",
+                "category": "purchased",
+                "kind": "rolled_plate",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "thickness_mm",
+                    "value": 170,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 160,
+                    "nearest_upper": null,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Shougang",
+                    "country": "CN",
+                    "series": "Q355D, GB/T 1591, 6–200 мм",
+                    "url": "https://www.shougang.com.cn/sgweb/u/cms/www/202412/2024122709.pdf#page=10",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 5,
+                "id": "sheet_rear",
+                "category": "purchased",
+                "kind": "rolled_plate",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [
+                  {
+                    "field": "thickness_mm",
+                    "value": 205,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 160,
+                    "nearest_upper": null,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "Beijing Shougang",
+                    "country": "CN",
+                    "series": "Q355D, GB/T 1591, 6–200 мм",
+                    "url": "https://www.shougang.com.cn/sgweb/u/cms/www/202412/2024122709.pdf#page=10",
+                    "params_confirmed": false,
+                    "function_match": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 6,
+                "id": "bar_40X",
+                "category": "purchased",
+                "kind": "rolled_bar",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "diameter_mm",
+                    "value": 80,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ГОСТ 2590-2006",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Ижсталь",
+                    "country": "RU",
+                    "series": "Прокат горячекатаный круглый 40Х, Ø50–110 мм, чёрный или обточенный по ТС",
+                    "url": "https://mechel.ru/upload/iblock/4cc/1cy1nhyhokdtwzaeh22xvtaggel4ussq.pdf#page=21",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 7,
+                "id": "guide_sleeves",
+                "category": "own_make",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "stock.grade",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [
+                  {
+                    "field": "stock.OD_mm",
+                    "value": 133,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ГОСТ 8732-78",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "stock.wall_mm",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ГОСТ 8732-78",
+                        "series": "OD_mm=133"
+                      }
+                    ]
+                  }
+                ],
+                "status": "FAIL"
+              }
+            ]
+          }
+        ],
+        "supply_rule": "у каждой покупной позиции базы — поставщик РФ или страны ШОС, цена в ₽, дата и срок поставки; санкционные бренды (Rexroth, Parker, Kracht, ABB и т. п.) — только ориентир характеристик с указанным аналогом; позиций без аналога — 0",
+        "standard_series": {
+          "cylinder": "диаметры поршня и штока по ISO 3320 / ГОСТ 6540, ход — по каталогу изготовителя",
+          "seal": "стандартные типоразмеры (ISO 5597 и каталог изготовителя)",
+          "motor": "габарит IEC 60072-1",
+          "valve": "NG по ISO 4401, DN по ISO 7368",
+          "rolled": "сортамент ГОСТ: лист ГОСТ 19903, круг ГОСТ 2590, труба ГОСТ 8732"
+        },
+        "sources": {
+          "ГОСТ 19903-2015": {
+            "url": "https://www.apex-metall.ru/gost/list/gost_19903-2015.pdf#page=5",
+            "accessed_on": "2026-12-05",
+            "page": "2, табл. 1 (PDF 5)"
+          },
+          "ГОСТ 2590-2006": {
+            "url": "https://skkss.kz/sites/default/files/gost_2590-2006_krug.pdf#page=4",
+            "accessed_on": "2026-12-05",
+            "page": "табл. 1, PDF 4–7"
+          },
+          "ГОСТ 6540-68": {
+            "url": "https://files.stroyinf.ru/Data/377/37754.pdf#page=3",
+            "accessed_on": "2026-12-05",
+            "page": "2, табл. 2–3 (PDF 3)"
+          },
+          "ISO 3320:2013": {
+            "url": "https://btpco.com/download/training/ISO%20standards/ISO-3320.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2, tables 2–3 (PDF 8)"
+          },
+          "ГОСТ 8732-78": {
+            "url": "https://www.apex-metal.ru/gost/truba/gost_8732-78.pdf#page=2",
+            "accessed_on": "2026-12-05",
+            "page": "табл. 1, PDF 2–6"
+          },
+          "IEC 60072-1:2022": {
+            "url": "https://normadocs.ru/gost_iec_60072-1-2024",
+            "accessed_on": "2026-12-05",
+            "page": "6–7, табл. 1 ГОСТ IEC 60072-1-2024 (IDT)"
+          },
+          "ISO 4401:2005": {
+            "url": "https://www.finotek.com/wp-content/uploads/2019/10/ISO-4401-Standardization-PDF-V.3-Finotek.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2–12, § 6.2–6.7 and tables 1–9 (PDF 8–18)"
+          },
+          "ISO 7368:2016": {
+            "url": "https://cdn.standards.iteh.ai/samples/62775/f0776f4120074227ac0c93d702ad6eee/ISO-7368-2016.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2–3, § 6.2–6.17 (PDF 8–9)"
+          }
+        }
+      }
+    }
+  ]
+}

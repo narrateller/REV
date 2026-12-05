@@ -1,0 +1,109 @@
+﻿$schema: https://json-schema.org/draft/2020-12/schema
+$id: urn:rev:purchased-list:1
+title: Ведомость покупных изделий узла REV
+# YAML. Правила отбора образцов и список стран берутся из критериев G-REAL.
+type: object
+required: [node, accessed_on, items]
+properties:
+  node: {$ref: '#/$defs/text'}
+  accessed_on: {type: string, format: date, description: Дата сверки в кавычках в формате ГГГГ-ММ-ДД}
+  items:
+    type: array
+    minItems: 1
+    items: {$ref: '#/$defs/item'}
+$defs:
+  text: {type: string, pattern: '\S'}
+  positive: {type: number, exclusiveMinimum: 0}
+  params: {type: object, minProperties: 1, description: Числовые ключи содержат единицы измерения}
+  url: {type: string, format: uri, pattern: '^https?://[^\s]+$'}
+  kind:
+    enum: [cylinder, seal, motor, valve_iso4401, valve_iso7368, pump, rolled_plate, rolled_bar, rolled_tube, fastener, other]
+  dimensions:
+    type: object
+    properties:
+      standard: {$ref: '#/$defs/text', description: Обозначение таблицы для kind при выборе одного из стандартов}
+      bore_mm: {$ref: '#/$defs/positive'}
+      rod_mm: {$ref: '#/$defs/positive'}
+      stroke_mm: {$ref: '#/$defs/positive'}
+      fast_bore_mm: {$ref: '#/$defs/positive', description: Полость встроенного быстрого хода}
+      fixed_rod_mm: {$ref: '#/$defs/positive', description: Неподвижный шток встроенного быстрого хода}
+      frame_IEC: {type: string, pattern: '^[0-9]+[SML]$'}
+      size_NG: {type: integer, minimum: 1}
+      size_DN: {type: integer, minimum: 1}
+      mounting_code: {$ref: '#/$defs/text', description: Код монтажной плоскости ISO 4401}
+      thickness_mm: {$ref: '#/$defs/positive'}
+      diameter_mm: {$ref: '#/$defs/positive'}
+      OD_mm: {$ref: '#/$defs/positive'}
+      wall_mm: {$ref: '#/$defs/positive'}
+      thread: {$ref: '#/$defs/text'}
+  maker:
+    type: object
+    required: [manufacturer, url]
+    properties:
+      manufacturer: {$ref: '#/$defs/text'}
+      url: {$ref: '#/$defs/url'}
+      params_confirmed: {type: boolean, description: Проверены параметры или производственная практика}
+      function_match: {type: boolean, description: Проверяющий подтвердил или отверг соответствие функции}
+      sanctioned_reference: {type: boolean, description: Справочный образец исключается из подсчёта}
+  sample:
+    allOf:
+      - {$ref: '#/$defs/maker'}
+      - {$ref: '#/$defs/dimensions'}
+      - type: object
+        required: [country, series]
+        properties:
+          country: {type: string, pattern: '^[A-Z]{2}$', description: ISO 3166 alpha-2}
+          series: {$ref: '#/$defs/text'}
+          supplier: {$ref: '#/$defs/text'}
+  rolled_dimensions:
+    allOf:
+      - if: {properties: {kind: {const: rolled_plate}}, required: [kind]}
+        then: {required: [thickness_mm]}
+      - if: {properties: {kind: {const: rolled_bar}}, required: [kind]}
+        then: {required: [diameter_mm]}
+      - if: {properties: {kind: {const: rolled_tube}}, required: [kind]}
+        then: {required: [OD_mm, wall_mm]}
+  stock:
+    type: object
+    required: [kind, grade, standard]
+    properties:
+      kind: {enum: [rolled_plate, rolled_bar, rolled_tube]}
+      grade: {$ref: '#/$defs/text'}
+      standard: {$ref: '#/$defs/text', description: ГОСТ на сортамент заготовки}
+    allOf:
+      - {$ref: '#/$defs/dimensions'}
+      - {$ref: '#/$defs/rolled_dimensions'}
+  item:
+    type: object
+    required: [id, quantity, category, function, min_params, target_params, kind]
+    properties:
+      id: {$ref: '#/$defs/text'}
+      quantity: {type: integer, minimum: 1}
+      category: {enum: [purchased, custom_order, own_make]}
+      function: {$ref: '#/$defs/text'}
+      min_params: {$ref: '#/$defs/params'}
+      target_params: {$ref: '#/$defs/params'}
+      kind: {$ref: '#/$defs/kind'}
+      samples: {type: array, items: {$ref: '#/$defs/sample'}}
+      makers: {type: array, items: {$ref: '#/$defs/maker'}}
+      stock: {$ref: '#/$defs/stock'}
+      operations: {type: array, minItems: 1, items: {$ref: '#/$defs/text'}}
+    allOf:
+      - {$ref: '#/$defs/dimensions'}
+      - {$ref: '#/$defs/rolled_dimensions'}
+      - if: {properties: {category: {const: purchased}}, required: [category]}
+        then: {required: [samples]}
+      - if: {properties: {category: {const: custom_order}}, required: [category]}
+        then: {required: [makers]}
+      - if: {properties: {category: {const: own_make}}, required: [category]}
+        then: {required: [stock, operations]}
+      - if: {properties: {kind: {const: cylinder}}, required: [kind]}
+        then: {required: [bore_mm, rod_mm, stroke_mm]}
+      - if: {properties: {kind: {const: motor}}, required: [kind]}
+        then: {required: [frame_IEC]}
+      - if: {properties: {kind: {const: valve_iso4401}}, required: [kind]}
+        then: {required: [size_NG]}
+      - if: {properties: {kind: {const: valve_iso7368}}, required: [kind]}
+        then: {required: [size_DN]}
+      - if: {properties: {kind: {const: fastener}}, required: [kind]}
+        then: {required: [thread]}

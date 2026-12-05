@@ -1,0 +1,205 @@
+node: Рама T-2.4a
+accessed_on: '2026-12-05'
+sources:
+- calc/T-2.4a/purchased.yaml
+- DECISIONS.md (D-GK-54)
+- ops/reports/T-1.9c/RFQ_list.md
+items:
+- id: column_nut_M72x4
+  quantity: 8
+  category: own_make
+  kind: fastener
+  function: Передача натяга колонны через шайбу на плиту
+  min_params:
+    thread: M72×4
+    bearing_diameter_mm: 109
+    front_engagement_mm: 58
+    front_nut_Rp02_MPa: 614
+  target_params:
+    thread: M72×4
+    bearing_diameter_mm: 109
+    engagement_mm: 50
+    nut_Rp02_MPa: 650
+    front_standard: ГОСТ 10605-94
+    front_strength_class: 10
+    front_engagement_mm: 58
+  thread: M72×4
+  stock:
+    kind: rolled_bar
+    standard: ГОСТ 2590-2006
+  operations:
+  - точение
+  - обработка резьбы
+  - термообработка
+  notes: Марка и диаметр заготовки в D-GK-54 и исходной ведомости не заданы.
+- id: hardened_washers
+  quantity: 8
+  category: own_make
+  kind: other
+  function: Распределение преднатяга по плите и сохранение опорной поверхности
+  min_params:
+    inside_diameter_mm: 82
+    rear_OD_mm: 132
+    rear_thickness_mm: 12
+    plate_side_edge_break_mm: 2
+    state: закалённая
+  target_params:
+    inside_diameter_mm: 82
+    front_OD_mm: 170
+    front_thickness_mm: 25
+    plate_side_edge_break_mm: 2
+  operations:
+  - резка
+  - точение
+  - термообработка
+  notes: Материал, вид и размер сортамента заготовки не подтверждены исходными данными.
+- id: swivel_lifting_point
+  quantity: 4
+  category: purchased
+  kind: fastener
+  function: Съёмная точка такелажа на силовой плите
+  min_params:
+    thread: M30
+    WLL_90deg_kN: 31
+    legs_effective: 2
+    sling_angle_to_vertical_deg: 45
+  target_params:
+    thread: M30
+    WLL_90deg_t: 5.3
+    thread_length_mm: 35
+    mounting_flange_OD_mm: 66
+  samples:
+  - manufacturer: H-Lift
+    country: CN
+    series: LTS 8-LTS-30035, артикул 50202830035
+    url: https://www.h-lift.cn/products/grade-80-lifting-swivel-lts-type
+    params_confirmed: true
+    function_match: true
+  - manufacturer: Shandong Shenli Rigging
+    country: CN
+    series: SL-R1021-15
+    url: https://m.dslrigging.com/Content/upload/PDF/201714456/SHENLI-RIGGING-CATALOG.pdf#page=44
+    params_confirmed: true
+    function_match: true
+  thread: M30
+- id: floor_anchor
+  quantity: 4
+  category: purchased
+  kind: fastener
+  function: Фиксация пяток к бетонному полу от сдвига и отрыва
+  min_params:
+    thread: M16
+    plate_clearance_mm: 18
+    minimum_effective_embedment_mm: 85
+    substrate: бетон В25
+  target_params:
+    thread: M16
+    overall_length_mm: 140
+    tension_cracked_B25_kN: 12.7
+    shear_cracked_B25_kN: 25.4
+  samples:
+  - manufacturer: GRAF
+    country: RU
+    series: WAM II M16×140
+    url: https://graffast.ru/catalog/klinovye-ankery-wam-ii/
+    params_confirmed: true
+    function_match: true
+  - manufacturer: Тех-КРЕП
+    country: RU
+    series: WAM 16×180
+    url: https://cdn.vseinstrumenti.ru/instruction/nomenclaturecontent/202501/47094371.pdf/854987_other.pdf#page=1
+    params_confirmed: false
+    function_match: true
+  thread: M16
+- id: sheet_front
+  quantity: 1
+  category: purchased
+  kind: rolled_plate
+  function: Передняя силовая плита с окном
+  min_params:
+    finished_thickness_mm: 165
+    Rp02_MPa: 265
+    Rm_MPa: 450
+  target_params:
+    stock_thickness_mm: 170
+    grade: Q355D
+    standard: GB/T 1591
+    delivery: мерная заготовка с сертификатом
+  samples:
+  - manufacturer: Beijing Shougang
+    country: CN
+    series: Q355D, GB/T 1591, 6–200 мм
+    url: https://www.shougang.com.cn/sgweb/u/cms/www/202412/2024122709.pdf#page=10
+    params_confirmed: false
+    function_match: true
+  thickness_mm: 170
+  notes: Заготовка 170 мм по D-GK-54. Свойства партии на толщину требуют сертификата.
+- id: sheet_rear
+  quantity: 1
+  category: purchased
+  kind: rolled_plate
+  function: Задняя силовая плита под бурт и буксу ГЦ
+  min_params:
+    finished_thickness_mm: 200
+    Rp02_MPa: 265
+    Rm_MPa: 450
+  target_params:
+    grade: Q355D
+    standard: GB/T 1591
+    delivery: мерная заготовка с сертификатом и припуском по КД
+    stock_thickness_interval_mm:
+    - 205
+    - 210
+  samples:
+  - manufacturer: Beijing Shougang
+    country: CN
+    series: Q355D, GB/T 1591, 6–200 мм
+    url: https://www.shougang.com.cn/sgweb/u/cms/www/202412/2024122709.pdf#page=10
+    params_confirmed: false
+    function_match: false
+  thickness_mm: 205
+  notes: Поле толщины содержит нижнюю границу заготовки 205–210 мм. Каталог ограничен 200 мм.
+- id: bar_40X
+  quantity: 4
+  category: purchased
+  kind: rolled_bar
+  function: Заготовка колонны Ø76 × 1040 мм
+  min_params:
+    grade: 40Х
+    stock_OD_mm: 80
+    finished_length_mm: 1040
+    Rp02_after_heat_treatment_MPa: 650
+    Rm_after_heat_treatment_MPa: 800
+  target_params:
+    stock_OD_mm: 80
+    dimensional_standard: ГОСТ 2590-2006
+    material_standard: ГОСТ 4543-2016
+  samples:
+  - manufacturer: Ижсталь
+    country: RU
+    series: Прокат горячекатаный круглый 40Х, Ø50–110 мм, чёрный или обточенный по ТС
+    url: https://mechel.ru/upload/iblock/4cc/1cy1nhyhokdtwzaeh22xvtaggel4ussq.pdf#page=21
+    params_confirmed: false
+    function_match: true
+  diameter_mm: 80
+- id: guide_sleeves
+  quantity: 8
+  category: own_make
+  kind: other
+  function: Втулки под шайбы и колонны
+  min_params:
+    finished_OD_mm: 132
+    finished_ID_mm: 82
+  target_params:
+    stock_OD_mm: 133
+    stock_wall_mm: 25
+  stock:
+    kind: rolled_tube
+    standard: ГОСТ 8732-78
+    OD_mm: 133
+    wall_mm: 25
+  operations:
+  - резка
+  - точение
+  - расточка
+  notes: Размер заготовки D-GK-54. Количество принято по восьми местам под шайбы. Марка материала не задана.

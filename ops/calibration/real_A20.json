@@ -1,0 +1,1308 @@
+{
+  "schema": "rev.gate_report/1",
+  "tool": "real_gate",
+  "tool_version": "1.1.0",
+  "input": "ops/calibration/real_A20.yaml",
+  "criteria_version": 9,
+  "criteria_sha256": "fb60e3ea6c4b04d25c711d01b41c4c62dee183e278b311dcf72db08893366473",
+  "overall": "FAIL",
+  "gates": [
+    {
+      "id": "G-REAL",
+      "status": "FAIL",
+      "value": {
+        "PASS": 1,
+        "WARN": 8,
+        "FAIL": 26
+      },
+      "threshold": {
+        "min_samples": 1,
+        "target_samples": 2,
+        "countries": [
+          "RU",
+          "BY",
+          "KZ",
+          "KG",
+          "TJ",
+          "UZ",
+          "CN",
+          "IN",
+          "PK",
+          "IR"
+        ]
+      },
+      "unit": "items",
+      "criteria_ids": [
+        "C-REAL-01",
+        "C-SUP-01"
+      ],
+      "details": {
+        "lists": [
+          {
+            "input": "ops/calibration/real_A20.yaml",
+            "node": "A2-0",
+            "status": "FAIL",
+            "issues": [],
+            "items": [
+              {
+                "index": 0,
+                "id": "pump180",
+                "category": "purchased",
+                "kind": "pump",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "manufacturer",
+                        "reason": "required_field_missing"
+                      }
+                    ],
+                    "country": "CN",
+                    "series": "AH-A4VSO180LR2G/30R-PPB13N00",
+                    "url": "https://accesshydro.ru/catalog/aksialno-porshnevye-nasosy-i-motory/nasosy-ah4vso/nasos-ah-a4vso180lr2g-30r-ppb13n00/",
+                    "supplier": "ООО АксесГидро",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 1,
+                "id": "motor",
+                "category": "purchased",
+                "kind": "motor",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "frame_IEC",
+                    "value": "225S",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].frame_IEC",
+                    "value": "225S",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].frame_IEC",
+                    "value": "200M",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Aikon",
+                    "country": "CN",
+                    "series": "Aikon YE3-225S-4",
+                    "url": "https://dn.ru/elektrodvigateli/obshchepromyshlennye/aikon/ye3-225s/4",
+                    "supplier": "DN.ru",
+                    "params_confirmed": true,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "country",
+                        "reason": "required_field_missing"
+                      }
+                    ],
+                    "manufacturer": "ESQ",
+                    "series": "5АИ200М4",
+                    "url": "https://rospolus.ru/prom_oborudovanie/motors/obsheprom-motors/mtr_0065.html",
+                    "supplier": "Росполюс",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 2,
+                "id": "spool",
+                "category": "purchased",
+                "kind": "valve_iso4401",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_NG",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 4401:2005",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "mounting_code",
+                    "status": "PASS",
+                    "allowed_values": [
+                      "4401-08-08-0-05"
+                    ],
+                    "standard": "ISO 4401:2005"
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "4WEH25",
+                    "url": "https://indust-group.ru/huade/",
+                    "supplier": "Индастри Групп",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 3,
+                "id": "lc25",
+                "category": "purchased",
+                "kind": "valve_iso7368",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "LC25A20E7XB, крышка LFA25",
+                    "url": "https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf",
+                    "supplier": "ИмпортТехСнаб",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 4,
+                "id": "lc40",
+                "category": "purchased",
+                "kind": "valve_iso7368",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_DN",
+                    "value": 40,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "LC40, LFA40",
+                    "url": "https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf",
+                    "supplier": "ИмпортТехСнаб",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 5,
+                "id": "decompression",
+                "category": "purchased",
+                "kind": "valve_iso7368",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_DN",
+                    "value": 40,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].size_DN",
+                    "value": 40,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].size_DN",
+                    "value": 40,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "LC40/LFA40, пилот 3/2 и OR8",
+                    "url": "https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf#page=4",
+                    "supplier": "ИмпортТехСнаб и местный подрядчик",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Taifeng",
+                    "country": "CN",
+                    "series": "TLCF040-2WRCD",
+                    "url": "https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=90",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 6,
+                "id": "prefill",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Bell Hydraulics",
+                    "country": "IN",
+                    "series": "SVF-100-21C",
+                    "url": "https://bellhyd.com/products/pre-fill-valve/pre-fill-valves-svfsvf/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 7,
+                "id": "priority",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "HVSP, компенсация расхода",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/HVSP_EN.pdf#page=6",
+                    "supplier": "Jiangsu Hengli Hydraulic",
+                    "params_confirmed": false,
+                    "function_match": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 8,
+                "id": "pilot_small",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 9,
+                "id": "pilot_pumps",
+                "category": "purchased",
+                "kind": "pump",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "country",
+                        "reason": "country_not_eligible"
+                      }
+                    ],
+                    "manufacturer": "Casappa",
+                    "country": "IT",
+                    "series": "Polaris PLP10/10",
+                    "url": "https://www.kamchau.com/ru/product/casappa-plm-plp-gear-pump-motor/",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 10,
+                "id": "circulation",
+                "category": "purchased",
+                "kind": "pump",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 11,
+                "id": "pilot_acc",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "manufacturer",
+                        "reason": "required_field_missing"
+                      }
+                    ],
+                    "country": "CN",
+                    "series": "PED 6/34.5",
+                    "url": "https://accesshydro.ru/catalog/gidravlicheskie-akkumulyatory/gidroakkumulyator-ballonnyy-ped-6-34-5-sb330-6a/",
+                    "supplier": "ООО АксесГидро",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 12,
+                "id": "pilot_block",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "manufacturer",
+                        "reason": "required_field_missing"
+                      }
+                    ],
+                    "country": "CN",
+                    "series": "AH-SAF20M12Y1N210A-S13",
+                    "url": "https://accesshydro.ru/catalog/gidravlicheskie-akkumulyatory/",
+                    "supplier": "ООО АксесГидро",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 13,
+                "id": "filters",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 14,
+                "id": "cooler",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 15,
+                "id": "main_cylinder",
+                "category": "custom_order",
+                "kind": "cylinder",
+                "issues": [
+                  {
+                    "field": "makers",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [
+                  {
+                    "field": "bore_mm",
+                    "value": 274.27,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 250,
+                    "nearest_upper": 280,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  },
+                  {
+                    "field": "rod_mm",
+                    "value": 193.39,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 180,
+                    "nearest_upper": 200,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  },
+                  {
+                    "field": "fast_bore_mm",
+                    "value": 113.14,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 110,
+                    "nearest_upper": 125,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  },
+                  {
+                    "field": "fixed_rod_mm",
+                    "value": 70.71,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 70,
+                    "nearest_upper": 80,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  }
+                ],
+                "rounding_targets_mm": {
+                  "source": "D-GK-52",
+                  "bore_mm": [
+                    280
+                  ],
+                  "rod_mm": [
+                    200
+                  ],
+                  "fixed_rod_mm": [
+                    70
+                  ],
+                  "fast_bore_mm": [
+                    110,
+                    125
+                  ]
+                },
+                "catalog_review": "Ход по каталогу изготовителя",
+                "makers": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "ГидроТема",
+                    "url": "https://gidrotema.ru/sfera-deyatelnosti/izgotovlenie-gidrocilindra/",
+                    "params_confirmed": false,
+                    "function_match": false
+                  },
+                  {
+                    "index": 1,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "Hengli",
+                    "url": "https://www.henglihydraulics.com/en/col494/1473",
+                    "params_confirmed": false,
+                    "function_match": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 1,
+                "status": "FAIL"
+              },
+              {
+                "index": 16,
+                "id": "shoe_cylinder",
+                "category": "custom_order",
+                "kind": "cylinder",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "bore_mm",
+                    "value": 90,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 3320:2013",
+                        "series": "additional"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "rod_mm",
+                    "value": 55,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 50,
+                    "nearest_upper": 56,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  }
+                ],
+                "catalog_review": "Ход по каталогу изготовителя",
+                "makers": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ГидроТема",
+                    "url": "https://gidrotema.ru/sfera-deyatelnosti/izgotovlenie-gidrocilindra/",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 1,
+                "status": "FAIL"
+              },
+              {
+                "index": 17,
+                "id": "gate_cylinder",
+                "category": "custom_order",
+                "kind": "cylinder",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "bore_mm",
+                    "value": 81,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 80,
+                    "nearest_upper": 90,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  },
+                  {
+                    "field": "rod_mm",
+                    "value": 45,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 3320:2013",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "catalog_review": "Ход по каталогу изготовителя",
+                "makers": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ГидроТема",
+                    "url": "https://gidrotema.ru/sfera-deyatelnosti/izgotovlenie-gidrocilindra/",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 1,
+                "status": "FAIL"
+              },
+              {
+                "index": 18,
+                "id": "main_seals",
+                "category": "custom_order",
+                "kind": "seal",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [],
+                "catalog_review": "Типоразмер уплотнения по каталогу или ISO 5597",
+                "makers": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Спецгидрополимер",
+                    "url": "https://sgpolimer.ru/catalog/uplotneniya-metodom-tocheniya/simmetrichnye-uplotneniya/",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 1,
+                "status": "FAIL"
+              },
+              {
+                "index": 19,
+                "id": "rapid_seals",
+                "category": "custom_order",
+                "kind": "seal",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [],
+                "catalog_review": "Типоразмер уплотнения по каталогу или ISO 5597",
+                "makers": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Спецгидрополимер",
+                    "url": "https://sgpolimer.ru/catalog/uplotneniya-metodom-tocheniya/simmetrichnye-uplotneniya/",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 1,
+                "status": "FAIL"
+              },
+              {
+                "index": 20,
+                "id": "instrumentation",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ОВЕН",
+                    "country": "RU",
+                    "series": "ПД100-ДИ40,0-171-0,5",
+                    "url": "https://owen.ru/product/datchik_preobrazovatel_izbitochnogo_davleniya_PD100_dlya_nasosov_kotelnykh_vodosnabzheniya/price",
+                    "supplier": "ОВЕН",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 21,
+                "id": "plc",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ОВЕН",
+                    "country": "RU",
+                    "series": "ПЛК110 [М02]",
+                    "url": "https://owen.ru/pricelist/plc",
+                    "supplier": "ОВЕН",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 22,
+                "id": "starter",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ОВЕН",
+                    "country": "RU",
+                    "series": "УПП1-37К-В",
+                    "url": "https://owen.ru/uploads/602/kr_upp1_1-ru-131557-1.2.pdf",
+                    "supplier": "ОВЕН",
+                    "params_confirmed": true,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "url",
+                        "reason": "required_field_missing"
+                      },
+                      {
+                        "field": "country",
+                        "reason": "required_field_missing"
+                      }
+                    ],
+                    "manufacturer": "INSTART",
+                    "series": "SSI-37/75-04"
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 23,
+                "id": "oil",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Роснефть",
+                    "country": "RU",
+                    "series": "Gidrotec HLP46 205 л",
+                    "url": "https://www.autoopt.ru/catalog/478676-maslo_gidravlicheskoe_gidrotec_hlp_46_205l180kg_rosneft",
+                    "supplier": "АвтоАльянс",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 24,
+                "id": "rod_makeup",
+                "category": "purchased",
+                "kind": "valve_iso7368",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_DN",
+                    "value": 63,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "LC63 / LFA63",
+                    "url": "https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf",
+                    "supplier": "ИмпортТехСнаб",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 25,
+                "id": "bellhousing_and_coupling",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 26,
+                "id": "lines_and_fittings",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 27,
+                "id": "hmi",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ОВЕН",
+                    "country": "RU",
+                    "series": "СП307-Р",
+                    "url": "https://owen.ru/pricelist/plc",
+                    "supplier": "ОВЕН",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 28,
+                "id": "cabinet_and_safety",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "target_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 29,
+                "id": "feed_drive_and_bearings",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 30,
+                "id": "cable_upgrade",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "min_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 31,
+                "id": "network_upgrade",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "target_params",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 32,
+                "id": "sheet_155",
+                "category": "purchased",
+                "kind": "rolled_plate",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [
+                  {
+                    "field": "thickness_mm",
+                    "value": 155,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ГОСТ 19903-2015",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 33,
+                "id": "sheet_200",
+                "category": "purchased",
+                "kind": "rolled_plate",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [
+                  {
+                    "field": "thickness_mm",
+                    "value": 200,
+                    "status": "FAIL",
+                    "reason": "outside_standard_series",
+                    "nearest_lower": 160,
+                    "nearest_upper": null,
+                    "action": "округлить до ряда и пересчитать цикл"
+                  }
+                ],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 34,
+                "id": "nut_M72",
+                "category": "own_make",
+                "kind": "fastener",
+                "issues": [
+                  {
+                    "field": "quantity",
+                    "reason": "required_field_missing"
+                  },
+                  {
+                    "field": "stock.grade",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "dimensions": [
+                  {
+                    "field": "stock.diameter_mm",
+                    "value": null,
+                    "status": "FAIL",
+                    "reason": "required_field_missing"
+                  }
+                ],
+                "status": "FAIL"
+              }
+            ]
+          }
+        ],
+        "supply_rule": "у каждой покупной позиции базы — поставщик РФ или страны ШОС, цена в ₽, дата и срок поставки; санкционные бренды (Rexroth, Parker, Kracht, ABB и т. п.) — только ориентир характеристик с указанным аналогом; позиций без аналога — 0",
+        "standard_series": {
+          "cylinder": "диаметры поршня и штока по ISO 3320 / ГОСТ 6540, ход — по каталогу изготовителя",
+          "seal": "стандартные типоразмеры (ISO 5597 и каталог изготовителя)",
+          "motor": "габарит IEC 60072-1",
+          "valve": "NG по ISO 4401, DN по ISO 7368",
+          "rolled": "сортамент ГОСТ: лист ГОСТ 19903, круг ГОСТ 2590, труба ГОСТ 8732"
+        },
+        "sources": {
+          "ГОСТ 19903-2015": {
+            "url": "https://www.apex-metall.ru/gost/list/gost_19903-2015.pdf#page=5",
+            "accessed_on": "2026-12-05",
+            "page": "2, табл. 1 (PDF 5)"
+          },
+          "ГОСТ 2590-2006": {
+            "url": "https://skkss.kz/sites/default/files/gost_2590-2006_krug.pdf#page=4",
+            "accessed_on": "2026-12-05",
+            "page": "табл. 1, PDF 4–7"
+          },
+          "ГОСТ 6540-68": {
+            "url": "https://files.stroyinf.ru/Data/377/37754.pdf#page=3",
+            "accessed_on": "2026-12-05",
+            "page": "2, табл. 2–3 (PDF 3)"
+          },
+          "ISO 3320:2013": {
+            "url": "https://btpco.com/download/training/ISO%20standards/ISO-3320.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2, tables 2–3 (PDF 8)"
+          },
+          "ГОСТ 8732-78": {
+            "url": "https://www.apex-metal.ru/gost/truba/gost_8732-78.pdf#page=2",
+            "accessed_on": "2026-12-05",
+            "page": "табл. 1, PDF 2–6"
+          },
+          "IEC 60072-1:2022": {
+            "url": "https://normadocs.ru/gost_iec_60072-1-2024",
+            "accessed_on": "2026-12-05",
+            "page": "6–7, табл. 1 ГОСТ IEC 60072-1-2024 (IDT)"
+          },
+          "ISO 4401:2005": {
+            "url": "https://www.finotek.com/wp-content/uploads/2019/10/ISO-4401-Standardization-PDF-V.3-Finotek.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2–12, § 6.2–6.7 and tables 1–9 (PDF 8–18)"
+          },
+          "ISO 7368:2016": {
+            "url": "https://cdn.standards.iteh.ai/samples/62775/f0776f4120074227ac0c93d702ad6eee/ISO-7368-2016.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2–3, § 6.2–6.17 (PDF 8–9)"
+          }
+        }
+      }
+    }
+  ]
+}

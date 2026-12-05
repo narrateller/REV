@@ -96,7 +96,7 @@ deliverables:
   - report.md
   - metrics.json
   - self_check.json
-allowed_paths: [ops/gates/real_gate.py, ops/gates/standards/**, ops/lib/gates.py, design/purchased.schema.yaml, design/purchased.example.yaml, ops/calibration/real_*, tests/ops/test_real_gate.py, report.md, metrics.json, self_check.json]
+allowed_paths: [ops/lib/config.py, tests/ops/test_config_purchased.py, tests/ops/test_runner.py, ops/gates/real_gate.py, ops/gates/standards/**, ops/lib/gates.py, design/purchased.schema.yaml, design/purchased.example.yaml, ops/calibration/real_*, tests/ops/test_real_gate.py, report.md, metrics.json, self_check.json]
 forbidden: [git commit, git push, изменение ops/criteria/**, изменение calc_gates.py, geom_gates.py, scope_gate.py и их тестов, изменение calc/**, docs/**, DECISIONS.md, PLAN.md, сеть из гейта, выдуманные значения рядов, образцы, изготовители и URL, вход в аккаунты, отправка форм и запросов поставщикам, скачивание и запуск исполняемых файлов, установка пакетов]
 gates: [G-SCOPE]
 timebox_min: 120
@@ -104,3 +104,15 @@ stop_and_ask_if:
   - "таблицу стандартного ряда не удаётся подтвердить источником — описать, какие значения без источника, и не вносить их"
   - "правило C-REAL-01 неоднозначно для позиции (например, комплектный агрегат станции) — предложить трактовку в report.md, не менять критерии"
 allow_protected: ["ops/gates/real_gate.py", "ops/gates/standards/**"]
+round_2:   # ГК 05.12.2026 — круг 2 (последний), узкий: STOP круга 1 вызван картой (config.py не был в allowed_paths)
+  accepted_from_round_1: "real_gate.py, таблицы рядов, схема ведомости, калибровки A20 и T-2.4a, 30 синтетических тестов, ops/lib/gates.py — приняты к проверке ГК; не переделывать"
+  task: >
+    ops/lib/config.py: в проверке gate_inputs карточки разрешить ключ purchased — репозиторный путь или непустой
+    список репозиторных путей (каждый проверяется repository_path). Остальные ключи и сообщения об ошибках — без
+    изменений, кроме добавления purchased в текст. Тесты: tests/ops/test_runner.py или новый tests/ops/test_config_purchased.py —
+    строка, список, пустой список (ошибка), путь вне репозитория (ошибка), неизвестный ключ (ошибка, как раньше).
+    Сквозной прогон: read_card на временной карточке с gates [G-REAL] и gate_inputs.purchased → run_gates даёт статус
+    G-REAL из real_gate.py (как в калибровке A20 — FAIL), без сети.
+  allowed_paths_add: [ops/lib/config.py, tests/ops/test_config_purchased.py, tests/ops/test_runner.py]
+  acceptance: "runner — PASS; pytest tests/ops — все PASS (тест таймаута раннера под нагрузкой может падать — указать отдельно); прочие пункты круга 1 не меняются"
+  forbidden_add: [изменение других функций config.py, изменение real_gate.py и таблиц рядов, кроме исправления найденной в круге 2 ошибки с объяснением]
