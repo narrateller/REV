@@ -1,0 +1,106 @@
+id: T-0.5
+stage: S0-bootstrap
+role: TOOL-CALC
+backend: alm            # резерв: voh, bos (раннер переходит при лимите)
+effort: high
+web_search: true        # только для таблиц стандартных рядов: URL, дата, страница
+objective: >
+  Гейт G-REAL (D-OP-39, D-GK-52, D-GK-53; критерии v9 C-REAL-01 и C-SUP-01). Проверка ведомости покупных узла
+  до приёмки и до проверки VER. По каждой позиции: функция; минимально допустимые и оптимальные параметры;
+  серийные образцы РФ/ШОС (изготовитель, серия, URL каталога или паспорта); размеры из стандартного ряда.
+  Гейт детерминированный, сеть не использует. Достоверность URL и соответствие функции подтверждает
+  проверяющий: в ведомости это поле, гейт его не угадывает.
+inputs:
+  - ops/criteria/design_criteria.yaml          # v9: C-REAL-01 (страны, поля, ряды, правило), C-SUP-01; только читать
+  - DECISIONS.md                                # D-OP-39, D-GK-52, D-GK-53, D-GK-54
+  - ops/reports/D-OP-39/real_check_A20.md       # проверка покупных A2-0 — вход калибровки
+  - calc/T-1.9e/bom.yaml                        # ведомость A2-0 (параметры позиций)
+  - ops/reports/T-1.9c/RFQ_list.md              # перечень запросов
+  - calc/T-2.4a/purchased.yaml                  # ведомость рамы — второй вход калибровки (с поправками D-GK-54)
+  - ops/gates/calc_gates.py, ops/gates/geom_gates.py, ops/lib/gates.py   # формат отчёта и подключение гейтов в раннер — образец
+  - tests/ops/test_calc_gates.py                # образец тестов
+spec:
+  list_schema: >
+    design/purchased.schema.yaml и пример design/purchased.example.yaml. Ведомость узла — YAML: node, accessed_on, items[].
+    Позиция: id, quantity, category (purchased | custom_order | own_make), function, min_params, target_params,
+    kind (cylinder | seal | motor | valve_iso4401 | valve_iso7368 | pump | rolled_plate | rolled_bar | rolled_tube |
+    fastener | other), размеры в полях с единицами (bore_mm, rod_mm, stroke_mm, frame_IEC, size_NG, size_DN,
+    thickness_mm, diameter_mm, OD_mm, wall_mm, thread), samples[]: manufacturer, country (ISO 3166 alpha-2), series, url,
+    supplier (необязательно), params_confirmed (true | false), function_match (true | false — ставит проверяющий),
+    sanctioned_reference (true — только ориентир, в счёт не идёт). custom_order: makers[] — изготовители, делающие такие
+    на заказ, с URL. own_make: stock — заготовка (kind rolled_*, размер, марка, ГОСТ) и операции (резка, сварка, мехобработка, ТО).
+  gate: >
+    ops/gates/real_gate.py (Python 3.13, без сети и без FreeCAD): --list <ведомость> --criteria <criteria>
+    --standards ops/gates/standards --out <json>. Отчёт — формат rev.gate_report/1, как у calc_gates:
+    id G-REAL, status, value, threshold, criteria_ids, details по каждой позиции.
+    Правила, пороги и страны — только из C-REAL-01 и C-SUP-01, в коде не дублировать.
+    Образец засчитывается, если: есть изготовитель (не только поставщик), серия и URL; страна в списке C-REAL-01;
+    нет флага sanctioned_reference; function_match не false. Разные образцы — от разных изготовителей.
+    Статус позиции: purchased — 0 образцов FAIL, 1 WARN, ≥ target_samples PASS; custom_order — ≥ 1 изготовитель
+    на заказ с URL, иначе FAIL; own_make — заготовка из стандартного сортамента, иначе FAIL.
+    Стандартный ряд проверяется для каждого kind, у которого есть таблица: значение не из ряда — FAIL, в details —
+    ближайшие значения ряда снизу и сверху и пометка «округлить до ряда и пересчитать цикл» (D-GK-53).
+    Сравнение размеров — точное, допуск 0. Отсутствующее обязательное поле — FAIL с именем поля.
+    Итог гейта — худший статус позиций (FAIL > WARN > PASS); ERROR — только при сбое входов.
+  standards: >
+    ops/gates/standards/*.yaml — таблицы рядов: ISO 3320 и ГОСТ 6540-68 (поршень и шток, основной и дополнительный
+    ряд с пометкой), IEC 60072-1 (габариты 56–355 с буквой длины), ISO 4401 (NG и размер монтажа), ISO 7368 (DN
+    картриджей), ГОСТ 19903-2015 (толщины листа), ГОСТ 2590-2006 (диаметры круга), ГОСТ 8732-78 (наружный диаметр
+    и стенка трубы). Каждое значение — из таблицы стандарта или каталога изготовителя, который её воспроизводит:
+    source с URL, датой доступа и страницей. Выдуманных значений нет. Значение без источника в таблицу не вносится:
+    отметить в report.md.
+  runner: >
+    Подключить G-REAL в ops/lib/gates.py по образцу CALC_GATES. Вход — gate_inputs.purchased карточки:
+    путь или список путей ведомостей. Если G-REAL в списке gates, а входа нет — ERROR с причиной.
+    Существующие гейты и их тесты не менять.
+  calibration: >
+    1) ops/calibration/real_A20.yaml — ведомость A2-0, собранная из real_check_A20.md и calc/T-1.9e/bom.yaml как есть,
+    без новых поисков: что там не найдено, то и не найдено. ops/calibration/real_A20.json — отчёт гейта.
+    2) ops/calibration/real_T24a.yaml — ведомость рамы из calc/T-2.4a/purchased.yaml с поправками D-GK-54: передняя плита
+    из листа 170 мм, гайки и шайбы — own_make, втулки — труба ГОСТ 8732 133 × 25, задняя плита — заготовка 205–210 мм.
+    ops/calibration/real_T24a.json — отчёт гейта. Ожидаемые статусы — в acceptance.
+acceptance:
+  calibration_A20_expected:      # обязательные исходы; остальные позиции — по данным с объяснением в report.md
+    FAIL:
+      - "спец-ГЦ ram-in-ram: поршень Ø274,27, шток Ø193,39, неподвижный шток Ø70,71, полость Ø113,14 — вне ряда ISO 3320 (в details ближайшие 250/280, 180/200, 70, 110/125)"
+      - "цилиндр шибера Ø81/45 — 81 вне ряда"
+      - "HVSP Hengli — function_match false (мобильный секционный распределитель, не компенсатор)"
+      - "пилотный насос PLP10 — образец только Casappa (IT), страны нет в списке"
+      - "охладитель — нет образца"
+    PASS_or_WARN:
+      - "мотор 37 кВт — Aikon YE3-225S-4 и ESQ 5АИ200М4, габариты IEC 225S и 200M"
+      - "плавный пуск 37 кВт — ОВЕН УПП1-37К-В и INSTART SSI-37/75-04"
+      - "предразгрузка LC40 / LFA40 — Huade и Taifeng, DN по ISO 7368"
+    overall: FAIL
+  calibration_T24a_expected:
+    PASS_or_WARN: ["рым-болт M30", "анкер M16", "круг 40Х Ø80 по ГОСТ 2590"]
+    rule: "лист 170 мм и труба 133 × 25 — по таблицам ГОСТ 19903 и ГОСТ 8732 с источником; если значения нет в ряду — FAIL и строка в report.md (это находка, а не ошибка гейта)"
+  synthetic_tests: >
+    tests/ops/test_real_gate.py: граница каждого правила. Ø280/200 — PASS, Ø274,27 — FAIL; NG 25 — PASS, NG 24 — FAIL;
+    IEC 225S — PASS, IEC 220 — FAIL; образец с sanctioned_reference не засчитывается; страна US — не засчитывается;
+    поставщик без изготовителя — не засчитывается; два образца одного изготовителя — WARN, не PASS;
+    own_make без stock — FAIL; custom_order без makers — FAIL; нет поля function — FAIL; нет файла ведомости — ERROR;
+    пороги читаются из критериев (подмена min_samples в копии критериев меняет исход).
+  regression: "pytest tests/ops — все прежние тесты PASS; калибровка W02 (ops/calibration/w02_*.json) не меняется"
+deliverables:
+  - ops/gates/real_gate.py
+  - ops/gates/standards/*.yaml
+  - ops/lib/gates.py              # подключение G-REAL
+  - design/purchased.schema.yaml
+  - design/purchased.example.yaml
+  - ops/calibration/real_A20.yaml
+  - ops/calibration/real_A20.json
+  - ops/calibration/real_T24a.yaml
+  - ops/calibration/real_T24a.json
+  - tests/ops/test_real_gate.py
+  - report.md
+  - metrics.json
+  - self_check.json
+allowed_paths: [ops/gates/real_gate.py, ops/gates/standards/**, ops/lib/gates.py, design/purchased.schema.yaml, design/purchased.example.yaml, ops/calibration/real_*, tests/ops/test_real_gate.py, report.md, metrics.json, self_check.json]
+forbidden: [git commit, git push, изменение ops/criteria/**, изменение calc_gates.py, geom_gates.py, scope_gate.py и их тестов, изменение calc/**, docs/**, DECISIONS.md, PLAN.md, сеть из гейта, выдуманные значения рядов, образцы, изготовители и URL, вход в аккаунты, отправка форм и запросов поставщикам, скачивание и запуск исполняемых файлов, установка пакетов]
+gates: [G-SCOPE]
+timebox_min: 120
+stop_and_ask_if:
+  - "таблицу стандартного ряда не удаётся подтвердить источником — описать, какие значения без источника, и не вносить их"
+  - "правило C-REAL-01 неоднозначно для позиции (например, комплектный агрегат станции) — предложить трактовку в report.md, не менять критерии"
+allow_protected: ["ops/gates/real_gate.py", "ops/gates/standards/**"]
