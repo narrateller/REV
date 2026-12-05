@@ -1,0 +1,1142 @@
+node: A_std Ø110, станция и интерфейс ГЦ
+accessed_on: '2026-12-05'
+status: STOP
+scope: A110, гидростанция, действующие интерфейсы главного ГЦ и электропуск. HX обозначен
+  как резерв.
+items:
+- id: DV
+  function: Направление напора к ГЦ, башмаку и шиберу
+  kind: valve_iso4401
+  quantity: 4
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 265
+  target_params:
+    pressure_bar: 350
+    flow_L_min: 265
+  size_NG: 25
+  mounting_code: 4401-08-08-0-05
+  category: purchased
+  samples:
+  - manufacturer: Beijing Huade
+    country: CN
+    series: 4WEH25 J, внешний пилот
+    url: https://thmhuade.com/wp-content/uploads/2020/07/4WEH-101625-Directional-valves-electro-hydraulically-operated.pdf#page=14
+    size_NG: 25
+  - manufacturer: Taifeng
+    country: CN
+    series: 4WEH25
+    url: https://en.taifenghydraulic.com/products_details/39.html
+    size_NG: 25
+    params_confirmed: false
+    function_match: false
+  - manufacturer: Shanghai Lixin
+    country: CN
+    series: H-4WEH25, внешний пилот и слив
+    url: https://www.shlixin.com/en/Industrial-Hydraulic-Valves-Directional-Valve/WEH.html
+    params_confirmed: false
+    function_match: true
+    size_NG: 25
+  qualification: 'Lixin 350 бар P/A/B, 250 бар T с внешним сливом. Серийный NG25.
+    Стандартный WEH25 на 280 бар исключён. Проверить золотник, поток и время под штатным
+    пилотом. Для Lixin проверить верх окна расхода, золотник и время. Согласование
+    с 4WEH25 Huade на рабочей точке открыто. Lixin: 14,2 мл на трёхпозиционный пружинный
+    золотник, 75 мс DC при 140 бар. Двухпозиционное исполнение 130 мс требует отдельной
+    проверки.'
+  main_valve_count: 4
+- id: MF
+  function: Подача масла из TF и свободный слив из поршневой полости
+  kind: other
+  quantity: 1
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 1600
+    dp_bar_max: 0.3
+  target_params:
+    pressure_bar: 400
+    flow_L_min: 1600
+    size_DN: 100
+  size_DN: 100
+  category: purchased
+  samples:
+  - manufacturer: Bell Fluidtechnics
+    country: IN
+    series: SVF-100 с кольцом на 400 бар
+    url: https://bellhyd.com/wp-content/uploads/2011/02/Pre%20Fill%20Valve%28Pre%20Fill%20Valves%20SVF-SCF%29.pdf#page=2
+    params_confirmed: false
+    function_match: false
+  - manufacturer: Shandong Taifeng
+    country: CN
+    series: STF-H100NX
+    url: https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=66
+    rated_pressure_bar: 350
+    rated_flow_L_min: 1600
+    size_DN: 100
+    function_match: false
+    params_confirmed: false
+  qualification: Сталь Bell SVF100 при фланце на 400 бар, Taifeng STF-H100NX 350 бар,
+    X≤80 бар, 1600 л/мин. Δp DN100 в обоих направлениях не подтверждён. STOP.
+  replacement: 'Связка утверждённого DN100: Bell SVF-100 с кольцом 400 бар или Taifeng
+    STF-H100NX. Сохранить только после подтверждения Δp≤0,30 бар и пилота.'
+  closure: T-2.4, КД главного ГЦ
+  main_valve_count: 1
+- id: PC
+  function: Блок приоритета CF/EF, собранный из серийных компонентов по КД
+  kind: other
+  quantity: 1
+  min_params:
+    priority_L_min: 160
+    inlet_L_min: 261
+    pressure_bar: 315
+  target_params:
+    priority_L_min: 160
+    inlet_L_min: 265
+    pressure_bar: 350
+  category: custom_order
+  qualification: Принято решение ГК. Паспортные данные отдельных клапанов приведены
+    в PRI_CF/PRI_EF. Точка всей сборки открыта.
+  makers:
+  - manufacturer: Shandong Taifeng
+    country: CN
+    series: Гидравлические интегрированные блоки по КД
+    url: https://en.taifenghydraulic.com/products_details/34.html
+    function_match: true
+    params_confirmed: false
+  - manufacturer: Dongguan Zhongwei Metal
+    country: CN
+    series: Гидроблоки по чертежам
+    url: https://zhongweimetal.com/
+    function_match: true
+    params_confirmed: false
+  closure: T-2.4, КД станции
+  main_valve_count: 0
+- id: R
+  function: Коммутация регенерации и отдельного слива
+  kind: valve_iso7368
+  quantity: 2
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 265
+  target_params:
+    pressure_bar: 350
+    flow_L_min: 265
+  size_DN: 25
+  category: purchased
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: L-LC25 + L-LFA25 D/H
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/L-LC%3BL-LFA_Directional_EN.pdf
+    size_DN: 25
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC25/LFA25 D/H
+    url: https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf
+    size_DN: 25
+  main_valve_count: 2
+- id: MD
+  function: Ступень предразгрузки поршневой полости через калиброванную шайбу
+  kind: valve_iso7368
+  quantity: 1
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 650
+  target_params:
+    pressure_bar: 350
+    flow_L_min: 650
+  size_DN: 40
+  category: purchased
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: L-LC40 + L-LFA40 DB/DBW
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/L-LC_L-LFA_Pressure_EN.pdf
+    size_DN: 40
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC40/LFA40 DB/DBW
+    url: https://thmhuade.com/wp-content/uploads/2020/07/LC-LFA-Pressure-function.pdf
+    size_DN: 40
+  main_valve_count: 1
+- id: RV
+  function: Главный, поршневой и штоковый предохранительные клапаны
+  kind: valve_iso7368
+  quantity: 3
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 265
+  target_params:
+    pressure_bar: 350
+    flow_L_min: 265
+  size_DN: 25
+  category: purchased
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: L-LC25 + L-LFA25 DB/DBW
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/L-LC_L-LFA_Pressure_EN.pdf
+    size_DN: 25
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC25/LFA25 DB/DBW
+    url: https://thmhuade.com/wp-content/uploads/2020/07/LC-LFA-Pressure-function.pdf
+    size_DN: 25
+  main_valve_count: 3
+- id: PS280
+  function: Двустороннее уплотнение поршня главного ГЦ
+  kind: seal
+  quantity: 1
+  min_params:
+    bore_mm: 280
+    pressure_bar: 315
+  target_params:
+    bore_mm: 280
+    pressure_bar: 350
+  bore_mm: 280
+  category: purchased
+  samples:
+  - manufacturer: TYS
+    country: CN
+    series: SPGW-280
+    url: https://tysseals.com/wp-content/uploads/2024/07/TYS-CATALOGUE-.pdf#page=11
+    params_confirmed: false
+  - manufacturer: Guangdong DSH
+    country: CN
+    series: SPGW 2800
+    url: https://www.dshseals.com/product/spgw-excavator-parts-hydraulic-piston-compact-seal
+    params_confirmed: false
+    function_match: true
+    bore_mm: 280
+  qualification: Посадки серийных колец. Подтвердить рабочий зазор и ресурс по чертежам
+    ГЦ.
+- id: RS
+  function: Манжета штока с опорным кольцом
+  kind: seal
+  quantity: 1
+  min_params:
+    rod_mm: 200
+    pressure_bar: 315
+  target_params:
+    rod_mm: 200
+    pressure_bar: 320
+  rod_mm: 200
+  category: purchased
+  samples:
+  - manufacturer: KVK
+    country: CN
+    series: UN 200×220×15 PU93
+    url: https://satelit-nikis.bg/en/product/35061/hydraulic-piston-and-rod-seal-un-200x220x15-pu93-kvk-china.html
+    params_confirmed: false
+  qualification: Один каталожный размер. Нужна проверка материала/опорного кольца
+    при 315 бар.
+- id: P1
+  function: Регулируемый насос с ограничением мощности
+  kind: pump
+  quantity: 1
+  min_params:
+    displacement_cm3_rev: 180
+    pressure_bar: 315
+    shaft_limit_kW: 38
+  target_params:
+    displacement_cm3_rev: 180
+    pressure_bar: 350
+    shaft_limit_kW: 38
+  category: purchased
+  samples:
+  - manufacturer: Beijing Huade
+    country: CN
+    series: HD-A4VSO180LR2G/30R-PPB13K01
+    url: https://thmhuade.com/wp-content/uploads/2023/05/THM-A4VSO.pdf#page=36
+    params_confirmed: false
+    function_match: true
+  - manufacturer: Ningbo Hilead
+    country: CN
+    series: HL-A4VSO180, LR2G в ряду регуляторов
+    url: https://hydraulicsystem-en.com/1-1-5-variable-displacement-pump.html
+    params_confirmed: false
+    function_match: true
+  - manufacturer: AWD+
+    country: RU
+    series: AWD-A4VSO180LR2G/30R-PPB13N00
+    url: https://awd-plus.com/upload/iblock/bae/nmmhntu7xj7kd1wopkavz2m7ni0jljo3.pdf
+    params_confirmed: false
+    function_match: false
+  - manufacturer: IHS
+    country: CN
+    series: A4VSO180 LR2G
+    url: https://www.ihshydraulics.com/products/a4vso-piston-pump/
+    params_confirmed: false
+    function_match: false
+  - manufacturer: АксесГидро (поставщик, OEM открыт)
+    country: CN
+    series: AH-A4VSO180LR2G/30R-PPB13N00
+    url: https://accesshydro.ru/catalog/aksialno-porshnevye-nasosy-i-motory/nasosy-ah4vso/nasos-ah-a4vso180lr2g-30r-ppb13n00/
+    params_confirmed: false
+    function_match: false
+  qualification: Huade, K01 доступен для 180, вал 5/8″ 9T. Код LR2G/K01 составлен
+    по таблицам, проверить комбинацию и кривую мощности на 38 кВт. Hilead 350 бар,
+    103 кг, LR2G в ряду, сквозной код открыт. AWD и AH N00. OEM АксесГидро не найден
+    за проход.
+  closure: T-2.4, КД станции
+- id: PS110
+  function: Уплотнение поршня полости быстрого хода Ø110
+  kind: seal
+  quantity: 1
+  min_params:
+    bore_mm: 110
+    pressure_bar: 315
+  target_params:
+    bore_mm: 110
+    pressure_bar: 350
+  bore_mm: 110
+  category: purchased
+  samples:
+  - manufacturer: TYS
+    country: CN
+    series: SPGW-110
+    url: https://tysseals.com/wp-content/uploads/2024/07/TYS-CATALOGUE-.pdf#page=11
+    params_confirmed: false
+  - manufacturer: Guangdong DSH
+    country: CN
+    series: SPGW 1100
+    url: https://www.dshseals.com/product/spgw-excavator-parts-hydraulic-piston-compact-seal
+    params_confirmed: false
+    function_match: true
+    bore_mm: 110
+  qualification: Посадки серийных колец. Подтвердить рабочий зазор и ресурс по чертежам
+    ГЦ.
+- id: RS70
+  function: Уплотнение неподвижного штока быстрой полости
+  kind: seal
+  quantity: 1
+  min_params:
+    rod_mm: 70
+    pressure_bar: 315
+  target_params:
+    rod_mm: 70
+    pressure_bar: 400
+  rod_mm: 70
+  category: purchased
+  samples:
+  - manufacturer: XHH
+    country: CN
+    series: Rod U-Cup, проверить канавку Ø70
+    url: https://www.xhhseals.com/en/rod-seals/22-rod-u-cup-seal.html
+    params_confirmed: false
+    function_match: false
+  - manufacturer: Xingtai SPT
+    country: CN
+    series: UN70×85 PU, серия до 35 МПа
+    url: https://spt-seals.en.made-in-china.com/product/UEmpPnwMVhWu/China-PU-Un-Uhs-Dhs-Hydraulic-Oil-Seal-Rod-Seal-Piston-Seal-Un70X85-63X75X7-U-Seal-Un-55-70-12.html
+    function_match: true
+    params_confirmed: false
+    rod_mm: 70
+  - manufacturer: VERYSEAL
+    country: CN
+    series: RUH-70-85-9
+    url: https://www.veryseal.com/wp-content/uploads/2023/07/VERYSEALChina2023_Seals_Catalogues.pdf#page=32
+    function_match: true
+    params_confirmed: false
+    rod_mm: 70
+  qualification: Серийные манжеты Ø70. Точную посадку, скорость и 315 бар подтвердить
+    в КД ГЦ. HRE Voneseals до 300 бар исключён. HBY 0700 DSH только буфер.
+  closure: T-2.4, КД главного ГЦ
+- id: M1
+  quantity: 1
+  category: purchased
+  kind: motor
+  function: Вал P1 и пилотного насоса, пуск без гидравлической нагрузки
+  min_params:
+    power_kW: 37
+  target_params:
+    power_kW: 37
+    mounting: B35
+    duty: S1
+    shaft_D_L_mm:
+    - 60
+    - 140
+    flange_OD_PCD_register_mm:
+    - 450
+    - 400
+    - 350
+    flange_holes: 8
+  samples:
+  - manufacturer: Элком ESQ
+    country: CN
+    series: 5АИ200М4 IM2001
+    url: https://www.elcomspb.ru/retail/electric_engines/general-purpose_engines/5ai/5ai-200-m4-im2001/
+    params_confirmed: false
+    function_match: true
+    frame_IEC: 200M
+  - manufacturer: IEK
+    country: RU
+    series: DRV200-M4-037-0-1520 IM2081
+    url: https://www.hol.ep.ru/product/katalogs/IEK/IEK_cat_master_2022_10.pdf#page=9
+    params_confirmed: false
+    function_match: true
+    frame_IEC: 200M
+  qualification: Габарит IEC 200M. Для ESQ точные обороты и момент IM2001 открыты.
+    В расчёте 1470 об/мин по шильдику прежнего семейства. Пуск через УПП, с подтверждением
+    разгрузки трёх секций. Таблица Элком 6.3.1 даёт Ø60×140. Карточка поставщика dn.ru
+    указывает S4, паспорт IM2001 на S1 необходим.
+  frame_IEC: 200M
+- id: PX
+  quantity: 1
+  category: purchased
+  kind: pump
+  function: Первая секция зарядки AX
+  min_params:
+    displacement_cm3_rev: 1.6
+    pressure_bar: 150
+  target_params:
+    displacement_cm3_rev: 1.6
+    shaft_rpm: 1470
+  samples:
+  - manufacturer: Hengyuhang
+    country: CN
+    series: '1PU1F+1PUF, секция 1: 1.6 см³/об'
+    url: https://hyhhydraulics.com/gear-pump/tandem-mini-hydraulic-gear-pump-1pu1f1puf.html
+    function_match: true
+    params_confirmed: false
+  - manufacturer: Poocca
+    country: CN
+    series: 1SP 016
+    url: https://www.pooccahydraulic.com/galtech-1sp-2sp-3sp-gear-pump-product/
+    function_match: true
+    params_confirmed: false
+  qualification: Обе секции одного тандема. Увязку SAE A/AA и направление проверить
+    в PXT.
+- id: PXA
+  quantity: 1
+  category: purchased
+  kind: pump
+  function: Вторая секция зарядки AX с независимой разгрузкой XVA
+  min_params:
+    displacement_cm3_rev: 3.2
+    pressure_bar: 150
+  target_params:
+    displacement_cm3_rev: 3.2
+    shaft_rpm: 1470
+  samples:
+  - manufacturer: Hengyuhang
+    country: CN
+    series: '1PU1F+1PUF, секция 2: 3.2 см³/об'
+    url: https://hyhhydraulics.com/gear-pump/tandem-mini-hydraulic-gear-pump-1pu1f1puf.html
+    function_match: true
+    params_confirmed: false
+  - manufacturer: Poocca
+    country: CN
+    series: 1SP 032
+    url: https://www.pooccahydraulic.com/galtech-1sp-2sp-3sp-gear-pump-product/
+    function_match: true
+    params_confirmed: false
+  qualification: Обе секции одного тандема. Увязку SAE A/AA и направление проверить
+    в PXT.
+- id: PXT
+  category: custom_order
+  kind: pump
+  quantity: 1
+  function: Двухсекционный насос пилота с переходом K01 на малый тандем
+  min_params:
+    pressure_bar: 150
+  target_params:
+    drive_rpm: 1470
+    PX_cm3_rev: 1.6
+    PXA_cm3_rev: 3.2
+  qualification: STOP. У тандема опубликованы SAE AA и европейский фланец, у K01 —
+    SAE A 82-2 и 9T.
+  closure: T-2.4, КД станции
+  replacement: Hengyuhang 1PU1F+1PUF с заказным присоединением K01 либо плита SAE
+    A→AA с согласованным валом и проверкой вращения.
+  makers:
+  - manufacturer: Hengyuhang
+    country: CN
+    series: 1PU1F+1PUF, заказная увязка K01
+    url: https://hyhhydraulics.com/gear-pump/tandem-mini-hydraulic-gear-pump-1pu1f1puf.html
+    function_match: false
+    params_confirmed: false
+- id: AX
+  quantity: 1
+  category: purchased
+  kind: other
+  function: Пилотный запас X150
+  min_params:
+    nominal_L: 6.3
+    pressure_bar: 150
+  target_params:
+    nominal_L: 6.3
+    effective_gas_L: 5.55
+    precharge_bar: 105
+  samples:
+  - manufacturer: Ningbo Taixin
+    country: CN
+    series: NXQ-A-6.3
+    url: https://www.taixinhyd-ballvalve.com/list_45/149.html
+    params_confirmed: false
+    function_match: true
+  qualification: Серийный объём. Сверить эффективный газовый объём и комплект предохранительной
+    арматуры.
+- id: HX
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Резервный воздушный радиатор, в основную комплектацию не входит
+  min_params:
+    dirty_kW: 21.3
+    air_in_C: 40
+    oil_in_C: 55
+  target_params:
+    oil_L_min: 150
+    fan_kW: 0.9
+  samples:
+  - manufacturer: Dongxu
+    country: CN
+    series: AH3818T-CA
+    url: https://dxhydraulics.com/ueditor/file/20251117/1763360171210654.pdf
+    function_match: true
+    params_confirmed: false
+  qualification: Резервная закупочная строка. 104 кг. 21,4 кВт расчётно, быстросъёмная
+    сетка по КД, проверка Δp воздуха открыта. Установленная 41,458 кВт.
+  closure: T-2.4, КД станции
+  scope: reserve
+- id: HXW
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Основной водомасляный отвод тепла
+  min_params:
+    dirty_kW: 21.3
+    water_in_C: 30
+  target_params:
+    oil_in_C: 55
+    oil_L_min: 126.4
+    water_L_min: 72
+    water_available_L_min: 150
+  samples:
+  - manufacturer: Baode
+    country: CN
+    series: DOC30, 70 пластин
+    url: https://www.baode-phe.com/downfiles/pdf_1698389769.pdf#page=3
+    function_match: true
+    params_confirmed: false
+  - manufacturer: Ningbo Milehertz
+    country: CN
+    series: GLC2-3.5
+    url: https://cn.milehertz.com/milehertz/2024/06/19/cad%E4%B8%AD%E6%96%87.pdf#page=3
+    function_match: true
+    params_confirmed: false
+  qualification: 'Baode имеет точку ISO VG46 и расчётное приведение. Δp, сухая масса,
+    объёмы и площадь для TEMA открыты. Milehertz: диапазоны без единой паспортной
+    точки.'
+  closure: T-2.4, КД станции
+- id: CP
+  category: purchased
+  kind: pump
+  quantity: 1
+  function: Подача масла на HXW и FK
+  min_params:
+    flow_L_min: 136.4
+    oil_grade: HLP46
+  target_params:
+    displacement_cm3_rev: 112
+    drive_kW: 1.5
+    preliminary_dp_limit_bar: 2
+  samples:
+  - manufacturer: Poocca
+    country: CN
+    series: GP4K112
+    url: https://www.pooccahydraulic.com/hydraulic-gp4k-oil-gear-pump-product/
+    function_match: true
+    params_confirmed: false
+  qualification: Объём из ряда. Проверить 136,4 л/мин и пусковой/стабильный момент
+    на 1,5 кВт. На воздушный резерв требуется ≥160 л/мин.
+  closure: T-2.4, КД станции
+- id: FK
+  quantity: 1
+  category: purchased
+  kind: other
+  function: Почечная очистка 3 мкм(c) параллельно охладителю
+  min_params:
+    flow_L_min: 10
+    micron: 3
+    beta_3c: 200
+  target_params:
+    flow_L_min: 10
+    beta_3c: 200
+  samples:
+  - manufacturer: Xinxiang Lifeierte
+    country: CN
+    series: RFA-100×3L-Y / FAX-100×3
+    url: https://www.xxfilter.com/LEEMIN_Series/4678.html
+    params_confirmed: false
+    function_match: false
+  - manufacturer: AYATER
+    country: CN
+    series: Гидравлический элемент 3 мкм
+    url: https://www.ayaterfilters.com/hydraulic-filter-element/mp-filtri-filter/mp-filtri-hydraulic-filter-element.html
+    params_confirmed: false
+    function_match: false
+  - manufacturer: AYATER
+    country: CN
+    series: 9020, опция 3 мкм(c)
+    url: https://www.ayaterfilters.com/hydraulic-filter-element/pall-filter/high-efficiency-contamination-control-for.html
+    function_match: true
+    params_confirmed: false
+  - manufacturer: AYATER
+    country: CN
+    series: HP107L18-VTM710-C-V
+    url: https://www.ayaterfilters.com/hydraulic-filter-element/donaldson-filter/ayater-hp107l18-vtm710-c-v-high-precision.html
+    function_match: false
+    params_confirmed: false
+  qualification: 'AYATER 9020: βx(c)≥2000 ISO 16889, опция 3 мкм(c). Выбрать код корпуса
+    без внутреннего пропуска грязного масла и кривую Δp при 10 л/мин HLP46. Leemin
+    FAX — резерв, ISO 16889 открыт.'
+  closure: T-2.4, КД станции
+- id: FX
+  quantity: 1
+  category: purchased
+  kind: other
+  function: Фильтр внешнего пилота
+  min_params:
+    flow_L_min: 7
+    pressure_bar: 160
+  target_params:
+    flow_L_min: 25
+    pressure_bar: 320
+    micron_nominal: 3
+  samples:
+  - manufacturer: Xinxiang Lifeierte
+    country: CN
+    series: QU-H25×3P / HX-25×3
+    url: https://www.xxfilter.com/leemin-filter/index.html
+    params_confirmed: false
+    function_match: true
+  qualification: Сверить перепад при холодном пуске и загрязнении.
+- id: FT
+  category: purchased
+  kind: other
+  quantity: 2
+  function: Измерение подачи масла в HXW и FK
+  min_params:
+    cooler_oil_L_min: 126.4
+    kidney_oil_L_min: 10
+  target_params:
+    ports_DN_mm:
+    - 40
+    - 15
+    temperature_C: 55
+  samples:
+  - manufacturer: Tianjin U-ideal
+    country: CN
+    series: LC-40 и LC-15, импульсный выход
+    url: https://china-flow-meters.com/product/oil-flow-meter-2/lc-oval-gear-flow-meter/
+    function_match: true
+    params_confirmed: false
+  - manufacturer: Suzhou Beite
+    country: CN
+    series: LC DN40/DN15
+    url: https://www.inst-tech.net/products/flow-measurement/gear-flow-meter-flow-meter/oval-gear-flow-meter/
+    function_match: true
+    params_confirmed: false
+  qualification: Выбрать диапазон при вязкости HLP46 и проверить Δp, порог 10 л/мин
+    в нижней части диапазона.
+  closure: T-2.4, КД станции
+- id: XV_XVA
+  quantity: 2
+  category: purchased
+  kind: other
+  function: Независимая разгрузка секций пилота
+  min_params:
+    pressure_bar: 160
+    flow_L_min: 6
+  target_params:
+    actuation_V: 24
+    pressure_bar: 207
+    response_ms: 50
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: 30SD08-23 24 VDC
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/30SD08-23_EN.pdf#page=2
+    params_confirmed: false
+    function_match: true
+  qualification: 207 бар, 30,2 л/мин пик. НО 2→1 на разгрузке, подтвердить динамику
+    и закрытие под нагрузкой.
+- id: COUPLING
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Передача момента вала M1 → P1
+  min_params:
+    motor_shaft_mm: 60
+    peak_torque_Nm: 285
+  target_params:
+    nominal_torque_Nm: 950
+    speed_rpm: 1500
+  samples:
+  - manufacturer: ChinaTransmissions
+    country: CN
+    series: HRC180 с втулкой 2517
+    url: https://www.chinatransmissions.com/products2107540p2/HRC-Couplings.htm
+    function_match: true
+    params_confirmed: false
+  - manufacturer: TLDrive
+    country: CN
+    series: HRC180
+    url: https://www.teliandrive.com/products/hrc-coupling-speed-rating-table/
+    function_match: true
+    params_confirmed: false
+  qualification: HRC180, втулка 2517 до Ø60. Сверить вторую втулку по окончательному
+    валу Huade и осевое сопряжение с колоколом. HRC150 с втулкой 2012 ограничена Ø50.
+  closure: T-2.4, КД станции
+- id: M1_SWITCH
+  quantity: 1
+  category: purchased
+  kind: other
+  function: Пуск и отключение двигателя
+  min_params:
+    power_kW: 37
+    voltage_V: 380
+  target_params:
+    power_kW: 37
+    voltage_V: 380
+  samples:
+  - manufacturer: IEK
+    country: RU
+    series: ARMAT КМИ-А-48012, 80 А AC-3
+    url: https://cdn-01.iek.ru/media/original/c3564b1447a6cf6b47cca8157f911ec1d189eb38ce4137b9af176d2a9ed3f3cd.pdf#page=1
+    params_confirmed: false
+    function_match: true
+  qualification: Кандидат в цепь пуска. Проверить способ пуска, ток сети, координацию
+    и обратную связь.
+- id: PTX
+  quantity: 1
+  category: purchased
+  kind: other
+  function: Измерение давления X150
+  min_params:
+    range_high_bar: 150
+  target_params:
+    range_high_bar: 160
+    output_mA:
+    - 4
+    - 20
+  samples:
+  - manufacturer: ОВЕН
+    country: RU
+    series: ПД100-ДИ16,0 модели 1×1
+    url: https://owen.ru/downloads/kr_pd100i-1x1.pdf#page=1
+    params_confirmed: false
+    function_match: true
+  qualification: Цепь диагностики, класс точности и границы доказательства давления
+    подлежат проверке.
+- id: CIRCULATION_BYPASS
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Полный перепуск CP в бак при холодном пуске и запирании тракта
+  min_params:
+    full_flow_L_min: 136.4
+    full_flow_dp_max_bar: 2
+  target_params:
+    full_flow_L_min: 150
+    crack_bar_range:
+    - 1.65
+    - 1.75
+  samples: []
+  qualification: STOP. RFT DN40 FKM 1–5 бар — кандидат, изготовитель и кривая при
+    HLP46 не подтверждены. RISEN с 4 бар не укладывается в исходный коридор.
+  closure: T-2.4, КД станции
+  replacement: RFT DN40 1–5 бар, FKM, после подтверждения изготовителя и точки 150
+    л/мин ≤2 бар, либо заказная настройка перепуска с паспортом.
+  candidate_url: https://ventar.ru/product/rft-klapan-perepusknoy
+  scope: cooling
+- id: F2
+  quantity: 1
+  category: purchased
+  kind: other
+  function: Фильтр циркуляционного слива после теплообменника
+  min_params:
+    flow_L_min: 126.4
+  target_params:
+    flow_L_min: 160
+    micron_nominal: 10
+  samples:
+  - manufacturer: Xinxiang Lifeierte
+    country: CN
+    series: RFA-160×10L-Y / FAX-160×10
+    url: https://www.xxfilter.com/LEEMIN_Series/4678.html
+    params_confirmed: false
+    function_match: true
+  qualification: Серийный корпус. Перепад на каждом режиме охладителя и вход в бак
+    требуют проверки.
+- id: TT
+  quantity: 1
+  category: purchased
+  kind: other
+  function: Контроль рабочей температуры масла
+  min_params:
+    temperature_C: 55
+  target_params:
+    temperature_C: 55
+    sensor_type: Pt100
+  samples:
+  - manufacturer: ОВЕН
+    country: RU
+    series: ДТС Pt100
+    url: https://owen.ru/uploads/384/kr_dts_1-ru-17428-1.12.pdf#page=1
+    params_confirmed: false
+    function_match: true
+  qualification: Выбрать гильзу и проверить допуск измерения у границы 55 °C.
+- id: SEL
+  quantity: 1
+  category: purchased
+  kind: other
+  function: Отсечка маслоохладителей при выборе режима
+  min_params:
+    pressure_bar: 4
+  target_params:
+    size_DN: 40
+    pressure_bar: 16
+  samples:
+  - manufacturer: LD
+    country: RU
+    series: КШ.Ц.К.040.016.П/П.02
+    url: https://dn.ru/sharovyi-kran/teplosnabzhenie/flantcevyi-kran/polnoprohodnoi/ld/kshtsk-flanets-shtutser/dn40-pn16
+    params_confirmed: false
+    function_match: true
+  qualification: Кандидат в масляную обвязку. Подтвердить механическую фиксацию, проход
+    и перепад.
+- id: BAL
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Ручная наладка 10 л/мин почечной ветви с контролем FTK
+  min_params:
+    flow_L_min: 10
+  target_params:
+    flow_L_min: 10
+    filter_alarm_dp_bar: 1
+  samples:
+  - manufacturer: Ningbo Keta
+    country: CN
+    series: LNV2-12, игольчатый регулятор
+    url: https://en.ketahydraulics.com/index.php/products/index.html?type1=7&type2=20
+    function_match: true
+    params_confirmed: false
+  qualification: Положение фиксируется после наладки. Q падает с загрязнением, FTK
+    блокирует режим. Подтвердить остаток напора при загрязнении.
+  closure: T-2.4, КД станции
+- id: T0
+  quantity: 1
+  category: own_make
+  kind: other
+  function: Сварной бак атмосферный
+  min_params:
+    stock_thickness_mm: 4
+  target_params:
+    stock_thickness_mm: 4
+  stock:
+    kind: rolled_plate
+    grade: 09Г2С
+    standard: ГОСТ 19903-2015
+    thickness_mm: 4
+  operations:
+  - Сверка заготовки по сортаменту
+  - Раскрой и сварка по КД
+  qualification: Строка для проверки сортамента доступного листа; толщину детали назначает
+    КД.
+- id: TF
+  quantity: 1
+  category: own_make
+  kind: other
+  function: Сосуд наполнения, стенка по T-2.10
+  min_params:
+    stock_thickness_mm: 4
+  target_params:
+    stock_thickness_mm: 4
+  stock:
+    kind: rolled_plate
+    grade: 09Г2С
+    standard: ГОСТ 19903-2015
+    thickness_mm: 4
+  operations:
+  - Сверка заготовки по сортаменту
+  - Раскрой и сварка по КД
+  qualification: Строка для проверки сортамента доступного листа; толщину детали назначает
+    КД.
+- id: TF_ENDS
+  quantity: 1
+  category: own_make
+  kind: other
+  function: Торцевые листы сосуда по T-2.10
+  min_params:
+    stock_thickness_mm: 12
+  target_params:
+    stock_thickness_mm: 12
+  stock:
+    kind: rolled_plate
+    grade: 09Г2С
+    standard: ГОСТ 19903-2015
+    thickness_mm: 12
+  operations:
+  - Сверка заготовки по сортаменту
+  - Раскрой и сварка по КД
+  qualification: Строка для проверки сортамента доступного листа; толщину детали назначает
+    КД.
+- id: PRI_CF
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Стабилизация расхода на подъём башмака
+  min_params:
+    flow_L_min: 160
+    pressure_bar: 315
+  target_params:
+    flow_L_min: 155.4
+    rated_flow_L_min: 160
+    dp_bar: 12
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: 2FRM16-160
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/2FRM5%2C%2010%2C%2016%20and%20Z4S5%2C%2010%2C%2016_EN.pdf
+    function_match: true
+    params_confirmed: true
+  - manufacturer: Beijing Huade
+    country: CN
+    series: 2FRM16-160
+    url: https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvula-de-fluxo/RE28383.pdf#page=5
+    function_match: true
+    params_confirmed: false
+  qualification: A→B минимум 5–12 бар, график A→B по шкале настройки. Сборку проверить
+    по Δp/расходу при работе CF и EF.
+  closure: T-2.4, КД станции
+  size_NG: 16
+- id: PRI_EF
+  category: purchased
+  kind: valve_iso7368
+  quantity: 1
+  function: Отвод остаточного потока через логическое седло с дифференциальным управлением
+  min_params:
+    inlet_L_min: 261
+    pressure_bar: 315
+  target_params:
+    flow_L_min: 265
+    pressure_bar: 350
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: L-LC25 + L-LFA25
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/L-LC%3BL-LFA_Directional_EN.pdf#page=8
+    function_match: true
+    params_confirmed: false
+    size_DN: 25
+  - manufacturer: Shandong Taifeng
+    country: CN
+    series: TLC25 / TLFA25
+    url: https://en.taifenghydraulic.com/products_details/84.html
+    function_match: true
+    params_confirmed: false
+    size_DN: 25
+  qualification: Крышка и пилотные каналы по КД сборки. Один DN25 замещает резерв
+    PC в C-HSCH-01.
+  closure: T-2.4, КД станции
+  size_DN: 25
+  main_valve_count: 1
+- id: MC
+  category: purchased
+  kind: motor
+  quantity: 1
+  function: Привод циркуляционного насоса
+  min_params:
+    power_kW: 1.5
+  target_params:
+    power_kW: 1.5
+    poles: 4
+    mounting: B35
+  samples:
+  - manufacturer: ЭЛМАШ
+    country: RU
+    series: АИР80В4 IM2081
+    url: https://uesk.org/catalog/elektrodvigateli/trehfaznye-380v/elektrodvigateli-air/80v4-2081-lapy-i-flanec-v35/
+    function_match: true
+    params_confirmed: false
+    frame_IEC: 80M
+  - manufacturer: Элком
+    country: CN
+    series: 5АИ80В4 IM2081
+    url: https://kz.elcomspb.ru/retail/electric_engines/general-purpose_engines/5ai/5ai-80-b4-im2081/
+    function_match: true
+    params_confirmed: false
+    frame_IEC: 80M
+  qualification: Масса 16 кг по карточке ЭЛМАШ. Вал и колокол согласовать с CP. АИР
+    80В соответствует IEC 80M по высоте оси и монтажу, буквенный индекс длины корпуса
+    производителя сохранён в серии.
+  closure: T-2.4, КД станции
+  frame_IEC: 80M
+- id: BELL
+  category: custom_order
+  kind: other
+  quantity: 1
+  function: Центровка двигателя B35 с фланцем P1
+  min_params:
+    motor_shaft_mm: 60
+    motor_flange_PCD_mm: 400
+  target_params:
+    motor_flange_OD_PCD_register_mm:
+    - 450
+    - 400
+    - 350
+  qualification: Серийный LS456 по моторной стороне, гидравлическое присоединение
+    заказное. Подтвердить массу, опору, длину и выверку.
+  closure: T-2.4, КД станции
+  replacement: Колокол LS456 с плитой под Huade B13 либо доработка по КД ОРИОН.
+  makers:
+  - manufacturer: ГК ОРИОН
+    country: RU
+    series: Изготовление приводного сопряжения по КД
+    url: https://orion-18.ru/products/gidrokomponenty/kolokola-mufty-koltsa-lyuki/mufty/
+    function_match: true
+    params_confirmed: false
+  reference: https://www.hydropart.ru/catalog/gidravlika/flances/accessories_hydraulic_tanks/kolokol/
+- id: M1_SOFTSTART
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Плавный пуск M1 на разгруженных P1, PX, PXA
+  min_params:
+    power_kW: 37
+    motor_current_A: 68.37
+  target_params:
+    power_kW: 37
+    current_A: 75
+    max_start_current_ratio: 3.5
+  samples:
+  - manufacturer: ОВЕН
+    country: RU
+    series: УПП1-37К-В [М01]
+    url: https://docs.owen.ru/product/upp1/877
+    function_match: true
+    params_confirmed: true
+    price_RUB: 43493
+    mass_kg: 1.7
+  qualification: Электрика, 1,7 кг. Уточнить категорию пуска, ток сети и защиту.
+  closure: T-2.4, КД станции
+  scope: electrical
+- id: XC_XCA
+  category: purchased
+  kind: other
+  quantity: 2
+  function: Отсечка разряда пилота через насосы
+  min_params:
+    pressure_bar: 160
+    flow_L_min: 6
+  target_params:
+    flow_L_min: 12
+    pressure_bar: 315
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: S10, трубный
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/S_EN.pdf#page=3
+    params_confirmed: false
+  qualification: Увязать исполнение, крепление и паспорт в КД станции T-2.4.
+- id: RVX_RVY
+  category: purchased
+  kind: other
+  quantity: 2
+  function: Ограничение давления каждой секции пилота
+  min_params:
+    max_inlet_bar: 160
+    flow_L_min: 6
+  target_params:
+    adjustment_bar: 160
+    flow_L_min: 12
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: DBD6, пружина до 200 бар
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/DBD...10_EN.pdf#page=1
+    params_confirmed: false
+  qualification: Увязать исполнение, крепление и паспорт в КД станции T-2.4.
+- id: SAX
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Отсечка, предохранение AX и управляемый разряд
+  min_params:
+    pressure_bar: 160
+  target_params:
+    rated_pressure_bar: 315
+    nominal_DN_mm: 25
+  samples:
+  - manufacturer: LEEMIN
+    country: CN
+    series: AQF
+    url: https://www.leemin.com.cn/en/product/667.html
+    params_confirmed: false
+  - manufacturer: Buccma
+    country: CN
+    series: AQF
+    url: https://www.buccma.com/product/183.html
+    params_confirmed: false
+  qualification: Увязать исполнение, крепление и паспорт в КД станции T-2.4.
+- id: WV
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Закрытие подачи воды в HXW без команды работы
+  min_params:
+    flow_L_min: 72
+  target_params:
+    fail_position: NC
+    voltage_Vdc: 24
+    port: G1, проход 17 мм по каталогу
+  samples:
+  - manufacturer: Ридан
+    country: RU
+    series: EV250R G1 032U538302R НЗ, NBR
+    url: https://ridan.ru/product/032U538302R
+    params_confirmed: true
+    Kv_L_min: 90
+    power_W: 18
+    price_RUB: 17043
+  qualification: Увязать исполнение, крепление и паспорт в КД станции T-2.4.
+- id: WF
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Защита водяной стороны пластинчатого охладителя
+  min_params:
+    flow_L_min: 72
+    particle_um_max: 500
+  target_params:
+    nominal_DN_mm: 40
+    pressure_PN: 16
+  samples:
+  - manufacturer: Ридан (бренд, китайское производство по декларации)
+    country: CN
+    series: 082X4064R DN40, сетка 420 мкм
+    url: https://ridan.ru/product/082X4064R
+    params_confirmed: true
+    mass_kg: 5.9
+  qualification: Увязать исполнение, крепление и паспорт в КД станции T-2.4.
+- id: QW
+  category: purchased
+  kind: other
+  quantity: 1
+  function: Подтверждение подачи воды в рабочем режиме
+  min_params:
+    flow_L_min: 72
+  target_params:
+    nominal_DN_mm: 25
+    signal: импульсы
+  samples:
+  - manufacturer: Термотроник
+    country: RU
+    series: Питерфлоу РС25-18, сэндвич, 4 имп/л
+    url: https://termotronic.ru/docs/piterflow-pc/
+    params_confirmed: true
+    mass_kg: 1.2
+  qualification: Увязать исполнение, крепление и паспорт в КД станции T-2.4.

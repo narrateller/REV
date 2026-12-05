@@ -1,0 +1,414 @@
+accessed_on: '2026-12-05'
+round_2:
+  motor:
+    screening_rpm: 1470
+    sensitivity_rpm: 1460
+    older_nameplate: https://base.garant.ru/66578905/
+    locator: Перечень оборудования ЦТП 12, 5АИ 200М4 У2, 2015 г., S1, 1470 об/мин.
+      Текущий IM2001 имеет иной ток и КПД.
+    starter: https://docs.owen.ru/product/upp1/877
+    starter_price: https://owen.ru/product/upp1_ustroistvo_plavnogo_puska/price
+    starter_mass: https://gekoms.org/catalog-owen-upp1/
+    starter_RUB: 43493
+    starter_kg: 1.7
+    starter_A: 75
+    starter_current_ratio_limit: 3.5
+    shaft_mm:
+    - 60
+    - 140
+    flange_OD_PCD_register_mm:
+    - 450
+    - 400
+    - 350
+    flange_holes: 8
+    flange_dimension_source: https://www.elcomspb.ru/upload/iblock/b68/y7kpv5aj1domoi9qrtmcmk8m8mmi71cq.pdf#page=25
+    flange_dimension_locator: Табл. 6.3.1, 5АИ 200M 4/6/8; 8 отверстий с 200-го габарита
+      по стр. 22.
+    seller_conflict: https://dn.ru/elektrodvigateli/obshchepromyshlennye/elkom/5ai-im2001/200-m-4-vent-oxlazhdeniya
+    seller_conflict_locator: Сторонняя карточка совпадает по валу, но даёт S4 и 240
+      кг. Нужен паспорт поставляемого IM2001 S1.
+  priority:
+    catalog: https://www.henglihydraulics.com/upload/file/productFile/en/2FRM5%2C%2010%2C%2016%20and%20Z4S5%2C%2010%2C%2016_EN.pdf
+    locator: Стр. 4–5, минимум Δp 5–12 бар и графики при HLP46 40 ±5 °C.
+    alternate_compensator: https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvula-de-fluxo/RE28383.pdf#page=5
+    alternate_logic: https://en.taifenghydraulic.com/product/2.html
+    alternate_logic_locator: TLC и TLFA, функциональное семейство, дифференциальная
+      крышка под сборку.
+    applied_dp_bar: 12
+    compensated_A_to_B_curve: Q по делениям ручки для настроек 60, 100, 160 л/мин.
+      График Δp(Q) при 155,4 приведён для B→A, не для A→B.
+  through_drive:
+    catalog: https://thmhuade.com/wp-content/uploads/2023/05/THM-A4VSO.pdf
+    locator: Стр. 4 (код), 28 (LR2G), 36 (K01, 180). Стр. 34 каталога Huade РФ даёт
+      допустимый момент от массы при 10 g.
+    candidate_code: HD-A4VSO180LR2G/30R-PPB13K01
+    code_status: Комбинация каталожных опций, подтверждение полного кода от изготовителя
+      открыто.
+    A1_to_flange_mm: 265
+    rear_interface: SAE A 82-2, 5/8″, 16/32 DP, 9T
+    base_pump_DR_kg: 102
+    allowable_mass_moment_10g_Nm: 420
+    tandem: https://hyhhydraulics.com/gear-pump/tandem-mini-hydraulic-gear-pump-1pu1f1puf.html
+    tandem_locator: Таблицы Specifications и Mounting Flange Options, 1PU1F+1PUF.
+    tandem_cm3_rev:
+    - 1.6
+    - 3.2
+    tandem_native_flange: SAE AA Ø50,8 или европейский 4 отв.
+    qualification: Нужна ответная плита SAE A→AA с согласованием направления вращения
+      и шлицев либо заводской тандем с SAE A/9T. A1 не является длиной сборки.
+  water:
+    name: Ningbo Milehertz GLC2-3.5
+    catalog: https://cn.milehertz.com/milehertz/2024/06/19/cad%E4%B8%AD%E6%96%87.pdf#page=3
+    locator: Стр. 3 PDF, GLC2-3.5, китайская таблица и габариты.
+    range_heat_kcal_h:
+    - 14500
+    - 34500
+    oil_flow_range_L_min:
+    - 40
+    - 150
+    rated_water_inlet_range_C:
+    - 25
+    - 30
+    rated_oil_inlet_C: 55
+    oil_water_flow_ratio: '1:1'
+    viscosity_range_mm2_s:
+    - 10
+    - 50
+    area_m2: 3.5
+    dry_kg: 41
+    oil_dp_max_bar: 1
+    water_dp_max_bar: 0.5
+    pressure_max_bar: 6.3
+    outer_shell_envelope_mm:
+    - 1252
+    - 170
+    candidate_only: Каталог публикует диапазоны без привязки концов по температуре,
+      вязкости и расходу. Верх при Qmax принят только для расчётной оценки, полости
+      и рабочая точка открыты.
+    ru_reference: https://hydraulicunit.ru/stancii-ohlazhdeniya-masla/
+    ru_reference_point: ГС Юнит СО-21-В, 13 кВт при масле 55 °C и 126,8 л/мин, воде
+      30 °C и 29 л/мин, мотор 2,2 кВт.
+  water_plate:
+    name: Baode DOC30, 70 пластин
+    catalog: https://www.baode-phe.com/downfiles/pdf_1698389769.pdf#page=3
+    locator: PDF стр. 1–3, таблица Oil 46 HT, строка 59,9 кВт (80 hp).
+    clean_kW: 59.9
+    oil_L_min: 126.4
+    water_L_min: 72
+    rating_oil_in_C: 65
+    rating_oil_out_C: 49
+    rating_water_in_C: 30
+    rating_water_out_C: 40
+    envelope_mm:
+    - 332
+    - 111
+    - 173
+    plates: 70
+    dry_mass_proxy: https://www.ukflowtechnik.com/sites/default/files/productpdf/DOC%20Brazed%20Plate%20Heat%20Exchangers.pdf#page=5
+    dry_mass_proxy_locator: HBE DOC30, 1,2 + 0,18 n кг. Масса Baode не опубликована.
+    dry_mass_proxy_end_kg: 1.2
+    dry_mass_proxy_per_plate_kg: 0.18
+    pressure_max_bar: 30
+    oil_dp_bar: null
+    water_dp_bar: null
+    note: Расчёт при 72 л/мин из 150 л/мин доступной воды. Площадь для расчёта сопротивлений
+      загрязнения и оба перепада нужны для подтверждения.
+  air:
+    catalog: https://dxhydraulics.com/ueditor/file/20251117/1763360171210654.pdf
+    locator: AH3818T-CA, графики производительности и таблица модели.
+    dry_kg: 104
+    fan_kW: 0.9
+    oil_L_min: 150
+    clean_kW_at_40K: 79
+    dust_screen_validated: false
+  circulation:
+    source: https://www.pooccahydraulic.com/hydraulic-gp4k-oil-gear-pump-product/
+    locator: Таблица/чертёж GP4K112, подача и мощность выбранной сборки требуют проверки.
+      GP4K125 для оценки воздушного резерва.
+    proxy: https://gidroprivod.org/upload/iblock/3fb/3fb216ae35d920f96b6831b8603dc8b1.pdf#page=70
+    proxy_locator: Стр. 70, GP4K112 — 17 кг, 159,6 л/мин при 1500 об/мин, ориентир
+      массы другого изготовителя.
+    displacement_cm3_rev: 112
+    estimated_rpm: 1450
+    estimated_eta_v: 0.9
+    estimated_eta_m: 0.75
+    pump_mass_proxy_kg: 17
+    motor: https://uesk.org/catalog/elektrodvigateli/trehfaznye-380v/elektrodvigateli-air/80v4-2081-lapy-i-flanec-v35/
+    motor_kg: 16
+    motor_kW: 1.5
+    hot_branch_dp_budget_bar: 2
+    cold_trip_budget_bar: 2
+    control: Отбалансировать 126,4 л/мин в HXW и 10 л/мин в FK. Подтвердить отвод
+      избытка, Δp, холодный пуск и потери холостого хода.
+  filter:
+    ayater: https://www.ayaterfilters.com/hydraulic-filter-element/pall-filter/high-efficiency-contamination-control-for.html
+    locator: Ayater 9020, таблица Technical Specifications, опция 3 мкм(c) и βx(c)
+      ≥2000 ISO 16889. Требуются код исполнения и корпус.
+    alternative: https://www.ayaterfilters.com/hydraulic-filter-element/donaldson-filter/ayater-hp107l18-vtm710-c-v-high-precision.html
+    alternative_beta_catalogue: 750
+    candidate_beta_catalogue: 2000
+    alarm_dp_bar: 1
+    flow_L_min: 10
+  mass:
+    kidney_new_tube:
+      OD_mm: 16
+      wall_mm: 2
+      total_length_m: 1.2
+    old_cooler_volume_reference_L: 4.8
+    old_cooler_volume_context: T-2.5b, Bowman, проверка чувствительности. Наличие
+      этого объёма в PipeOil T-2.9h не доказано.
+    coupling_mass_screen_kg: 11
+    priority_quota_kg: 8
+    housing:
+      url: https://www.hydropart.ru/catalog/gidravlika/flances/accessories_hydraulic_tanks/kolokol/
+      locator: LS456, таблица, моторная сторона 450/400/350, сторона насоса требует
+        адаптации.
+    coupling:
+      url: https://www.chinatransmissions.com/products2107540p2/HRC-Couplings.htm
+      torque_url: https://www.teliandrive.com/products/hrc-coupling-speed-rating-table/
+      locator: HRC180, стандартная втулка 2517, отверстие до 60 мм. Проверьте зацепление
+        и межфланцевую длину.
+  water_fittings:
+    inlet_valve:
+      url: https://ridan.ru/product/032U538302R
+      locator: Характеристики. EV250R G1, 17 мм, 90 л/мин при 1 бар, 18 Вт, НЗ с принудительным
+        подъёмом.
+      Kv_L_min: 90
+      price_RUB: 17043
+    strainer:
+      url: https://ridan.ru/product/082X4064R
+      locator: Характеристики. ФСФ DN40, 420 мкм, Kv 28, масса до 5,9 кг.
+      Kv_m3_h: 28
+      mass_kg: 5.9
+      price_list_RUB: 7772.85
+    flowmeter:
+      url: https://termotronic.ru/docs/piterflow-pc/
+      locator: РЭ 66324-16, стр. 5 и 17. РС25-18, сэндвич 1,2 кг, 0,25 л/имп.
+      mass_kg: 1.2
+    pressure_reserve_source: calc/T-2.5b/sources.yaml#inputs.water_pressure
+cycle_screen:
+  rpm_screen: 1480
+  iek_rpm: 1470
+  elmash_rpm: 1475
+  installed_screen_kW: 41.068
+  logic_dp_screen_bar: 12
+  logic_dp_min_bar: 5
+motor:
+  esq:
+    document: https://www.elcomspb.ru/retail/electric_engines/general-purpose_engines/5ai/5ai-200-m4-im2001/
+    locator: HTML, 01.01.213504, характеристики, документация и цена
+    catalogue: https://www.elcomspb.ru/upload/iblock/b68/y7kpv5aj1domoi9qrtmcmk8m8mmi71cq.pdf#page=18
+    manual: https://www.elcomspb.ru/upload/iblock/654/1z46s18dme5e0wfkn0gtn8zilqmoqqae.pdf#page=7
+    interfaces: https://www.elcomspb.ru/upload/iblock/74b/1ewmeamzeb7jorcd8lrbqlv29puwvlc0.pdf
+    evidence: 'Таблица марки 5АИ указывает синхронные 1500 об/мин и 240 кг для серии.
+      Карточка IM2001 (B35) указывает 256 кг, КПД 92,5%, IE1, 68,37 А при 380 В, Mп/Mн
+      2,2, Mmax/Mн 2,3, Iп/Iн 7,5. РЭ требует брать n и режим с шильдика. Номинальная
+      частота под нагрузкой и момент конкретного исполнения не найдены за проход.
+      Приложенная декларация серии CN покрывала период до 19.04.2026.
+
+      '
+    mechanical_kW: 37
+    mass_kg: 256
+    generic_mass_kg: 240
+    synchronous_rpm: 1500
+    rated_rpm: null
+    efficiency_pct: 92.5
+    current_380V_A: 68.37
+    start_current_ratio: 7.5
+    start_torque_ratio: 2.2
+    breakdown_torque_ratio: 2.3
+    price_RUB: 121274.1
+    list_price_RUB: 115830
+  reference:
+    document: https://dn.ru/elektrodvigateli/obshchepromyshlennye/aikon/ye3-225s/4
+    locator: HTML, YE3 225S4 B3; цена из ops/reports/T-1.9c/RFQ_list.md, п. 10
+    mass_kg: 306
+    rated_rpm: 1480
+    price_RUB: 469709
+  iek:
+    document: https://www.hol.ep.ru/product/katalogs/IEK/IEK_cat_master_2022_10.pdf#page=9
+    locator: Артикул DRV200-M4-037-0-1520, IM2081 B35
+    manual: https://lk.iek.ru/api/store/65291d80729fa60adbcea44e.pdf#page=13
+    mass_kg: 252
+  elmash:
+    document: https://electrodvigatel.org/elektrodvigateli/obsheprom-gost-standart/air/electrodvigatel-air-200m4-37x1475-im2081b35-lapy-flanets-elmash
+    locator: HTML, АО ВЭМЗ, фактическая частота вращения
+  standard:
+    document: https://www.elec.ru/library/gosts_e60/gost_r_51689-2000.pdf
+    locator: Приложение А, таблицы вариантов увязки; актуальный для альтернативы ГОСТ
+      31606-2012
+    project_row: ops/gates/standards/iec_60072_1.yaml
+    note: 200M входит в основной размерный ряд IEC гейта. Мощность зависит от привязки
+      и производителя.
+priority:
+  duty:
+    CF_L_min: 155.45
+    EF_plus_CF_L_min: 261
+    min_CF_nameplate_L_min: 160
+    pressure_bar: 315
+  candidates:
+    kpt:
+      url: https://dozatorplus.com/catalog/priority_valves/series_kpt_160/
+      locator: HTML, технические характеристики
+      evidence: Блочный КПТ-160, 160 л/мин номинально, P/EF 350 бар, CF/LS 210 бар,
+        4,5 кг. Допуска на вход 261 и кривой CF/EF нет. 4, 7 и 10 бар относятся к
+        управлению.
+    hengli:
+      url: https://www.henglihydraulics.com/upload/file/productFile/en/40LB16-52S_EN.pdf#page=3
+      locator: PDF стр. 2–3, Technical Data
+      evidence: 150 л/мин, 280 бар, C16-5S, пружина LS 8,9 бар. Ни входной, ни приоритетной
+        точки A110 не покрывает.
+    keta:
+      url: https://en.ketahydraulics.com/attachment/video/20231216/202312161118193316.pdf
+      locator: PDF стр. 1, F-49
+      evidence: LFREA ограничен входом 240 л/мин, настройкой CF 95 л/мин, CF 210 бар.
+    aak:
+      url: https://www.aakindustry.com/products/fr12-33-adjustable-pressure-compensated-priority-flow-regulator-valve-cartridge
+      locator: HTML, характеристики FR12-33
+      evidence: Рассмотрен как компактный картридж. Подтверждения входа 261 и CF 160
+        нет.
+    sun_reference:
+      url: https://sunhydraulics.ru/upload/iblock/60f/Sun%20Hydraulics%20%D0%B4%D1%80%D0%BE%D1%81%D1%81%D0%B5%D0%BB%D0%B8%20%D0%B8%20%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D1%8B%20%D0%BF%D0%BE%D1%82%D0%BE%D0%BA%D0%B0%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%B0%D0%BD%D0%B3%D0%BB.pdf#page=42
+      locator: PDF стр. 42, модель FRFA, только ориентир
+      evidence: Вход 480 л/мин, CF до 200 л/мин, 350 бар.
+  logic:
+    compensator: https://www.henglihydraulics.com/en/col530/1776
+    logic: https://www.henglihydraulics.com/upload/file/productFile/en/L-LC%3BL-LFA_Directional_EN.pdf#page=8
+    locator: 2FRM16 Technical Data; L-LC, PDF стр. 7–8
+    evidence: '2FRM16, 160 л/мин, 315 бар, минимальный перепад A→B 5…12 бар, 7,4 кг.
+      7,3 бар относится к обратному потоку, в модель не подставлено. L-LC25 по ISO
+      7368 с крышкой и дифференциальным управлением на остаточной ветви. Оценка 12
+      бар моделирует верх опубликованного минимального перепада компенсатора, распределение
+      давлений в сборке и время переключения не подтверждены.
+
+      '
+pilot:
+  url: https://www.pooccahydraulic.com/hydraulic-gear-pumps-gp1k-product/
+  locator: HTML, GP1K Gear Pump Parameter, таблица P1/P2/P3
+  rpm: 1450
+  requested_pressure_bar: 150
+  section_displacement_cm3_rev:
+  - 1.6
+  - 3.5
+  comparison_PXA_cm3_rev: 3.2
+  note: Объёмы из ряда. Паспорт проходного привода, расход на 150 бар у конкретного
+    тандема и масса сборки открыты.
+cooling:
+  air:
+    url: https://dxhydraulics.com/ueditor/file/20251117/1763360171210654.pdf#page=42
+    alternate_catalogue: https://de.dxhydraulics.com/ueditor/file/20251117/1763360171210654.pdf#page=42
+    locator: PDF 42, AH2431T-CA, графики мощности и перепада, AC380
+    cooler_kg: 67
+    fan_kW: 0.78
+    rated_flow_L_min: 450
+    catalogue_delta_K: 40
+    heat_curve_L_min_kW:
+    - - 50
+      - 40
+    - - 100
+      - 44
+    - - 200
+      - 48
+    - - 450
+      - 54
+    dp_monotonic_upper_at_120_bar: 0.08
+    screen_certified: false
+    alternative:
+      url: https://www.hydraulicoilcoolers.com/wp-content/uploads/2020/05/AH2431T-CA-450L.pdf#page=1
+      locator: Coolplus, PDF стр. 1, паспортный расход 450 л/мин
+      heat_at_catalogue_kW: 34
+      mass_kg: 73
+      fan_kW: 0.836
+  water:
+    reference: calc/T-2.5b/results.json
+    reference_model: Bowman GL180-1428-3, технический ориентир при 180/150 л/мин
+    reference_dirty_kW: 27.15
+    reference_mass_with_water_kg: 24.8
+    candidates:
+    - model: Blince OR-600
+      country: CN
+      url: https://blince.en.made-in-china.com/product/bSnEtUhcqkVQ/China-CE-Approved-Tube-and-Sheel-Heat-Exchanger-Oil-Coolers-OR-600-.html
+      locator: HTML OR series table
+      mass_kg: 35
+      published_heat_at_design_kW: null
+    - model: Ридан НН 22
+      country: RU
+      url: https://teplosnab.pro/catalog/ridan/teploobmennik-ridan-nn-22
+      locator: HTML
+      гидравлическое масло: null
+      mass_kg: null
+      published_heat_at_design_kW: null
+    - model: HydraulicUnit СО-21-В
+      country: RU
+      url: https://besthydro.ru/masloostancii/stancii-ohlazhdeniya-masla/stanciya-ohlazhdeniya-masla-so-21-v/
+      locator: HTML
+      параметры агрегата: null
+      max_heat_kW: 21
+      motor_kW: 2.2
+  pump:
+    url: https://msv-nasko.ru/catalogue/item/nmsh/nmsh5-25-4-4-5.html
+    locator: НМШ 5-25-4,0/4-5, таблица ТХ
+    flow_m3_h: 4
+    rated_outlet_kgf_cm2: 4
+    motor_kW: 1.5
+    pump_assembly_kg: 44.7
+    note: Подача на HLP46 при 55 °C и кривая холодного пуска для данного агрегата
+      требуют подтверждения.
+  process:
+    nominal_heat_kW: 17.91
+    task_minimum_dirty_kW: 21.3
+    oil_flow_L_min: 60
+    Q_check_L_min: 169
+    air_inlet_C: 40
+    oil_inlet_C: 55
+    site_water_C: 30
+    site_water_L_min: 150
+    source_air: calc/T-2.5b/results.json#air_option и design/hydraulics/station.t29g.yaml#air_option
+filter:
+  url: https://www.xxfilter.com/LEEMIN_Series/4678.html
+  table: https://infinity.co.id/data/product_file/111.pdf#page=1
+  locator: Таблица RFA/FAX, типоразмер 100, β3 для семейства
+  body: RFA-100×3L-Y
+  element: FAX-100×3
+  beta_at_3_um: 200
+  beta_ISO_16889_confirmed: false
+  mass_kg: 1.7
+  rated_flow_L_min: 100
+  family_initial_dp_upper_bar: 0.75
+  proposed_alarm_dp_bar: 2.0
+  planned_ISO_4406:
+  - 18
+  - 16
+  - 13
+  note: 'Семейство заявляет β3 > 200 и «ISO standard». Протокол ISO 16889 с градуировкой
+    мкм(c) для FAX-100×3 и кривой Δp при HLP46 не опубликован. 18/16/13 — проектная
+    цель, чистота требуется по наиболее чувствительному изделию и подтверждается пробой.
+
+    '
+pump:
+  access: https://accesshydro.ru/catalog/aksialno-porshnevye-nasosy-i-motory/nasosy-ah4vso/nasos-ah-a4vso180lr2g-30r-ppb13n00/
+  huade: https://thmhuade.com/wp-content/uploads/2023/05/THM-A4VSO.pdf#page=12
+  huade_models: https://thmhuade.com/product/variable-displacement-pump-a4vso/
+  awd: https://awd-plus.com/upload/iblock/bae/nmmhntu7xj7kd1wopkavz2m7ni0jljo3.pdf
+  evidence: 'AH/OEM не раскрыт за проход. У THM Huade открыт точный код A4VSO180LR2G/30R-PPB13N00,
+    гиперболическое регулирование LR2G и заводские кривые семейства. Перенос карт
+    на AH без идентификации недопустим. AWD+ публикует отдельный лист точного кода,
+    независимость завода-изготовителя не подтверждена.
+
+    '
+prefill:
+  bell: https://bellhyd.com/wp-content/uploads/2011/02/Pre%20Fill%20Valve%28Pre%20Fill%20Valves%20SVF-SCF%29.pdf
+  taifeng: https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=66
+  hystar_reference: https://hydromobile.co.za/wp-content/uploads/2025/03/SVF-Series.pdf
+  locator: Bell PDF стр. 1–2; Taifeng PDF 66, печатные 130–131; Hystar PDF 1
+  evidence: 'Bell SVF100 сталь, сторона цилиндра 400 бар только с соответствующим
+    кольцом. Taifeng H100NX A/B 350 бар, X ≤ 80 бар, 1600 л/мин, давление начала открытия
+    0,2 бар. Для обоих Δp при 1600 л/мин в привязке к DN100, направлению и вязкости
+    не найден. Кривая Hystar общая для SVF/SCF32…200, перенос на Bell или Taifeng
+    не подтверждён.
+
+    '
+mass:
+  pilot_accumulator_sample_kg: 25.5
+  pilot_accumulator_url: https://www.taixinhyd-ballvalve.com/list_45/149.html
+  locator: Строка NXQ-A-6.3, серия, без монтажного блока

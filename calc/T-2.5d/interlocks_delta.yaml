@@ -1,0 +1,166 @@
+status: STOP
+base: design/hydraulics/T-2.9g_interlocks.yaml
+inherit: Сохраняются действующие условия безопасности, двухканальные давления и геометрические
+  разрешения.
+commissioning_state: Все сигналы квалификации ложны до документированной проверки.
+  Граница мощности разрешения заряда берётся из модели X150.
+rules:
+  m1_start:
+    attach_to: Пуск M1 на разгруженных P1, PX и PXA
+    conditions:
+      guard_ok: true
+      motor_and_drive_proven: true
+      p1_unloaded: true
+      px_unloaded: true
+      pxa_unloaded: true
+      softstarter_ready: true
+      pxt_coupling_proven: true
+    deny: inhibit_m1
+  priority_return:
+    attach_to: Хвост фазы return с одновременным подъёмом башмака
+    conditions:
+      return_active: true
+      priority_package_validated: true
+      direct_paths_isolated: true
+      priority_position_proven: true
+      cf_flow_proven: true
+      ef_path_ready: true
+    compare:
+      cap1_bar:
+        op: le
+        value: 3
+      cap2_bar:
+        op: le
+        value: 3
+    deny: inhibit_or_controlled_stop
+  pxa_charge:
+    attach_to: XV/XVA в существующей логике резерва. При зарядке обеих секций модель
+      проверяет суммарный резерв.
+    conditions:
+      m1_running: true
+      charge_requested: true
+      pxa_drive_proven: true
+      combined_shaft_headroom_ok: true
+      xva_feedback_ok: true
+      pxt_coupling_proven: true
+      x150_feedback_valid: true
+    deny: unload_pxa
+  air_auto:
+    attach_to: selected_cooling_ok, резервный воздушный режим
+    conditions:
+      air_selected: true
+      water_selected: false
+      air_package_validated: true
+      air_isolation_proven: true
+      fan_running: true
+      cooler_oil_flow_ok: true
+      screen_seated: true
+      air_side_service_ok: true
+      installed_power_ok: true
+    compare:
+      oil_C:
+        op: le
+        value: 55
+      oil_flow_L_min:
+        op: ge
+        value: 150
+    deny: inhibit_or_controlled_stop
+  water_auto:
+    attach_to: selected_cooling_ok, основной водяной режим
+    conditions:
+      water_selected: true
+      air_selected: false
+      water_package_validated: true
+      water_isolation_proven: true
+      cooler_oil_flow_ok: true
+      demand_interlock_ok: true
+      water_flow_proven_when_requested: true
+      oil_flow_proven: true
+      coolant_sensor_valid: true
+      water_valve_position_proven: true
+    compare:
+      oil_C:
+        op: le
+        value: 55
+      oil_flow_L_min:
+        op: ge
+        value: 126.4
+    deny: inhibit_or_controlled_stop
+  kidney_auto:
+    attach_to: filters_ok, параллельная ветвь от насоса циркуляции
+    conditions:
+      filter_package_validated: true
+      kidney_flow_ok: true
+      filter_bypass_closed: true
+    compare:
+      filter_dp_bar:
+        op: lt
+        value: 1
+      kidney_flow_L_min:
+        op: ge
+        value: 10
+    deny: inhibit_or_controlled_stop
+  circulation_enable:
+    attach_to: Пуск CP с допустимым моментом и открытым путём в T0
+    conditions:
+      cp_package_validated: true
+      oil_temperature_valid: true
+      circulation_bypass_proven: true
+      return_path_proven: true
+    compare:
+      oil_C:
+        op: ge
+        value: 29
+    deny: inhibit_cp
+  circulation_run:
+    attach_to: Поддержание работы CP после разрешённого пуска
+    conditions:
+      cp_running: true
+      pressure_sensor_valid: true
+      oil_temperature_valid: true
+    compare:
+      oil_C:
+        op: ge
+        value: 27
+      cp_delta_bar:
+        op: le
+        value: 2
+    deny: stop_cp_and_inhibit_cycle
+  water_demand:
+    attach_to: Подтверждённый проток после запроса открытия WV
+    conditions:
+      water_selected: true
+      cooling_demand: true
+      water_valve_position_proven: true
+      water_flow_sensor_valid: true
+    compare:
+      water_L_min:
+        op: ge
+        value: 72
+      water_in_C:
+        op: le
+        value: 30
+    deny: inhibit_water_condition_or_controlled_stop
+mode_switch:
+  attach_to: cooling_changeover
+  conditions:
+  - m1_off_confirmed
+  - circulation_off_confirmed
+  - cooling_pressure_released
+  - exclusive_selection_proven
+  invalid: inhibit_both_modes
+notes:
+- На холодном масле сохранить независимый перепуск CB. Установившаяся работа допускается
+  после подтверждения датчиков и протоков.
+- Рабочая уставка и динамический перепад CB устанавливаются после испытаний CP. Предел
+  2 бар — проектное условие для проверки.
+- Съёмная сетка относится к резервному HX. Снятие при отключении вентилятора и циркуляции.
+- Пуск цикла ждёт X150 ≥120 бар. Пуск двигателя допускается раньше заряда при подтверждённой
+  разгрузке.
+- В основном режиме demand_interlock_ok означает воду по требованию нагрева с прежним
+  гистерезисом 45/42 °C. При отложенном пуске действует исходная выдержка на подтверждение
+  протока.
+- Предел Δp FK 1 бар — расчётное условие обслуживания. Сверить с индикатором и остатком
+  напора на 10 л/мин.
+- Границы расходов относятся к расчётным режимам. Квалификация оборудования требуется
+  для снятия STOP.

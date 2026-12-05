@@ -1,0 +1,304 @@
+variant: a_std
+status: STOP
+scope: Функциональная гидросхема по принципам ISO 1219, ввод в работу заблокирован.
+nodes:
+  M1: ESQ 5АИ200М4, 37 кВт S1, IM2001 B35. Частота под нагрузкой открыта.
+  P1: Huade HD-A4VSO180 LR2G, вариант K01, уставка модели 38 кВт.
+  RV: DB315 главной линии, отдельная защита ветвей A и B в блоке ГЦ.
+  D: Распределение напора, удержание, переключение B→A и B→T0.
+  VR: Распределение полостей быстрого хода RA/RB, мост регенерации и раздельный слив.
+  MF: Bell SVF-100 с принудительным открытием на слив.
+  MB: Подпитка штоковой полости и слив в TF через управляемую ветвь.
+  MD: Предразгрузка поршневой полости через MD и OR8 в T0.
+  CYM: Главная ступень 280/200 и встроенная ступень 110/70, ход 396 мм.
+  TF: Наполнительный бак объёмом 85 л с 65 л масла.
+  T0: Атмосферный бак, раздельный циркуляционный контур охлаждения.
+  AUX: Башмак и шибер, управление штатными распределителями.
+  PRI: 'Двухветвевой узел: Hengli 2FRM16 + ISO 7368 DN25 в позиции PC. CF башмаку,
+    EF остальным.'
+  PX: Hengyuhang 1PU1F, 1,6 см³/об. Первая секция тандема K01, адаптер открыт.
+  PXA: Hengyuhang 1PUF, 3,2 см³/об. Вторая секция X150 с независимой разгрузкой.
+  XV: Нормально открытая разгрузка PX, закрывается при наличии момента.
+  XVA: Нормально открытая разгрузка PXA, закрывается по X150 и резерву момента.
+  XC: Обратный клапан PX, удерживает AX при разгрузке.
+  XCA: Обратный клапан PXA, удерживает AX при разгрузке.
+  RVX: Штатная защита стороны PX до обратного клапана.
+  RVY: Штатная защита стороны PXA до обратного клапана.
+  SAX: Предохранительный блок AX, отсечка и контролируемый разряд в T0.
+  FX: Напорная фильтрация пилота перед AX.
+  AX: Только пилотный аккумулятор, 105/120/145 бар.
+  X150: Пилотная магистраль исполнительных клапанов, уставки и безопасный останов
+    по дельте.
+  CP: Poocca GP4K112, отдельная циркуляция. Расчёт 136,4 л/мин на HXW + FK. Холодный
+    пуск и карта открыты.
+  MC: Электродвигатель CP, 1,5 кВт.
+  CB: Независимый холодный перепуск и ограничение давления CP в T0, настройка после
+    подбора.
+  BAL: Ограничение почечного расхода до 10 л/мин, контроль независимого потока.
+  FK: Ayater 9020, опция 3 мкм(c). Выбрать корпус, Δp и индикатор. Альтернатива RFA/FAX
+    после ISO 16889.
+  FTK: Подтверждение почечного расхода и сигнал перепада FK.
+  SEL: Отсечные соединения с механическим выбором режима при останове и сбросе давления.
+  HX: Резервная сменная ветвь Dongxu AH3818T-CA, съёмная сетка. Для 150 л/мин и 0,9
+    кВт вентилятора требуется новая увязка.
+  HXW: Основной Baode DOC30/70. 126,4 л/мин HLP46 и 72 л/мин воды при 30 °C. Δp и
+    полости открыты.
+  F2: RFA-160×10L-Y на циркуляционном сливе, точку Δp подтвердить.
+  FT: Подтверждение протока масла через выбранный охладитель.
+  UPP: ОВЕН УПП1-37К-В. Разгон только при подтверждённой разгрузке P1, PX и PXA.
+  PXT: K01 SAE A/9T → адаптер SAE AA → тандем; производственное сопряжение открыто.
+  PRI_CF: Регулятор Hengli 2FRM16-160, 155,4 л/мин, минимум Δp по каталогу до 12 бар.
+  PRI_EF: Седло L-LC25 по ISO 7368 с крышкой по КД. Открывает остаточный поток при
+    достаточном Δp на CF.
+  PRI_D: Дифференциальное управление крышкой PRI_EF, отборы P и CF. Крышка и переходные
+    режимы подлежат проверке.
+  WS: Доступная вода площадки 30 °C, до 150 л/мин.
+  WF: Ридан ФСФ DN40, 420 мкм. Сервисный слив.
+  WV: Ридан EV250R G1 НЗ, 24 В; отсечка подачи воды.
+  QW: Питерфлоу РС25-18; подтверждение воды при запросе охлаждения.
+  WR: Возврат воды, дренируемая ветвь.
+lines:
+- source: M1
+  target: P1
+  kind: drive
+- source: T0
+  target: P1
+  kind: tank
+- source: P1
+  target: D
+  kind: direct
+- source: P1
+  target: RV
+  kind: pressure
+- source: RV
+  target: T0
+  kind: tank
+- source: P1
+  target: PRI.P
+  kind: pressure
+- source: PRI.EF
+  target: D
+  kind: pressure
+- source: PRI.EF
+  target: VR
+  kind: pressure
+- source: PRI.EF
+  target: AUX.gate
+  kind: pressure
+- source: PRI.CF
+  target: AUX.pre
+  kind: pressure
+- source: P1
+  target: VR
+  kind: direct
+- source: P1
+  target: AUX.gate
+  kind: direct
+- source: D
+  target: CYM.A
+  kind: pressure
+- source: CYM.B
+  target: D
+  kind: pressure
+- source: VR
+  target: CYM.RA
+  kind: pressure
+- source: CYM.RB
+  target: VR
+  kind: pressure
+- source: VR
+  target: T0
+  kind: tank
+- source: AUX
+  target: T0
+  kind: tank
+- source: TF
+  target: MF
+  kind: tank
+- source: MF
+  target: CYM.A
+  kind: tank
+- source: CYM.A
+  target: MD
+  kind: pressure
+- source: MD
+  target: T0
+  kind: tank
+- source: CYM.B
+  target: MB
+  kind: tank
+- source: MB
+  target: TF
+  kind: tank
+- source: UPP
+  target: M1
+  kind: electrical
+- source: P1.K01
+  target: PXT
+  kind: drive_candidate
+- source: PXT
+  target: PX
+  kind: drive_candidate
+- source: PX
+  target: PXA
+  kind: drive_candidate
+- source: PRI.P
+  target: PRI_CF.A
+  kind: pressure
+- source: PRI_CF.B
+  target: PRI.CF
+  kind: pressure
+- source: PRI.P
+  target: PRI_EF.A
+  kind: pressure
+- source: PRI_EF.B
+  target: PRI.EF
+  kind: pressure
+- source: PRI.P
+  target: PRI_D.P
+  kind: pilot_sense
+- source: PRI.CF
+  target: PRI_D.CF
+  kind: pilot_sense
+- source: PRI_D
+  target: PRI_EF.X
+  kind: pilot
+- source: WS
+  target: WF
+  kind: water
+- source: WF
+  target: WV
+  kind: water
+- source: WV
+  target: QW
+  kind: water
+- source: QW
+  target: HXW.W_IN
+  kind: water
+- source: HXW.W_OUT
+  target: WR
+  kind: water
+- source: T0
+  target: PX
+  kind: suction
+- source: T0
+  target: PXA
+  kind: suction
+- source: PX.P
+  target: XV
+  kind: pilot
+- source: PXA.P
+  target: XVA
+  kind: pilot
+- source: XV
+  target: T0
+  kind: tank
+- source: XVA
+  target: T0
+  kind: tank
+- source: PX.P
+  target: XC
+  kind: pilot
+- source: PXA.P
+  target: XCA
+  kind: pilot
+- source: XC
+  target: FX
+  kind: pilot
+- source: XCA
+  target: FX
+  kind: pilot
+- source: FX
+  target: X150
+  kind: pilot
+- source: X150
+  target: SAX
+  kind: pilot
+- source: SAX
+  target: AX
+  kind: pilot_bidirectional
+- source: SAX
+  target: T0
+  kind: tank
+- source: PX.P
+  target: RVX
+  kind: pilot
+- source: RVX
+  target: T0
+  kind: tank
+- source: PXA.P
+  target: RVY
+  kind: pilot
+- source: RVY
+  target: T0
+  kind: tank
+- source: MC
+  target: CP
+  kind: drive
+- source: T0
+  target: CP.S
+  kind: suction
+- source: CP.P
+  target: CB
+  kind: pressure
+- source: CB
+  target: T0
+  kind: tank
+- source: CP.P
+  target: SEL
+  kind: pressure
+- source: SEL
+  target: HX
+  kind: air_mode
+- source: SEL
+  target: HXW.OIL_IN
+  kind: water_mode
+- source: HX
+  target: FT
+  kind: air_mode
+- source: HXW.OIL_OUT
+  target: FT
+  kind: water_mode
+- source: FT
+  target: F2
+  kind: tank
+- source: F2
+  target: T0
+  kind: tank
+- source: CP.P
+  target: BAL
+  kind: pressure
+- source: BAL
+  target: FK
+  kind: pressure
+- source: FK
+  target: FTK
+  kind: tank
+- source: FTK
+  target: T0
+  kind: tank
+phases:
+  подвод: VR питает RA/RB в регенерации, MF и MB держат главные полости на тракте
+    TF.
+  прессование: VR разгружает быстрые полости. D соединяет B с A для регенерации, затем
+    B со сливом.
+  выдержка: Главные полости заперты, отбор P1 минимальный.
+  декомпрессия: Поршневая полость A через MD и OR8 связана с T0.
+  выталкивание: VR питает ход вперёд, главная поршневая полость подпитывается из TF.
+  возврат: VR питает RB, A вытесняется через MF в TF, B подпитывается через MB. Во
+    время подъёма башмака PRI отдаёт ему приоритет.
+direct_paths: Только вне фазы приоритета. В фазе приоритета выходы PRI заменяют прямую
+  подачу.
+priority: 'P: 261 л/мин. CF: 155,4 л/мин. DN25 на EF. Приоритет включается после доказательства
+  изоляции прямых трактов.'
+source: design/hydraulics/T-2.9g_circuit.yaml и calc/T-2.9h/params/params.a_std.yaml
+cooling_primary: HXW водяной
+cooling_reserve: HX воздушный, сменная комплектация, в расчёт массы и мощности основы
+  не входит
+gate_inputs: params/params.a110.yaml и params.a110.160.yaml, диагностика.
+interlocks_delta: interlocks_delta.yaml
+purchasing_register: purchased.yaml
+working_accumulators: 0
+working_pumps: 1
+pilot_pump_sections: 2
+circulation_pump_sections: 1

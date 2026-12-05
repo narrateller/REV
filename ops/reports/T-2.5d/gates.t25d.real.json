@@ -1,0 +1,1849 @@
+{
+  "schema": "rev.gate_report/1",
+  "tool": "real_gate",
+  "tool_version": "1.1.0",
+  "input": "calc/T-2.5d/purchased.yaml",
+  "criteria_version": 10,
+  "criteria_sha256": "dd299e9168000e5a6f6f47b7cb891b93ff157a4f8e34f67e66c0b210c496a10b",
+  "overall": "FAIL",
+  "gates": [
+    {
+      "id": "G-REAL",
+      "status": "FAIL",
+      "value": {
+        "PASS": 23,
+        "WARN": 19,
+        "FAIL": 3
+      },
+      "threshold": {
+        "min_samples": 1,
+        "target_samples": 2,
+        "countries": [
+          "RU",
+          "BY",
+          "KZ",
+          "KG",
+          "TJ",
+          "UZ",
+          "CN",
+          "IN",
+          "PK",
+          "IR"
+        ]
+      },
+      "unit": "items",
+      "criteria_ids": [
+        "C-REAL-01",
+        "C-SUP-01"
+      ],
+      "details": {
+        "lists": [
+          {
+            "input": "calc/T-2.5d/purchased.yaml",
+            "node": "A_std Ø110, станция и интерфейс ГЦ",
+            "status": "FAIL",
+            "issues": [],
+            "items": [
+              {
+                "index": 0,
+                "id": "DV",
+                "category": "purchased",
+                "kind": "valve_iso4401",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_NG",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 4401:2005",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "mounting_code",
+                    "value": "4401-08-08-0-05",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 4401:2005",
+                        "series": "size_NG=25"
+                      }
+                    ],
+                    "allowed_values": [
+                      "4401-08-08-0-05"
+                    ]
+                  },
+                  {
+                    "field": "samples[0].size_NG",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 4401:2005",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].mounting_code",
+                    "status": "PASS",
+                    "allowed_values": [
+                      "4401-08-08-0-05"
+                    ],
+                    "standard": "ISO 4401:2005"
+                  },
+                  {
+                    "field": "samples[1].size_NG",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 4401:2005",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].mounting_code",
+                    "status": "PASS",
+                    "allowed_values": [
+                      "4401-08-08-0-05"
+                    ],
+                    "standard": "ISO 4401:2005"
+                  },
+                  {
+                    "field": "samples[2].size_NG",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 4401:2005",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[2].mounting_code",
+                    "status": "PASS",
+                    "allowed_values": [
+                      "4401-08-08-0-05"
+                    ],
+                    "standard": "ISO 4401:2005"
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "4WEH25 J, внешний пилот",
+                    "url": "https://thmhuade.com/wp-content/uploads/2020/07/4WEH-101625-Directional-valves-electro-hydraulically-operated.pdf#page=14"
+                  },
+                  {
+                    "index": 1,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "Taifeng",
+                    "country": "CN",
+                    "series": "4WEH25",
+                    "url": "https://en.taifenghydraulic.com/products_details/39.html",
+                    "params_confirmed": false,
+                    "function_match": false
+                  },
+                  {
+                    "index": 2,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Shanghai Lixin",
+                    "country": "CN",
+                    "series": "H-4WEH25, внешний пилот и слив",
+                    "url": "https://www.shlixin.com/en/Industrial-Hydraulic-Valves-Directional-Valve/WEH.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 1,
+                "id": "MF",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "Bell Fluidtechnics",
+                    "country": "IN",
+                    "series": "SVF-100 с кольцом на 400 бар",
+                    "url": "https://bellhyd.com/wp-content/uploads/2011/02/Pre%20Fill%20Valve%28Pre%20Fill%20Valves%20SVF-SCF%29.pdf#page=2",
+                    "params_confirmed": false,
+                    "function_match": false
+                  },
+                  {
+                    "index": 1,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "Shandong Taifeng",
+                    "country": "CN",
+                    "series": "STF-H100NX",
+                    "url": "https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=66",
+                    "params_confirmed": false,
+                    "function_match": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 2,
+                "id": "PC",
+                "category": "custom_order",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "makers": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Shandong Taifeng",
+                    "country": "CN",
+                    "series": "Гидравлические интегрированные блоки по КД",
+                    "url": "https://en.taifenghydraulic.com/products_details/34.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Dongguan Zhongwei Metal",
+                    "country": "CN",
+                    "series": "Гидроблоки по чертежам",
+                    "url": "https://zhongweimetal.com/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 1,
+                "status": "PASS"
+              },
+              {
+                "index": 3,
+                "id": "R",
+                "category": "purchased",
+                "kind": "valve_iso7368",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "L-LC25 + L-LFA25 D/H",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/L-LC%3BL-LFA_Directional_EN.pdf"
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "LC25/LFA25 D/H",
+                    "url": "https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf"
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 4,
+                "id": "MD",
+                "category": "purchased",
+                "kind": "valve_iso7368",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_DN",
+                    "value": 40,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].size_DN",
+                    "value": 40,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].size_DN",
+                    "value": 40,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "L-LC40 + L-LFA40 DB/DBW",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/L-LC_L-LFA_Pressure_EN.pdf"
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "LC40/LFA40 DB/DBW",
+                    "url": "https://thmhuade.com/wp-content/uploads/2020/07/LC-LFA-Pressure-function.pdf"
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 5,
+                "id": "RV",
+                "category": "purchased",
+                "kind": "valve_iso7368",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "L-LC25 + L-LFA25 DB/DBW",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/L-LC_L-LFA_Pressure_EN.pdf"
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "LC25/LFA25 DB/DBW",
+                    "url": "https://thmhuade.com/wp-content/uploads/2020/07/LC-LFA-Pressure-function.pdf"
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 6,
+                "id": "PS280",
+                "category": "purchased",
+                "kind": "seal",
+                "issues": [],
+                "dimensions": [],
+                "catalog_review": "Типоразмер уплотнения по каталогу или ISO 5597",
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "TYS",
+                    "country": "CN",
+                    "series": "SPGW-280",
+                    "url": "https://tysseals.com/wp-content/uploads/2024/07/TYS-CATALOGUE-.pdf#page=11",
+                    "params_confirmed": false
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Guangdong DSH",
+                    "country": "CN",
+                    "series": "SPGW 2800",
+                    "url": "https://www.dshseals.com/product/spgw-excavator-parts-hydraulic-piston-compact-seal",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 7,
+                "id": "RS",
+                "category": "purchased",
+                "kind": "seal",
+                "issues": [],
+                "dimensions": [],
+                "catalog_review": "Типоразмер уплотнения по каталогу или ISO 5597",
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "KVK",
+                    "country": "CN",
+                    "series": "UN 200×220×15 PU93",
+                    "url": "https://satelit-nikis.bg/en/product/35061/hydraulic-piston-and-rod-seal-un-200x220x15-pu93-kvk-china.html",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 8,
+                "id": "P1",
+                "category": "purchased",
+                "kind": "pump",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "HD-A4VSO180LR2G/30R-PPB13K01",
+                    "url": "https://thmhuade.com/wp-content/uploads/2023/05/THM-A4VSO.pdf#page=36",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Ningbo Hilead",
+                    "country": "CN",
+                    "series": "HL-A4VSO180, LR2G в ряду регуляторов",
+                    "url": "https://hydraulicsystem-en.com/1-1-5-variable-displacement-pump.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 2,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "AWD+",
+                    "country": "RU",
+                    "series": "AWD-A4VSO180LR2G/30R-PPB13N00",
+                    "url": "https://awd-plus.com/upload/iblock/bae/nmmhntu7xj7kd1wopkavz2m7ni0jljo3.pdf",
+                    "params_confirmed": false,
+                    "function_match": false
+                  },
+                  {
+                    "index": 3,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "IHS",
+                    "country": "CN",
+                    "series": "A4VSO180 LR2G",
+                    "url": "https://www.ihshydraulics.com/products/a4vso-piston-pump/",
+                    "params_confirmed": false,
+                    "function_match": false
+                  },
+                  {
+                    "index": 4,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "АксесГидро (поставщик, OEM открыт)",
+                    "country": "CN",
+                    "series": "AH-A4VSO180LR2G/30R-PPB13N00",
+                    "url": "https://accesshydro.ru/catalog/aksialno-porshnevye-nasosy-i-motory/nasosy-ah4vso/nasos-ah-a4vso180lr2g-30r-ppb13n00/",
+                    "params_confirmed": false,
+                    "function_match": false
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 9,
+                "id": "PS110",
+                "category": "purchased",
+                "kind": "seal",
+                "issues": [],
+                "dimensions": [],
+                "catalog_review": "Типоразмер уплотнения по каталогу или ISO 5597",
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "TYS",
+                    "country": "CN",
+                    "series": "SPGW-110",
+                    "url": "https://tysseals.com/wp-content/uploads/2024/07/TYS-CATALOGUE-.pdf#page=11",
+                    "params_confirmed": false
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Guangdong DSH",
+                    "country": "CN",
+                    "series": "SPGW 1100",
+                    "url": "https://www.dshseals.com/product/spgw-excavator-parts-hydraulic-piston-compact-seal",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 10,
+                "id": "RS70",
+                "category": "purchased",
+                "kind": "seal",
+                "issues": [],
+                "dimensions": [],
+                "catalog_review": "Типоразмер уплотнения по каталогу или ISO 5597",
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "XHH",
+                    "country": "CN",
+                    "series": "Rod U-Cup, проверить канавку Ø70",
+                    "url": "https://www.xhhseals.com/en/rod-seals/22-rod-u-cup-seal.html",
+                    "params_confirmed": false,
+                    "function_match": false
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Xingtai SPT",
+                    "country": "CN",
+                    "series": "UN70×85 PU, серия до 35 МПа",
+                    "url": "https://spt-seals.en.made-in-china.com/product/UEmpPnwMVhWu/China-PU-Un-Uhs-Dhs-Hydraulic-Oil-Seal-Rod-Seal-Piston-Seal-Un70X85-63X75X7-U-Seal-Un-55-70-12.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 2,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "VERYSEAL",
+                    "country": "CN",
+                    "series": "RUH-70-85-9",
+                    "url": "https://www.veryseal.com/wp-content/uploads/2023/07/VERYSEALChina2023_Seals_Catalogues.pdf#page=32",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 11,
+                "id": "M1",
+                "category": "purchased",
+                "kind": "motor",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "frame_IEC",
+                    "value": "200M",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].frame_IEC",
+                    "value": "200M",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].frame_IEC",
+                    "value": "200M",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Элком ESQ",
+                    "country": "CN",
+                    "series": "5АИ200М4 IM2001",
+                    "url": "https://www.elcomspb.ru/retail/electric_engines/general-purpose_engines/5ai/5ai-200-m4-im2001/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "IEK",
+                    "country": "RU",
+                    "series": "DRV200-M4-037-0-1520 IM2081",
+                    "url": "https://www.hol.ep.ru/product/katalogs/IEK/IEK_cat_master_2022_10.pdf#page=9",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 12,
+                "id": "PX",
+                "category": "purchased",
+                "kind": "pump",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengyuhang",
+                    "country": "CN",
+                    "series": "1PU1F+1PUF, секция 1: 1.6 см³/об",
+                    "url": "https://hyhhydraulics.com/gear-pump/tandem-mini-hydraulic-gear-pump-1pu1f1puf.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Poocca",
+                    "country": "CN",
+                    "series": "1SP 016",
+                    "url": "https://www.pooccahydraulic.com/galtech-1sp-2sp-3sp-gear-pump-product/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 13,
+                "id": "PXA",
+                "category": "purchased",
+                "kind": "pump",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengyuhang",
+                    "country": "CN",
+                    "series": "1PU1F+1PUF, секция 2: 3.2 см³/об",
+                    "url": "https://hyhhydraulics.com/gear-pump/tandem-mini-hydraulic-gear-pump-1pu1f1puf.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Poocca",
+                    "country": "CN",
+                    "series": "1SP 032",
+                    "url": "https://www.pooccahydraulic.com/galtech-1sp-2sp-3sp-gear-pump-product/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 14,
+                "id": "PXT",
+                "category": "custom_order",
+                "kind": "pump",
+                "issues": [
+                  {
+                    "field": "makers",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "makers": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "Hengyuhang",
+                    "country": "CN",
+                    "series": "1PU1F+1PUF, заказная увязка K01",
+                    "url": "https://hyhhydraulics.com/gear-pump/tandem-mini-hydraulic-gear-pump-1pu1f1puf.html",
+                    "params_confirmed": false,
+                    "function_match": false
+                  }
+                ],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 1,
+                "status": "FAIL"
+              },
+              {
+                "index": 15,
+                "id": "AX",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Ningbo Taixin",
+                    "country": "CN",
+                    "series": "NXQ-A-6.3",
+                    "url": "https://www.taixinhyd-ballvalve.com/list_45/149.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 16,
+                "id": "HX",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Dongxu",
+                    "country": "CN",
+                    "series": "AH3818T-CA",
+                    "url": "https://dxhydraulics.com/ueditor/file/20251117/1763360171210654.pdf",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 17,
+                "id": "HXW",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Baode",
+                    "country": "CN",
+                    "series": "DOC30, 70 пластин",
+                    "url": "https://www.baode-phe.com/downfiles/pdf_1698389769.pdf#page=3",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Ningbo Milehertz",
+                    "country": "CN",
+                    "series": "GLC2-3.5",
+                    "url": "https://cn.milehertz.com/milehertz/2024/06/19/cad%E4%B8%AD%E6%96%87.pdf#page=3",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 18,
+                "id": "CP",
+                "category": "purchased",
+                "kind": "pump",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Poocca",
+                    "country": "CN",
+                    "series": "GP4K112",
+                    "url": "https://www.pooccahydraulic.com/hydraulic-gp4k-oil-gear-pump-product/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 19,
+                "id": "FK",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "Xinxiang Lifeierte",
+                    "country": "CN",
+                    "series": "RFA-100×3L-Y / FAX-100×3",
+                    "url": "https://www.xxfilter.com/LEEMIN_Series/4678.html",
+                    "params_confirmed": false,
+                    "function_match": false
+                  },
+                  {
+                    "index": 1,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "AYATER",
+                    "country": "CN",
+                    "series": "Гидравлический элемент 3 мкм",
+                    "url": "https://www.ayaterfilters.com/hydraulic-filter-element/mp-filtri-filter/mp-filtri-hydraulic-filter-element.html",
+                    "params_confirmed": false,
+                    "function_match": false
+                  },
+                  {
+                    "index": 2,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "AYATER",
+                    "country": "CN",
+                    "series": "9020, опция 3 мкм(c)",
+                    "url": "https://www.ayaterfilters.com/hydraulic-filter-element/pall-filter/high-efficiency-contamination-control-for.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 3,
+                    "counted": false,
+                    "issues": [
+                      {
+                        "field": "function_match",
+                        "reason": "excluded"
+                      }
+                    ],
+                    "manufacturer": "AYATER",
+                    "country": "CN",
+                    "series": "HP107L18-VTM710-C-V",
+                    "url": "https://www.ayaterfilters.com/hydraulic-filter-element/donaldson-filter/ayater-hp107l18-vtm710-c-v-high-precision.html",
+                    "params_confirmed": false,
+                    "function_match": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 20,
+                "id": "FX",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Xinxiang Lifeierte",
+                    "country": "CN",
+                    "series": "QU-H25×3P / HX-25×3",
+                    "url": "https://www.xxfilter.com/leemin-filter/index.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 21,
+                "id": "FT",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Tianjin U-ideal",
+                    "country": "CN",
+                    "series": "LC-40 и LC-15, импульсный выход",
+                    "url": "https://china-flow-meters.com/product/oil-flow-meter-2/lc-oval-gear-flow-meter/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Suzhou Beite",
+                    "country": "CN",
+                    "series": "LC DN40/DN15",
+                    "url": "https://www.inst-tech.net/products/flow-measurement/gear-flow-meter-flow-meter/oval-gear-flow-meter/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 22,
+                "id": "XV_XVA",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "30SD08-23 24 VDC",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/30SD08-23_EN.pdf#page=2",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 23,
+                "id": "COUPLING",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ChinaTransmissions",
+                    "country": "CN",
+                    "series": "HRC180 с втулкой 2517",
+                    "url": "https://www.chinatransmissions.com/products2107540p2/HRC-Couplings.htm",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "TLDrive",
+                    "country": "CN",
+                    "series": "HRC180",
+                    "url": "https://www.teliandrive.com/products/hrc-coupling-speed-rating-table/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 24,
+                "id": "M1_SWITCH",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "IEK",
+                    "country": "RU",
+                    "series": "ARMAT КМИ-А-48012, 80 А AC-3",
+                    "url": "https://cdn-01.iek.ru/media/original/c3564b1447a6cf6b47cca8157f911ec1d189eb38ce4137b9af176d2a9ed3f3cd.pdf#page=1",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 25,
+                "id": "PTX",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ОВЕН",
+                    "country": "RU",
+                    "series": "ПД100-ДИ16,0 модели 1×1",
+                    "url": "https://owen.ru/downloads/kr_pd100i-1x1.pdf#page=1",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 26,
+                "id": "CIRCULATION_BYPASS",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [
+                  {
+                    "field": "samples",
+                    "reason": "below_minimum"
+                  }
+                ],
+                "dimensions": [],
+                "samples": [],
+                "counted": 0,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "FAIL"
+              },
+              {
+                "index": 27,
+                "id": "F2",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Xinxiang Lifeierte",
+                    "country": "CN",
+                    "series": "RFA-160×10L-Y / FAX-160×10",
+                    "url": "https://www.xxfilter.com/LEEMIN_Series/4678.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 28,
+                "id": "TT",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ОВЕН",
+                    "country": "RU",
+                    "series": "ДТС Pt100",
+                    "url": "https://owen.ru/uploads/384/kr_dts_1-ru-17428-1.12.pdf#page=1",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 29,
+                "id": "SEL",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "LD",
+                    "country": "RU",
+                    "series": "КШ.Ц.К.040.016.П/П.02",
+                    "url": "https://dn.ru/sharovyi-kran/teplosnabzhenie/flantcevyi-kran/polnoprohodnoi/ld/kshtsk-flanets-shtutser/dn40-pn16",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 30,
+                "id": "BAL",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Ningbo Keta",
+                    "country": "CN",
+                    "series": "LNV2-12, игольчатый регулятор",
+                    "url": "https://en.ketahydraulics.com/index.php/products/index.html?type1=7&type2=20",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 31,
+                "id": "T0",
+                "category": "own_make",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "stock.thickness_mm",
+                    "value": 4,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ГОСТ 19903-2015",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "status": "PASS"
+              },
+              {
+                "index": 32,
+                "id": "TF",
+                "category": "own_make",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "stock.thickness_mm",
+                    "value": 4,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ГОСТ 19903-2015",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "status": "PASS"
+              },
+              {
+                "index": 33,
+                "id": "TF_ENDS",
+                "category": "own_make",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "stock.thickness_mm",
+                    "value": 12,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ГОСТ 19903-2015",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "status": "PASS"
+              },
+              {
+                "index": 34,
+                "id": "PRI_CF",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "2FRM16-160",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/2FRM5%2C%2010%2C%2016%20and%20Z4S5%2C%2010%2C%2016_EN.pdf",
+                    "params_confirmed": true,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Beijing Huade",
+                    "country": "CN",
+                    "series": "2FRM16-160",
+                    "url": "https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvula-de-fluxo/RE28383.pdf#page=5",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 35,
+                "id": "PRI_EF",
+                "category": "purchased",
+                "kind": "valve_iso7368",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].size_DN",
+                    "value": 25,
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "ISO 7368:2016",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "L-LC25 + L-LFA25",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/L-LC%3BL-LFA_Directional_EN.pdf#page=8",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Shandong Taifeng",
+                    "country": "CN",
+                    "series": "TLC25 / TLFA25",
+                    "url": "https://en.taifenghydraulic.com/products_details/84.html",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 36,
+                "id": "MC",
+                "category": "purchased",
+                "kind": "motor",
+                "issues": [],
+                "dimensions": [
+                  {
+                    "field": "frame_IEC",
+                    "value": "80M",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[0].frame_IEC",
+                    "value": "80M",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  },
+                  {
+                    "field": "samples[1].frame_IEC",
+                    "value": "80M",
+                    "status": "PASS",
+                    "matches": [
+                      {
+                        "standard": "IEC 60072-1:2022",
+                        "series": "main"
+                      }
+                    ]
+                  }
+                ],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ЭЛМАШ",
+                    "country": "RU",
+                    "series": "АИР80В4 IM2081",
+                    "url": "https://uesk.org/catalog/elektrodvigateli/trehfaznye-380v/elektrodvigateli-air/80v4-2081-lapy-i-flanec-v35/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Элком",
+                    "country": "CN",
+                    "series": "5АИ80В4 IM2081",
+                    "url": "https://kz.elcomspb.ru/retail/electric_engines/general-purpose_engines/5ai/5ai-80-b4-im2081/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 37,
+                "id": "BELL",
+                "category": "custom_order",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "makers": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ГК ОРИОН",
+                    "country": "RU",
+                    "series": "Изготовление приводного сопряжения по КД",
+                    "url": "https://orion-18.ru/products/gidrokomponenty/kolokola-mufty-koltsa-lyuki/mufty/",
+                    "params_confirmed": false,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 1,
+                "status": "PASS"
+              },
+              {
+                "index": 38,
+                "id": "M1_SOFTSTART",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "ОВЕН",
+                    "country": "RU",
+                    "series": "УПП1-37К-В [М01]",
+                    "url": "https://docs.owen.ru/product/upp1/877",
+                    "params_confirmed": true,
+                    "function_match": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 39,
+                "id": "XC_XCA",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "S10, трубный",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/S_EN.pdf#page=3",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 40,
+                "id": "RVX_RVY",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Hengli",
+                    "country": "CN",
+                    "series": "DBD6, пружина до 200 бар",
+                    "url": "https://www.henglihydraulics.com/upload/file/productFile/en/DBD...10_EN.pdf#page=1",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 41,
+                "id": "SAX",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "LEEMIN",
+                    "country": "CN",
+                    "series": "AQF",
+                    "url": "https://www.leemin.com.cn/en/product/667.html",
+                    "params_confirmed": false
+                  },
+                  {
+                    "index": 1,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Buccma",
+                    "country": "CN",
+                    "series": "AQF",
+                    "url": "https://www.buccma.com/product/183.html",
+                    "params_confirmed": false
+                  }
+                ],
+                "counted": 2,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "PASS"
+              },
+              {
+                "index": 42,
+                "id": "WV",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Ридан",
+                    "country": "RU",
+                    "series": "EV250R G1 032U538302R НЗ, NBR",
+                    "url": "https://ridan.ru/product/032U538302R",
+                    "params_confirmed": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 43,
+                "id": "WF",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Ридан (бренд, китайское производство по декларации)",
+                    "country": "CN",
+                    "series": "082X4064R DN40, сетка 420 мкм",
+                    "url": "https://ridan.ru/product/082X4064R",
+                    "params_confirmed": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              },
+              {
+                "index": 44,
+                "id": "QW",
+                "category": "purchased",
+                "kind": "other",
+                "issues": [],
+                "dimensions": [],
+                "samples": [
+                  {
+                    "index": 0,
+                    "counted": true,
+                    "issues": [],
+                    "manufacturer": "Термотроник",
+                    "country": "RU",
+                    "series": "Питерфлоу РС25-18, сэндвич, 4 имп/л",
+                    "url": "https://termotronic.ru/docs/piterflow-pc/",
+                    "params_confirmed": true
+                  }
+                ],
+                "counted": 1,
+                "min_required": 1,
+                "target_count": 2,
+                "status": "WARN"
+              }
+            ]
+          }
+        ],
+        "supply_rule": "у каждой покупной позиции базы — поставщик РФ или страны ШОС, цена в ₽, дата и срок поставки; санкционные бренды (Rexroth, Parker, Kracht, ABB и т. п.) — только ориентир характеристик с указанным аналогом; позиций без аналога — 0",
+        "standard_series": {
+          "cylinder": "диаметры поршня и штока по ISO 3320 / ГОСТ 6540, ход — по каталогу изготовителя",
+          "seal": "стандартные типоразмеры (ISO 5597 и каталог изготовителя)",
+          "motor": "габарит IEC 60072-1",
+          "valve": "NG по ISO 4401, DN по ISO 7368",
+          "rolled": "сортамент ГОСТ: лист ГОСТ 19903, круг ГОСТ 2590, труба ГОСТ 8732; лист толще 160 мм — по ТУ стана РФ или GB/T 709 (КНР) с реальным образцом и сертификатом Rm/ReH на толщину; резерв — поковка ГОСТ 8479"
+        },
+        "sources": {
+          "ГОСТ 19903-2015": {
+            "url": "https://www.apex-metall.ru/gost/list/gost_19903-2015.pdf#page=5",
+            "accessed_on": "2026-12-05",
+            "page": "2, табл. 1 (PDF 5)"
+          },
+          "ГОСТ 2590-2006": {
+            "url": "https://skkss.kz/sites/default/files/gost_2590-2006_krug.pdf#page=4",
+            "accessed_on": "2026-12-05",
+            "page": "табл. 1, PDF 4–7"
+          },
+          "ГОСТ 6540-68": {
+            "url": "https://files.stroyinf.ru/Data/377/37754.pdf#page=3",
+            "accessed_on": "2026-12-05",
+            "page": "2, табл. 2–3 (PDF 3)"
+          },
+          "ISO 3320:2013": {
+            "url": "https://btpco.com/download/training/ISO%20standards/ISO-3320.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2, tables 2–3 (PDF 8)"
+          },
+          "ГОСТ 8732-78": {
+            "url": "https://www.apex-metal.ru/gost/truba/gost_8732-78.pdf#page=2",
+            "accessed_on": "2026-12-05",
+            "page": "табл. 1, PDF 2–6"
+          },
+          "IEC 60072-1:2022": {
+            "url": "https://normadocs.ru/gost_iec_60072-1-2024",
+            "accessed_on": "2026-12-05",
+            "page": "6–7, табл. 1 ГОСТ IEC 60072-1-2024 (IDT)"
+          },
+          "ISO 4401:2005": {
+            "url": "https://www.finotek.com/wp-content/uploads/2019/10/ISO-4401-Standardization-PDF-V.3-Finotek.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2–12, § 6.2–6.7 and tables 1–9 (PDF 8–18)"
+          },
+          "ISO 7368:2016": {
+            "url": "https://cdn.standards.iteh.ai/samples/62775/f0776f4120074227ac0c93d702ad6eee/ISO-7368-2016.pdf#page=8",
+            "accessed_on": "2026-12-05",
+            "page": "2–3, § 6.2–6.17 (PDF 8–9)"
+          }
+        }
+      }
+    }
+  ]
+}
