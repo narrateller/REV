@@ -1,0 +1,102 @@
+{
+  "status": "STOP",
+  "gates": {
+    "G-ENV": "PASS",
+    "G-MASS": "PASS",
+    "G-COLL": "PASS",
+    "G-FEED": "PASS",
+    "G-CLEAR": "FAIL"
+  },
+  "baseline_gates": {
+    "G-ENV": "PASS",
+    "G-MASS": "PASS",
+    "G-COLL": "PASS",
+    "G-FEED": "PASS",
+    "G-CLEAR": "FAIL"
+  },
+  "gate_model": "cad/T-2.4a/skeleton_frame.FCStd",
+  "gate_output": "gates.t24a.geom.json",
+  "baseline_gate_output": "gates.t24a.baseline.json",
+  "criteria_version": 8,
+  "discarded_geometry_check": {
+    "file": "gates.t24a.thread_diagnostic.json",
+    "reason": "Винтовой булев вырез возвращал объём пересечения больше объёма тела. В выданном CAD применено винтовое обозначение на огибающей резьбы."
+  },
+  "freecad_version": "1.1.4",
+  "clear_record_identical": true,
+  "machine_mass_gate_matches_CAD": true,
+  "CAD_archives": {
+    "frame.FCStd": true,
+    "skeleton_frame.FCStd": true
+  },
+  "CAD_mass_repeat": {
+    "files": [
+      "calc/T-2.4a/mass_r2_repeat.json",
+      "calc/T-2.4a/mass.json"
+    ],
+    "sha256": [
+      "eecbd2864260c7ea4142289e47f9f799f532b3aacf474dee6d77cc4f12566dd9",
+      "eecbd2864260c7ea4142289e47f9f799f532b3aacf474dee6d77cc4f12566dd9"
+    ],
+    "identical": true
+  },
+  "column_repeat": {
+    "files": [
+      "calc/T-2.4a/fea/column_r2.json",
+      "calc/T-2.4a/fea/column_r2_repeat.json"
+    ],
+    "sha256": [
+      "d427c9f2ecf5a294b2ba8ebb3ca8684d3582baadc4e955a664462a883a4c100a",
+      "d427c9f2ecf5a294b2ba8ebb3ca8684d3582baadc4e955a664462a883a4c100a"
+    ],
+    "identical": true
+  },
+  "rear_mesh_repeat": {
+    "8": true,
+    "6": true,
+    "5": true
+  },
+  "front_reference_mesh_repeat": {
+    "8": true,
+    "6": true,
+    "5": true
+  },
+  "front_contact_mesh_repeat": {
+    "8": false,
+    "6": false,
+    "5": false
+  },
+  "front_axisymmetric_mesh_repeat": {
+    "8": true,
+    "6": true,
+    "5": true
+  },
+  "combined_reference_matches": 6,
+  "combined_local_matches": 6,
+  "front_contact_series_complete": false,
+  "contact_solver_rows": 1,
+  "runs": {
+    "mesh": "Gmsh fixed seed and one thread",
+    "solver": "CalculiX OMP_NUM_THREADS=1",
+    "python": "3.13",
+    "mode": "native Windows",
+    "base_modal": "base_r2.py --ballast --mesh 27 20",
+    "base_axial_cycle": "base_r2.py --locked-seats --mesh 27 20",
+    "base_weld_toe": "base_r2.py --locked-seats --mesh 20 --weld-mesh 4",
+    "rear_reverse": "plates.py --side rear --mesh 8 --reverse",
+    "corner_fe": "plates.py --side front rear --mesh 8 --wide-washer --corner-cut 80",
+    "axisymmetric_contact": "seat_axisym.py, CAX6, NODE TO SURFACE, μ=0.15, mesh 8/6/5 mm",
+    "front_3d_contact_stop": "0,16314 мм у кромки окна на 8 мм при пороге 0,15 мм. Дальнейшие пространственные расчёты сняты по условию STOP карточки.",
+    "front_3d_solver_status": "calc/T-2.4a/fea/front_node_8_solver.sta",
+    "explicit_contact_attempts": [
+      "SURFACE TO SURFACE",
+      "MORTAR",
+      "NODE TO SURFACE"
+    ]
+  },
+  "text": {
+    "encoding": "UTF-8",
+    "invalid": [],
+    "double_question_marks": {}
+  }
+}

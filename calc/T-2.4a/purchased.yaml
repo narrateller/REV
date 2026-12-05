@@ -1,0 +1,118 @@
+accessed_on: '2026-12-05'
+basis: Данные каталогов без запросов поставщикам. Свойства партии и фактическую доступность подтверждает RFQ.
+items:
+  - id: column_nut_M72x4
+    quantity: 8
+    function: Передача натяга колонны через шайбу на плиту
+    minimum: {thread: M72×4, bearing_diameter_mm: 109, front_engagement_mm: 37, front_nut_Rp02_MPa: 614}
+    target: {thread: M72×4, bearing_diameter_mm: 109, engagement_mm: 50, nut_Rp02_MPa: 650}
+    status: DEFECT
+    matching_catalog_samples: []
+    references:
+      - manufacturer_or_supplier: ОПМ, РФ
+        series: М72×4-6H.8 ГОСТ 10609-72
+        url: https://opm.ru/catalog/gaiki/gost-10609-72-gayka/element-gayka-m72x4-6h-8-gost-10609-72/
+        limitation: Корончатая гайка. Гарантированный опорный диаметр 109 мм отсутствует.
+      - manufacturer_or_supplier: СК Метрика, РФ
+        series: М72 ГОСТ 10605-94 и изготовление по чертежу
+        url: https://www.skmetrica.ru/price
+        limitation: Серийная ГОСТ с dw 97,7 мм. Спецгайка требует чертежа и подтверждения свойств.
+    reference_dimensions: https://letfix.ru/shop/fasteners/gost/gost_10605.html
+  - id: hardened_washers
+    quantity: 8
+    function: Распределение преднатяга по плите и сохранение опорной поверхности
+    minimum: {inside_diameter_mm: 82, rear_OD_mm: 132, rear_thickness_mm: 12, plate_side_edge_break_mm: 2, state: закалённая}
+    target: {inside_diameter_mm: 82, front_OD_mm: 170, front_thickness_mm: 25, plate_side_edge_break_mm: 2}
+    status: DEFECT
+    matching_catalog_samples: []
+    references:
+      - manufacturer_or_supplier: Завод Ермак, РФ
+        series: DIN 6319 C / D, ГОСТ 13438-68 / 13439-68
+        url: https://zavod-ermak.ru/production/shajby-skoby-bolty-gajki/shajby-sfericheskie-konicheskie
+        limitation: Каталожные размеры завода не достигают М72. Изготовление по чертежу требует согласования.
+      - manufacturer_or_supplier: Трайв, РФ
+        series: DIN 6319 C / D
+        url: https://rostov.traiv-komplekt.ru/local/templates/traiv-new/images/stand_prod_traiv_catalog-2025.pdf#page=143
+        limitation: Серийная пара требуемого размера и нагрузки не найдена.
+    spherical_reference:
+      series: ОСТ 26-01-141-81, сферическая шайба под специальную гайку
+      url: https://standartgost.ru/g/pkey-14294848247/%D0%9E%D0%A1%D0%A2_26-01-141-81
+      limitation: У М72 отличается посадка. Расчётную пару нельзя считать подтверждённой или взаимозаменяемой с DIN 6319.
+  - id: swivel_lifting_point
+    quantity: 4
+    function: Съёмная точка такелажа на силовой плите
+    minimum: {thread: M30, WLL_90deg_kN: 31, legs_effective: 2, sling_angle_to_vertical_deg: 45}
+    target: {thread: M30, WLL_90deg_t: 5.3, thread_length_mm: 35, mounting_flange_OD_mm: 66}
+    status: CATALOG_MATCH
+    matching_catalog_samples:
+      - manufacturer: H-Lift, КНР
+        series: LTS 8-LTS-30035, артикул 50202830035
+        url: https://www.h-lift.cn/products/grade-80-lifting-swivel-lts-type
+        WLL_90deg_t: 5.3
+        net_kg: 2.3
+      - manufacturer: Shandong Shenli Rigging, КНР
+        series: SL-R1021-15
+        url: https://m.dslrigging.com/Content/upload/PDF/201714456/SHENLI-RIGGING-CATALOG.pdf#page=44
+        WLL_90deg_t: 5.3
+        net_kg: 2.17
+    price_reference: {series: Rucranes RBP01K-M30, RUB_each: 5991, year: 2024, WLL_90deg_t: 4.5, url: 'https://rucranes.ru/upload/%D0%9F%D1%80%D0%B0%D0%B9%D1%81%20%D1%80%D1%8B%D0%BC-%D0%B1%D0%BE%D0%BB%D1%82%D1%8B%20Rucranes.pdf#page=4'}
+  - id: floor_anchor
+    quantity: 4
+    function: Фиксация пяток к бетонному полу от сдвига и отрыва
+    minimum: {thread: M16, plate_clearance_mm: 18, minimum_effective_embedment_mm: 85, substrate: бетон В25}
+    target: {thread: M16, overall_length_mm: 140, tension_cracked_B25_kN: 12.7, shear_cracked_B25_kN: 25.4}
+    status: CATALOG_MATCH
+    matching_catalog_samples:
+      - manufacturer: GRAF, РФ
+        series: WAM II M16×140
+        url: https://graffast.ru/catalog/klinovye-ankery-wam-ii/
+        passport: https://graffast.ru/media/uploads/%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_a5_graf_05-2025.pdf#page=5
+      - manufacturer: Тех-КРЕП, РФ
+        series: WAM 16×180
+        url: https://cdn.vseinstrumenti.ru/instruction/nomenclaturecontent/202501/47094371.pdf/854987_other.pdf#page=1
+        limitation: Сопоставление по типу и посадке. Параметры трещиноватого бетона берутся из паспорта конкретной модели.
+    qualification: Требуются схема армирования, свободный край, бетон и нагрузки в анкерах от монтажа.
+    price_reference: {series: GRAF WAM II M16×140, pack_size: 5, pack_RUB: 1291, url: 'https://www.vseinstrumenti.ru/product/klinovoj-anker-graf-16x140-5sht-wamii-ut-00001429-20123132/'}
+  - id: sheet_155
+    quantity: 1
+    function: Передняя силовая плита с окном
+    minimum: {finished_thickness_mm: 155, Rp02_MPa: 265, Rm_MPa: 450}
+    target: {stock_thickness_mm: 160, grade: Q355D, standard: GB/T 1591, delivery: мерная заготовка с сертификатом}
+    status: CATALOG_MATCH_RFQ
+    matching_catalog_samples:
+      - manufacturer: Beijing Shougang, КНР
+        series: Q355D, GB/T 1591, 6–200 мм
+        url: https://www.shougang.com.cn/sgweb/u/cms/www/202412/2024122709.pdf#page=10
+        properties: https://www.shougang.com.cn/sgweb/u/cms/www/202412/2024122709.pdf#page=28
+      - manufacturer_or_supplier: Baohui Steel, КНР
+        series: Q355D, 6–200 мм
+        url: https://www.baohuisteel.com/steel-products/09g2s-q355d
+  - id: sheet_200
+    quantity: 1
+    function: Задняя силовая плита под бурт и буксу ГЦ
+    minimum: {finished_thickness_mm: 200, Rp02_MPa: 265, Rm_MPa: 450}
+    target: {grade: Q355D, standard: GB/T 1591, delivery: мерная заготовка с сертификатом и припуском по КД}
+    status: CATALOG_MATCH_RFQ
+    matching_catalog_samples:
+      - manufacturer: Beijing Shougang, КНР
+        series: Q355D, GB/T 1591, 6–200 мм
+        url: https://www.shougang.com.cn/sgweb/u/cms/www/202412/2024122709.pdf#page=10
+        properties: https://www.shougang.com.cn/sgweb/u/cms/www/202412/2024122709.pdf#page=28
+      - manufacturer_or_supplier: Baohui Steel, КНР
+        series: Q355D, 6–200 мм
+        url: https://www.baohuisteel.com/steel-products/09g2s-q355d
+    qualification: Предел каталожного проката 200 мм. Подтвердить припуск для готового номинала и отпуск мерной заготовки.
+  - id: bar_40X
+    quantity: 4
+    function: Заготовка колонны Ø76 × 1040 мм
+    minimum: {grade: 40Х, stock_OD_mm: 80, finished_length_mm: 1040, Rp02_after_heat_treatment_MPa: 650, Rm_after_heat_treatment_MPa: 800}
+    target: {stock_OD_mm: 80, dimensional_standard: ГОСТ 2590-2006, material_standard: ГОСТ 4543-2016}
+    status: CATALOG_MATCH_RFQ
+    matching_catalog_samples:
+      - manufacturer: Ижсталь, РФ
+        series: Прокат горячекатаный круглый 40Х, Ø50–110 мм, чёрный или обточенный по ТС
+        url: https://mechel.ru/upload/iblock/4cc/1cy1nhyhokdtwzaeh22xvtaggel4ussq.pdf#page=21
+      - manufacturer_or_supplier: Айрон Инком, РФ
+        series: Круг горячекатаный Ø80 40Х по ГОСТ 2590 / 4543
+        url: https://ironinkom.ru/products/prod1/sortovoy_prokat/krug_goryachekatanyiy
+    qualification: Заказать испытания механических свойств прутка после принятого маршрута ТО и накатки.

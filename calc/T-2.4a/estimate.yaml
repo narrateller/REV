@@ -1,0 +1,150 @@
+currency: RUB
+baseline: calc/T-1.9f/estimate.yaml
+baseline_frame_RUB: 542249.5993472039
+baseline_machine_range_RUB:
+- 4826933.423528641
+- 6510414.946732466
+frame_priced_subtotal_RUB: 567737.5311265023
+priced_delta_RUB: 25487.931779298466
+machine_priced_range_RUB:
+- 4852421.35530794
+- 6535902.878511764
+machine_upper_priced_scenario_RUB: 6535902.878511764
+BP500_used_low_RUB: 6580000
+priced_reserve_RUB: 6008.950493524782
+full_sheet_kg: 9420.0
+full_sheet_extra_RUB: 1135775.68
+upper_full_sheet_scenario_RUB: 7671678.558511764
+frame_cost_RUB: 605825.7021212138
+machine_cost_max_RUB: 6573991.049506475
+stock:
+  rear_plate:
+    part: rear_plate
+    finished_kg: 498.701139090053
+    stock_kg: 683.2639999999999
+    cost_RUB: 88824.31999999998
+    source: plate200
+    note: Пропорциональная цена заготовки, если поставщик отпускает мерный остаток.
+  front_plate:
+    part: front_plate
+    finished_kg: 490.9680547391303
+    stock_kg: 598.4726942124224
+    cost_RUB: 56854.90595018013
+  columns:
+    part: columns
+    finished_kg: 146.15051333661503
+    stock_kg: 164.14695951300527
+    cost_RUB: 10095.038010049824
+    source: round40x
+    note: Чистая длина 1040 мм; припуск торцов и кратность резки открыты.
+  sleeves:
+    part: sleeves
+    finished_kg: 148.03560004037212
+    stock_kg: 177.64272004844653
+    cost_RUB: 25758.194407024745
+    previous_finished_kg: 124.0226952209891
+  nuts_and_washers:
+    part: nuts_and_washers
+    finished_kg: 33.295625824663325
+    stock_kg: 39.954750989595986
+    cost_RUB: 5793.438893491418
+    previous_finished_kg: 23.227682585174147
+  base_and_mounts:
+    part: base_and_mounts
+    finished_kg: 161.27678393244872
+    stock_kg: 190.3066050402895
+    cost_RUB: 18079.1274788275
+    previous_finished_kg: 176.41776
+shop:
+  cutting_h: 14
+  welding_h: 6.92728125
+  together_RUB: 29565.270532
+  source: shop
+contractor:
+- parts:
+  - rear_plate
+  work: Фрезерование баз, расточка кольца и отверстий
+  mass_kg: 469.2070920701648
+  labor_h: 23
+  cost_RUB: 73600
+- parts:
+  - front_plate
+  work: Фрезерование баз, окно, отверстия и посадки
+  mass_kg: 491.33086654091886
+  labor_h: 22
+  cost_RUB: 70400
+- parts:
+  - columns
+  work: Точение четырёх стержней и накатка восьми резьб М72×4 до ТО
+  mass_kg: 135.18015075144461
+  labor_h: 28
+  cost_RUB: 70000
+- parts:
+  - columns
+  work: Закалка и отпуск 40Х
+  mass_kg: 135.18015075144461
+  labor_h: 8
+  cost_RUB: 24800
+- parts:
+  - sleeves
+  - nuts_and_washers
+  work: Торцовка втулок, точение шайб и резьба гаек
+  mass_kg: 147.25037780616324
+  labor_h: 25
+  cost_RUB: 62500
+- parts:
+  - columns
+  - sleeves
+  - nuts_and_washers
+  work: Контроль твёрдости, резьб и преднатяга
+  mass_kg: 282.4305285576079
+  labor_h: 9
+  cost_RUB: 20700
+washer_hardening_lot_RUB: 15000
+open_rows:
+- Цена и минимальная партия сертифицированного листа 200 мм
+- Цена 8 специальных гаек М72×4 с опорой ≥109 мм при принятом маршруте
+- Фактическая цена закалки 8 шайб и партии, 4 рыма, 4 анкера, окончательные швы и
+  опоры
+- Стоимость монтажа и проверки преднатяга по окончательному маршруту
+- Фактические цены сертифицированного мерного листа 155/200 мм, габарит поставки и
+  припуски
+- Проверить цену H-Lift, монтажные нагрузки и замену анкера по результату КЭ
+cost_type: Оценка порядка, мерный отрез, до RFQ
+r1_changes:
+- item: Четыре передние шайбы увеличенного сечения, металл
+  delta_RUB: 1826.7047039320305
+  source: T-1.9e, удельная строка заготовок гаек и шайб
+- item: Разница металла сварного основания
+  delta_RUB: -1697.3034171724967
+  source: CAD и удельная строка заготовок основания T-1.9e
+- item: Удлинение втулок с 470 до 561 мм
+  delta_kg: 24.01290481938301
+  delta_RUB: 4178.245438572644
+  source: Фактическая масса T-2.10 и удельная строка трубчатых заготовок T-1.9e
+- item: Четыре торцевые стенки; подготовка и сварка
+  added_h: 2
+  delta_RUB: 2825.5242693792343
+  source: Бюджетное допущение 0,5 нормочаса на стенку; средняя ставка T-1.9e
+- item: Обработка увеличенных шайб
+  added_h: 1
+  delta_RUB: 2500
+  source: Бюджетное допущение +0,25 нормочаса на шайбу, тариф токарных работ T-1.9e
+- item: Четыре гнезда рымов и расточки
+  added_h: 1
+  delta_RUB: 3200
+  source: Бюджетное допущение +0,25 нормочаса на гнездо, тариф плит T-1.9e
+- item: Четыре поворотных рыма
+  delta_RUB: 23964
+  source: https://rucranes.ru/upload/%D0%9F%D1%80%D0%B0%D0%B9%D1%81%20%D1%80%D1%8B%D0%BC-%D0%B1%D0%BE%D0%BB%D1%82%D1%8B%20Rucranes.pdf#page=4
+  date: '2024'
+- item: Четыре анкера, покупная упаковка 5 шт.
+  delta_RUB: 1291
+  source: https://www.vseinstrumenti.ru/product/klinovoj-anker-graf-16x140-5sht-wamii-ut-00001429-20123132/
+  date: '2026-12-05'
+round1_to_round2_delta_RUB: 38088.170994711414
+round2_machine_range_RUB:
+- 4890509.5263026515
+- 6573991.049506475
+round2_delta_vs_T19f_RUB: 63576.10277400911
+risk_full_sheet_machine_upper_RUB: 7709766.729506475
