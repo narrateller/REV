@@ -1,0 +1,107 @@
+variant: a_std
+status: STOP
+scope: Блочная схема по принципам ISO 1219, рабочая гипотеза
+nodes:
+  M1: Мотор 37 кВт S1.
+  P1: AH180 LR2G, регулятор мощности 38 кВт.
+  RV: DB315 главной линии, отдельная защита ветвей A и B в блоке ГЦ.
+  D: Распределение напора, удержание, переключение B→A и B→T0.
+  PC: Функциональный блок приоритета. CF питает подъём башмака, EF — главную ветвь
+    и шибер. При действии PC прямые ветви заменяются выходами PC. Картридж и коммутация
+    открыты.
+  VR: Распределение полостей быстрого хода RA/RB, мост регенерации и раздельный слив.
+  MF: Bell SVF-100 с принудительным открытием на слив.
+  MB: Подпитка штоковой полости и слив в TF через управляемую ветвь.
+  MD: Предразгрузка поршневой полости через MD и OR8 в T0.
+  CYM: Главная ступень 280/200 и встроенная ступень 110/70, ход 396 мм.
+  TF: Наполнительный бак объёмом 85 л с 65 л масла.
+  T0: Атмосферный бак, раздельный циркуляционный контур охлаждения.
+  AUX: Башмак и шибер, управление штатными распределителями.
+lines:
+- source: M1
+  target: P1
+  kind: drive
+- source: T0
+  target: P1
+  kind: tank
+- source: P1
+  target: D
+  kind: direct
+- source: P1
+  target: RV
+  kind: pressure
+- source: RV
+  target: T0
+  kind: tank
+- source: P1
+  target: PC.P
+  kind: pressure
+- source: PC.EF
+  target: D
+  kind: pressure
+- source: PC.EF
+  target: VR
+  kind: pressure
+- source: PC.EF
+  target: AUX.gate
+  kind: pressure
+- source: PC.CF
+  target: AUX.pre
+  kind: pressure
+- source: P1
+  target: VR
+  kind: direct
+- source: P1
+  target: AUX.gate
+  kind: direct
+- source: D
+  target: CYM.A
+  kind: pressure
+- source: CYM.B
+  target: D
+  kind: pressure
+- source: VR
+  target: CYM.RA
+  kind: pressure
+- source: CYM.RB
+  target: VR
+  kind: pressure
+- source: VR
+  target: T0
+  kind: tank
+- source: AUX
+  target: T0
+  kind: tank
+- source: TF
+  target: MF
+  kind: tank
+- source: MF
+  target: CYM.A
+  kind: tank
+- source: CYM.A
+  target: MD
+  kind: pressure
+- source: MD
+  target: T0
+  kind: tank
+- source: CYM.B
+  target: MB
+  kind: tank
+- source: MB
+  target: TF
+  kind: tank
+phases:
+  подвод: VR питает RA/RB в регенерации, MF и MB держат главные полости на тракте
+    TF.
+  прессование: VR разгружает быстрые полости. D соединяет B с A для регенерации, затем
+    B со сливом.
+  выдержка: Главные полости заперты, отбор P1 минимальный.
+  декомпрессия: Поршневая полость A через MD и OR8 связана с T0.
+  выталкивание: VR питает ход вперёд, главная поршневая полость подпитывается из TF.
+  возврат: VR питает RB, A вытесняется через MF в TF, B подпитывается через MB. Во
+    время подъёма башмака PC отдаёт ему приоритет.
+direct_paths: Только вне фазы приоритета. В фазе приоритета выходы PC заменяют прямую
+  подачу.
+priority: Башмак → главный ГЦ → шибер. PC показан только как функция. Расчёт с 5 бар
+  — чувствительность.
+source: design/hydraulics/T-2.9g_circuit.yaml и calc/T-2.9h/params/params.a_std.yaml

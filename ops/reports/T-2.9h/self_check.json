@@ -1,0 +1,298 @@
+{
+  "status": "STOP",
+  "round": 2,
+  "python": "3.13.17",
+  "gates": {
+    "gates.t29h.a_std.125.160.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "FAIL",
+        "value": 6.2922403991404305
+      }
+    ],
+    "gates.t29h.a_std.125.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "FAIL",
+        "value": 6.2922403991404305
+      }
+    ],
+    "gates.t29h.a_std.125.no_priority.160.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "FAIL",
+        "value": 6.111503906280747
+      }
+    ],
+    "gates.t29h.a_std.125.no_priority.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "FAIL",
+        "value": 6.111503906280747
+      }
+    ],
+    "gates.t29h.a_std.160.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "PASS",
+        "value": 5.878959149131688
+      }
+    ],
+    "gates.t29h.a_std.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "PASS",
+        "value": 5.878959149131688
+      }
+    ],
+    "gates.t29h.a_std.no_priority.160.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "FAIL",
+        "value": 6.364882812548354
+      }
+    ],
+    "gates.t29h.a_std.no_priority.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "FAIL",
+        "value": 6.364882812548354
+      }
+    ],
+    "gates.t29h.b.160.geometry.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      }
+    ],
+    "gates.t29h.b.160.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "ERROR",
+        "value": null
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "ERROR",
+        "value": null
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "ERROR",
+        "value": null
+      }
+    ],
+    "gates.t29h.b.geometry.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "PASS",
+        "value": 168.88888888888889
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "PASS",
+        "value": 396
+      }
+    ],
+    "gates.t29h.b.json": [
+      {
+        "gate": "G-PFACE",
+        "status": "ERROR",
+        "value": null
+      },
+      {
+        "gate": "G-DOSE",
+        "status": "ERROR",
+        "value": null
+      },
+      {
+        "gate": "G-CYCLE",
+        "status": "ERROR",
+        "value": null
+      }
+    ],
+    "gates.t29h.real.a_std.json": [
+      {
+        "gate": "G-REAL",
+        "status": "FAIL",
+        "value": {
+          "PASS": 6,
+          "WARN": 7,
+          "FAIL": 5
+        }
+      }
+    ],
+    "gates.t29h.real.b.json": [
+      {
+        "gate": "G-REAL",
+        "status": "FAIL",
+        "value": {
+          "PASS": 11,
+          "WARN": 4,
+          "FAIL": 3
+        }
+      }
+    ]
+  },
+  "engine_commands": {
+    "force_dose_cycle": "python -B ops/gates/calc_gates.py --params <params> --criteria ops/criteria/design_criteria.yaml --gates G-PFACE,G-DOSE,G-CYCLE --out <gate-json>",
+    "b_force_dose": "python -B calc/T-2.9h/gate_b.py",
+    "real": "python -B ops/gates/real_gate.py --list <purchased> --criteria ops/criteria/design_criteria.yaml --standards ops/gates/standards --out <gate-json>"
+  },
+  "repeats": {
+    "phase_check.py": {
+      "runs": 2,
+      "byte_identical": true,
+      "sha256": "e9a240aa85f292dc022d1333aa09dfa3285c1b8b7deac54220ee1300332680a7"
+    },
+    "mass.py": {
+      "runs": 2,
+      "byte_identical": true,
+      "sha256": "bfa0314db80189f6dd7c2d9a699dbe13701ccc55c326f1b27d367a58cd5b36fc"
+    }
+  },
+  "checks": {
+    "procurement_schema": "PASS",
+    "json_yaml_svg_parse": "PASS",
+    "python_sources_compile": "PASS",
+    "utf8": "PASS",
+    "double_question_mark_count": 0,
+    "b_cycle_topology_supported": false,
+    "priority_cartridge_qualified": false,
+    "cross_check": true
+  },
+  "invocation_B": "CLI вернул ERROR. G-PFACE/G-DOSE через gate_b.py, цикл независимо.",
+  "checked_files": [
+    "calc/T-2.9h/circuit.py",
+    "calc/T-2.9h/circuit_a_std110.svg",
+    "calc/T-2.9h/circuit_a_std110.yaml",
+    "calc/T-2.9h/circuit_a_std125.svg",
+    "calc/T-2.9h/circuit_a_std125.yaml",
+    "calc/T-2.9h/compare.yaml",
+    "calc/T-2.9h/diagnose.py",
+    "calc/T-2.9h/gate_b.py",
+    "calc/T-2.9h/mass.py",
+    "calc/T-2.9h/params/params.a_std.125.160.yaml",
+    "calc/T-2.9h/params/params.a_std.125.no_priority.160.yaml",
+    "calc/T-2.9h/params/params.a_std.125.no_priority.yaml",
+    "calc/T-2.9h/params/params.a_std.125.yaml",
+    "calc/T-2.9h/params/params.a_std.160.yaml",
+    "calc/T-2.9h/params/params.a_std.no_priority.160.yaml",
+    "calc/T-2.9h/params/params.a_std.no_priority.yaml",
+    "calc/T-2.9h/params/params.a_std.yaml",
+    "calc/T-2.9h/params/params.b.160.yaml",
+    "calc/T-2.9h/params/params.b.yaml",
+    "calc/T-2.9h/phase_check.py",
+    "calc/T-2.9h/prepare.py",
+    "calc/T-2.9h/procurement.py",
+    "calc/T-2.9h/publish.py",
+    "calc/T-2.9h/purchased.a_std.yaml",
+    "calc/T-2.9h/purchased.b.yaml",
+    "calc/T-2.9h/results.json",
+    "calc/T-2.9h/sources.yaml",
+    "calc/T-2.9h/tandem.yaml",
+    "gates.t29h.a_std.125.160.json",
+    "gates.t29h.a_std.125.json",
+    "gates.t29h.a_std.125.no_priority.160.json",
+    "gates.t29h.a_std.125.no_priority.json",
+    "gates.t29h.a_std.160.json",
+    "gates.t29h.a_std.json",
+    "gates.t29h.a_std.no_priority.160.json",
+    "gates.t29h.a_std.no_priority.json",
+    "gates.t29h.b.160.geometry.json",
+    "gates.t29h.b.160.json",
+    "gates.t29h.b.geometry.json",
+    "gates.t29h.b.json",
+    "gates.t29h.real.a_std.json",
+    "gates.t29h.real.b.json",
+    "metrics.json",
+    "report.md",
+    "self_check.json"
+  ]
+}

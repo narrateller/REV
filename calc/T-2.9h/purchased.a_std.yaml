@@ -1,0 +1,427 @@
+node: T-2.9h a_std.125, главный контур
+accessed_on: '2026-12-05'
+replacement_priority: Функция приоритета сохранена в расчётной чувствительности, квалификация
+  PC открыта.
+items:
+- id: CYM125
+  function: Главный ГЦ с ходом 396 мм и встроенным быстрым ходом
+  kind: cylinder
+  quantity: 1
+  min_params:
+    force_N: 1520000
+    proof_pressure_bar: 315
+  target_params:
+    force_N: 1520000
+    stroke_mm: 396
+    proof_pressure_bar: 315
+  bore_mm: 280
+  rod_mm: 200
+  stroke_mm: 396
+  fast_bore_mm: 125
+  fixed_rod_mm: 70
+  category: custom_order
+  makers:
+  - manufacturer: Hengli
+    country: CN
+    url: https://www.henglihydraulics.com/en/col494/1473
+    params_confirmed: false
+    function_match: false
+    series: Press Cylinder / Master Cylinder with booster
+  - manufacturer: Zhejiang SSJ Transmission Technology
+    country: CN
+    url: https://ssj-group.com/ru/product/double-acting-multi-stage-hydraulic-cylinder-for-press/
+    params_confirmed: false
+    function_match: false
+    series: Double Acting Multi Stage Hydraulic Cylinder for Press
+  qualification: Hengli публикует прессовый ГЦ с усилителем, Zhejiang SSJ — телескопический
+    многополостной прессовый ГЦ. Неподвижная быстрая ступень и практика в нужной геометрии
+    не подтверждены.
+  replacement: Hengli Mobile Workbench Cylinder или XSL Double Acting Press Cylinder
+    280/200 по ТЗ B как замена функции. Эквивалентность цикла открыта.
+- id: CYM110
+  function: Главный ГЦ с ходом 396 мм и встроенным быстрым ходом
+  kind: cylinder
+  quantity: 1
+  min_params:
+    force_N: 1520000
+    proof_pressure_bar: 315
+  target_params:
+    force_N: 1520000
+    stroke_mm: 396
+    proof_pressure_bar: 315
+  bore_mm: 280
+  rod_mm: 200
+  stroke_mm: 396
+  fast_bore_mm: 110
+  fixed_rod_mm: 70
+  category: custom_order
+  makers:
+  - manufacturer: Hengli
+    country: CN
+    url: https://www.henglihydraulics.com/en/col494/1473
+    params_confirmed: false
+    function_match: false
+    series: Press Cylinder / Master Cylinder with booster
+  - manufacturer: Zhejiang SSJ Transmission Technology
+    country: CN
+    url: https://ssj-group.com/ru/product/double-acting-multi-stage-hydraulic-cylinder-for-press/
+    params_confirmed: false
+    function_match: false
+    series: Double Acting Multi Stage Hydraulic Cylinder for Press
+  qualification: Hengli публикует прессовый ГЦ с усилителем, Zhejiang SSJ — телескопический
+    многополостной прессовый ГЦ. Неподвижная быстрая ступень и практика в нужной геометрии
+    не подтверждены. Альтернативное исполнение CYM125, не суммировать.
+  replacement: Hengli Mobile Workbench Cylinder или XSL Double Acting Press Cylinder
+    280/200 по ТЗ B как замена функции. Эквивалентность цикла открыта.
+- id: M37
+  function: Мотор главного контура, 4 полюса, S1
+  kind: motor
+  quantity: 1
+  min_params:
+    power_kW: 37
+  target_params:
+    power_kW: 37
+    shaft_rpm: 1480
+  frame_IEC: 225S
+  category: purchased
+  samples:
+  - manufacturer: Aikon
+    country: CN
+    series: YE3-225S-4
+    url: https://dn.ru/storage/certificates/aikon/catalog_elektrodvigateli_nizkovoltnye_aikon.pdf#page=13
+    supplier: ДН.ру
+    frame_IEC: 225S
+  - manufacturer: ESQ
+    country: CN
+    series: 5АИ200М4
+    url: https://rospolus.ru/doc/motors/electric-5AI.pdf#page=5
+    frame_IEC: 200M
+    params_confirmed: false
+- id: DV
+  function: Направление напора к ГЦ, башмаку и шиберу
+  kind: valve_iso4401
+  quantity: 4
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 265
+  target_params:
+    pressure_bar: 350
+    flow_L_min: 265
+  size_NG: 25
+  mounting_code: 4401-08-08-0-05
+  category: purchased
+  samples:
+  - manufacturer: Beijing Huade
+    country: CN
+    series: 4WEH25 J, внешний пилот
+    url: https://thmhuade.com/wp-content/uploads/2020/07/4WEH-101625-Directional-valves-electro-hydraulically-operated.pdf#page=14
+    size_NG: 25
+  - manufacturer: Taifeng
+    country: CN
+    series: 4WEH25
+    url: https://en.taifenghydraulic.com/products_details/39.html
+    size_NG: 25
+    params_confirmed: false
+  qualification: Полный расход B относится к низкому давлению, проверить диаграмму
+    для конкретного золотника и слива.
+- id: MF
+  function: Подача масла из TF и свободный слив из поршневой полости
+  kind: other
+  quantity: 1
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 1490
+  target_params:
+    pressure_bar: 400
+    flow_L_min: 1600
+    size_DN: 100
+  size_DN: 100
+  category: purchased
+  samples:
+  - manufacturer: Bell Fluidtechnics
+    country: IN
+    series: SVF-100 с кольцом на 400 бар
+    url: https://bellhyd.com/products/pre-fill-valve/pre-fill-valves-svfsvf/
+    params_confirmed: false
+  - manufacturer: Shandong Taifeng
+    country: CN
+    series: STF-H100NX
+    url: https://offer-product.oss-cn-beijing.aliyuncs.com/product/offer/attachment/null/file/subPdf_466761_233328_20230220-095315847.pdf#page=66
+    rated_pressure_bar: 350
+    rated_flow_L_min: 1600
+    size_DN: 100
+  qualification: Каталожный DN100, посадка изготовителя. Для замены Bell на STF проверить
+    кривую на сливе, массу и пилотную ветвь X ≤ 80 бар.
+- id: PC
+  function: Приоритет питания подъёма башмака, избыточный поток к ГЦ и шиберу
+  kind: other
+  quantity: 1
+  min_params:
+    priority_L_min: 155.45
+    inlet_L_min: 261
+    pressure_bar: 315
+  target_params:
+    priority_L_min: 160
+    inlet_L_min: 265
+    pressure_bar: 350
+  category: purchased
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: 40LB16-52S, C16-5S
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/40LB16-52S_EN.pdf#page=3
+    function_match: false
+  - manufacturer: Ningbo Keta
+    country: CN
+    series: LFREA, SUN T-17A
+    url: https://en.ketahydraulics.com/attachment/video/20231216/202312161118193316.pdf#page=1
+    function_match: false
+  qualification: Hengli 150 л/мин общего, 280 бар. Keta 240/95 л/мин, 210 бар на приоритетном
+    выходе. Подтверждённой Δp(Q) для требуемой точки нет.
+  replacement: Подходящий картридж РФ/ШОС не найден. Sun FRFA — ориентир 480/200 л/мин,
+    вход B превышает 480 л/мин. Сравнение без приоритета приведено для A.
+  reserve_ge_NG25: true
+- id: R
+  function: Коммутация регенерации и отдельного слива
+  kind: valve_iso7368
+  quantity: 2
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 265
+  target_params:
+    pressure_bar: 350
+    flow_L_min: 265
+  size_DN: 25
+  category: purchased
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: L-LC25 + L-LFA25 D/H
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/L-LC%3BL-LFA_Directional_EN.pdf
+    size_DN: 25
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC25/LFA25 D/H
+    url: https://www.huade.com.br/wp-content/themes/bombas-hidraulicas/motores-hidraulicos/catalogo/valvulas-elemento-logico/LFA-funcao-direcional.pdf
+    size_DN: 25
+- id: MD
+  function: Ступень предразгрузки поршневой полости через калиброванную шайбу
+  kind: valve_iso7368
+  quantity: 1
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 650
+  target_params:
+    pressure_bar: 350
+    flow_L_min: 650
+  size_DN: 40
+  category: purchased
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: L-LC40 + L-LFA40 DB/DBW
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/L-LC_L-LFA_Pressure_EN.pdf
+    size_DN: 40
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC40/LFA40 DB/DBW
+    url: https://thmhuade.com/wp-content/uploads/2020/07/LC-LFA-Pressure-function.pdf
+    size_DN: 40
+- id: RV
+  function: Главный, поршневой и штоковый предохранительные клапаны
+  kind: valve_iso7368
+  quantity: 3
+  min_params:
+    pressure_bar: 315
+    flow_L_min: 265
+  target_params:
+    pressure_bar: 350
+    flow_L_min: 265
+  size_DN: 25
+  category: purchased
+  samples:
+  - manufacturer: Hengli
+    country: CN
+    series: L-LC25 + L-LFA25 DB/DBW
+    url: https://www.henglihydraulics.com/upload/file/productFile/en/L-LC_L-LFA_Pressure_EN.pdf
+    size_DN: 25
+  - manufacturer: Beijing Huade
+    country: CN
+    series: LC25/LFA25 DB/DBW
+    url: https://thmhuade.com/wp-content/uploads/2020/07/LC-LFA-Pressure-function.pdf
+    size_DN: 25
+- id: PX
+  function: Пилот X150, секция 1,6 см³/об, независимая разгрузка
+  kind: pump
+  quantity: 1
+  min_params:
+    displacement_cm3_rev: 1.6
+    pressure_bar: 150
+  target_params:
+    displacement_cm3_rev: 1.6
+    pressure_bar: 160
+  category: purchased
+  samples:
+  - manufacturer: Poocca
+    country: CN
+    series: GP1K1.6
+    url: https://www.pooccahydraulic.com/hydraulic-gear-pumps-gp1k-product/
+- id: PXA
+  function: Пилот X150, вторая секция; PLP10 исключён из новой ведомости
+  kind: pump
+  quantity: 1
+  min_params:
+    displacement_cm3_rev: 3.34
+    pressure_bar: 150
+  target_params:
+    displacement_cm3_rev: 3.34
+    pressure_bar: 160
+  category: purchased
+  samples:
+  - manufacturer: Poocca
+    country: CN
+    series: GP1K3.2
+    url: https://www.pooccahydraulic.com/hydraulic-gear-pumps-gp1k-product/
+    function_match: false
+  replacement: GP1K3.2 на 4,2% меньше унаследованного объёма; GP1K3.5 на 4,8% больше.
+    Оба из ряда, перед назначением проверить запас X150 и обороты. Два насоса показаны
+    по секциям, общий привод не подтверждён.
+  scope: Перенос в карточку станции, масса и мощность общие для A и B.
+- id: HX
+  function: Отвод тепла от масла на циркуляционной ветви
+  kind: other
+  quantity: 1
+  min_params:
+    heat_kW: 17.02
+    oil_flow_L_min: 60
+  target_params:
+    heat_kW: 20.43
+    oil_flow_L_min: 60
+  category: purchased
+  samples:
+  - manufacturer: ORCAER
+    country: CN
+    series: AH2431-CA-450L
+    url: https://www.orcaer.com/ru/%D0%BE%D1%85%D0%BB%D0%B0%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C-%D0%B3%D0%B8%D0%B4%D1%80%D0%B0%D0%B2%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B3%D0%BE-%D0%BC%D0%B0%D1%81%D0%BB%D0%B0/
+    function_match: false
+  scope: Перенос в карточку станции, масса и мощность общие для A и B.
+  replacement: Крупный AH2431 либо водомасляный теплообменник. У AH1470T-CA опубликовано
+    12,5 кВт; для замены требуется кривая при 60 л/мин и заданном ΔT.
+- id: PS280
+  function: Двустороннее уплотнение поршня главного ГЦ
+  kind: seal
+  quantity: 1
+  min_params:
+    bore_mm: 280
+    pressure_bar: 315
+  target_params:
+    bore_mm: 280
+    pressure_bar: 350
+  bore_mm: 280
+  category: purchased
+  samples:
+  - manufacturer: TYS
+    country: CN
+    series: SPGW-280
+    url: https://tysseals.com/wp-content/uploads/2024/07/TYS-CATALOGUE-.pdf#page=11
+    params_confirmed: false
+- id: RS
+  function: Манжета штока с опорным кольцом
+  kind: seal
+  quantity: 1
+  min_params:
+    rod_mm: 200
+    pressure_bar: 315
+  target_params:
+    rod_mm: 200
+    pressure_bar: 320
+  rod_mm: 200
+  category: purchased
+  samples:
+  - manufacturer: KVK
+    country: CN
+    series: UN 200×220×15 PU93
+    url: https://satelit-nikis.bg/en/product/35061/hydraulic-piston-and-rod-seal-un-200x220x15-pu93-kvk-china.html
+    params_confirmed: false
+- id: P1
+  function: Регулируемый насос с ограничением мощности
+  kind: pump
+  quantity: 1
+  min_params:
+    displacement_cm3_rev: 180
+    pressure_bar: 315
+    shaft_limit_kW: 38
+  target_params:
+    displacement_cm3_rev: 180
+    pressure_bar: 350
+    shaft_limit_kW: 38
+  category: purchased
+  samples:
+  - manufacturer: АксесГидро
+    country: CN
+    series: AH-A4VSO180LR2G/30R-PPB13N00
+    url: https://accesshydro.ru/catalog/aksialno-porshnevye-nasosy-i-motory/nasosy-ah4vso/nasos-ah-a4vso180lr2g-30r-ppb13n00/
+    supplier: АксесГидро
+    params_confirmed: false
+    function_match: false
+  - manufacturer: Xi’an Victory Hydraulic
+    country: CN
+    series: A4VSO180LR2G/30R-PPB13N00
+    url: https://www.hydpump.com/product_view.php?id=10
+    params_confirmed: false
+  qualification: У АксесГидро указана торговая марка; OEM изделия и кривые на регуляторе
+    не раскрыты.
+- id: PS110
+  function: Уплотнение поршня полости быстрого хода Ø110, взаимно исключающий вариант
+  kind: seal
+  quantity: 1
+  min_params:
+    bore_mm: 110
+    pressure_bar: 315
+  target_params:
+    bore_mm: 110
+    pressure_bar: 350
+  bore_mm: 110
+  category: purchased
+  samples:
+  - manufacturer: TYS
+    country: CN
+    series: SPGW-110
+    url: https://tysseals.com/wp-content/uploads/2024/07/TYS-CATALOGUE-.pdf#page=11
+    params_confirmed: false
+- id: PS125
+  function: Уплотнение поршня полости быстрого хода Ø125, взаимно исключающий вариант
+  kind: seal
+  quantity: 1
+  min_params:
+    bore_mm: 125
+    pressure_bar: 315
+  target_params:
+    bore_mm: 125
+    pressure_bar: 350
+  bore_mm: 125
+  category: purchased
+  samples:
+  - manufacturer: TYS
+    country: CN
+    series: SPGW-125
+    url: https://tysseals.com/wp-content/uploads/2024/07/TYS-CATALOGUE-.pdf#page=11
+    params_confirmed: false
+- id: RS70
+  function: Уплотнение неподвижного штока быстрой полости
+  kind: seal
+  quantity: 1
+  min_params:
+    rod_mm: 70
+    pressure_bar: 315
+  target_params:
+    rod_mm: 70
+    pressure_bar: 400
+  rod_mm: 70
+  category: purchased
+  samples:
+  - manufacturer: XHH
+    country: CN
+    series: Rod U-Cup, проверить канавку Ø70
+    url: https://www.xhhseals.com/en/rod-seals/22-rod-u-cup-seal.html
+    params_confirmed: false
